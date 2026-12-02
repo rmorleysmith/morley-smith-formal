@@ -83,7 +83,7 @@ theorem eichlerShimuraMap_injective (hw : Even w) (hw0 : w ≠ 0) :
   have hf : CuspForm.toModularFormₗ f = c • ModularForm.E hk3 := by
     have := congrArg Prod.fst h2
     simpa using this.symm
-  have hdisj := (TauCeti.isCompl_cuspFormSubmodule_span_E hk3 (hw.add even_two)).disjoint
+  have hdisj := (TauCeti.isCompl_cuspFormSubmodule_span_E hk3).disjoint
   have h0 : CuspForm.toModularFormₗ f = 0 :=
     Submodule.disjoint_def.mp hdisj _ (LinearMap.mem_range_self _ f)
       (hf ▸ Submodule.smul_mem _ c (Submodule.mem_span_singleton_self _))
@@ -98,7 +98,7 @@ theorem eichlerShimuraMap_surjective (hw : Even w) (hw0 : w ≠ 0) :
   intro x
   obtain ⟨P, rfl⟩ := periodToH1_surjective (R := ℂ) hw x
   obtain ⟨⟨F, g⟩, rfl⟩ := (TauCeti.periodPolynomialEquiv (weight_eq w)).surjective P
-  have htop := (TauCeti.isCompl_cuspFormSubmodule_span_E hk3 (hw.add even_two)).sup_eq_top
+  have htop := (TauCeti.isCompl_cuspFormSubmodule_span_E hk3).sup_eq_top
   have hF : F ∈ ModularForm.cuspFormSubmodule 𝒮ℒ ((w + 2 : ℕ) : ℤ) ⊔ ℂ ∙ ModularForm.E hk3 :=
     htop ▸ Submodule.mem_top
   obtain ⟨F₁, ⟨f, rfl⟩, F₂, hF₂, rfl⟩ := Submodule.mem_sup.mp hF

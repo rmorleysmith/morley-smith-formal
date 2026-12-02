@@ -29,8 +29,10 @@ with the same constant term leaves a cusp form (TauCeti's
 
 `θ = Ẽ + c f`,   so   `5 r(n) = 12 σ*(n) + (5 r(1) − 12) a(n)`,
 
-and modulo 5: `12 σ*(n) ≡ 12 a(n)`. (The value of `r(1)` is not
-needed; numerically `r(1) = 4` and `5θ = 5Ẽ + 8f`.)
+and modulo 5: `12 σ*(n) ≡ 12 a(n)`. (Numerically `r(1) = 4` and `5θ = 5Ẽ + 8f`,
+`scripts/numerics/theta11_mod5.py`; the value of `r(1)` is not needed.)
+
+Part of S35(a) in `docs/ROADMAP.md`.
 -/
 
 @[expose] public section

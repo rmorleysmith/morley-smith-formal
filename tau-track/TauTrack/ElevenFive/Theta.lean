@@ -1,5 +1,6 @@
 module
 
+public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 public import TauTrack.ElevenFive.Lattice
 public import TauTrack.LevelEleven.Basic
 public import TauCeti.Algebra.Module.ZLattice.SignedDiscriminant
@@ -20,6 +21,8 @@ rank 4, level dividing 11 and signed discriminant `121 = 11²`. By the Hecke–S
 is a modular form of weight 2 on `Γ₀(11)` (`theta11`), with integer coefficients, the
 representation numbers, and constant term `1` (`qExpansion_theta11_coeff`,
 `qExpansion_theta11_coeff_zero`).
+
+Part of S35(a) in `docs/ROADMAP.md`.
 -/
 
 @[expose] public section
@@ -52,10 +55,12 @@ theorem signedDiscr_L11 : ZLattice.signedDiscr L11 = 121 := by
   rw [signedDiscr_realModel, finrank_lattice11, determinant_lattice11]
   norm_num
 
-/-- The theta character of `L11` is trivial: its signed discriminant `121` is a square. -/
+/-- The theta character (nebentypus) of `L11` is trivial: its signed discriminant `121` is a
+square. -/
 theorem thetaCharacter_L11 (hE : Even (finrank ℝ (lattice11.RealModelSpace isPosDef_lattice11))) :
-    isEven_L11.thetaCharacter hE = 1 :=
-  ZLattice.IsEven.thetaCharacter_eq_one_of_isSquare _ _ ⟨11, by rw [signedDiscr_L11]; norm_num⟩
+    isEven_L11.nebentypus ℂ hE = 1 :=
+  (ZLattice.IsEven.nebentypus_eq_one_iff_isSquare isEven_L11 hE).mpr
+    ⟨11, by rw [signedDiscr_L11]; norm_num⟩
 
 /-- The lower-right entry of a matrix of `Γ₀(N)` is a unit modulo `N`. -/
 theorem isUnit_of_mem_Gamma0 {N : ℕ} {A : SL(2, ℤ)} (hA : A ∈ CongruenceSubgroup.Gamma0 N) :
@@ -80,10 +85,10 @@ noncomputable def theta11 : ModularForm Γ₁₁ 2 where
       exact level_L11_dvd.trans (CongruenceSubgroup.mem_Gamma0_iff_dvd.mp hA)
     have h := isEven_L11.thetaSeries_slash_of_mem_Gamma0 (k := 2) finrank_L11 hA'
     have hsq : IsSquare (ZLattice.signedDiscr L11) := ⟨11, by rw [signedDiscr_L11]; norm_num⟩
-    have hχ := ZLattice.IsEven.thetaCharacter_eq_one_of_isSquare isEven_L11
-      (by rw [finrank_L11]; decide) hsq
+    have hχ := (ZLattice.IsEven.nebentypus_eq_one_iff_isSquare (R := ℂ) isEven_L11
+      (by rw [finrank_L11]; decide)).mpr hsq
     simp only [hχ, MulChar.one_apply (isUnit_of_mem_Gamma0 hA'), one_smul, Nat.cast_ofNat] at h
-    rw [← TauCeti.Matrix.SpecialLinearGroup.coe_GL_eq_mapGL, ← ModularForm.SL_slash, h]
+    rw [← Matrix.SpecialLinearGroup.coe_GL_eq_mapGL, ← ModularForm.SL_slash, h]
   holo' := ZLattice.mdifferentiable_thetaSeries L11
   bdd_at_cusps' hc :=
     isEven_L11.isBoundedAt_thetaSeries (k := 2) finrank_L11 (hc.mono (Subgroup.map_le_range _ _))

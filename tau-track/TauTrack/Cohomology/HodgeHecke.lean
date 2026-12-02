@@ -123,7 +123,7 @@ theorem heckeParabolic_mk (hw : Even w) (hw0 : w ≠ 0) (n : ℕ) [NeZero n]
   have hk3 : 3 ≤ w + 2 := by omega
   have hk2 : Even (w + 2) := hw.add even_two
   obtain ⟨⟨F, g⟩, rfl⟩ := (TauCeti.periodPolynomialEquiv (weight_eq w)).surjective P
-  have htop := (TauCeti.isCompl_cuspFormSubmodule_span_E hk3 hk2).sup_eq_top
+  have htop := (TauCeti.isCompl_cuspFormSubmodule_span_E hk3).sup_eq_top
   have hF : F ∈ ModularForm.cuspFormSubmodule 𝒮ℒ ((w + 2 : ℕ) : ℤ) ⊔ ℂ ∙ ModularForm.E hk3 :=
     htop ▸ Submodule.mem_top
   obtain ⟨F₁, ⟨f, rfl⟩, F₂, hF₂, rfl⟩ := Submodule.mem_sup.mp hF
@@ -139,7 +139,7 @@ theorem heckeParabolic_mk (hw : Even w) (hw0 : w ≠ 0) (n : ℕ) [NeZero n]
     apply Subtype.ext
     refine (h.periodAction_periodPolynomialEquiv (weight_eq w) hw n _).trans ?_
     congr 3
-    rw [map_add, map_smul, TauCeti.heckeTLevelOne_E hk3 hk2 n, smul_smul]
+    rw [map_add, map_smul, TauCeti.heckeTLevelOne_E hk3 n, smul_smul]
     congr 1
     exact TauCeti.heckeTLevelOne_coe_cuspForm _ n f
   rw [hact, mk_periodPolynomialEquiv hw hw0 hk3, mk_periodPolynomialEquiv hw hw0 hk3,

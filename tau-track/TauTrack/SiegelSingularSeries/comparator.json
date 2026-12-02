@@ -1,0 +1,6 @@
+{
+  "challenge_module": "TauTrack.SiegelSingularSeries.Challenge",
+  "solution_module": "TauTrack.SiegelSingularSeries.Solution",
+  "theorem_names": ["SiegelSingularSeries.plSum_mul", "SiegelSingularSeries.plSum_prime", "SiegelSingularSeries.kaufhold", "SiegelSingularSeries.kaufG_eq", "SiegelSingularSeries.cohen_G", "SiegelSingularSeries.cohen_F"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

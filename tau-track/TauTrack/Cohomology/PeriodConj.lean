@@ -22,7 +22,7 @@ For a cusp form `f` of level one, `f^c(τ) = conj f(−conj τ)` is again a cusp
 
 Consequently conjugation of coefficients sends the even part `r_f⁺` to `−r_{f^c}⁺` and the odd
 part `r_f⁻` to `r_{f^c}⁻`. This is the input for the Hodge decomposition of the parabolic
-cohomology `H¹_par(SL(2, ℤ), V_w ⊗ ℂ)`.
+cohomology `H¹_par(SL(2, ℤ), V_w ⊗ ℂ)` (roadmap S31(b)).
 -/
 
 @[expose] public section

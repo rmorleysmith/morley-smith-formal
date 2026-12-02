@@ -1,6 +1,8 @@
 name = "TauTrack"
 version = "0.1.0"
 defaultTargets = ["TauTrack"]
+# The supporting files of the results added in December 2026 are not module-system files.
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true
@@ -12,7 +14,7 @@ relaxedAutoImplicit = false
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "83769e442d55cda9d85b3927a93b286831c595ff"
+rev = "main-2026-12-01"
 
 [[lean_lib]]
 name = "TauTrack"

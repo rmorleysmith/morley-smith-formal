@@ -26,7 +26,7 @@ Eisenstein line (`parabolicH1Equiv`), carries
   and `(0, k − 1)`.
 * `finrank_hodgeF`: `dim H^{k−1,0} = dim S_k`.
 
-This is the Hodge realisation of the cusp forms of weight `k`.
+This is the Hodge realisation of the cusp forms of weight `k` (roadmap S31(b)).
 -/
 
 @[expose] public section

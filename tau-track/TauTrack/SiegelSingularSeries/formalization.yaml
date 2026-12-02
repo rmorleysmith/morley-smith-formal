@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The local factors of the singular series of the genus-two Siegel Eisenstein series"
+  description: >-
+    For T = (n, r, m) ∈ ℤ³ and a ≥ 1 let S_T(a) = Σ e((mb + nc + rx)/a) over the residues
+    (b, c, x) modulo a with a | bc − x² and, for each prime ℓ | a, not all of ℓ | b, ℓ | c, ℓ | x,
+    aℓ | bc − x²: the exponential sum of the singular series of the Siegel Eisenstein series of
+    degree two, written through the Plücker coordinates of the bottom rows (C, D) of Sp(4, ℤ)
+    with det C = a. Proved: (1) S_T(aa') = S_T(a)S_T(a') for coprime a, a'; (2) for an odd prime
+    p and T ≢ 0 mod p, S_T(p) = χ_p(r² − 4nm)p − 1; (3) Kaufhold's identity: for an odd prime p,
+    T₀ not divisible by p with r² − 4nm = p^{2β}Δ₁, p² ∤ Δ₁, χ = (Δ₁/p), and every α ≥ 0, the
+    series L_p(T, X) = Σ_j S_T(p^j)X^j of T = p^α T₀ satisfies
+    (1 − χpX)L_p(T, X) = (1 − X)(1 − p²X²)F_{α,β+α}(X) with F_{α,B} = Σ_{i≤α}(p²X)^i G_{B−i},
+    G₀ = 1, G_{b+1} = 1 − χpX + p³X²G_b; (4) the closed form of G_b; (5) at X = p^{−k} the
+    polynomials give the p-parts of Cohen's divisor sum in H(k − 1, N) and of Maass's sum over
+    the content of T.
+    Method: (1) by the Chinese remainder theorem on the Plücker condition; (2) modulo p the
+    condition is the punctured cone bc = x², parametrised by 𝔽_p^× × ℙ¹(𝔽_p) through the Veronese
+    map (λ, (s : t)) ↦ λ(s², t², st), which pulls the linear form back to λ(ms² + rst + nt²), so
+    S_T(p) = p·N_p(T) − (p + 1) with N_p(T) the number of zeros of that binary form on ℙ¹(𝔽_p);
+    (3) the whole-cone sums C_T(K) modulo p^K satisfy L_p = (1 − X)Σ_K C_T(K)X^K; scaling T by p
+    (the content) and passing to an index-p sublattice (the conductor) are two linear moves on
+    these series, proved by Hensel lifting in counting form, and the base case for primitive T
+    is the root count of the binary form, which depends only on its discriminant.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11F46", "11E45", "11L05"]
+
+sources:
+  - title: "Dirichletsche Reihe mit Funktionalgleichung in der Theorie der Modulfunktion 2. Grades"
+    authors:
+      - "Günter Kaufhold"
+    id: "Mathematische Annalen 137 (1959), 454–476"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Kaufhold computed the local factors of the singular series of the genus-two Siegel
+      Eisenstein series at every prime, which is statement (3) at odd primes. The Lean proof does
+      not follow his computation: it reads the factor off the cone sums through the content and
+      sublattice moves. Cited from memory; the paper was not consulted for this file and the
+      bibliographic data were not checked.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Sums involving the values at negative integers of L-functions of quadratic characters"
+    authors:
+      - "Henri Cohen"
+    id: "Mathematische Annalen 217 (1975), 271–285"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Cohen's function H(k − 1, N), whose divisor sum has the p-parts of statement (5). Cited
+      from memory; not consulted for this file.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Siegel's Modular Forms and Dirichlet Series"
+    authors:
+      - "Hans Maass"
+    id: "Lecture Notes in Mathematics 216, Springer, 1971"
+    type: "book"
+    relationship: "background"
+    note: >-
+      The Fourier coefficients of the genus-two Eisenstein series as a sum over the content of T
+      of Cohen's function; statement (5) is its p-part. Cited from memory; not consulted.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "An explicit formula for Siegel series"
+    authors:
+      - "Hidenori Katsurada"
+    id: "American Journal of Mathematics 121 (1999), 415–452"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The local Siegel series in every degree. Not used for the genus-two statements here.
+      Cited from memory; not consulted.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      The statement and its proof use Mathlib only (Legendre symbols, additive characters of
+      ZMod p, power series); the files sit in the TauCeti track of this repository but import
+      nothing from TauCeti. A search of Mathlib and of TauCeti (tag main-2026-12-01) on
+      2 December 2026 for Kaufhold, Katsurada, Siegel series and SiegelModularForm found no hits.
+
+status:
+  scope: >-
+    Fully proved for the local factors at odd primes. Not included: the prime 2; the global
+    formula expressing the Fourier coefficient A(T) of the genus-two Siegel Eisenstein series as
+    an archimedean factor times Σ_a S_T(a)a^{−k} (Siegel's constant); the factors in degree
+    above two.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The author asked for the Fourier coefficients of the genus-two Siegel Eisenstein series to
+        be climbed prime by prime, reading the local factors as arithmetic functions. Claude,
+        through Claude Code, found the Plücker parametrisation of the sum, the Veronese reading of
+        the prime factor and the two lattice moves, checked them numerically, and wrote the Lean
+        statements and proofs; the Lean kernel and Comparator verified the result.
+      cost:
+        wall_time: "about a day (30 November 2026), across several sessions"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "The Challenge and the proof import only Mathlib."
+
+fidelity:
+  divergences: >-
+    The sum S_T(a) is written over residues (b, c, x) modulo a with the Plücker condition, not as
+    a sum over the cosets of the Siegel parabolic subgroup; the identification of the two is the
+    Plücker parametrisation and is not part of the statement. T is a triple (n, r, m), the index
+    of e(nz + rτ + mw). L_p is a formal power series with complex coefficients; σ_s(p^b) is
+    written as a geometric sum.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    A cold-read review of the workshop on 2 December 2026 checked these statements against their
+    docstrings and the axioms; not independently reviewed.
+
+alignment:
+  namespace: "SiegelSingularSeries"
+  statements:
+    - source: "The singular series is an Euler product"
+      lean: "SiegelSingularSeries.plSum_mul"
+      module: "TauTrack.SiegelSingularSeries.Challenge"
+      status: "proved"
+    - source: "The factor at an odd prime p, read off the discriminant of T"
+      lean: "SiegelSingularSeries.plSum_prime"
+      module: "TauTrack.SiegelSingularSeries.Challenge"
+      status: "proved"
+    - source: "Kaufhold's local factor at an odd prime"
+      lean: "SiegelSingularSeries.kaufhold"
+      module: "TauTrack.SiegelSingularSeries.Challenge"
+      status: "proved"
+    - source: "Closed form of Kaufhold's polynomial"
+      lean: "SiegelSingularSeries.kaufG_eq"
+      module: "TauTrack.SiegelSingularSeries.Challenge"
+      status: "proved"
+    - source: "Cohen's p-factor at X = p^{−k}"
+      lean: "SiegelSingularSeries.cohen_G"
+      module: "TauTrack.SiegelSingularSeries.Challenge"
+      status: "proved"
+    - source: "Maass's sum over the content, p-part"
+      lean: "SiegelSingularSeries.cohen_F"
+      module: "TauTrack.SiegelSingularSeries.Challenge"
+      status: "proved"

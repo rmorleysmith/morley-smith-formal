@@ -1,0 +1,177 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The functional equation, root number −1 and central zero of L(ψ, s) for a Hecke character of ℚ(ζ₁₂)"
+  description: >-
+    Let K = ℚ(ζ₁₂) and ψ the Hecke character of K given on π = c₀ + c₁ζ + c₂ζ² + c₃ζ³ with norm
+    prime to 6 by ψ(π) = Φ₁(N₁π)Φ₂(N₂π), where N₁, N₂ are the relative norms to ℚ(i) and ℚ(ρ),
+    Φ₁(a + bi) = (−1)^b ω₁(a + bi)(a − bi) with ω₁ a character of (ℤ[i]/3)ˣ of order 8 and
+    Φ₂(c + dρ) = ω₂(c + dρ)(c + dρ)² with ω₂ a character of (ℤ[ρ]/2)ˣ of order 3; ψ vanishes on
+    ideals of norm not prime to 6. Its infinity type is σ₁²σ₇³σ₁₁. Proved: (1) ψ is completely
+    multiplicative on the ideals of 𝓞_K; (2) Σ_𝔞 ψ(𝔞)N𝔞^{−t} converges absolutely for
+    Re t > 5/2; (3) there is an entire function Λ, not identically zero, equal to
+    2·144^{t−1}π^{1−t}(4π)^{−t}Γ(t − 1)Γ(t)Σ_𝔞 ψ(𝔞)N𝔞^{−t} for Re t > 7/2, with
+    Λ(4 − t) = −Λ(t) for all t; hence Λ(2) = 0.
+    Method: the ideal sum is identified, coefficient by coefficient at every prime including 2
+    and 3, with the Rankin–Selberg series of f₁ = ¼Σ_{α∈ℤ[i]}Φ₁(α)q^{N(α)} ∈ S₂(Γ₀(144), χ₁₂)
+    and f₂ = η(2z)³η(6z)³ (both written as forms in Lean, f₂ by the Newman–Ligozat criteria):
+    at p ≥ 5 both local series are the inverse of the same quartic, read off the splitting of p
+    in K. The Rankin–Selberg integral of f₂ against f₁ times a weight-one Eisenstein series with
+    character is unfolded at Γ₀(144) in Shimura's manner; its continuation and functional
+    equation come from those of the Eisenstein series, and the sign −1 from evaluating the dual
+    integral at the two cusp orbits of Γ₀(144). The supporting files also show that this sign is
+    Tate's root number W_∞χ_u(12)τ(χ_f)/√144 computed from local Gauss sums
+    (RankinTate.completedRS_four_sub_tateW).
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11R42", "11F66", "11F67", "11R18"]
+
+sources:
+  - title: "Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen II"
+    authors:
+      - "Erich Hecke"
+    id: "Mathematische Zeitschrift 6 (1920), 11–51"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Hecke proved the analytic continuation and functional equation of the L-function of every
+      Grössencharacter; statement (3) is that functional equation for this ψ. The Lean proof does
+      not follow Hecke's theta-function method: it goes through the Rankin–Selberg integral.
+      Cited from memory; not consulted for this file, bibliographic data not checked.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Contributions to the theory of Ramanujan's function τ(n) and similar arithmetical functions I, II"
+    authors:
+      - "Robert A. Rankin"
+    id: "Proceedings of the Cambridge Philosophical Society 35 (1939), 351–356 and 357–372"
+    type: "paper"
+    relationship: "background"
+    note: "The Rankin–Selberg method. Cited from memory; not consulted."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Bemerkungen über eine Dirichletsche Reihe, die mit der Theorie der Modulformen nahe verbunden ist"
+    authors:
+      - "Atle Selberg"
+    id: "Archiv for Mathematik og Naturvidenskab 43 (1940), 47–50"
+    type: "paper"
+    relationship: "background"
+    note: "The Rankin–Selberg method. Cited from memory; not consulted."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "The special values of the zeta functions associated with cusp forms"
+    authors:
+      - "Goro Shimura"
+    id: "Communications on Pure and Applied Mathematics 29 (1976), 783–804"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The Rankin–Selberg integral of two forms of different weights against an Eisenstein series
+      of the difference weight with character, as unfolded here at Γ₀(144). Cited from memory;
+      not consulted.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Fourier analysis in number fields and Hecke's zeta-functions"
+    authors:
+      - "John Tate"
+    id: "Thesis, Princeton, 1950; in J. W. S. Cassels and A. Fröhlich (eds.), Algebraic Number Theory, Academic Press, 1967, 305–347"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The root number as a product of local constants; the supporting files compare the sign
+      with it. Cited from memory; not consulted.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Jacobi sums as Grössencharaktere"
+    authors:
+      - "André Weil"
+    id: "Transactions of the American Mathematical Society 73 (1952), 487–495"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      ψ is the Hecke character whose values are the Jacobi sums of the curve y¹² = x(1 − x)²;
+      that identification (and so L(P, s) = L(ψ, s) for the corresponding motive) is Weil's
+      theorem and is not proved here. Cited from memory; not consulted.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571"
+    relationship: "builds-on"
+    note: >-
+      Imported as a dependency (tag main-2026-12-01). Used: Dirichlet series over the ideals of
+      a number field with their Euler products, the Newman–Ligozat criteria for eta quotients,
+      Hecke's bound for cusp-form coefficients, and modular-form infrastructure. Mathlib defines
+      Hecke characters and their L-functions (NumberField.HeckeCharacter.LFunction) without a
+      functional equation; TauCeti at this commit has Grössencharacters and lFunctionC but no
+      functional equation for Hecke L-functions (search of 2 December 2026: octo, then
+      exact-term grep).
+
+status:
+  scope: >-
+    Fully proved for this ψ. Not included: Weil's theorem identifying ψ with the Jacobi sums at
+    every prime (checked in the supporting files at the twelve split primes below 300); the
+    order of vanishing at t = 2 (the first derivative is computed numerically elsewhere, not
+    here); Hecke's functional equation for general Grössencharacters.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The author asked for the L-function of the Hecke character behind the curve
+        y¹² = x(1 − x)² over ℚ(ζ₁₂) and for its functional equation by a route through the
+        modular forms of the corpus. Claude, through Claude Code, found the factorisation as a
+        Rankin–Selberg product, planned the unfolding at Γ₀(144), and wrote the Lean statements
+        and proofs; the Lean kernel and Comparator verified the result.
+      cost:
+        wall_time: "about two days (1–2 December 2026), across several sessions"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "The Challenge imports only Mathlib; the proof depends on TauCeti (AI-written, Apache-2.0)."
+
+fidelity:
+  divergences: >-
+    ψ is defined on ideals by choosing a generator written in the basis 1, ζ, ζ², ζ³ of 𝓞_K
+    (every ideal is principal; the value does not depend on the choice), with ζ Mathlib's
+    IsCyclotomicExtension.zeta; a different choice of primitive root gives a Galois-conjugate
+    character with the same L-function, which is not stated. The completed function Λ is given
+    existentially, characterised by its values on Re t > 7/2.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    A cold-read review of the workshop on 2 December 2026 found that Λ ≢ 0 was missing (so the
+    sign was not determined); that lemma was added before publication. Not independently reviewed.
+
+alignment:
+  namespace: "HeckeZeta12"
+  statements:
+    - source: "ψ is completely multiplicative on ideals"
+      lean: "HeckeZeta12.psi_mul"
+      module: "TauTrack.HeckeZeta12.Challenge"
+      status: "proved"
+    - source: "ψ of the unit ideal is 1"
+      lean: "HeckeZeta12.psi_top"
+      module: "TauTrack.HeckeZeta12.Challenge"
+      status: "proved"
+    - source: "Absolute convergence of the ideal sum for Re t > 5/2"
+      lean: "HeckeZeta12.summable_psi"
+      module: "TauTrack.HeckeZeta12.Challenge"
+      status: "proved"
+    - source: "Continuation, functional equation with root number −1, central zero"
+      lean: "HeckeZeta12.functional_equation"
+      module: "TauTrack.HeckeZeta12.Challenge"
+      status: "proved"

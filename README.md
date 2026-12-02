@@ -36,13 +36,18 @@ What is new in each case is a complete, checked Lean proof of the statement as g
 
 ## Results that use TauCeti
 
-The folder [`tau-track/`](tau-track) is a separate Lake package: Lean `v4.36.0-rc2`, with
-[TauCeti](https://github.com/TauCetiProject/TauCeti) pinned at commit `83769e4` and the Mathlib
-commit that TauCeti uses. TauCeti is a library written with AI. The statements still import only
-Mathlib; the proofs use
+The folder [`tau-track/`](tau-track) is a separate Lake package: Lean `v4.37.0-rc1`, with
+[TauCeti](https://github.com/TauCetiProject/TauCeti) pinned at tag `main-2026-12-01` (commit
+`0ebf08e`) and the Mathlib commit that TauCeti uses. TauCeti is a library written with AI. The
+statements still import only Mathlib; the proofs use
 TauCeti's Hecke operators, Sturm bound, lattices, one-variable theta series, period polynomials,
-Eichler–Shimura isomorphism, and Fricke operator with its functional equation. Each
-`Challenge.lean` imports only the Mathlib modules its statement needs.
+Eichler–Shimura isomorphism, Fricke operator with its functional equation, newforms, sums over
+the ideals of a number field, quadratic twists of elliptic curves, Galois descent of points, and
+the Mordell–Weil theorem. Each `Challenge.lean` imports only the Mathlib modules its statement
+needs. The supporting files of the results added in December 2026 are not module-system files
+(the package sets `allowNonModules`); their `Challenge.lean` files are. Their comments refer in places to
+working notes and numerical scripts (`docs/…`, `scripts/numerics/…`) that are not part of this
+repository; the Lean files are complete without them.
 
 | Result | Statement | Read first |
 |---|---|---|
@@ -55,9 +60,26 @@ Eichler–Shimura isomorphism, and Fricke operator with its functional equation.
 | [Relations between critical values of Ramanujan's `L`-function](tau-track/TauTrack/RamanujanLValues) | For `L(Δ, s)`, Mathlib's `L`-function of `Δ` (equal to `∑ τ(n) n^{−s}` for `Re s > 7`, and entire): `L(Δ, 4) = (25π²/72)·L(Δ, 2)`, `L(Δ, 6) = (π⁴/18)·L(Δ, 2)` and `L(Δ, 5) = (3π²/14)·L(Δ, 3)`. That `L(Δ, 2)` and `L(Δ, 3)` are non-zero is not proved here. The proofs (in [`Cohomology/`](tau-track/TauTrack/Cohomology)) go through the period polynomial of `Δ`: modulo `X¹⁰ − Y¹⁰` it is a combination of `X²Y²(X² − Y²)³` and `4X⁹Y − 25X⁷Y³ + 42X⁵Y⁵ − 25X³Y⁷ + 4XY⁹`. | [`Challenge.lean`](tau-track/TauTrack/RamanujanLValues/Challenge.lean) |
 | [The symplectic group acts on the Siegel upper half-space](tau-track/TauTrack/Siegel) | For `M = (A B; C D)` real symplectic and `Z` symmetric with `Im Z` positive definite: `CZ + D` is invertible, `(AZ + B)(CZ + D)⁻¹` is again such a matrix, and this is a group action. A foundation for the theta-series result. | [`Challenge.lean`](tau-track/TauTrack/Siegel/Challenge.lean) |
 | [The twelve characters of the modular group](tau-track/TauTrack/Tones) | Every homomorphism `χ` from `SL(2, ℤ)` to a commutative group has `χ(S) = χ(T)⁻³` and `χ(T)¹² = 1`. There is an additive map `p : SL(2, ℤ) → ℤ/12` with `p(T) = 1`, `p(S) = 9`, `p(−1) = 6`, given by an explicit formula in the entries modulo 12, such that `χ(γ) = χ(T)^{p(γ)}` for every such `χ` (so `p` is the abelianisation), `η(γτ)² = e^{2πi p(γ)/12}(cτ + d)η(τ)²`, and every character `SL(2, ℤ) → ℂˣ` is `γ ↦ e^{2πi k p(γ)/12}` for exactly one `k` in `ℤ/12`. | [`Challenge.lean`](tau-track/TauTrack/Tones/Challenge.lean) |
+| [A Hecke `L`-function of `ℚ(ζ₁₂)`: functional equation, sign `−1`, central zero](tau-track/TauTrack/HeckeZeta12) | Let `ψ` be the function on the ideals of `ℤ[ζ₁₂]` given on a generator `π` by `ψ(π) = Φ₁(N₁π)Φ₂(N₂π)`, with `N₁`, `N₂` the relative norms to `ℚ(i)` and `ℚ(ρ)`, `Φ₁(a + bi) = (−1)^b ω₁(a + bi)(a − bi)`, `Φ₂(β) = ω₂(β)β²` for explicit characters `ω₁` of `(ℤ[i]/3)ˣ` and `ω₂` of `(ℤ[ρ]/2)ˣ`, and `ψ = 0` on ideals of norm not prime to 6. Then `ψ` is completely multiplicative on ideals, `Σ ψ(𝔞) N𝔞^{−t}` converges absolutely for `Re t > 5/2`, and there is an entire function `Λ`, not identically zero, equal to `2 · 144^{t−1} π^{1−t} (4π)^{−t} Γ(t − 1) Γ(t) Σ ψ(𝔞) N𝔞^{−t}` for `Re t > 7/2`, with `Λ(4 − t) = −Λ(t)`; so `Λ(2) = 0`. The proof identifies the ideal sum, prime by prime, with the Rankin–Selberg convolution of `f₁ = ¼ Σ_{α ∈ ℤ[i]} Φ₁(α) q^{N(α)}` in `S₂(Γ₀(144), χ₁₂)` and `f₂ = η(2z)³η(6z)³`, unfolds the Rankin–Selberg integral at `Γ₀(144)`, and computes the sign cusp by cusp. | [`Challenge.lean`](tau-track/TauTrack/HeckeZeta12/Challenge.lean) |
+| [The local factors of the genus-two Siegel series](tau-track/TauTrack/SiegelSingularSeries) | For `T = (n, r, m)` and `a ≥ 1`, `S_T(a)` is the exponential sum of the singular series of the Siegel Eisenstein series of degree two, written as a sum over the Plücker coordinates of the bottom rows of `Sp₄(ℤ)` with `det C = a`. It is multiplicative in `a`; `S_T(p) = χ_p(r² − 4nm)p − 1` for an odd prime `p` and `T ≢ 0` mod `p`; for `T = p^α T₀` with `r² − 4nm = p^{2β}Δ₁`, `p² ∤ Δ₁`, `χ = (Δ₁/p)`, the local series satisfies `(1 − χpX) Σ_j S_T(p^j)X^j = (1 − X)(1 − p²X²)F_{α, β+α}(X)` with Kaufhold's polynomials `F`, `G`; `G_b` has a closed form; and at `X = p^{−k}` they give the `p`-parts of Cohen's divisor sum and of Maass's sum over the content of `T`. | [`Challenge.lean`](tau-track/TauTrack/SiegelSingularSeries/Challenge.lean) |
+| [Rank over a quadratic extension; rank 0 over `ℚ(ζ₁₂)` for `32a` and `27a`](tau-track/TauTrack/QuadraticTwistRank) | For a separable quadratic extension `L = K(z)`, `z² = d ∈ K`, `2 ≠ 0` in `K`, and `E : y² = x³ + ax + b` over `K` with twist `E_d : y² = x³ + d²ax + d³b`: `rank E(L) = rank E(K) + rank E_d(K)`. The curves `y² = x³ − x` and `y² + y = x³` have rank 0 over `ℚ(ζ₁₂) = ℚ(i)(√−3)`: the formula, applied twice, reduces this to rank 0 over `ℚ` of six curves, each proved by a complete 2-descent. | [`Challenge.lean`](tau-track/TauTrack/QuadraticTwistRank/Challenge.lean) |
 
-All nine are known mathematics. The source each proof follows, and whether it was consulted or
-cited from memory, is recorded in its `formalization.yaml`.
+All twelve are known mathematics. The source each proof follows, and whether it was consulted or
+cited from memory, is recorded in its `formalization.yaml`. For the three results added in December
+2026: the analytic continuation and functional equation of the `L`-functions of Hecke characters
+are Hecke's (1918, 1920), and the root number is given by Tate's thesis (1950); the proof here
+re-derives the case of this `ψ` through the Rankin–Selberg method (Rankin 1939, Selberg 1940) in
+Shimura's form for forms with character (1976), with `f₁` a theta series with Hecke character and
+`f₂` an eta quotient (Newman 1957, 1959; Ligozat 1975). The local factors of the singular series
+are Kaufhold's (1959), and their divisor-sum form is Maass's (1971) and Cohen's (1975), for the
+Fourier coefficients of Siegel's Eisenstein series (Siegel 1939); the proof here re-derives them
+by counting points on the cone `bc = x²` of Plücker coordinates: modulo `p` through the Veronese
+map from the projective line, and modulo `p^j` by two lattice moves (scaling `T` by `p`, passing
+to an index-`p` sublattice) proved by Hensel lifting. The rank formula over a quadratic
+extension is the classical decomposition through the quadratic twist (as in Silverman, *The
+Arithmetic of Elliptic Curves*, Ch. X); rank 0 of `y² = x³ − x` over `ℚ` is Fermat's theorem that
+1 is not a congruent number, and rank 0 of `y² = x³ − 432` over `ℚ` is Euler's case `n = 3` of
+Fermat's last theorem, both proved here by 2-descents written for this work.
 
 Check them with `cd tau-track && lake exe cache get && ./check.sh`.
 `check.sh` skips the comparator for a result that carries a `CI-SKIP` file, because its kernel

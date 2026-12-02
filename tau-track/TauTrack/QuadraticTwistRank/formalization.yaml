@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Rank over a quadratic extension, and rank 0 over ℚ(ζ₁₂) for 32a and 27a"
+  description: >-
+    (1) For a separable extension L/K of degree 2, L = K(z) with z² = d ∈ K, 2 ≠ 0 in K, and
+    E : y² = x³ + ax + b over K with twist E_d : y² = x³ + d²ax + d³b: rank E(L) = rank E(K) +
+    rank E_d(K), as cardinals, with no finiteness hypothesis. (2) The elliptic curves
+    y² = x³ − x (LMFDB 32.a3) and y² + y = x³ (LMFDB 27.a3) have Mordell–Weil rank 0 over the
+    cyclotomic field ℚ(ζ₁₂) (Mathlib's CyclotomicField 12 ℚ).
+    Method: (1) the Galois involution σ acts on E(L); the σ-fixed points are the image of E(K)
+    and the σ-anti-fixed points are the image of the twist's points over K (the point
+    isomorphism of the twist turns σ into −σ); since 2P = (P + σP) + (P − σP) and a point both
+    fixed and anti-fixed is 2-torsion, the sum map E(K) × E_d(K) → E(L) has kernel and cokernel
+    killed by 2, and rank-nullity over ℤ gives the formula. (2) ℚ(ζ₁₂) = ℚ(i)(√−3); applying (1)
+    twice reduces rank 0 over ℚ(ζ₁₂) to rank 0 over ℚ of y² = x³ − x, y² = x³ − 9x (twice) for
+    32a, and of y² + y = x³, y² = x³ − 16, y² = x³ − 432, y² = x³ + 432 for 27a, each proved by a
+    complete 2-descent over ℚ; the field ℚ(ζ₁₂) is mapped into the tower ℚ(i)[X]/(X² + 3) by
+    ζ ↦ i(1 − √−3)/2, and an injective map of fields induces an injective map on points.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT", "math.AG"]
+  msc2020: ["11G05", "14H52", "11R18"]
+
+sources:
+  - title: "The Arithmetic of Elliptic Curves"
+    authors:
+      - "Joseph H. Silverman"
+    id: "Graduate Texts in Mathematics 106, 2nd ed., Springer, 2009, Chapter X"
+    type: "book"
+    relationship: "independently-proves"
+    note: >-
+      The decomposition E(L) ⊗ ℚ = E(K) ⊗ ℚ ⊕ E^d(K) ⊗ ℚ for a quadratic extension, through the
+      quadratic twist, is classical and appears in this book's treatment of twists and in its
+      exercises; statement (1) is its rank form. Cited from memory; the book was not consulted
+      for this file, and the section and exercise numbers were not checked.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Rational points on y² = x³ − x and the congruent number 1 (Fermat); on the Fermat cubic (Euler)"
+    authors:
+      - "Pierre de Fermat"
+      - "Leonhard Euler"
+    id: "classical"
+    type: "folklore"
+    relationship: "background"
+    note: >-
+      Rank 0 over ℚ of y² = x³ − x is the elliptic-curve form of Fermat's theorem that 1 is not a congruent
+      number (infinite descent); rank 0 of y² = x³ − 432 is the elliptic-curve form of Euler's case n = 3 of
+      Fermat's last theorem. The Lean proofs over ℚ are complete 2-descents written for this
+      work, not transcriptions of these arguments.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571"
+    relationship: "builds-on"
+    note: >-
+      Imported as a dependency (tag main-2026-12-01). Used: the quadratic twist of a Weierstrass
+      curve, the point isomorphism of the twist and its anti-equivariance under the Galois
+      involution, Galois descent of points, and the Mordell–Weil theorem over number fields.
+      Mathlib supplies Weierstrass curves, their points as a group and base change. A search of
+      Mathlib and of this TauCeti commit on 2 December 2026 (octo, then exact-term grep) found
+      no formula for the rank of points over a quadratic extension; TauCeti's QuadraticTwist
+      folder has Tate-module and inertia results.
+
+status:
+  scope: >-
+    Fully proved. Not included: the analogous formula for a general Weierstrass equation
+    (proved in the supporting files through TauCeti's quadratic twist, rank_point_eq_add_rank_quadraticTwist,
+    but not stated in the Challenge, which uses Mathlib only); the torsion subgroups over ℚ(ζ₁₂);
+    a general sum over the characters of a Galois group.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The author asked for the ranks of the CM curves of the corpus over the subfields of
+        ℚ(ζ₁₂), as sums over characters. Claude, through Claude Code, proposed the twist
+        decomposition, wrote the 2-descents and the Lean proofs; the Lean kernel and Comparator
+        verified the result.
+      cost:
+        wall_time: "about a day, across several sessions"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "The Challenge imports only Mathlib; the proof depends on TauCeti (AI-written, Apache-2.0)."
+
+fidelity:
+  divergences: >-
+    The rank is Module.rank over ℤ of the group of points of the affine Weierstrass model
+    (including the point at infinity). The degree hypothesis is Module.finrank K L = 2 rather
+    than a class. The twist is stated for short Weierstrass equations only. Rank 0 over ℚ(ζ₁₂) is
+    stated as finrank = 0, which for a finitely generated group means rank 0.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "A cold-read review of the workshop on 2 December 2026; not independently reviewed."
+
+alignment:
+  namespace: "QuadraticTwistRank"
+  statements:
+    - source: "rank E(K(√d)) = rank E(K) + rank E_d(K)"
+      lean: "QuadraticTwistRank.rank_short_twist"
+      module: "TauTrack.QuadraticTwistRank.Challenge"
+      status: "proved"
+    - source: "y² = x³ − x has rank 0 over ℚ(ζ₁₂)"
+      lean: "QuadraticTwistRank.finrank_curve32a"
+      module: "TauTrack.QuadraticTwistRank.Challenge"
+      status: "proved"
+    - source: "y² + y = x³ has rank 0 over ℚ(ζ₁₂)"
+      lean: "QuadraticTwistRank.finrank_curve27a3"
+      module: "TauTrack.QuadraticTwistRank.Challenge"
+      status: "proved"

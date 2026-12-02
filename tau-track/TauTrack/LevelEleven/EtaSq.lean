@@ -1,6 +1,6 @@
 module
 
-public import TauCeti.NumberTheory.ModularForms.DedekindEta
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 public import Mathlib.NumberTheory.ModularForms.Identities
 public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices

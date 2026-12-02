@@ -24,7 +24,7 @@ The Galois reading, `(ℤ/12)^× = Gal(ℚ(ζ₁₂)/ℚ)`, `σ₇` fixing `ℚ(
 arithmetic is `units_fix_three` and `units_fix_four` (`ζ₁₂^{3a} = ζ₁₂³` iff `a ≡ 1 (mod 4)`,
 `ζ₁₂^{4a} = ζ₁₂⁴` iff `a ≡ 1 (mod 3)`).
 
-Exposition: https://github.com/rmorleysmith/l-functions-and-physics (note 1, twelve tones).
+Part of S39 in `docs/ROADMAP.md`.
 -/
 
 @[expose] public section

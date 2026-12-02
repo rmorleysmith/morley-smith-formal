@@ -1,0 +1,6 @@
+{
+  "challenge_module": "TauTrack.QuadraticTwistRank.Challenge",
+  "solution_module": "TauTrack.QuadraticTwistRank.Solution",
+  "theorem_names": ["QuadraticTwistRank.rank_short_twist", "QuadraticTwistRank.finrank_curve32a", "QuadraticTwistRank.finrank_curve27a3"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

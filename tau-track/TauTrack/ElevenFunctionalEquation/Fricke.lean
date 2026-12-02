@@ -137,7 +137,7 @@ theorem frickeCompletedL_eta11_two_sub (s : ℂ) :
     CuspForm.frickeCompletedL eta11Form₁ ((11 : ℕ).toPNat (NeZero.pos 11)) (2 - s) =
       CuspForm.frickeCompletedL eta11Form₁ ((11 : ℕ).toPNat (NeZero.pos 11)) s := by
   have h := CuspForm.frickeCompletedL_sub_eq_of_normalizedFrickeOperatorCusp_eq_smul
-    eta11Form₁ (by norm_num) normalizedFrickeOperatorCusp_eta11Form₁ s
+    eta11Form₁ normalizedFrickeOperatorCusp_eta11Form₁ s
   rw [show ((2 : ℤ) : ℂ) = 2 by norm_num] at h
   rw [h]
   simp [I_sq]

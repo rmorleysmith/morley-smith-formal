@@ -1,0 +1,6 @@
+{
+  "challenge_module": "TauTrack.HeckeZeta12.Challenge",
+  "solution_module": "TauTrack.HeckeZeta12.Solution",
+  "theorem_names": ["HeckeZeta12.psi_mul", "HeckeZeta12.psi_top", "HeckeZeta12.summable_psi", "HeckeZeta12.functional_equation"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

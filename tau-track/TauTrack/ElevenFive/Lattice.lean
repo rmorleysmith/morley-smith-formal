@@ -20,6 +20,8 @@ integral matrix `(6 −1; −1 2) ⊕ (6 −1; −1 2)`, with even diagonal.
 
 Its theta series `θ(z) = ∑ q^{Q(x, y) + Q(z, w)}` is therefore a modular form of weight 2 on
 `Γ₀(11)` with trivial character (`TauTrack.ElevenFive.Theta`).
+
+Part of S35(a) in `docs/ROADMAP.md`.
 -/
 
 @[expose] public section
