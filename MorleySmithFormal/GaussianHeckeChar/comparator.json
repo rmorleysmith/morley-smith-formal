@@ -1,0 +1,18 @@
+{
+  "challenge_module": "MorleySmithFormal.GaussianHeckeChar.Challenge",
+  "solution_module": "MorleySmithFormal.GaussianHeckeChar.Solution",
+  "theorem_names": [
+    "GaussianHeckeChar.psi_one",
+    "GaussianHeckeChar.psi_mul_I",
+    "GaussianHeckeChar.psi_mul_neg_one",
+    "GaussianHeckeChar.psi_mul",
+    "GaussianHeckeChar.psi_add_conj",
+    "GaussianHeckeChar.split_prime_trace_bound",
+    "GaussianHeckeChar.hexadecapole_eq_re_pow_four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

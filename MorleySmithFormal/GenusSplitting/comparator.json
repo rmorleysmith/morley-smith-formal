@@ -1,0 +1,18 @@
+{
+  "challenge_module": "MorleySmithFormal.GenusSplitting.Challenge",
+  "solution_module": "MorleySmithFormal.GenusSplitting.Solution",
+  "theorem_names": [
+    "GenusSplitting.q0_mod_twenty",
+    "GenusSplitting.q1_mod_twenty",
+    "GenusSplitting.q0_q1_coprime_disjoint",
+    "GenusSplitting.q0_mul_q0",
+    "GenusSplitting.q0_mul_q1",
+    "GenusSplitting.q1_mul_q1",
+    "GenusSplitting.cubic_class_diff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

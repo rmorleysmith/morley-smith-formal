@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Degree-two Gram determinants, simplex areas, and Ramanujan tau-squared Euler factors"
+  description: >-
+    Algebraic foundations connecting the degree-two Siegel theta series of Z[i] to signed lattice
+    triangle areas and Gaussian divisor geometry (normSq u * normSq v - innerProd u v ^ 2 =
+    signedDoubleArea u v ^ 2 and conj_dvd_imp_gram), together with the local Hecke-recursion
+    polynomial identities behind Ramanujan's Dirichlet series for tau(n)^2.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11F46", "11E25", "11F30"]
+
+sources:
+  - title: "Disquisitiones Arithmeticae"
+    authors:
+      - "Carl Friedrich Gauss"
+    id: "Fleischer, Leipzig, 1801"
+    type: "book"
+    relationship: "background"
+    note: >-
+      Classical theory of representation of binary quadratic forms by binary quadratic forms
+      (Section V, arts. 157 ff.); cited as historical background without consulting the text.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "On certain arithmetical functions"
+    authors:
+      - "Srinivasa Ramanujan"
+    id: "Trans. Cambridge Philos. Soc. 22 (1916), 159-184"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Multiplicativity and prime-power recurrence of tau(n) and the resulting Dirichlet series for
+      sum tau(n)^2 n^{-s}; the polynomial recurrence identities are proved directly in Lean 4 without
+      following a specific printed proof.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      Mathlib integer ring operations, ring, and linear_combination tactics.
+
+status:
+  scope: >-
+    Proves the Gram-determinant/simplex-area identity, Gaussian conjugation-product duality, divisor
+    reconstruction of pairs with prescribed Gram matrix, and the three-term Euler-factor recurrence
+    identities for squared Hecke eigenvalues. Analytic convergence of the Koecher-Maass and
+    Rankin-Selberg series is verified numerically in Note 18.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Written as a companion formalisation for Note 18 (Degree-two Siegel theta series, lattice
+        simplices, Hurwitz multipoles and Ramanujan's tau function) in l-functions-and-physics, verified
+        by lake build, Lean's Comparator, and validate-yaml.py.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "Challenge.lean imports only Mathlib.Algebra.Ring.Int.Defs."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified by Lean kernel, Comparator, and schema validator; not reviewed by a person."
+
+alignment:
+  namespace: "SiegelSimplexArea"
+  statements:
+    - source: "Gram determinant equals squared signed double area"
+      lean: "SiegelSimplexArea.gram_det_eq_sq_area"
+      module: "MorleySmithFormal.SiegelSimplexArea.Challenge"
+      status: "proved"
+    - source: "Conjugate product gives inner product and signed double area"
+      lean: "SiegelSimplexArea.conjMul_eq_inner_area"
+      module: "MorleySmithFormal.SiegelSimplexArea.Challenge"
+      status: "proved"
+    - source: "Norm squared is multiplicative on Z[i]"
+      lean: "SiegelSimplexArea.normSq_gaussMul"
+      module: "MorleySmithFormal.SiegelSimplexArea.Challenge"
+      status: "proved"
+    - source: "Gaussian divisor pair reconstruction preserves Gram matrix"
+      lean: "SiegelSimplexArea.conj_dvd_imp_gram"
+      module: "MorleySmithFormal.SiegelSimplexArea.Challenge"
+      status: "proved"
+    - source: "Euler denominator factorisation (1 - wX)(1 + wX) = 1 - w^2 X^2"
+      lean: "SiegelSimplexArea.hecke_sq_euler_cancel"
+      module: "MorleySmithFormal.SiegelSimplexArea.Challenge"
+      status: "proved"
+    - source: "Three-term polynomial recurrence for squared Hecke eigenvalues"
+      lean: "SiegelSimplexArea.hecke_sq_recurrence"
+      module: "MorleySmithFormal.SiegelSimplexArea.Challenge"
+      status: "proved"

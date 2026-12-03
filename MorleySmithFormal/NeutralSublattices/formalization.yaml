@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Neutral sublattices, ramified-prime cosets and pole cancellation"
+  description: >-
+    Algebraic foundations for neutral multi-sublattice ionic crystals on Z[i] modulo (1 + i)
+    and on Z[omega] modulo (1 - omega). Characterises the zero coset by divisibility of the
+    norm form (2 | x^2 + y^2 <-> 2 | x + y and 3 | a^2 - ab + b^2 <-> 3 | a + b), records
+    inversion invariance on Z[omega], proves the algebraic factorisation collapsing any neutral
+    two-coset or three-coset pair-interaction sum to a single sublattice difference, and gives
+    an explicit counterexample modulo 7 showing why universality fails beyond p = 2, 3.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT", "math-ph"]
+  msc2020: ["11E25", "11M41", "82D25"]
+
+sources:
+  - title: "Coset partitions modulo ramified primes in Z[i] and Z[omega] and neutral lattice sums"
+    authors:
+      - "folklore"
+    id: "standard: ramified-prime cosets and neutral quadratic identities"
+    type: "folklore"
+    relationship: "independently-proves"
+    note: >-
+      Elementary congruence identities in Z[i] and Z[omega], quadratic identities for neutral
+      charge vectors q_0 + q_1 = 0 and q_0 + q_1 + q_2 = 0, and an explicit counterexample on
+      Fin 7. Proved directly in Lean 4 without following a specific textbook.
+    license: "n/a"
+    author_endorsement: "n/a"
+  - title: "Lattice Sums Then and Now"
+    authors:
+      - "J. M. Borwein"
+      - "M. L. Glasser"
+      - "R. C. McPhedran"
+      - "J. G. Wan"
+      - "I. J. Zucker"
+    id: "Cambridge University Press, 2013"
+    type: "book"
+    relationship: "background"
+    note: >-
+      Background context for 2D Madelung sums and analytic factorisations into Dirichlet
+      L-functions; not formalised here.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      Mathlib integer divisibility, real arithmetic, Finset sums, and ring/linear_combination
+      tactics.
+
+status:
+  scope: >-
+    Proves the modulo-2 and modulo-3 norm characterisations, inversion invariance of the
+    Eisenstein norm, the neutral two-coset and three-coset algebraic reductions, and the
+    explicit mod-7 non-universality counterexample. Analytic continuation of the Epstein zeta
+    and Dirichlet L-series is treated in the companion Python script.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Written as a companion formalisation for Note 15 (Neutral sublattices, pole cancellation
+        and two-dimensional ionic crystals) in l-functions-and-physics, verified by lake build,
+        Lean's Comparator, and validate-yaml.py.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "Challenge.lean imports only Mathlib."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified by Lean kernel, Comparator, and schema validator; not reviewed by a person."
+
+alignment:
+  namespace: "NeutralSublattices"
+  statements:
+    - source: "2 divides x^2 + y^2 iff 2 divides x + y"
+      lean: "NeutralSublattices.sq_norm_even_iff"
+      module: "MorleySmithFormal.NeutralSublattices.Challenge"
+      status: "proved"
+    - source: "3 divides a^2 - ab + b^2 iff 3 divides a + b"
+      lean: "NeutralSublattices.eisenstein_norm_dvd_three_iff"
+      module: "MorleySmithFormal.NeutralSublattices.Challenge"
+      status: "proved"
+    - source: "Inversion preserves a^2 - ab + b^2"
+      lean: "NeutralSublattices.eisenstein_norm_neg"
+      module: "MorleySmithFormal.NeutralSublattices.Challenge"
+      status: "proved"
+    - source: "For q_0 + q_1 = 0, 2 q_0 q_1 = -(q_0^2 + q_1^2)"
+      lean: "NeutralSublattices.neutral_two_pair_weight"
+      module: "MorleySmithFormal.NeutralSublattices.Challenge"
+      status: "proved"
+    - source: "Neutral two-coset shell sum reduces to 2 S_0 - S_all"
+      lean: "NeutralSublattices.neutral_two_shell_sum"
+      module: "MorleySmithFormal.NeutralSublattices.Challenge"
+      status: "proved"
+    - source: "Neutral three-coset shell sum with S_1 = S_2 reduces to 3 S_0 - (S_0 + S_1 + S_2)"
+      lean: "NeutralSublattices.neutral_three_shell_sum"
+      module: "MorleySmithFormal.NeutralSublattices.Challenge"
+      status: "proved"
+    - source: "Mod-7 neutral vectors with equal sum of squares can have unequal nearest-coset sums"
+      lean: "NeutralSublattices.mod_seven_not_universal"
+      module: "MorleySmithFormal.NeutralSublattices.Challenge"
+      status: "proved"

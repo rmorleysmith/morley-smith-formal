@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Stationarity and symmetry of modular-invariant functions at elliptic points"
+  description: >-
+    For a differentiable real-valued function on the upper half-plane invariant under SL(2, Z)
+    (such as the Epstein zeta function Z(z, s) or the heat trace Theta_z(t) of the unit-area
+    lattice Z + Z z), invariance under S = (0 -1; 1 0) at i and ST = (0 -1; 1 1) at
+    rho = -1/2 + i*sqrt(3)/2 forces the Fréchet derivative to vanish at both elliptic points.
+    At rho, the order-3 rotational symmetry of the differential forces any invariant symmetric
+    2 x 2 Hessian to be a scalar multiple of the identity (A_00 = A_11 and A_01 = 0), whereas
+    diagonal Hessians with A_00 != A_11 remain invariant under the order-2 symmetries at i,
+    permitting a saddle point. Also proves the SL(2, Z) transformation of the normalised
+    quadratic form |mz + n|^2 / Im z.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT", "math-ph"]
+  msc2020: ["11F03", "11E45", "49K10"]
+
+sources:
+  - title: "Stationarity and Hessian isotropy at elliptic fixed points of SL(2, Z)"
+    authors:
+      - "folklore"
+    id: "standard: elliptic fixed point stationarity and SO(2) / Z/3 isotropy"
+    type: "folklore"
+    relationship: "independently-proves"
+    note: >-
+      Standard differential-calculus consequence of Möbius invariance at elliptic fixed points
+      with derivative alpha != 1, together with the 2 x 2 matrix computation for 2*pi/3 rotation
+      invariance. No specific textbook proof was followed; proved directly in Lean 4.
+    license: "n/a"
+    author_endorsement: "n/a"
+  - title: "A minimum problem for the Epstein zeta-function"
+    authors:
+      - "R. A. Rankin"
+    id: "Proc. Glasgow Math. Assoc. 1 (1953), 149-158"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background context for global minimality of Z(z, s) at rho for s > 0; not formalised here.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Minimal theta functions"
+    authors:
+      - "Hugh L. Montgomery"
+    id: "Glasgow Math. J. 30 (1988), 75-85"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background context for global minimality of the lattice heat trace Theta_z(t) at rho for
+      all t > 0; not formalised here.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      Mathlib's UpperHalfPlane action, ModularGroup.im_smul_eq_div_normSq, HasFDerivAt, and
+      HasDerivAt.inv.
+
+status:
+  scope: >-
+    Proves the fixed-point identities S * i = i and ST * rho = rho, the transformation of the
+    normalised quadratic form |mz + n|^2 / Im z under SL(2, Z), vanishing of the Fréchet
+    derivative at any fixed point with g'(z0) != 1 (applied at i and rho), isotropy of any
+    symmetric 2 x 2 matrix invariant under rotation by 2*pi/3, and invariance of diagonal
+    matrices under -I and x-reflection. The global minimality theorems of Rankin and Montgomery
+    are not formalised.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Written as a companion formalisation for Note 14 (Lattice energy, Epstein zeta functions
+        and equilibrium shapes) in l-functions-and-physics, verified by lake build, Lean's
+        Comparator, and validate-yaml.py.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "Challenge.lean imports only Mathlib; auxiliary definitions are written out in the file."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified by Lean kernel, Comparator, and schema validator; not reviewed by a person."
+
+alignment:
+  namespace: "EllipticStationarity"
+  statements:
+    - source: "S fixes i in the upper half-plane"
+      lean: "EllipticStationarity.S_smul_I"
+      module: "MorleySmithFormal.EllipticStationarity.Challenge"
+      status: "proved"
+    - source: "ST fixes rho in the upper half-plane"
+      lean: "EllipticStationarity.ST_smul_rho"
+      module: "MorleySmithFormal.EllipticStationarity.Challenge"
+      status: "proved"
+    - source: "Transformation of |mz + n|^2 / Im z under SL(2, Z)"
+      lean: "EllipticStationarity.normForm_smul"
+      module: "MorleySmithFormal.EllipticStationarity.Challenge"
+      status: "proved"
+    - source: "Vanishing of the Fréchet derivative at a fixed point with derivative alpha != 1"
+      lean: "EllipticStationarity.fderiv_eq_zero_of_mobius_inv"
+      module: "MorleySmithFormal.EllipticStationarity.Challenge"
+      status: "proved"
+    - source: "Vanishing of the Fréchet derivative at i under z -> -1/z invariance"
+      lean: "EllipticStationarity.fderiv_eq_zero_at_I"
+      module: "MorleySmithFormal.EllipticStationarity.Challenge"
+      status: "proved"
+    - source: "Vanishing of the Fréchet derivative at rho under z -> -1/(z+1) invariance"
+      lean: "EllipticStationarity.fderiv_eq_zero_at_rho"
+      module: "MorleySmithFormal.EllipticStationarity.Challenge"
+      status: "proved"
+    - source: "Symmetric 2 x 2 matrix invariant under 2*pi/3 rotation is scalar"
+      lean: "EllipticStationarity.hessian_isotropic_of_rot120_inv"
+      module: "MorleySmithFormal.EllipticStationarity.Challenge"
+      status: "proved"
+    - source: "Diagonal 2 x 2 matrix is invariant under -I and x-reflection"
+      lean: "EllipticStationarity.hessian_diagonal_invariant_at_I"
+      module: "MorleySmithFormal.EllipticStationarity.Challenge"
+      status: "proved"

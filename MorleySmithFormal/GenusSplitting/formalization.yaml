@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Genus splitting and composition at discriminants -20 and -23"
+  description: >-
+    For discriminant -20, the two reduced binary quadratic forms Q0(x, y) = x^2 + 5y^2 and
+    Q1(x, y) = 2x^2 + 2xy + 3y^2 separate coprime integers modulo 20 (into {1, 9} and {3, 7})
+    and obey the explicit Brahmagupta-Gauss composition laws for the class group Cl(-20) = Z/2.
+    For discriminant -23 (Cl(-23) = Z/3), conjugate class symmetry Z1 = Z2 collapses the cubic
+    class-group character sum Z0 + omega Z1 + omega^2 Z2 to Z0 - Z1.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11E16", "11R29", "11M41"]
+
+sources:
+  - title: "Primes of the Form x^2 + ny^2"
+    authors:
+      - "David A. Cox"
+    id: "Wiley, 2nd ed., 2013"
+    type: "book"
+    relationship: "independently-proves"
+    note: >-
+      Classical genus theory and binary quadratic form composition; the explicit modular
+      congruences mod 20, polynomial composition identities, and cubic character collapse are
+      proved directly in Lean 4 without following a specific proof text.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "On the zeros of certain Dirichlet series"
+    authors:
+      - "H. Davenport"
+      - "H. Heilbronn"
+    id: "J. London Math. Soc. 11 (1936), 181-185, 307-312"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background motivation for Z_{x^2+5y^2}(s) having zeros off the critical line despite its
+      functional equation; not formalised here.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      Mathlib integer modular arithmetic and ring/linear_combination tactics.
+
+status:
+  scope: >-
+    Proves the modulo-20 separation of Q0 and Q1, disjointness for integers coprime to 20, the
+    three explicit composition identities for Q0 and Q1, and the cubic character identity for
+    discriminant -23. Analytic properties of the Epstein zeta and Artin L-functions are verified
+    in the companion Python script.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Written as a companion formalisation for Note 16 (Class groups, off-line zeros and the
+        weight-one Artin L-function at discriminant -23) in l-functions-and-physics, verified by
+        lake build, Lean's Comparator, and validate-yaml.py.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "Challenge.lean imports only Mathlib.Algebra.Ring.Int.Defs."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified by Lean kernel, Comparator, and schema validator; not reviewed by a person."
+
+alignment:
+  namespace: "GenusSplitting"
+  statements:
+    - source: "x^2 + 5y^2 coprime to 20 lies in {1, 9} mod 20"
+      lean: "GenusSplitting.q0_mod_twenty"
+      module: "MorleySmithFormal.GenusSplitting.Challenge"
+      status: "proved"
+    - source: "2x^2 + 2xy + 3y^2 coprime to 20 lies in {3, 7} mod 20"
+      lean: "GenusSplitting.q1_mod_twenty"
+      module: "MorleySmithFormal.GenusSplitting.Challenge"
+      status: "proved"
+    - source: "Q0 and Q1 represent disjoint integers coprime to 20"
+      lean: "GenusSplitting.q0_q1_coprime_disjoint"
+      module: "MorleySmithFormal.GenusSplitting.Challenge"
+      status: "proved"
+    - source: "Composition of Q0 with Q0"
+      lean: "GenusSplitting.q0_mul_q0"
+      module: "MorleySmithFormal.GenusSplitting.Challenge"
+      status: "proved"
+    - source: "Composition of Q0 with Q1"
+      lean: "GenusSplitting.q0_mul_q1"
+      module: "MorleySmithFormal.GenusSplitting.Challenge"
+      status: "proved"
+    - source: "Composition of Q1 with Q1"
+      lean: "GenusSplitting.q1_mul_q1"
+      module: "MorleySmithFormal.GenusSplitting.Challenge"
+      status: "proved"
+    - source: "Cubic class character sum Z0 + omega Z1 + omega^2 Z2 = Z0 - Z1 when Z1 = Z2"
+      lean: "GenusSplitting.cubic_class_diff"
+      module: "MorleySmithFormal.GenusSplitting.Challenge"
+      status: "proved"

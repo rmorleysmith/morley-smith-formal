@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hecke Grossencharakter of Q(i) and harmonic lattice multipoles"
+  description: >-
+    Algebraic properties of the Hecke Grossencharakter psi(a + bi) = (-1)^b (a + bi)^2 (for a + b
+    odd) on Z[i] behind the weight-3 CM modular form eta(4z)^6: unit invariance under {+-1, +-i},
+    complete multiplicativity on Z[i], conjugate pair sum 2(-1)^b(a^2 - b^2), the weight-3
+    Ramanujan-Petersson bound |2(a^2 - b^2)| <= 2(a^2 + b^2), and the identity equating the 2D
+    hexadecapole harmonic x^4 + y^4 - (3/4)(x^2 + y^2)^2 with Re((x + iy)^4)/4.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11F11", "11F67", "11R11"]
+
+sources:
+  - title: "Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen. Zweite Mitteilung"
+    authors:
+      - "Erich Hecke"
+    id: "Math. Z. 6 (1920), 11-51"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Classical Grossencharakter construction on Z[i]; unit invariance, complete multiplicativity,
+      conjugate sum, bound, and hexadecapole identity are proved directly in Lean 4 without
+      following a specific text.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "The 1-2-3 of Modular Forms"
+    authors:
+      - "Jan Hendrik Bruinier"
+      - "Gerard van der Geer"
+      - "Gunter Harder"
+      - "Don Zagier"
+    id: "Springer, 2008"
+    type: "book"
+    relationship: "background"
+    note: >-
+      Background context for CM modular forms such as eta(4z)^6 and their critical L-values; not
+      formalised here.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      Mathlib complex arithmetic, integer parity, and ring/nlinarith tactics.
+
+status:
+  scope: >-
+    Proves unit invariance, complete multiplicativity, conjugate pair sum, split-prime bound, and
+    the 2D hexadecapole identity. The q-expansion identity with eta(4z)^6 and critical L-values
+    in terms of the lemniscate constant are checked in the companion Python script.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Written as a companion formalisation for Note 17 (Harmonic lattice sums, Hecke characters
+        and the lemniscate period) in l-functions-and-physics, verified by lake build, Lean's
+        Comparator, and validate-yaml.py.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "Challenge.lean imports only Mathlib.Analysis.Complex.Basic."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified by Lean kernel, Comparator, and schema validator; not reviewed by a person."
+
+alignment:
+  namespace: "GaussianHeckeChar"
+  statements:
+    - source: "psi(1) = 1"
+      lean: "GaussianHeckeChar.psi_one"
+      module: "MorleySmithFormal.GaussianHeckeChar.Challenge"
+      status: "proved"
+    - source: "psi is invariant under multiplication by i"
+      lean: "GaussianHeckeChar.psi_mul_I"
+      module: "MorleySmithFormal.GaussianHeckeChar.Challenge"
+      status: "proved"
+    - source: "psi is invariant under multiplication by -1"
+      lean: "GaussianHeckeChar.psi_mul_neg_one"
+      module: "MorleySmithFormal.GaussianHeckeChar.Challenge"
+      status: "proved"
+    - source: "psi is completely multiplicative on Z[i]"
+      lean: "GaussianHeckeChar.psi_mul"
+      module: "MorleySmithFormal.GaussianHeckeChar.Challenge"
+      status: "proved"
+    - source: "psi(a + bi) + psi(a - bi) = +-2(a^2 - b^2)"
+      lean: "GaussianHeckeChar.psi_add_conj"
+      module: "MorleySmithFormal.GaussianHeckeChar.Challenge"
+      status: "proved"
+    - source: "|2(a^2 - b^2)| <= 2(a^2 + b^2)"
+      lean: "GaussianHeckeChar.split_prime_trace_bound"
+      module: "MorleySmithFormal.GaussianHeckeChar.Challenge"
+      status: "proved"
+    - source: "x^4 + y^4 - (3/4)(x^2 + y^2)^2 = Re((x + iy)^4)/4"
+      lean: "GaussianHeckeChar.hexadecapole_eq_re_pow_four"
+      module: "MorleySmithFormal.GaussianHeckeChar.Challenge"
+      status: "proved"
