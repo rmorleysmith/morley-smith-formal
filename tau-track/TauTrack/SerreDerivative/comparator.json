@@ -1,0 +1,6 @@
+{
+  "challenge_module": "TauTrack.SerreDerivative.Challenge",
+  "solution_module": "TauTrack.SerreDerivative.Solution",
+  "theorem_names": ["SerreDerivative.serreDerivative_discriminant", "SerreDerivative.D_discriminant", "SerreDerivative.D_aeval"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

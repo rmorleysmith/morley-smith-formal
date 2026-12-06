@@ -34,6 +34,8 @@ surjective by TauCeti's `closure_coe_S_coe_T_mul_coe_S`.
 * `TauTrack.Cohomology.exists_hom_of_relations`: for `s, u` in a group with `s² = 1`, `u³ = 1`
   there is a homomorphism `PSL(2, ℤ) →* G` with `S ↦ s`, `U ↦ u`.
 * `TauTrack.Cohomology.hom_ext_S_U`: such a homomorphism is unique.
+
+Batch S13(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

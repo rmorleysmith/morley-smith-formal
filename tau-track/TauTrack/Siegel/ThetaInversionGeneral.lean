@@ -15,12 +15,20 @@ For a unimodular lattice `L` of rank `2k` and `Z ∈ ℍ_n`,
 
   `Θ_L(−Z⁻¹) = (−i)^{nk} · det(Z)^k · Θ_L(Z)`     (`siegelTheta_inversion`),
 
-and for an even unimodular lattice the factor `(−i)^{nk}` is `1` (`siegelTheta_inversion_even`).
+and for an even unimodular lattice the factor `(−i)^{nk}` is `1` (`siegelTheta_act_J`).
 
 The identity is known for `Z = iY` (`siegelTheta_inversion_imag`, from
 `siegelTheta_inversion_smul`). For `Z = X + iY` both sides are holomorphic in `s` along
 `Z_s = sX + iY` on the convex open set `{s : Y + Im(s)·X > 0}`, and they agree for `s = it`,
 `t` real and small. The identity theorem in one variable gives the identity at `s = 1`.
+
+Reference recorded in `SiegelTheta/formalization.yaml`: E. Freitag, *Siegelsche Modulfunktionen*,
+Grundlehren der mathematischen Wissenschaften 254, Springer (1983). The proof was written without
+the text and takes a different route for the inversion (reduction to one variable and the identity
+theorem, in place of a Fourier transform with a matrix parameter); chapter and page were not
+checked, and the volume number is stated from memory.
+
+Batch S3(c) (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section
@@ -270,7 +278,7 @@ theorem siegelTheta_inversion {L : Submodule ℤ E} (hU : ZLattice.IsUnimodular 
 
 /-- For an even unimodular lattice of rank `2k`: `Θ_L(−Z⁻¹) = det(Z)^k · Θ_L(Z)` on `ℍ_n`. This
 is the transformation law of weight `k` under the symplectic matrix `J = (0 −1; 1 0)`. -/
-theorem siegelTheta_inversion_even {L : Submodule ℤ E} [DiscreteTopology L] [IsZLattice ℝ L]
+theorem siegelTheta_act_J {L : Submodule ℤ E} [DiscreteTopology L] [IsZLattice ℝ L]
     (hL : ZLattice.IsEven L) (hU : ZLattice.IsUnimodular L) {k : ℕ}
     (hk : finrank ℝ E = 2 * k) {Z : Matrix n n ℂ} (hZ : IsSiegel Z) :
     siegelTheta L (act (Matrix.J n ℝ) Z) = Z.det ^ k * siegelTheta L Z := by

@@ -35,6 +35,8 @@ For `z` in the upper half-plane and complex `s` with `Re s > 1`,
 The proof is Riemann's second proof of the functional equation of `ζ`, with the theta function
 of the binary form `Q_z` in place of Jacobi's; Mathlib's `WeakFEPair` carries out the splitting
 of the Mellin integral at `t = 1`. No Bessel function is used.
+
+Batch S27(a) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

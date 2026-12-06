@@ -38,6 +38,13 @@ It is the second Rankin–Cohen bracket of `f` with itself, up to a constant fac
 * `D_D_E₄_ne_zero_of_D_E₄_eq_zero`: **every critical point of `E₄` is non-degenerate**: where
   `DE₄ = 0`, both `E₄ ≠ 0` and `D²E₄ ≠ 0`.
 * `E₄_ne_zero_of_E₆_eq_zero`: `E₄` and `E₆` have no common zero.
+
+The identity `H(E₄) = 960 Δ` is classical: it is `[E₄, E₄]₂ = 4800 Δ` for the second Rankin–Cohen
+bracket (Zagier 1994, as quoted in arXiv:1912.12809; reference found by search and not read in
+full, see `docs/PROOF-OUTLINES.md`, S23(a)). From Mathlib: Ramanujan's formulas (through `D_aeval`
+of `Basic.lean`), `discriminant_eq_E₄_cube_sub_E₆_sq` and `discriminant_ne_zero`.
+
+Batch S23(a) (`docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

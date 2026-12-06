@@ -5,6 +5,16 @@ public import Mathlib.NumberTheory.ModularForms.Discriminant
 
 /-!
 # `η(z)² η(11z)²` as a cusp form of weight 2 and level 11
+
+* `Γ₁₁`: the group `Γ₀(11)` inside `GL(2, ℝ)`.
+* `discriminant11`: `Δ(11z)` as a cusp form of weight 12 on `Γ₀(11)` (TauCeti's
+  `TauCeti.CuspForm.levelRaise` applied to Mathlib's `CuspForm.discriminant`).
+* `eta11_pow_twelve`: `(η(z)²η(11z)²)¹² = Δ(z)·Δ(11z)`.
+* `eta11Form`: **`η(z)²η(11z)²` is a cusp form of weight 2 for `Γ₀(11)`.** The invariance is
+  `eta11_slash` (`Invariance.lean`); the function is holomorphic because `η` is; it vanishes at
+  every cusp because its twelfth power `Δ(z)·Δ(11z)` does (`eta11_slash_pow_twelve`).
+
+Roadmap C4, first half (`docs/ROADMAP.md`, root `README.md`).
 -/
 
 @[expose] public section

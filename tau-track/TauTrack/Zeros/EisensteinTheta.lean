@@ -21,9 +21,12 @@ is `Q_z(c, d)^{−s}` (`epsteinTerm_eq_rpow`). Its theta function is
 * `epsteinTheta_inv`: **the inversion `Θ_z(1/t) = t Θ_z(t)`**.
 
 The inversion is Poisson summation in two variables, done one variable at a time with Mathlib's
-formula for `∑_n exp(−π a n² + 2π b n)`: first in `d` for fixed `c`, which produces the kernel
-`exp(−π t y c² − π (y/t) n² − 2π i x c n)` (`thetaKernel`), symmetric in the roles of `c` and `n`;
-then the two sums are exchanged; then Poisson summation in `c` for fixed `n`.
+formula for `∑_n exp(−π a n² + 2π b n)` (`Complex.tsum_exp_neg_quadratic`): first in `d` for fixed
+`c`, which produces the kernel `exp(−π t y c² − π (y/t) n² − 2π i x c n)` (`thetaKernel`), symmetric
+in the roles of `c` and `n`; then the two sums are exchanged; then Poisson summation in `c` for
+fixed `n`.
+
+Batch S27(a) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

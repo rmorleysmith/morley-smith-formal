@@ -31,6 +31,15 @@ of `H` fixing every `e j`, `j ∈ s`, and `Reach s v w` says that some element o
     transvections makes all but one entry outside `s` vanish; the remaining one is `±1`, and
     two more transvections and possibly a sign change turn `a` into the basis vector.
     The resulting `U ∈ GL(n, ℤ)` acts through `gU U U⁻¹`.
+
+## Source
+
+Reference recorded in `SymplecticGeneration/formalization.yaml`: L. K. Hua, I. Reiner, *On the
+generators of the symplectic modular group*, Trans. Amer. Math. Soc. 65 (1949), 415–426. The paper
+was not consulted; the argument formalised is the Euclidean-algorithm proof, arranged to avoid
+induction on the degree.
+
+Batch S3(d) (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

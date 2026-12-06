@@ -1,0 +1,569 @@
+{
+ "note": "The themes of the library and how they connect. Hand-written; read by scripts/build_results.py and scripts/build_overview.py. Every count shown next to a theme is computed from docs/inventory.json and docs/RESULTS.md.",
+ "themes": [
+  {
+   "id": "cm-tori",
+   "title": "The two CM tori and their lattice points",
+   "short": "CM tori",
+   "blurb": "The elliptic curves `y² + y = x³` and `y² = x³ − x` have complex multiplication by `ℤ[ρ]` and `ℤ[i]`. Their points over finite fields are counted by lattice points of those two rings, their `L`-functions are eta quotients of levels 27 and 32, and the two lattices are the elliptic points `ρ` and `i` of the modular curve: the zeros of `E₄` and `E₆`, the maximum and the saddle of the systole.",
+   "folders": [
+    "CMCurves",
+    "LatticeCounts",
+    "KroneckerLimit",
+    "Zeros",
+    "Orbifold",
+    "Systole"
+   ]
+  },
+  {
+   "id": "ladder",
+   "title": "The ladder of rungs and the Eisenstein factors",
+   "short": "Ladder",
+   "blurb": "For each `k` the series `F_k = Σ αᵏ q^{N(α)}` over the lattice points of a CM curve is the `k`-th rung: `F₁` is the curve, `F₂` the surface `E × E`, and the higher rungs are `F₁` times polynomials in Eisenstein-type series. The factors are found rung by rung, at `ρ` through the cubic theta functions and at `i` through sums of squares.",
+   "folders": [
+    "LatticeLadder",
+    "EisensteinLine",
+    "SerreDerivative",
+    "Puncture",
+    "CauchyDirichlet"
+   ]
+  },
+  {
+   "id": "eta",
+   "title": "Eta quotients and the Dedekind ladder",
+   "short": "Eta quotients",
+   "blurb": "Dedekind's eta function, its quotients as cusp forms and as functions on `X₀(N)`, and Dedekind zeta functions of cyclotomic fields. The newform of level 11, a cusp form of level 37 with `L(f, 1) = 0`, Ramanujan's `τ`, the congruences between them, and the twelve characters of `SL(2, ℤ)` that the eta multiplier generates.",
+   "folders": [
+    "EtaQuotients",
+    "Dedekind",
+    "Tones",
+    "RamanujanTau",
+    "LevelEleven",
+    "ElevenFive",
+    "ElevenFunctionalEquation",
+    "LevelThirtySeven"
+   ]
+  },
+  {
+   "id": "boundary",
+   "title": "Hecke on the boundary",
+   "short": "Hecke, boundary",
+   "blurb": "What the Hecke operators do at the cusps. Manin symbols and Manin's argument give the rational part of `L(f, 1)`; the cuspidal class of `X₀(11)` has order 5 and forces `a_p ≡ 1 + p`; linear certificates on Manin symbols show a vanishing central value at level 37, and at level 389 for every eigenform with `T₂ = −2` (no such form is constructed in Lean).",
+   "folders": [
+    "HeckeBoundary",
+    "Manin",
+    "ManinSymbols"
+   ]
+  },
+  {
+   "id": "siegel",
+   "title": "Siegel theta series and the work in genus 2 and 3",
+   "short": "Siegel",
+   "blurb": "The Siegel upper half-space with its symplectic action, Siegel modular forms, and theta series of lattices in every degree. Siegel's `Φ` operator, the restriction to the diagonal, and the Schottky form, which, given that there are no cusp forms of weight 8 in degrees 2 and 3 (a named input), vanishes through genus 3 and is a cusp form in genus 4.",
+   "folders": [
+    "Siegel",
+    "SiegelTheta",
+    "SymplecticGeneration",
+    "Schottky",
+    "SiegelDiagonal",
+    "Laplace",
+    "SiegelEisenstein",
+    "SingularSeries",
+    "Hub",
+    "SiegelSingularSeries"
+   ]
+  },
+  {
+   "id": "hodge",
+   "title": "Hodge classes on `Eⁿ` and Weil classes",
+   "short": "Hodge classes",
+   "blurb": "Hodge structures on lattices, the Hodge classes of products of elliptic curves and of Fermat varieties, and the classes of explicit cycles on complex tori. Weil classes on abelian varieties of Weil type: they are Hodge on the whole family, and the shape of Markman's theorem is stated with its transport step as a named input.",
+   "folders": [
+    "HodgeStructures",
+    "HodgeOnPowers",
+    "ExteriorBridge",
+    "CyclesOnTori",
+    "WeilClasses",
+    "WeilSeed",
+    "FermatVarieties",
+    "MixedHodge"
+   ]
+  },
+  {
+   "id": "bsd",
+   "title": "The Birch and Swinnerton-Dyer ladders, ranks 0 to 3",
+   "short": "BSD ladders",
+   "blurb": "The curves 11a1, 27a3, 37a1, 389a1 and 5077a1. Ranks by 2-descent in Lean; torsion and Tamagawa numbers; the formula for 11a1 from named inputs and for 27a3 given `#Ш = 1`; Heegner points and a geodesic period; under modularity, the rank is at most the order of vanishing at 37 and 389.",
+   "folders": [
+    "BirchSwinnertonDyer",
+    "BirchSwinnertonDyerCM",
+    "Descent",
+    "ParityDescent",
+    "ShaThreeDescent",
+    "Zeta12",
+    "QuadraticTwistRank"
+   ]
+  },
+  {
+   "id": "l-functions",
+   "title": "The L-functions",
+   "short": "L-functions",
+   "blurb": "Epstein zeta functions and Hecke `L`-functions of `ℚ(i)` with continuation and functional equation; the Rankin–Selberg method and the symmetric square; period polynomials, the Hodge structure on the parabolic cohomology of `SL(2, ℤ)`, Haberland's formula, and the critical values of Ramanujan's `L`-function.",
+   "folders": [
+    "EpsteinZeta",
+    "HeckeCharacters",
+    "TatePoles",
+    "RankinSelberg",
+    "Cohomology",
+    "Haberland",
+    "RamanujanLValues",
+    "PsiRankinSelberg",
+    "GaussianSurface",
+    "HeckeZeta12"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "cm-tori",
+   "to": "ladder",
+   "label": "the lattice points of each curve are summed with weight `αᵏ`"
+  },
+  {
+   "from": "cm-tori",
+   "to": "eta",
+   "label": "`a_p` of each curve is a coefficient of an eta quotient"
+  },
+  {
+   "from": "cm-tori",
+   "to": "l-functions",
+   "label": "the Epstein zeta of `ℤ[i]`, `ℤ[ρ]` is `ζ·L(χ)`",
+   "at": 0.35
+  },
+  {
+   "from": "cm-tori",
+   "to": "hodge",
+   "label": "Frobenius on `H²(E × E)`; `E_i × E_i` is the base case",
+   "at": 0.6
+  },
+  {
+   "from": "ladder",
+   "to": "hodge",
+   "label": "the rungs are the traces on `H¹(E)^{⊗k}`",
+   "at": 0.3
+  },
+  {
+   "from": "ladder",
+   "to": "l-functions",
+   "label": "each rung is a cusp form with an `L`-function `L(ψᵏ, s)`",
+   "at": 0.5
+  },
+  {
+   "from": "eta",
+   "to": "boundary",
+   "label": "`η(z)²η(11z)²` and the function `(η(z)/η(11z))¹²` on `X₀(11)`"
+  },
+  {
+   "from": "eta",
+   "to": "bsd",
+   "label": "the newform of 11a1; the coefficients of 27a3",
+   "at": 0.55
+  },
+  {
+   "from": "boundary",
+   "to": "bsd",
+   "label": "`L(E, 1)/Ω` from Manin symbols; vanishing at 37 and 389"
+  },
+  {
+   "from": "siegel",
+   "to": "hodge",
+   "label": "each `Z ∈ ℍ_g` is a polarised Hodge structure of weight one",
+   "at": 0.4
+  },
+  {
+   "from": "siegel",
+   "to": "cm-tori",
+   "label": "the theta series of a lattice in degree one; the systole and the Schottky split"
+  },
+  {
+   "from": "l-functions",
+   "to": "bsd",
+   "label": "functional equations, parity, orders of vanishing",
+   "at": 0.3
+  },
+  {
+   "from": "l-functions",
+   "to": "hodge",
+   "label": "orders of poles count classes (Tate)",
+   "at": 0.4
+  }
+ ],
+ "batches": [
+  {
+   "id": "S41",
+   "title": "Flux quanta as poles: the Fermat quartic"
+  },
+  {
+   "id": "S42",
+   "title": "From Dirichlet to Hecke, Artin and Deligne"
+  },
+  {
+   "id": "S43",
+   "title": "The Hodge conjecture: objects and test-beds"
+  },
+  {
+   "id": "S44",
+   "title": "After three: the Schottky form and Weil-type Jacobians"
+  },
+  {
+   "id": "S45",
+   "title": "The systole of a torus as a Morse function"
+  },
+  {
+   "id": "S46",
+   "title": "The boundary map: Siegel's Φ, and the package"
+  },
+  {
+   "id": "S47",
+   "title": "Cycles, the walls of the frontier, and the 691 thread"
+  },
+  {
+   "id": "S48",
+   "title": "Hodge and Birch–Swinnerton-Dyer in tandem"
+  },
+  {
+   "id": "S51",
+   "title": "Two rank ladders, points and cycles, with the eta quotient"
+  },
+  {
+   "id": "S52",
+   "title": "Our own constructions in Lean"
+  },
+  {
+   "id": "S54",
+   "title": "One ladder, from eta to the curves at the CM levels"
+  },
+  {
+   "id": "S55",
+   "title": "Hecke on the boundary"
+  },
+  {
+   "id": "S56",
+   "title": "The lattice-point path"
+  },
+  {
+   "id": "S57",
+   "title": "The Dirichlet algebra: Bell map, Witt vectors, Redheffer"
+  },
+  {
+   "id": "S58",
+   "title": "The Siegel upper half-space as a domain"
+  },
+  {
+   "id": "S62",
+   "title": "The H² package of E_i × E_i"
+  },
+  {
+   "id": "S65",
+   "title": "The singular series of the Siegel Eisenstein series, by primes"
+  },
+  {
+   "id": "S66",
+   "title": "The central object: null cone and Witt local factors"
+  },
+  {
+   "id": "S67",
+   "title": "The ℚ(ζ₁₂) table"
+  },
+  {
+   "id": "S68",
+   "title": "Beilinson–Bloch for E_i^a × E_ρ^b"
+  },
+  {
+   "id": "S69",
+   "title": "The functional equation of L(P, s) by Rankin–Selberg"
+  },
+  {
+   "id": "S71",
+   "title": "Hecke over K = ℚ(ζ₁₂)"
+  },
+  {
+   "id": "S72",
+   "title": "The E₈ / Siegel base"
+  }
+ ],
+ "forward": [
+  {
+   "title": "BSD for 27a3 given that Ш is finite with no p-torsion for p ≥ 5",
+   "bridge": true,
+   "theme": "bsd",
+   "text": "For the CM curve 27a3, `y² + y = x³`, the library proves every quantity in the statement of Birch and Swinnerton-Dyer except `#Ш`: rank 0, torsion 3, Tamagawa product 1, the real period, the coefficients of `L(E, s)` as those of `η(3z)²η(9z)²`, and the central value `L(f, 1) = Ω/9`. The statement therefore holds given `#Ш = 1`, which, with the rest proved, is the leading-coefficient clause itself. The central value is reached through the Fermat cubic `X³ + Y³ = 1`, which `X₀(27)` parametrises by the cubic theta functions. Since then `Ш(27a3)[2] = 0` (`sha_torsionBy_two_E27Q`, a 2-descent over `ℚ(∛2)`) and `Ш(27a3)[3] = 0` (`sha_torsionBy_three_E27Q`, a descent along the 3-isogeny to 27a1) are proved, so the statement holds given that `Ш` is finite with no `p`-torsion for primes `p ≥ 5` (`birchSwinnertonDyer_27a3_of_sha_primes`).",
+   "in_lean": [
+    "`birchSwinnertonDyer_27a3_of_sha (h : Nat.card E27Q.sha = 1) : E27Q.BirchSwinnertonDyer` in `BirchSwinnertonDyerCM/Curve27OneInput.lean`.",
+    "`centralValue27` (same file): `L(f, 1) = Ω/9`, from `mellinSide` (`CentralValue27Mellin.lean`), `fermatSide` (`CentralValue27Fermat.lean`) and `B(1/3, 1/3) = Ω` (`CentralValue27.lean`).",
+    "`modularity_27a3` (`BirchSwinnertonDyerCM/Curve27TwoInputs.lean`): `E.LFunction n = [qⁿ] η(3z)²η(9z)²` for every `n`, from `eulerFactors27`, `hecke27` and the traces at the primes (`modularity_curve27`, `CMCurves/Eta27Form.lean`).",
+    "`realPeriod27` (`BirchSwinnertonDyerCM/Period27.lean`): `Ω = √3·Γ(1/3)³/(2π)`, by two of Euler's beta integrals.",
+    "Rank 0 and the Mordell–Weil group (`ParityDescent/Rank27.lean`, S52); `card_torsion_curve27 = 3`; `tamagawaProduct_curve27 = 1` (Tate's algorithm at 3 stops at type II).",
+    "`kronecker_at_rho` (`KroneckerLimit/AtRho.lean`): Kronecker's limit formula at `ρ`, the weight-0 formula."
+   ],
+   "not_done": [
+    "`#Ш(E/ℚ) = 1`: Rubin's theorem for CM curves with `L(E, 1) ≠ 0`, with descents at 2 and 3, is not formalised.",
+    "Route K of the construction sheet for the central value at 27 (the central value as the Eisenstein–Kronecker value `L(1, χ₋₃)·Θ_hex(ρ)`) is by script only (`batches/S56-central-value-27.md`).",
+    "The twin at `i`, `L(η(4z)²η(8z)², 1) = B(1/4, 1/2)/8`, is by script; Jacobi's quartic relation with `16x·ψ(x²)⁴` is not in Lean (`batches/S56-central-value-27.md` §4)."
+   ],
+   "source": "`docs/batches/S56-progress.md`, 28 Nov 2026, fifth to eighth entries; `docs/batches/S56-central-value-27.md`"
+  },
+  {
+   "title": "The ladder against the Hodge counts, prime by prime",
+   "bridge": true,
+   "theme": "hodge",
+   "text": "`pow_eq_rungs` expands `a_pᵏ`, the trace on the tensor power, and `H^{2p}(Eⁿ)` is the exterior power `Λ^{2p}(H¹(E)^{⊕n})`; at a split prime the eigenvalue `p^p` has multiplicity `C(n, p)²` there, 16 and 36 for `n = 4`, the Hodge ranks of S52. A prime-by-prime statement of this kind joins S51, S52, S54 and S56.",
+   "in_lean": [
+    "`planePowerCoeff n k A N := [tᵏ](1 + A·t + N·t²)ⁿ` with `planePowerCoeff_even`, `planePowerCoeff_odd` (`LatticeLadder/PlanePowers.lean`): its coefficients in the rungs for every `n`, `k`.",
+    "`planePowerCoeff_four_two_hodge`, `planePowerCoeff_four_four_hodge`: for `n = 4`, `[t²] = 16N + 6·tr 2` and `[t⁴] = 36N² + 16N·tr 2 + tr 4`, the 16 and 36 being `finrank ℚ (rationalHodge (complexJ 4) p)`.",
+    "`two_planePowerCoeff_four_four_split32` and `two_planePowerCoeff_even_split32`, with the same at `ρ`: at a split prime `2·tr(H⁴(E_i⁴)) = 72p² + 16p·rungI 2 p + rungI 4 p`.",
+    "`planePowerCoeff_curve32_inert` and its twin at 27: off the split primes `a_p = 0` and the trace is `C(n, q)·p^q`; `sum_planePowerCoeff_curve32`: the alternating sum is `#E(𝔽_p)ⁿ`.",
+    "`hodge_four_one_eq` (16 = 10 + 6) and `hodge_four_two_eq` (36 = (20 + 1) + 15): the S52 counts of classes killed by `sl₂` beside the CM counts, as arithmetic."
+   ],
+   "not_done": [
+    "That `planePowerCoeff` is the trace of Frobenius on `Hᵏ(Eⁿ)` is Künneth, by hand; nothing in the file is étale cohomology.",
+    "That an inert Frobenius acts by `+p` on 10 and `−p` on 6 classes, and by `+p²` on 21 and `−p²` on 15, is by script (a model with a reflection anticommuting with `J`).",
+    "No Frobenius or reflection acts on `rationalHodge` in Lean.",
+    "No Hodge count for `E_ρ⁴` is in Lean: `rationalHodge` is instantiated at the lattice of `E_i` only."
+   ],
+   "source": "`docs/batches/S56-progress.md`, 28 Nov 2026, fifth entry (Bridges, 2) and sixth entry (Bridge 2, the traces on `Hᵏ(Eⁿ)` against the Hodge counts)"
+  },
+  {
+   "title": "Back to the Siegel–eta sheet",
+   "bridge": true,
+   "theme": "siegel",
+   "text": "The items listed as missing on the Siegel–eta sheet of S54 are met by series identities of the ladder: the unsigned theta series as an eta quotient (`phi_mul_pent`), Jacobi's `P³` (`pentagonalSeries_pow_three`), and a route for `E₈` not through `Δ`, from `eisFour_cubic`: `E₄ = a(a³ + 8c³)`, the theta series of `E₈` over its sublattice `A₂⁴`. The statements on the half-plane follow from equality of `q`-expansions.",
+   "in_lean": [
+    "`E₄_eq_thetaA2` (`LatticeLadder/HalfPlaneLifts.lean`): `E₄(z) = 9Θ(z)⁴ − Θ(z)·(3Θ(3z) − Θ(z))³` for every `z`, with `Θ` TauCeti's theta series of the root lattice `A₂`, on `Γ₁(9)`.",
+    "`thetaE8_eq_thetaA2`: the theta series of the root lattice `E₈` in terms of that of `A₂`, with TauCeti's `Θ_{E₈} = E₄`.",
+    "`jacobiTheta_eq_eta_quotient`: `ϑ(2τ) = η(2τ)⁵/(η(τ)²η(4τ)²)` with Mathlib's `jacobiTheta` and `ModularForm.eta`, from `phi_mul_pent`.",
+    "`jacobiTheta_add_one_mul_eta`: `ϑ(2τ + 1)·η(2τ) = η(τ)²` (Gauss), from `pent_sq_eq_thetaS`.",
+    "As series: `phi_mul_pent` (`LatticeLadder/AtIEtaForm.lean`), `pentagonalSeries_pow_three` (`CMCurves/LatticeSeries.lean`), `eisFour_cubic` (`LatticeLadder/CubicSystem.lean`)."
+   ],
+   "not_done": [
+    "Item 1 of the Siegel–eta sheet (`batches/S54-progress.md`), with `siegelTheta` of the lattice `ℤ` is not written: it needs `ℤ` as a `Submodule` of a one-dimensional Euclidean space, its `ZLattice.thetaSeries` identified with `jacobiTheta`, and then `siegelTheta_m1` of `Siegel/Theta.lean`.",
+    "There is no `siegelTheta` statement for items 2 and 4 either.",
+    "Item 5 of the sheet, `eta32Form` and `η(4z)⁶` against the degree-two diagonal theorem, is not taken up in the log."
+   ],
+   "source": "`docs/batches/S56-progress.md`, 28 Nov 2026, fifth entry (Bridges, 3) and sixth entry (Bridge 3, the Siegel–eta sheet on the half-plane); `docs/batches/S54-progress.md`, the Siegel–eta sheet, Missing"
+  },
+  {
+   "title": "The rungs as cusp forms and `L(ψᵏ, s)`",
+   "bridge": true,
+   "theme": "l-functions",
+   "text": "Each rung is the `q`-expansion of a cusp form, so Mathlib's `ModularForms/LFunction.lean` gives its Dirichlet series and continuation; the Euler product needs multiplicativity of the rung on coprime norms, from the lattice, and the functional equation `s ↔ k + 1 − s` needs the action of the Fricke involution. This is stage 4(c)–(e) of the plan.",
+   "in_lean": [
+    "`LatticeLadder/RungForms.lean`: the cusp forms `eta9Form` = `η(3z)⁸` (weight 4, `Γ₁(9)`), `eta27CubeForm` (weight 5, `Γ₁(27)`), `eta16Form` = `η(4z)⁶` (weight 3, `Γ₁(16)`), `eta32FourForm` = `η(4z)¹⁴/η(8z)⁴` (weight 5, `Γ₁(32)`), with `q`-expansions equal to the rungs (`two_mul_qExpansion_*_coeff`).",
+    "`hasSum_L_rung_three` and its three siblings: `Σ rung(n)·n^{−s} = 2·L(f, s)` on `Re s > k/2 + 1`; `differentiable_L_*`: `L` is entire; `functional_equation_*`: `Λ_N(k − s, f) = iᵏ·Λ_N(s, W_N f)`.",
+    "`rungI_mul_coprime` (`LatticeLadder/AtIMultiplicative.lean`): `2·rungI j (MN) = rungI j M · rungI j N` for coprime `M`, `N` and every `j`, by a bijection of fibres on Mathlib's `GaussianInt`.",
+    "`rungI_split_pow`, `rungI_inert_even`, `rungI_inert_odd`, `rungI_two_pow` (`LatticeLadder/AtIEulerFactors.lean`): the values at prime powers; `rungFun_isMultiplicative`.",
+    "`rungI_eulerProduct_of_re` (`LatticeLadder/AtIEulerProduct.lean`): `Σ rungIFun j (n)·n^{−s} = ∏_p Σ_e rungIFun j (pᵉ)·p^{−es}` for every `j` on `Re s > j/2 + 3`, with no modular form in the proof.",
+    "`L_eta32Form_eulerProduct`, `L_eta16Form_eulerProduct`, `L_eta32FourForm_eulerProduct` (`LatticeLadder/AtIEulerProductForms.lean`): `L(η(4z)²η(8z)², s)` on `Re s > 2`, `L(η(4z)⁶, s)` on `Re s > 5/2`, `L(η(4z)¹⁴/η(8z)⁴, s)` on `Re s > 7/2` are Euler products.",
+    "`rung_mul_coprime`, `rung_split_pow`, `rung_inert_even`, `rung_inert_odd` (`LatticeLadder/AtRhoMultiplicative.lean`): the same at `ρ`, through `LadderRing` (`LatticeLadder/Multiplicative.lean`) with `ℤ[ω]` Euclidean."
+   ],
+   "not_done": [
+    "The functional equation of `F_k` with itself: it needs `W_N F = c·F`, a computation with `η(−1/z)`; the Fricke eigenvalue is not computed.",
+    "The closed local factor `1/(1 − c_j(p)p^{−s} + p^{j−2s})` as the value of the local sum is by script; the recurrences that determine it are in Lean.",
+    "The half-plane `Re s > j/2 + 3` of the Euler product is the crude one from the count of lattice points."
+   ],
+   "source": "`docs/batches/S56-progress.md`, 28 Nov 2026, fifth entry (Bridges, 4) and sixth entry (Bridge 4, the rungs as cusp forms and their L-functions; The Euler-product step at `i`; The Euler factors and the Euler product at `i`; Open at the end of the entry)"
+  },
+  {
+   "title": "Supersingular `j = 0` and `j = 1728`",
+   "bridge": true,
+   "theme": "cm-tori",
+   "text": "S55 has the zeros of `E_{p−1}` reducing to supersingular `j`-invariants, and S54 has `a_p(E_ρ) = 0` for `p ≡ 2 (mod 3)` and `a_p(E_i) = 0` for `p ≡ 3 (mod 4)`. The bridge is one statement joining them: the CM point is a zero of `E₄`, resp. `E₆`, and the curve has `a_p = 0` at the inert primes.",
+   "in_lean": [
+    "`cm_zero_rho` (`EisensteinLine/CMZeros.lean`): for a prime `p ≥ 5`, `p ≡ 2 (mod 3)`: `j(ρ) = 0`, `E_{p−1}(ρ) = 0`, the Frobenius trace of `y² + y = x³` over `𝔽_p` is 0, and the `p`-th coefficient of `η(3z)²η(9z)²` is 0.",
+    "`cm_zero_I`: the same at `i` for `p ≡ 3 (mod 4)`, with `j(i) = 1728`, `y² = x³ − x` and `η(4z)²η(8z)²`.",
+    "`table_thirteen` to `table_twentyThree`: the tables at 13, 17, 19, 23 against `EisensteinLine/Supersingular.lean` of S55.",
+    "The vanishing at the elliptic points is TauCeti's (`apply_ρ_eq_zero_of_not_dvd`, `apply_I_eq_zero_of_not_dvd`); the traces are those of S54."
+   ],
+   "not_done": [
+    "A definition of supersingularity or of the Hasse invariant is not in Lean; Deuring's theorem and the reduction of `E_{p−1}` are cited, by hand.",
+    "The isomorphism over `𝔽_p` of the two models of each curve (`y² = x³ + 1` in S55 against `y² + y = x³` in S54; `y² = x³ + x` against `y² = x³ − x`) is not in Lean.",
+    "The converse for `p ≡ 1` beyond `p = 13` is not in Lean."
+   ],
+   "source": "`docs/batches/S56-progress.md`, 28 Nov 2026, fifth entry (Bridges, 5) and sixth entry (Bridge 5, CM zeros and inert primes)"
+  },
+  {
+   "title": "Open: the two CM tori",
+   "bridge": false,
+   "theme": "cm-tori",
+   "text": "Both CM triangles (curve, eta quotient, lattice sum) are closed in Lean at levels 27 and 32. What the documents record as open is the remainder of the plan of S54, the Dirichlet series of the lattice counts, and the further CM levels.",
+   "in_lean": [
+    "`modularity_curve32` (`CMCurves/Eta32Form.lean`) and `modularity_curve27` (`CMCurves/Eta27Form.lean`): `a_p` of each curve is the `p`-th coefficient of its eta quotient at every prime, with no named input.",
+    "`kunnethTrace_eq_eta` (`CMCurves/KunnethTrace16.lean`) and `kunnethTrace_curve27` (`CMCurves/KunnethTrace27.lean`): `2p + a_p² = 3p + χ(p)·p + c_p(F)` at both tori.",
+    "Kronecker's limit formula at `s = 1` (`KroneckerLimit/Formula.lean`), with `kronecker_at_I` and `kronecker_at_rho`.",
+    "`card_hex` and `card_two_squares` (`LatticeCounts/`): the counts `6Σχ₋₃(d)` and `4Σχ₋₄(d)` of lattice points."
+   ],
+   "not_done": [
+    "S54's stages C1, C2(b) and C2(c) (`S54-PLAN.md`) (the degree-1 rung stated once; `S₂(Γ₀(27))` and `S₂(Γ₀(32))` as lines; vanishing of the coefficients off `n ≡ 1`) are not started (`batches/S54-progress.md`, Where S54 stands).",
+    "S54's stages T1 and T2 (the three tori of discriminant `−23`) and K2 (the limit formula summed over the class tori) are not started (`batches/S54-progress.md`, Where S54 stands).",
+    "The form of Kronecker's limit formula at `s = 0` follows from the functional equation and is not yet stated in Lean (`S54-PLAN.md`, strand K, K1).",
+    "The Dirichlet series `Σ r(N)N^{−s} = 6ζ(s)L(s, χ₋₃)` is open (`batches/S56-progress.md`, steps table, stage 4(b)).",
+    "The levels 36, 64 and 144 and the uniform statement are open (`batches/S56-progress.md`, steps table, stage 5).",
+    "The package of S54 and its dictionary section are not written (`batches/S54-progress.md`, Where S54 stands).",
+    "For the systole, the Hessian and Rankin's theorem are not formalised (`ROADMAP.md`, row S45, stage 8)."
+   ],
+   "source": "`docs/S54-PLAN.md`; `docs/batches/S54-progress.md`, Where S54 stands; `docs/batches/S56-progress.md`, steps table; `docs/ROADMAP.md`, row S45"
+  },
+  {
+   "title": "Open: the ladder of rungs",
+   "bridge": false,
+   "theme": "ladder",
+   "text": "The rungs `F_k = Σ αᵏ q^{N(α)}` are in Lean with closed forms up to `k = 4` at both tori, and the Eisenstein factor of rung 5 at `ρ` is identified. The log of S56 records as open the closed forms of rungs 5 and 6 at `ρ`, the higher rungs at `i`, and the later stages of the plan.",
+   "in_lean": [
+    "`rung_prime`, `rung_frobenius`, `pow_eq_rungs` (`LatticeLadder/AtRho.lean`) and `rungI_frobenius` (`LatticeLadder/AtI.lean`): `[q^p]F_k = πᵏ + π̄ᵏ` for every `k`.",
+    "`rung_three` (`F₃ = η(3z)⁸`) and `rung_four` (`F₄ = η(3z)²η(9z)²·Θ_hex(3z)³`) at `ρ`; `rungI_two`, `rungI_three`, `rungI_four_eta` (`F₄ = η(4z)¹⁴/η(8z)⁴`) at `i`.",
+    "`cubic_identity`, `eisFour_cubic`, `eis_rung_five` (`LatticeLadder/CubicSystem.lean`): `a³ = b³ + c³`, `E₄ = a(9a³ − 8b³)`, `(9E₄(x³) − E₄(x))/8 = a(2b³ − a³)`.",
+    "`coeff_quinticSeries` (`LatticeLadder/AtRhoRungFive.lean`): rung 5 at `ρ` as the coefficients of an explicit combination of brackets.",
+    "The table of `E₈` to `E₂₄` in `E₄`, `E₆` (`EisensteinLine/Table.lean`) and `bulk_add_boundary_lineForm` (`EisensteinLine/Valence.lean`)."
+   ],
+   "not_done": [
+    "Rung 5 at `ρ` in closed form, `rung 5 = 2[q^N] F₁·a(2b³ − a³)`: the weighted versions of `fibre_three` and the Leibniz step are missing (`batches/S56-progress.md`, 28 Nov 2026, fifth entry).",
+    "Rung 6 at `ρ`: nothing is in Lean; it needs `θ³`, hence `D E₄ = (E₂E₄ − E₆)/3` in the formal ring, and `F₆ = η(3z)⁸·(b³ + 3c³)` is by script (`batches/S56-progress.md`, fourth and fifth entries).",
+    "The closed forms of the rungs 5 to 8 at `i`, as polynomials in `U = φ(y)⁴` and `v = φ(−y)²`, are found by script and not proved (`batches/S56-progress.md`, third entry).",
+    "Stages 4(f) (the local symmetry `α ↦ p/α`; the shear `τ ↦ τ + b` as a twist) and 4(g) (equidistribution of the angles: statement) are open (`batches/S56-progress.md`, steps table).",
+    "Stage 7 (the package and the dictionary entries of S56) is open (`batches/S56-progress.md`, steps table; `S56-PLAN.md`, stage 7)."
+   ],
+   "source": "`docs/S56-PLAN.md`; `docs/batches/S56-progress.md`, steps table and the entries of 28 Nov 2026 (third to sixth)"
+  },
+  {
+   "title": "Open: eta quotients and the Dedekind ladder",
+   "bridge": false,
+   "theme": "eta",
+   "text": "The eta pairs `η(z)ᵃη(pz)ᵃ` are Hecke eigenforms in Lean and a cusp form of level 37 is built from theta series. Open are the identification of that form as the form of 37a1, the weight-1 pair at level 23, the rest of the work on Dedekind sums, and two rows of the congruence track.",
+   "in_lean": [
+    "`finrank_cuspForm_etaPair` and `heckeT_prime_etaPairCuspForm` (`EtaQuotients/PairEigenform.lean`): `η(z)ᵃη(pz)ᵃ` spans its space of cusp forms on `Γ₁(p)` and is a Hecke eigenform, for the six primes with `p + 1 ∣ 24`.",
+    "`cusp37a`, `heckeT_two_cusp37a`, `L_cusp37a_one` (`LevelThirtySeven/`): a cusp form of level 37 as half the difference of the theta series of two of the four quaternary lattices of the folder, with `T₂ = −2` and `L(f, 1) = 0`, with no named input.",
+    "Rademacher's `Φ` is an integer, with its composition law modulo 12 (`EtaQuotients/RademacherPhi.lean`).",
+    "`logDeriv_eta_div_eta_mul` (`EtaQuotients/LogDerivative.lean`) and the functions `(η(τ)/η(Nτ))^{r_N}` on `Γ₀(N)` (`EtaQuotients/RootFunction.lean`)."
+   ],
+   "not_done": [
+    "CS-L37: `cusp37a` is not a `Newform` in TauCeti's sense, which needs `dim S₂(Γ₀(37)) = 2` or a bound; order of vanishing exactly 1 needs `L′(f, 1) ≠ 0`; that it is the form of 37a1 stays an input (`batches/S52-package.md` §6, CS-L37).",
+    "Proposed: `dim S₂(Γ₀(37)) ≤ 2` from the intersection form on modular symbols, and odd order of vanishing for `cusp37a` with no input, through the Fricke involution on the four lattices (`batches/S52-package.md` §8).",
+    "Proposed: `η(z)η(23z) = (θ_{[1,1,6]} − θ_{[2,1,3]})/2`, which `finrank_cuspForm_etaPair` reduces to one coefficient (`batches/S52-package.md` §8); as T1 of S54 it is not started (`batches/S54-progress.md`, Where S54 stands).",
+    "For Rademacher's `Φ`, the class function `Ψ` is by script and S54's stage R3 (hyperbolic `γ` against partial zeta values of real quadratic fields) is not started (`batches/S54-progress.md`, Where S54 stands; `S54-PLAN.md`, strand R).",
+    "The cusp relation at levels 27 and 32 in Lean, for example that `η(z)⁴η(4z)²/η(2z)⁶` has orders `2, −2` at two cusp classes of level 32, is by script and not started (`batches/S54-progress.md`, Bulk and boundary, Next, item 1).",
+    "C3 (Hecke at level one) and C4 (the form 11.4.a.a, with `a(2) = 1 + √3` and its congruence modulo `(61, √3 − 8)`) are not done (`ROADMAP.md`, rows C3 and C4).",
+    "S50, proposed with staging not agreed: the eta products of the cycle shapes of `M₂₄`, of which `η(z)²η(11z)²` is the shape `1²11²` (`ROADMAP.md`, row S50)."
+   ],
+   "source": "`docs/batches/S52-package.md` §6 and §8; `docs/S54-PLAN.md`; `docs/batches/S54-progress.md`, Where S54 stands and Next; `docs/ROADMAP.md`, rows C3, C4, S50"
+  },
+  {
+   "title": "Open: Hecke on the boundary",
+   "bridge": false,
+   "theme": "boundary",
+   "text": "The congruence `a_p ≡ 1 + p` modulo the order of the cuspidal group is in Lean at levels 11, 27 and 32, with Manin's relation at level 11 and certificates on Manin symbols at 37 and 389. Open are the statement on cusp divisors, the Hodge-side comparison, and the question of how torsion varies.",
+   "in_lean": [
+    "`modularity_mod_five` and `frobenius_poly_mod_five` (`HeckeBoundary/TorsionCongruence.lean`): `a_p(11a1) ≡ a_p(η(z)²η(11z)²) (mod 5)` with no modularity input.",
+    "`one_recursion`, `five_dvd_manin_factor` (`HeckeBoundary/Recursion.lean`) and `logDeriv_u11` (`HeckeBoundary/EisensteinDlog.lean`).",
+    "`manin_mem_periodLattice11` and `five_mul_L_eq` (`Manin/Level11.lean`): Manin's relation and `5·L(f, 1)` as a period.",
+    "`cuspIntegral_eq_zero_level37` and `cuspIntegral_eq_zero_level389` (`ManinSymbols/Level37.lean`, `ManinSymbols/Level389.lean`)."
+   ],
+   "not_done": [
+    "The comparison of `c_p(η(4z)⁶) ≡ 2p (mod 16)` with the gluing index `(ℤ/8)²` of S48 is not matched: the moduli 16 and 8 differ, no statement linking them has been found, and the conjecture of the plan stays open, by hand (`batches/S55-progress.md`, Step 5, second half).",
+    "Hecke operators on the cusps as divisors: neither the library nor TauCeti has a divisor class group or Jacobian of a modular curve, so that `T_p` multiplies the cusp class by `1 + p` cannot be stated as such; it is to be built (`batches/S55-progress.md`, Step 8 and Where S55 stands).",
+    "How torsion moves when the zeros in the half-plane are changed has no sheet; which change (level, twist or a zero) is meant is not settled (`batches/S55-progress.md`, Step 8).",
+    "Everything about `J₀(23)` (the Hecke operator `T₂` from Manin symbols, the Néron–Severi group, the cusp class of order 11) stays by script (`batches/S48-package.md` §9)."
+   ],
+   "source": "`docs/S55-PLAN.md`; `docs/batches/S55-progress.md`, Step 5, Step 8 and Where S55 stands; `docs/batches/S48-package.md` §9"
+  },
+  {
+   "title": "Open: Siegel forms and the Schottky form",
+   "bridge": false,
+   "theme": "siegel",
+   "text": "Siegel's `Φ` in every degree, the theta series with their product formulas and the vanishing of the Schottky form on products are in Lean. Open are the dimension facts used as named inputs, the forms of half-integral weight behind the lift from `Δ`, and the items the packages list.",
+   "in_lean": [
+    "Siegel's `Φ` in every degree with `ker Φ` the cusp forms, and `ΦΘ = Θ` (S46, `Siegel/`).",
+    "`siegelTheta_fromBlocks`, `siegelTheta_orthSum` (`Siegel/Theta.lean`) and the product principle (`Schottky/ProductPrinciple.lean`).",
+    "`schottky_deg_eq_zero` and `isCusp_schottky_four_of_noCusp` (`Schottky/NoCuspForms.lean`): `S₈ = 0` in degrees `2, …, g` implies `J⁽ᵍ⁾ = 0`.",
+    "`apply_diag_eq_zero` and `exists_apply_diag_eq` (`SiegelDiagonal/Vanishing.lean`, `SiegelDiagonal/WeightTwelve.lean`)."
+   ],
+   "not_done": [
+    "The agreement of the general `Φ` with the degree-two `siegelPhi`, which needs the transport of forms along index equivalences (`batches/S46-package.md` §11; `HODGE-STATUS.md` §4, item 6).",
+    "Wall W7 of S47 (`batches/S47-limits.md`): `S₈(Γ₂) = S₈(Γ₃) = 0` is a named input (`NoCuspForms`, attributed to Igusa in the file); `dim S₈(Γ₄) = 1` (Poor–Yuen) is cited, not assumed (`batches/S47-limits.md`, W7).",
+    "W7: forms of half-integral weight, the Shimura correspondence, Siegel Eisenstein series in degree `> 1`, Cohen's function and the local singular series are not formalised (`batches/S47-limits.md`, W7).",
+    "W7 asks for Igusa's generators or a Lean proof of `Θ⁽³⁾_{E₈⊕E₈} = Θ⁽³⁾_{D₁₆⁺}`, and a Lean evaluation of one Fourier coefficient of `J⁽⁴⁾` (`batches/S47-limits.md`, W7).",
+    "Theta constants with characteristics and period matrices of curves are not formalised; open are a source for the second-order vanishing of `J` at hyperelliptic Jacobians and a non-hyperelliptic Jacobian of genus 4 (`ROADMAP.md`, row S44).",
+    "Three items of stage 7(b) of S46 and the polarisation of the limit mixed Hodge structures are open (`batches/S46-package.md` §11).",
+    "`eta32Form` and `η(4z)⁶` against the degree-two diagonal theorem (`batches/S54-progress.md`, the Siegel–eta sheet, Missing, item 5)."
+   ],
+   "source": "`docs/batches/S47-limits.md`, W7; `docs/HODGE-STATUS.md` §4; `docs/batches/S46-package.md` §11; `docs/ROADMAP.md`, row S44; `docs/batches/S54-progress.md`, the Siegel–eta sheet"
+  },
+  {
+   "title": "Open: Hodge classes and Weil classes",
+   "bridge": false,
+   "theme": "hodge",
+   "text": "Classes of subtori and of divisors are Hodge by theorems, the Weil classes are Hodge on their whole family, the classes of type `(2,2)` on `E_i⁴` are spanned by products of divisors in Lean, and at the seed `X × X̂` the classes of degree 2 and 4 killed by ten elements of `sp₄` are (that these are the Hodge classes is by hand). Algebraic classes remain an input of the Lean statements; the walls W1–W6 and the construction sheets record where the constructions stop.",
+   "in_lean": [
+    "`span_fourCurves_eq_hodgeClasses_hodgeI` (`CyclesOnTori/Subtori.lean`): four curves span the Hodge classes of `E_i × E_i` over `ℤ`.",
+    "`abCycles_le_hodge` (`CyclesOnTori/Subvarieties.lean`), `divisorAlg_le_hodge` (`CyclesOnTori/Divisors.lean`) and `weilClasses_circle_iff` (`WeilClasses/Family.lean`).",
+    "`weil_algebraic_of_semiregularTransport` (`WeilSeed/MarkmanShape.lean`) and `weil_algebraic_on_weilFamily` (`WeilSeed/Family.lean`), conditional on the seed and `SemiregularTransport`.",
+    "`rationalHodge_Ei_four_two_eq_span` (`ExteriorBridge/TypePP.lean`) and `spInvariants_four_eq_span` (`WeilSeed/LefschetzExteriorPower.lean`).",
+    "`mem_piece_iff_circle_fixed` (`HodgeStructures/CircleType.lean`): on a Hodge structure of weight `2k`, fixed by the circle is type `(k, k)`."
+   ],
+   "not_done": [
+    "W6: there is no cycle class map `CH^p(A) → H^{2p}(A, ℤ)` and no analytic uniformisation `A(ℂ) = V/Λ` joining TauCeti's `AbelianVariety` to the lattices (`HODGE-STATUS.md` §4, item 1; `batches/S47-limits.md`, W6).",
+    "CS5: the Hodge structure on `Λ^k` of a torus; no Hodge structure on `⋀^k` was found in TauCeti at pin 522d48f (search of 26 Nov 2026; TauCeti has tensor products, duals, internal Hom, and `exteriorPower.lieMap` on the underlying modules) (`batches/S48-package.md` §8, CS5; `batches/S51-package.md` §9, CS5; `HODGE-STATUS.md` §6, I).",
+    "CS1: the classes of Schoen's surfaces, the three lifts of the canonical `ℙ²` on a Prym fourfold, as vectors of `Λ⁴H₁` in coordinates (`batches/S48-package.md` §8, CS1; `HODGE-STATUS.md` §6, K).",
+    "W5 and CS2: for the non-split Weil sixfold with `det h = −3` no construction reaches the classes, Markman's construction giving discriminant `(−1)ⁿ` only; the sheet needs semiregularity at `n = 4` (`batches/S47-limits.md`, W5; `batches/S48-package.md` §8, CS2).",
+    "W3: the limiting mixed Hodge structure and the theorem of the fixed part are not formalised; proposal G is the monodromy weight filtration on `Λ^k` and the limit Hodge filtration as a TauCeti `MixedHodgeStructure` (`batches/S47-limits.md`, W3; `HODGE-STATUS.md` §6, G).",
+    "W1, W2, W4: there is no source of non-linear cycles; on the generic member of the Weil family the Weil classes are not products of divisors; discriminant groups in general, the lower bound of the integral wall and torsion in cohomology are by script or absent (`batches/S47-limits.md`, W1, W2, W4; `HODGE-STATUS.md` §4, item 8).",
+    "CS-Lef (the Lefschetz step at the seed for every `k`) and CS-Integral (the integral form of codimension 2 on `E⁴` in degree 4) are open (`batches/S52-package.md` §6).",
+    "Proposed, not started: S49 (the inner product on `H*(X)`, the two half-spin modules, the `sp(4)` of `A`, `B`, `π`) and S53 (`H^•(Eⁿ)` as a fermionic Fock space, the Hodge classes as the vacuum sector of `sp(2n)`) (`ROADMAP.md`, rows S49 and S52; `batches/S52-package.md` §8)."
+   ],
+   "source": "`docs/HODGE-STATUS.md` §4 to §7; `docs/batches/S47-limits.md`, W1 to W6; `docs/batches/S48-package.md` §8; `docs/batches/S51-package.md` §9; `docs/batches/S52-package.md` §6 and §8; `docs/ROADMAP.md`, rows S49 and S52"
+  },
+  {
+   "title": "Open: the ladders of Birch and Swinnerton-Dyer",
+   "bridge": false,
+   "theme": "bsd",
+   "text": "The ranks 0 to 3 of 11a1, 37a1, 389a1 and 5077a1 are theorems; the statement of Birch and Swinnerton-Dyer holds for 11a1 from three named inputs and for 27a3 given `#Ш = 1`; in both cases, given the quantities proved, the inputs together are equivalent to the leading-coefficient clause (`INPUTS.md`). Open are those inputs, the modularity inputs at 37 and 389, rank two as a construction, and the candidates the packages list.",
+   "in_lean": [
+    "`birchSwinnertonDyer_11a1_of_three` (`BirchSwinnertonDyer/Curve11ThreeInputs.lean`): TauCeti's statement for 11a1 from three named inputs; given the proved `L(f, 1)`, the Manin input is the equation `Ω = 5·L(f, 1)`, so with `#Ш = 1` the inputs are the leading-coefficient clause (`INPUTS.md`, finding F2).",
+    "`finrank_point_curve37a1`, `finrank_point_curve389a1`, `finrank_point_curve5077a1` (`Descent/`): ranks 1, 2, 3 by 2-descent, with `Ш[2] = 0` on the short models.",
+    "`finrank_point_curve11a3`, `finrank_point_curve11a2`, `finrank_point_curve27a3` (`ParityDescent/`): rank 0 for 11a3, 11a1 and 27a3 (TauCeti's curve names follow LMFDB: `curve11a2` is Cremona's 11a1).",
+    "`finrank_le_analyticOrder_37a1` and `finrank_le_analyticOrder_389a1` (`BirchSwinnertonDyer/`): the rank is at most the order of vanishing, under `Modularity37` and `Modularity389`.",
+    "`birchSwinnertonDyer_27a3_of_sha` (`BirchSwinnertonDyerCM/Curve27OneInput.lean`), given `#Ш = 1`."
+   ],
+   "not_done": [
+    "For 11a1 the three inputs of `BSDInputs11Three` (modularity, Manin's statement on the period lattice, `#Ш = 1`) are not proved (`batches/S52-package.md` §5).",
+    "`Modularity37` and `Modularity389` are named inputs; the witness for `Modularity37` waits on CS-L37 (`batches/S51-package.md` §9, CS-L37; `batches/S52-package.md` §5).",
+    "CS-R2, rank two: reached from five sides; the open and computable items are Darmon's 1992 prediction against `κ₅` and the Mazur–Tate leading term (`batches/S51-package.md` §9, CS-R2).",
+    "CS3 (rank two through a pair of points as a zero-cycle on `E × E`, a speculation) and CS4 (the two ternary quadratic forms whose theta series give the form of weight 3/2) are open (`batches/S48-package.md` §8; `HODGE-STATUS.md` §6, J).",
+    "Proposal F: the analytic uniformisation `ℂ/Λ ≅ E(ℂ)` in Lean, which would make theorems of two links of S48 that are by script, that the Heegner points are the images of the CM points and that the lattice of `f` is the lattice of 11a1 (`HODGE-STATUS.md` §6, F).",
+    "Not attempted: rank one as a Lean theorem about a Heegner point of 11a1 itself; `L(J₀(23), 1)/Ω`; Heegner points on `X₀(23)` (`batches/S48-package.md` §9).",
+    "Candidates not staged: `a₃₇ = −1` in Lean from TauCeti's `LocalPolynomial.lean`; `Ш[2] = 0` moved from the short models to the Cremona models; saturation in Lean; `dim Sel₂ = 1 + rk₂ Cl⁺(K)` tested more widely (`batches/S51-package.md` §10).",
+    "Proposed: for the curves `Y² + nY = X³` of `x³ + y³ = n`, the 3-isogeny descent over `ℚ(ρ)`, uniform in `n` (`batches/S52-package.md` §8)."
+   ],
+   "source": "`docs/batches/S48-package.md` §8 and §9; `docs/batches/S51-package.md` §9 and §10; `docs/batches/S52-package.md` §5 and §8; `docs/HODGE-STATUS.md` §6"
+  },
+  {
+   "title": "Open: the L-functions",
+   "bridge": false,
+   "theme": "l-functions",
+   "text": "Epstein zeta functions and the Hecke `L`-functions of `ℚ(i)` have continuation and functional equation in Lean, with `L(ψ², 3) ≠ 0` and the local Rankin–Selberg identity. Open are the items the roadmap lists as not formalised for S41 and S42, the Euler factors of `L(H²(E × E))`, and the proposed row on Artin `L`-functions.",
+   "in_lean": [
+    "The Epstein zeta function of any lattice with continuation, functional equation and residue (`EpsteinZeta/FunctionalEquation.lean`), and `dedekindZeta_eq_sum_partialZeta` (`EpsteinZeta/ClassZeta.lean`).",
+    "`Λ_ψ(3 − s) = Λ_ψ(s)` for the Hecke character of `η(4z)⁶` (`HeckeCharacters/GaussPsiL.lean`) and `L(ψ², 3) ≠ 0` (`HeckeCharacters/GaussNonvanishingReal.lean`).",
+    "The local Rankin–Selberg identity at a good prime (`TatePoles/LocalRankinSelberg.lean`) and the count of poles of a product of Dirichlet `L`-functions (`TatePoles/PoleCount.lean`).",
+    "`hasPoleOfOrder_zeta_pow_mul` (`BirchSwinnertonDyer/GeneralisedStatements.lean`): `ζ(s − 2)^d·G` has a pole of order exactly `d` at 3 when `G` is continuous at 3 and `G(3) ≠ 0`."
+   ],
+   "not_done": [
+    "`L(ψ², 3 + iτ) ≠ 0` for `τ ≠ 0`, `Z_ψ = 2L(ψ, s)` as a sum over ideals and the instance `D = −20` are not formalised (`ROADMAP.md`, row S42).",
+    "The Tauberian count of fluxes, the idelic form of `ψ` and the Rankin–Selberg continuation and residue are listed as not formalised (`ROADMAP.md`, row S41).",
+    "The Euler factors of `L(H²(E × E))` as three zetas, one Dirichlet `L`-function and `L(ψ²)`, at `ρ` and `i`, are open (`batches/S56-progress.md`, steps table, stage 4(c)).",
+    "For `H⁴(Eⁿ)` the hypothesis `G(3) ≠ 0` of the pole statement is Shahidi and Kim–Shahidi, read in the source and not formalised (`batches/S51-package.md` §6).",
+    "S40, proposed with staging not agreed: Artin `L`-functions of Galois representations; `tr ρ(Frob_p) = a_p(η(z)η(23z))` is checked by script for the primes `p < 3000` and there is no Lean (`ROADMAP.md`, row S40)."
+   ],
+   "source": "`docs/ROADMAP.md`, rows S40, S41, S42; `docs/batches/S51-package.md` §6; `docs/batches/S56-progress.md`, steps table"
+  }
+ ]
+}

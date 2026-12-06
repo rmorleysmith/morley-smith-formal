@@ -23,11 +23,11 @@ only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 | [The log-determinant divergence of two lattice metrics](MorleySmithFormal/LatticeMetricDivergence) | For `z` in the upper half-plane let `M(z) = (1/y)[[x² + y², x], [x, 1]]`, the Gram matrix of the basis `(z, 1)` of `ℤ + ℤz` divided by the covolume. For `G = M(z)M(w)⁻¹`: `det G = 1`, `tr G = 2 cosh d(z, w)` with `d` the hyperbolic distance, so the divergence `tr G − 2 − log det G` is `2 cosh d − 2`. For `γ = (a b; c d) ∈ SL(2, ℤ)` of trace `t` it is `t² − 4 + (c(x² + y²) + (d − a)x − b)²/y²`: at least `t² − 4`, with equality exactly when the square vanishes; for `|t| > 2` at least `5`, and `(2 1; 1 1)` attains `5` at `i`. The expression `tr(G − 1 − log G)` has the form of the emergent cosmological term of Bianconi's gravity from entropy. | [`Challenge.lean`](MorleySmithFormal/LatticeMetricDivergence/Challenge.lean) |
 | [The energies of the square frame](MorleySmithFormal/SquareFrameEnergies) | For an integer matrix `(a b; c d)` of determinant one, `a² + b² + c² + d² − 2 = (a − d)² + (b + c)²` and `(a − d)² + (b + c)² + 4 = (a + d)² + (b − c)²`; an integer `n` is a value of `(a − d)² + (b + c)²` exactly when `n` and `n + 4` are both sums of two squares. Read as special relativity in `2 + 1` dimensions, `(a − d)² + (b + c)²` is twice the kinetic energy, in units of the rest energy, of the square lattice frame moved by the matrix. | [`Challenge.lean`](MorleySmithFormal/SquareFrameEnergies/Challenge.lean) |
 | [Stationarity and symmetry at the elliptic points](MorleySmithFormal/EllipticStationarity) | `S` fixes `i`, `ST` fixes `ρ = −1/2 + i√3/2`, and the normalised quadratic form `|mz + n|² / Im z` transforms under `SL(2, ℤ)` by the linear action on `(m, n)`. Any differentiable real function invariant under `z ↦ −1/z` or `z ↦ −1/(z + 1)` has vanishing Fréchet derivative at `i` or `ρ` respectively; invariance under rotation by `2π/3` forces any symmetric `2 × 2` Hessian to be scalar (`A₀₀ = A₁₁`, `A₀₁ = 0`), whereas diagonal Hessians remain invariant under the order-2 symmetries at `i`. | [`Challenge.lean`](MorleySmithFormal/EllipticStationarity/Challenge.lean) |
-| [Neutral sublattices and ramified-prime cosets](MorleySmithFormal/NeutralSublattices) | In `ℤ[i]`, `2 ∣ x² + y² ↔ 2 ∣ x + y`; in `ℤ[ω]`, `3 ∣ a² − ab + b² ↔ 3 ∣ a + b` and inversion preserves `a² − ab + b²`. Any neutral charge assignment on the two cosets mod `(1 + i)` or the three cosets mod `(1 − ω)` collapses algebraically to a single multiple of `2 S₀ − S_all` or `3 S₀ − (S₀ + S₁ + S₂)`. An explicit mod-7 counterexample shows why this universality fails beyond `p = 2, 3`. | [`Challenge.lean`](MorleySmithFormal/NeutralSublattices/Challenge.lean) |
+| [Neutral sublattices and ramified-prime cosets](MorleySmithFormal/NeutralSublattices) | In `ℤ[i]`, `2 ∣ x² + y² ↔ 2 ∣ x + y`; in `ℤ[ω]`, `3 ∣ a² − ab + b² ↔ 3 ∣ a + b` and inversion preserves `a² − ab + b²`. Any neutral charge assignment on the two cosets mod `(1 + i)` or the three cosets mod `(1 − ω)` collapses algebraically to a single multiple of `2 S₀ − S_all` or `3 S₀ − (S₀ + S₁ + S₂)`. At `p = 7` an explicit pair of neutral charge vectors shows that the reduction is not universal there. | [`Challenge.lean`](MorleySmithFormal/NeutralSublattices/Challenge.lean) |
 | [Genus splitting and composition at discriminants −20 and −23](MorleySmithFormal/GenusSplitting) | For discriminant `−20`, `Q₀(x, y) = x² + 5y²` and `Q₁(x, y) = 2x² + 2xy + 3y²` separate coprime integers modulo `20` into `{1, 9}` and `{3, 7}`, and satisfy the Brahmagupta–Gauss composition identities of `Cl(−20) ≅ ℤ/2`; for `−23`, conjugate class symmetry `Z₁ = Z₂` collapses `Z₀ + ω Z₁ + ω² Z₂` to `Z₀ − Z₁`. | [`Challenge.lean`](MorleySmithFormal/GenusSplitting/Challenge.lean) |
 | [Hecke Grössencharakter of `ℚ(i)` and harmonic multipoles](MorleySmithFormal/GaussianHeckeChar) | `ψ(a + bi) = (−1)^b (a + bi)²` (for `a + b` odd) is invariant under the four units `{±1, ±i}`, completely multiplicative on `ℤ[i]`, satisfies `|ψ(π) + ψ(π̄)| ≤ 2 N(π)` at split primes, and links the 2D hexadecapole harmonic `x⁴ + y⁴ − ¾(x² + y²)²` to `Re((x + iy)⁴)/4`. | [`Challenge.lean`](MorleySmithFormal/GaussianHeckeChar/Challenge.lean) |
 | [Degree-two Gram determinants, simplex areas, and Ramanujan `τ²` Euler factors](MorleySmithFormal/SiegelSimplexArea) | For `(u, v)` in `ℤ[i]`, `‖u‖²‖v‖² − ⟨u, v⟩² = (u₁v₂ − u₂v₁)²` (twice signed triangle area squared), `conj(u) · v = (⟨u, v⟩, 2 Area)`, any `g · q = (b, d)` with `N(g) = a > 0` and `ac − b² = d²` reconstructs `N(q) = c`, plus the polynomial recurrence identities behind Ramanujan's `∑ τ(p^r)² X^r`. | [`Challenge.lean`](MorleySmithFormal/SiegelSimplexArea/Challenge.lean) |
-| [Pham's simplicial join, Fermat quartic Hodge counts, and K3 Frobenius traces](MorleySmithFormal/FermatSimplices) | Alternating simplex count `(1 − d)^m` for `m`-fold joins (`12 − 48 + 64 − 1 = 27` on the quartic K3 surface), exact Hodge-type character counts `(1, 19, 1)` on the Fermat quartic surface and `(21, 141, 21)` on the fourfold, and the three K3 Néron–Severi trace values `{20, 2, −4}`. | [`Challenge.lean`](MorleySmithFormal/FermatSimplices/Challenge.lean) |
+| [Pham's simplicial join, Fermat quartic Hodge counts, and K3 Frobenius traces](MorleySmithFormal/FermatSimplices) | Alternating simplex count `Σ (−1)^k C(m, k) d^k = (1 − d)^m` for `m`-fold joins (for the quartic K3 surface, `d = 4`, `m = 3`: `1 − 12 + 48 − 64 = −27`, so `dim H̃₂ = 12 − 48 + 64 − 1 = 27 = (d − 1)^m`), exact Hodge-type character counts `(1, 19, 1)` on the Fermat quartic surface and `(21, 141, 21)` on the fourfold, and the three K3 Néron–Severi trace values `{20, 2, −4}`. | [`Challenge.lean`](MorleySmithFormal/FermatSimplices/Challenge.lean) |
 
 The first seven are known mathematics. The first is a standard step in the theory of congruences between
 modular forms, and the second goes back to Ramanujan (1916, the case `k = 12`) and
@@ -37,8 +37,8 @@ covers all six weights (the general statement has exactly these six instances). 
 in the modular group. The fourth is a theorem of Lohitsiri and Tong (2020);
 [Physlib](https://github.com/leanprover-community/physlib) proves its gravitational consequence
 within its own definitions of the anomaly conditions, and the statement here is the explicit list
-of solutions. The fifth is the elementary half of the three-square theorem of Legendre and Gauss. The sixth is a standard exercise. The seventh is the classical point-pair invariant of the upper half-plane, read as the log-determinant divergence of binary forms. The eighth has the short elementary proof given in note 13 of [l-functions-and-physics](https://github.com/rmorleysmith/l-functions-and-physics); we did not find it stated in the literature. The ninth records the classical differential-calculus constraints imposed by the stabilisers of `i` and `ρ` (note 14). The tenth records the algebraic coset reductions for neutral sublattices modulo the ramified primes `(1 + i)` and `(1 − ω)` (note 15). The eleventh and twelfth record genus separation and composition at discriminant `−20` (with cubic character collapse for `−23`, note 16), and the Hecke Grössencharakter `ψ` of `ℚ(i)` behind `η(4z)⁶` and the 2D hexadecapole harmonic (note 17). The thirteenth and fourteenth record degree-two Gram determinants, signed triangle areas, and Ramanujan `τ²` Euler-factor identities (note 18), and Pham's simplicial join, Fermat quartic Hodge counts, and K3 Frobenius trace values (note 19).
-What is new in each case is a complete, checked Lean proof of the statement as given.
+of solutions. The fifth is the elementary half of the three-square theorem of Legendre and Gauss. The sixth is a standard exercise. The seventh is the classical point-pair invariant of the upper half-plane, read as the log-determinant divergence of binary forms. The eighth has the short elementary proof given in note 13 of [l-functions-and-physics](https://github.com/rmorleysmith/l-functions-and-physics). The ninth records the classical differential-calculus constraints imposed by the stabilisers of `i` and `ρ` (note 14). The tenth records the algebraic coset reductions for neutral sublattices modulo the ramified primes `(1 + i)` and `(1 − ω)` (note 15). The eleventh and twelfth record genus separation and composition at discriminant `−20` (with cubic character collapse for `−23`, note 16), and the Hecke Grössencharakter `ψ` of `ℚ(i)` behind `η(4z)⁶` and the 2D hexadecapole harmonic (note 17). The thirteenth and fourteenth record degree-two Gram determinants, signed triangle areas, and Ramanujan `τ²` Euler-factor identities (note 18), and Pham's simplicial join, Fermat quartic Hodge counts, and K3 Frobenius trace values (note 19).
+Each is given a complete, checked Lean proof of the statement as given.
 
 ## Results that use TauCeti
 
@@ -51,9 +51,7 @@ Eichler–Shimura isomorphism, Fricke operator with its functional equation, new
 the ideals of a number field, quadratic twists of elliptic curves, Galois descent of points, and
 the Mordell–Weil theorem. Each `Challenge.lean` imports only the Mathlib modules its statement
 needs. The supporting files of the results added in December 2026 are not module-system files
-(the package sets `allowNonModules`); their `Challenge.lean` files are. Their comments refer in places to
-working notes and numerical scripts (`docs/…`, `scripts/numerics/…`) that are not part of this
-repository; the Lean files are complete without them.
+(the package sets `allowNonModules`); their `Challenge.lean` files are. Their comments refer to documents in `docs/` and numerical scripts in `scripts/numerics/`.
 
 | Result | Statement | Read first |
 |---|---|---|
@@ -91,6 +89,27 @@ Check them with `cd tau-track && lake exe cache get && ./check.sh`.
 `check.sh` skips the comparator for a result that carries a `CI-SKIP` file, because its kernel
 replay needs more memory than a CI runner has; the file says why. The Ramanujan `L`-values result
 is such a result: check it locally with `lake comparator --config=TauTrack/RamanujanLValues/comparator.json`.
+
+## The library behind them
+
+`tau-track/TauTrack/` holds 705 modules in 57 folders named by subject
+(178,576 lines). The twelve results above are the entries that carry a
+`Challenge.lean`; the rest is stated and proved in the same package without that packaging. Each module's
+docstring says what it proves, its sources and the batch of work it came from.
+
+- [`docs/README.md`](docs/README.md): the front page of the documentation.
+- [`docs/overview/index.html`](docs/overview/index.html): one page with diagrams: the themes and how they
+  connect, every result with its grade, which folder imports which, a timeline, and what is recorded as open.
+- [`docs/RESULTS.md`](docs/RESULTS.md): every headline statement in words, with its Lean name, its file and its
+  grade (proved in Lean; proved in Lean from a named input; checked by a script; argued by hand).
+- [`docs/INPUTS.md`](docs/INPUTS.md): the named inputs of the conditional theorems.
+  [`docs/AXIOMS.md`](docs/AXIOMS.md): the axioms every declaration depends on.
+- [`docs/batches/`](docs/batches/README.md): the progress logs, packages and sources of the batches of work, and [`docs/ROADMAP.md`](docs/ROADMAP.md).
+- [`scripts/README.md`](scripts/README.md): the numerical scripts, with what each checks.
+
+Build it with `cd tau-track && lake exe cache get && lake build`; `lake env lean TauTrack.lean` checks the root
+file, which imports every module. A few modules need 8 to 10 GB of memory and the root file about 16 GB;
+`scripts/build_tau_track.sh` builds under a memory limit.
 
 ## Check it
 

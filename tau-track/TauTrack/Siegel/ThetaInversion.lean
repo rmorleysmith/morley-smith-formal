@@ -17,13 +17,16 @@ With `Z = τ · Y⁻¹` this reads `Θ_L(−Z⁻¹) = det(−i Z)^k · Θ_L(Z)`.
 
 The proof uses no new analysis. The tuples `Lⁿ` form a unimodular lattice in `Eⁿ`; the map
 `x ↦ (∑_j R_{ij} x_j)_i` turns `tr(G(x) Y)` into a squared norm; so the degree-`n` series on
-`τ · Y` is a degree-one theta series of a lattice in `Eⁿ`, to which TauCeti's inversion applies.
+`τ · Y` is a degree-one theta series of a lattice in `Eⁿ`, to which TauCeti's inversion
+(`ZLattice.thetaSeries_S_smul`) applies.
 
 * `piLattice L`: the lattice `Lⁿ` in `PiLp 2 (n → E)`.
 * `dual_piLattice`, `isUnimodular_piLattice`.
 * `mix R`: the linear map `x ↦ (∑_j R_{ij} x_j)_i`; `det_mix : det (mix R) = (det R)^{dim E}`.
 * `thetaSeries_comap_mix`: the degree-one theta series of `mix R (Lⁿ)` is `Θ_L(τ · Rᵀ R)`.
 * `siegelTheta_inversion_smul`: the inversion formula above.
+
+Batch S3(c) (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

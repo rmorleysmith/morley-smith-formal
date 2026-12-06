@@ -81,9 +81,10 @@ automation:
       models: ["Claude (Anthropic)"]
       framework: "Claude Code"
       tool_setup: >-
-        The author asked for this congruence as a result; Claude, through Claude Code, checked it
-        numerically, found the theta-series route, wrote the statement and the Lean proofs, and
-        the Lean kernel and Comparator verified the result.
+        The author proposed comparing the Hasse–Weil zeta function of an elliptic curve with
+        Ramanujan's L-function and asked for a Palomar result on the link; Claude, through Claude
+        Code, checked the congruence numerically, found the theta-series route, wrote the
+        statement and the Lean proofs, and the Lean kernel and Comparator verified the result.
       cost:
         wall_time: "a few hours"
         spend_usd: "not tracked"

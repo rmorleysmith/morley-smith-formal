@@ -7,6 +7,17 @@ public import Mathlib.Analysis.Normed.Ring.InfiniteSum
 
 /-!
 # The `q`-expansion of `η(z)² η(11z)²` as an integer power series
+
+* `Rep A F`: the integer power series `A` represents the function `F` on the open unit disc
+  (absolute convergence and the value). `Rep.mul`, `Rep.var`, `Rep.expand`: products, the variable,
+  and the substitution `q ↦ q¹¹`.
+* `Rep.euler`: `∏ (1 − qⁿ)` is represented by Mathlib's `pentagonalSeries ℤ` (Euler's pentagonal
+  number theorem, Mathlib's `eulerFunction_eq_tprod`).
+* `eta11Series`: the integer power series `q ∏ (1 − qⁿ)² (1 − q¹¹ⁿ)²`.
+* `eta11Form_coeff`: **the `q`-expansion of `η(z)²η(11z)²` is `eta11Series`**, so its coefficients
+  are integers.
+
+Roadmap C4, first half (`docs/ROADMAP.md`, root `README.md`).
 -/
 
 @[expose] public section

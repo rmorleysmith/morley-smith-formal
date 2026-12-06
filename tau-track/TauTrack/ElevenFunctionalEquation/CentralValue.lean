@@ -28,6 +28,8 @@ complex conjugation: `Λ(s̄) = conj Λ(s)`.
 
 This real function of `t` is the analogue for `L(f, s)` of Hardy's function `Z(t)` for `ζ`: the
 zeros of `L(f, s)` on the line `Re s = 1` are its real zeros.
+
+Part of S35(e) in `docs/ROADMAP.md` (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

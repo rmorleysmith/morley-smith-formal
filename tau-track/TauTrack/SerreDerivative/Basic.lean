@@ -21,6 +21,14 @@ Ramanujan's formulas for `D E₂`, `D E₄`, `D E₆`. This file adds two conseq
   field `v` on `ℂ³` (Ramanujan's vector field).
 * `ramanujanDerivation_discriminantPoly`: `L_v` multiplies `(X₁³ − X₂²)/1728` by `X₀`; this is
   the polynomial form of `D Δ = E₂ · Δ`.
+
+The differential equations for `E₂`, `E₄`, `E₆` are Ramanujan's (S. Ramanujan, *On certain
+arithmetical functions*, Trans. Cambridge Philos. Soc. 22 (1916); recorded in `formalization.yaml`,
+page range not checked). From Mathlib: `normalizedDerivOfComplex_E₂`, `normalizedDerivOfComplex_E₄`,
+`normalizedDerivOfComplex_E₆` (Ramanujan's formulas), `serreDerivative_E₄`, `serreDerivative_E₆`,
+`serreDerivative_mul` (the Leibniz rule) and `discriminant_eq_E₄_cube_sub_E₆_sq`.
+
+Batch S10(b), (c) (`docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public noncomputable section

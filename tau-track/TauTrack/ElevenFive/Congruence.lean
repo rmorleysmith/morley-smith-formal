@@ -32,6 +32,11 @@ with the same constant term leaves a cusp form (TauCeti's
 and modulo 5: `12 σ*(n) ≡ 12 a(n)`. (Numerically `r(1) = 4` and `5θ = 5Ẽ + 8f`,
 `scripts/numerics/theta11_mod5.py`; the value of `r(1)` is not needed.)
 
+Source recorded in `formalization.yaml`: Mazur, *Modular curves and the Eisenstein ideal* (Publ.
+Math. IHÉS 47, 1977), where at prime level `N` the Eisenstein ideal has index the numerator of
+`(N − 1)/12`, which gives such congruences; the proof here does not use that theory, and the exact
+form of the statement in the paper was not checked.
+
 Part of S35(a) in `docs/ROADMAP.md`.
 -/
 

@@ -22,8 +22,8 @@ statement it is equivalent to, with the torsion. ZETA12 BSD lead.
 -/
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
-open TauTrack.S51 (placesAboveTwo valuation_two_of_notMem NormClass)
-open TauTrack.S52 (placesAboveThree valuation_three_of_notMem exists_common_denominator
+open TauTrack.Descent (placesAboveTwo valuation_two_of_notMem NormClass)
+open TauTrack.ParityDescent (placesAboveThree valuation_three_of_notMem exists_common_denominator
   no_rat_cube_one eq_one_or_eq_of_card_le_two)
 open scoped NumberField
 
@@ -419,13 +419,13 @@ theorem two_dvd_of_mem_primesAboveTwo_curveFermatModel (p : curveFermatModel.toA
     have h2 : (2 : 𝓞 (AdjoinRoot (p : ℚ[X]))) ∈ w.asIdeal.map e := by
       have h := Ideal.mem_map_of_mem e h2w
       rwa [map_ofNat] at h
-    have hspan := TauTrack.S52.Cubic108.eq_span_generator_of_two_mem hmin hgen hP h2
+    have hspan := TauTrack.ParityDescent.Cubic108.eq_span_generator_of_two_mem hmin hgen hP h2
     calc w.asIdeal = (w.asIdeal.map e).map e.symm := (Ideal.map_of_equiv e).symm
       _ = Ideal.span {e.symm θ} := by rw [hspan, Ideal.map_span, Set.image_singleton]
-  refine TauTrack.S51.two_dvd_toAdd_valuationOfNeZero_of_isSquare w hθw ?_ (fun a ha ↦ ?_) u hu
+  refine TauTrack.Descent.two_dvd_toAdd_valuationOfNeZero_of_isSquare w hθw ?_ (fun a ha ↦ ?_) u hu
   · rw [← he, RingEquiv.apply_symm_apply]
     change padicValRat 2 (Algebra.norm ℚ (θ : AdjoinRoot (p : ℚ[X]))) = 1
-    rw [← Algebra.coe_norm_int, TauTrack.S52.Cubic108.norm_generator hmin hgen,
+    rw [← Algebra.coe_norm_int, TauTrack.ParityDescent.Cubic108.norm_generator hmin hgen,
       show ((-2 : ℤ) : ℚ) = -(2 : ℚ) by norm_num, padicValRat.neg]
     exact padicValRat.self (by norm_num)
   · have ha' : e a ∉ Ideal.span {θ} := fun h ↦ ha <| by
@@ -437,7 +437,7 @@ theorem two_dvd_of_mem_primesAboveTwo_curveFermatModel (p : curveFermatModel.toA
       AdjoinRoot (p : ℚ[X]))) = 0
     rw [← Algebra.coe_norm_int, padicValRat.of_int, Nat.cast_eq_zero]
     refine padicValInt.eq_zero_of_not_dvd fun h ↦ ?_
-    exact (Int.not_even_iff_odd.mpr (TauTrack.S52.Cubic108.odd_norm_of_notMem_span_generator hmin hgen ha'))
+    exact (Int.not_even_iff_odd.mpr (TauTrack.ParityDescent.Cubic108.odd_norm_of_notMem_span_generator hmin hgen ha'))
       (even_iff_two_dvd.mpr (by exact_mod_cast h))
 
 /-- **The parity at 3**: `(1 − γ)` is the only prime above 3 and has norm 3. -/
@@ -459,14 +459,14 @@ theorem two_dvd_of_mem_primesAboveThree_curveFermatModel (p : curveFermatModel.t
     have h3 : (3 : 𝓞 (AdjoinRoot (p : ℚ[X]))) ∈ w.asIdeal.map e := by
       have h := Ideal.mem_map_of_mem e h3w
       rwa [map_ofNat] at h
-    have hspan := TauTrack.S52.Cubic108.eq_span_one_sub_of_three_mem hmin hgen hP h3
+    have hspan := TauTrack.ParityDescent.Cubic108.eq_span_one_sub_of_three_mem hmin hgen hP h3
     calc w.asIdeal = (w.asIdeal.map e).map e.symm := (Ideal.map_of_equiv e).symm
       _ = Ideal.span {e.symm (1 - θ)} := by rw [hspan, Ideal.map_span, Set.image_singleton]
-  refine TauTrack.S52.two_dvd_toAdd_valuationOfNeZero_of_isSquare 3 w hθw ?_ (fun a ha ↦ ?_) u hu
+  refine TauTrack.ParityDescent.two_dvd_toAdd_valuationOfNeZero_of_isSquare 3 w hθw ?_ (fun a ha ↦ ?_) u hu
   · rw [← he, RingEquiv.apply_symm_apply]
     change padicValRat 3 (Algebra.norm ℚ ((1 - θ : 𝓞 (AdjoinRoot (p : ℚ[X]))) :
       AdjoinRoot (p : ℚ[X]))) = 1
-    rw [← Algebra.coe_norm_int, TauTrack.S52.Cubic108.norm_one_sub_generator hmin hgen,
+    rw [← Algebra.coe_norm_int, TauTrack.ParityDescent.Cubic108.norm_one_sub_generator hmin hgen,
       show ((3 : ℤ) : ℚ) = (3 : ℚ) by norm_num]
     exact padicValRat.self (by norm_num)
   · have ha' : e a ∉ Ideal.span {1 - θ} := fun h ↦ ha <| by
@@ -478,7 +478,7 @@ theorem two_dvd_of_mem_primesAboveThree_curveFermatModel (p : curveFermatModel.t
       AdjoinRoot (p : ℚ[X]))) = 0
     rw [← Algebra.coe_norm_int, padicValRat.of_int, Nat.cast_eq_zero]
     refine padicValInt.eq_zero_of_not_dvd fun h ↦ ?_
-    exact TauTrack.S52.Cubic108.not_three_dvd_norm_of_notMem_span_one_sub hmin hgen ha' (by exact_mod_cast h)
+    exact TauTrack.ParityDescent.Cubic108.not_three_dvd_norm_of_notMem_span_one_sub hmin hgen ha' (by exact_mod_cast h)
 
 
 /-- The norm condition, componentwise, in the single field factor. -/
@@ -541,9 +541,9 @@ theorem card_selmerGroupA_empty_curveFermatModel :
     exists_generator_curveFermatModel (default : curveFermatModel.toAffine.f.Factors)
   have hu :
       finrank ℤ (Additive (curveFermatModel.toAffine.ringOfIntegersFactor (𝓞 ℚ) default)ˣ) = 1 :=
-    (finrank_units_integralClosure ℚ _).trans (TauTrack.S52.Cubic108.units_rank_eq_one hmin hgen)
+    (finrank_units_integralClosure ℚ _).trans (TauTrack.ParityDescent.Cubic108.units_rank_eq_one hmin hgen)
   have hpid : IsPrincipalIdealRing (curveFermatModel.toAffine.ringOfIntegersFactor (𝓞 ℚ) default) :=
-    (isPrincipalIdealRing_integralClosure_iff ℚ _).mpr (TauTrack.S52.Cubic108.classNumber_eq_one hmin hgen)
+    (isPrincipalIdealRing_integralClosure_iff ℚ _).mpr (TauTrack.ParityDescent.Cubic108.classNumber_eq_one hmin hgen)
   have hc :
       Nat.card (ClassGroup (curveFermatModel.toAffine.ringOfIntegersFactor (𝓞 ℚ) default)) = 1 := by
     rw [Nat.card_eq_fintype_card, card_classGroup_eq_one]
@@ -590,7 +590,7 @@ theorem cubeEtaFermat_mem_selmerGroupA :
   obtain ⟨θ, hmin, -, hθ⟩ := exists_generator_curveFermatModel p
   have hθ' : algebraMap (𝓞 (AdjoinRoot (p : ℚ[X]))) (AdjoinRoot (p : ℚ[X])) θ =
       -6 * AdjoinRoot.root (p : ℚ[X]) := hθ
-  have heq := TauTrack.S52.Cubic108.generator_eq hmin
+  have heq := TauTrack.ParityDescent.Cubic108.generator_eq hmin
   let uO : (𝓞 (AdjoinRoot (p : ℚ[X])))ˣ :=
     ⟨-(1 + θ), 1 - θ + θ ^ 2, by linear_combination (-1) * heq, by linear_combination (-1) * heq⟩
   have hb : Units.map (algebraMap (curveFermatModel.toAffine.ringOfIntegersFactor (𝓞 ℚ) p)

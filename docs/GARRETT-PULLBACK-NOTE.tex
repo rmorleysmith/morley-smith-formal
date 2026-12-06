@@ -1,0 +1,375 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz-cd}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Lag}{\mathrm{Lag}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Vect}{\mathbf{Vect}}
+\newcommand{\Mat}{\mathrm{M}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Hh}{\mathbb{H}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\pet}[2]{\langle #1,#2\rangle}
+\newcommand{\grade}[1]{\textsf{[#1]}}
+
+\theoremstyle{definition}
+\newtheorem*{statement}{Statement}
+\newtheorem*{remark}{Remark}
+
+\title{Garrett's pullback formula in objects and morphisms\\[2pt]
+\large How the degree-two Eisenstein series restricts to $\Hh\times\Hh$, and why the answer is a Hecke operator}
+\author{Formal workshop notes}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent Grades: \grade{Lean} proved in \texttt{tau-track} (file named); \grade{script} checked by an
+asserting script; \grade{source} a theorem in the literature. The formula is Garrett's (1984); Böcherer (1985)
+gave the general degree and the differential-operator versions; Piatetski-Shapiro and Rallis (1987) made the
+doubling method from it. The kernel computation is Zagier's (1977, \S5), and the symmetric-square Dirichlet
+series is Shimura's (1975). Throughout, $\Gamma=\SL_2(\Z)$, $k$ is even, and $F$ runs over the normalised
+Hecke eigenforms of level one, which have real coefficients.
+
+\section{The statement}
+
+Write $Z=\begin{pmatrix} z&\tau\\ \tau&w\end{pmatrix}\in\Hh_2$ and let $E^{(2)}_k(Z)=\sum\det(CZ+D)^{-k}$ be
+the holomorphic Siegel Eisenstein series of degree two, the sum over the bottom rows $(C\;D)$ of $\Sp_4(\Z)$
+modulo $\GL_2(\Z)$. Setting $\tau=0$ restricts it to $\Hh\times\Hh$.
+
+\begin{statement}[Garrett]
+For $k\ge4$, with $E_k$ the level-one Eisenstein series and explicit nonzero constants $c_k$,
+\[
+E^{(2)}_k\!\begin{pmatrix} z&0\\0&w\end{pmatrix}
+= E_k(z)\,E_k(w) \;+\; c_k\sum_F \frac{L(\Sym^2F,\,2k-2)}{\zeta(k)\,\zeta(2k-2)}\,\frac{F(z)\,F(w)}{\pet FF}.
+\]
+\end{statement}
+
+\noindent \grade{source}; \grade{Lean: \texttt{garrett\_pullback}, S62 \texttt{GarrettPullback}} for every
+$k>6$, with $E^{(2)}_k=\tfrac12\,\texttt{holPl}$, $E_k$ Mathlib's normalised Eisenstein series and
+$c_k=C_k=2(-2\pi i)^k\Gamma(k-1)/((k-1)!(4\pi)^{k-1})$. The same mechanism one step up in $\tau$: the corrected
+$\tau^2$ coefficient of the weight-$k$ series is a sum over the cusp forms $F$ of weight $k+2$ with the
+critical value $L(\Sym^2F,2k)$ in place of $L(\Sym^2F,2k-2)$ \grade{Lean: \texttt{heat\_spectral}}.
+
+The whole proof is a chain of five morphisms. Each section below is one arrow.
+
+\[
+\begin{tikzcd}[row sep=2.4em, column sep=1.5em]
+\Lag(\Z^4) \arrow[d,"\iota^*"] & \text{\small\S2--3: restrict to the doubled group, split the set}\\
+\Lag_{\mathrm{split}}\;\sqcup\;\bigsqcup_{x\ge1}\Lag_x \arrow[d,"\Sigma"] & \text{\small\S4: sum over each piece}\\
+\C\,E_k\!\otimes\! E_k\;\oplus\;\bigoplus_{x\ge1}\C\, K_{k,x^2} \arrow[d,"1\oplus\Phi"] & \text{\small\S5: read each kernel as an operator}\\
+\C\,E_k\!\otimes\! E_k\;\oplus\;\bigoplus_{x\ge1}\C\, T^{\mathrm{prim}}_{x^2} \arrow[d,"\mathrm{spec}"] & \text{\small\S5: diagonalise (Hecke, Shimura)}\\
+\C\,E_k\!\otimes\! E_k\;\oplus\;\bigoplus_F \C\,F\!\otimes\! F &
+\end{tikzcd}
+\]
+
+\section{The doubling: two copies of $\SL_2$ inside $\Sp_4$}
+
+The symplectic lattice $(\Z^4,\omega)$ is the orthogonal sum of two symplectic planes,
+$\Z^4=\Z^2\oplus\Z^2$, $\omega=\omega_1\oplus\omega_2$. Each plane's automorphisms act on its own summand,
+which gives the embedding $\iota$, and $\iota$ is equivariant for the diagonal embedding of the domains:
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+\SL_2\times\SL_2 \arrow[r,hook,"\iota"] \arrow[d,"\wr"'] & \Sp_4 \arrow[d,"\wr"]\\
+\Spin(2,2) \arrow[r,hook] & \Spin(3,2)
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}[column sep=huge, row sep=large]
+\Hh\times\Hh \arrow[r,hook,"\Delta"] \arrow[d,"{(g,h)}"'] & \Hh_2 \arrow[d,"\iota(g{,}h)"]\\
+\Hh\times\Hh \arrow[r,hook,"\Delta"'] & \Hh_2
+\end{tikzcd}
+\]
+with $\Delta(z,w)=\mathrm{diag}(z,w)$. The left square is the exceptional isomorphism read twice:
+$\Sp_4\cong\Spin(3,2)$ and $\SL_2\times\SL_2\cong\Spin(2,2)$, the subgroup fixing one
+positive vector. \grade{source}; the $(3,2)$ side is in the corpus (S41 \texttt{SymplecticOrthogonal},
+S42 \texttt{WeightTwoPlucker}).
+
+The orthogonal picture is the useful one. A Lagrangian $L\subset\Z^4$ (a bottom row $(C\;D)$) has Plücker
+coordinates $(a,b,c,d,x)\in\Z^5$, and
+\[
+\det(CZ+D)=\pet{p}{\pi(Z)} = a(zw-\tau^2)+bz+cw+d-2x\tau,\qquad ad-bc=-x^2,
+\]
+so $p$ is a primitive null vector of the form $ad-bc+x^2$ of signature $(3,2)$, and $\pi(Z)=(zw-\tau^2,z,w,1,\tau)$
+is the point of $\Hh_2$ on the same null cone \grade{Lean: \texttt{Lfun\_plucker}, \texttt{rel\_of\_mem},
+S62 \texttt{LagrangianNonSplitSum}}. The coordinate $x$ is the one the subgroup $\Spin(2,2)$ does not see:
+it is the component along the fixed positive vector.
+
+\section{The orbits: restriction of a $\Sp_4(\Z)$-set to $\Gamma\times\Gamma$}
+
+Let $\Lag=\Lag(\Z^4)$ be the set of primitive Lagrangians, a $\Sp_4(\Z)$-set. Restriction along $\iota$ is a
+functor between categories of sets with an action,
+\[
+\iota^*\colon \Sp_4(\Z)\text{-}\Set\longrightarrow (\Gamma\times\Gamma)\text{-}\Set,
+\]
+and the first step is to decompose $\iota^*\Lag$ into its pieces. Since $x$ is invariant under
+$\Gamma\times\Gamma$, the $G$-set is fibred over $\Z_{\ge0}$ by $|x|$:
+\[
+\begin{tikzcd}[column sep=large]
+\iota^*\Lag \arrow[r,"|x|"] & \Z_{\ge 0},\qquad
+\iota^*\Lag\;\cong\;\Lag_{\mathrm{split}}\;\sqcup\;\displaystyle\bigsqcup_{x\ge1}\Lag_{x}.
+\end{tikzcd}
+\]
+
+\begin{itemize}
+\item \emph{Split} ($x=0$). $L=\ell_1\oplus\ell_2$ is a sum of a line in each plane. As a $G$-set,
+$\Lag_{\mathrm{split}}\cong (\Gamma_\infty\backslash\Gamma)\times(\Gamma_\infty\backslash\Gamma)$, a product.
+\item \emph{Non-split} ($x\ne0$). $L$ meets neither plane; $L\otimes\Q$ is the graph of a linear map from the
+first plane to the second, and clearing its denominator gives a primitive integral matrix
+$M=\begin{pmatrix} b&a\\ d&c\end{pmatrix}$ with $\det M=x^2$. As a $G$-set,
+\[
+\Lag_x\;\cong\;\Mat_2(\Z)^{\mathrm{prim}}_{\det=x^2},\qquad (g,h)\cdot M = \text{two-sided multiplication},
+\]
+the set of primitive Hecke correspondences of degree $x^2$. At $\tau=0$ the pairing becomes
+\[
+\pet p{\pi(z,0,w)} = a\,zw+bz+cw+d=(z\;1)\,N\,(w\;1)^{\mathsf T},\qquad
+N=\begin{pmatrix} a&b\\ c&d\end{pmatrix}=M\begin{pmatrix} 0&1\\ 1&0\end{pmatrix}.
+\]
+\end{itemize}
+\grade{Lean: S62 \texttt{LagrangianNonSplitSum}, \texttt{LagrangianHeckeSum}: split $=\{x=0\}$, one
+$\Gamma\times\Gamma$-family per $x$, indexed by the primitive double cosets of determinant $x^2$.}
+
+The split piece is a product of two $\Gamma$-sets, so its orbit sum is a product of two Eisenstein series. The
+non-split pieces are spans:
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+& \Gamma\backslash\Mat^{\mathrm{prim}}_{x^2} \arrow[dl,"\pi_1"'] \arrow[dr,"\pi_2"] & \\
+\Gamma\backslash\Hh & & \Gamma\backslash\Hh
+\end{tikzcd}
+\qquad\qquad T^{\mathrm{prim}}_{x^2} = \pi_{2*}\,\pi_1^{*}.
+\]
+That is the whole conceptual content: \emph{restricting the degree-two Lagrangian Grassmannian to the doubled
+group produces the Hecke correspondences, and the invariant $x$ is their degree.}
+
+\section{Orbit sums: a coproduct-preserving functor}
+
+For a $G$-set $S$ with a weight (here $s\mapsto\pet{s}{\pi(Z)}^{-k}$), the orbit sum
+$\Sigma(S)=\sum_{s\in S}\pet{s}{\pi(Z)}^{-k}$ turns disjoint unions into sums:
+\[
+\Sigma\Big(S\sqcup S'\Big)=\Sigma(S)+\Sigma(S'),
+\]
+so $\Sigma$ is a functor from weighted $G$-sets (and their injections) to $\Gamma$-modular functions that
+preserves coproducts. Applied to the decomposition of \S3, at $\tau=0$:
+\[
+\begin{tikzcd}[column sep=large]
+\iota^*\Lag \arrow[r,"\Sigma"] & \Delta^*E^{(2)}_k = \underbrace{\Sigma(\Lag_{\mathrm{split}})}_{E_k\otimes E_k}
++ \displaystyle\sum_{x\ge1}\underbrace{\Sigma(\Lag_{x})}_{K_{k,x^2}},
+\end{tikzcd}
+\]
+\[
+K_{\kappa,n}(z,w)=\!\!\sum_{\substack{M\ \mathrm{prim}\\ \det M=n}}\!\!(M_{01}zw+M_{00}z+M_{11}w+M_{10})^{-\kappa}.
+\]
+The square that says $\Sigma$ commutes with restriction is the definition of the pullback:
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+\Lag \arrow[r,"\Sigma"] \arrow[d,"\iota^*"'] & M_k(\Sp_4(\Z)) \arrow[d,"\Delta^*"]\\
+\iota^*\Lag \arrow[r,"\Sigma"'] & M_k(\Gamma)\otimes M_k(\Gamma)
+\end{tikzcd}
+\]
+\grade{Lean: the $\tau^2$ analogue \texttt{hasSum\_heat\_kernel},
+$\big(\tfrac12\partial_\tau^2-\tfrac1k\partial_z\partial_w\big)E\big|_{\tau=0}
+=\sum_{x\in\Z}(k+1)(2k-1)\,x^2K_{k+2,x^2}$ for the corpus's Plücker series \texttt{holPl}, which sums over
+Plücker vectors of both signs and so is $2E^{(2)}_k$; the factor $x^2$ is why only the non-split part survives
+at $\tau^2$.}
+
+\section{From kernels to operators, and from operators to $L$-values}
+
+\paragraph{Kernels are operators.}
+On $S_\kappa$ put $G^\rho(z)=\overline{G(-\bar z)}$; it fixes every $F$ (real coefficients). The composite
+\[
+\Phi\colon S_\kappa\otimes S_\kappa \xrightarrow{\ 1\otimes\rho\ } S_\kappa\otimes\overline{S_\kappa}
+\xrightarrow{\ \pet{-}{-}\ } S_\kappa\otimes S_\kappa^{\vee}\xrightarrow{\ \sim\ }\End(S_\kappa),\qquad
+F\otimes G\mapsto \big(f\mapsto\pet f{G^\rho}\,F\big)
+\]
+is a linear isomorphism, and it sends $\sum_F\lambda_F\,F\otimes F/\pet FF$ to the operator that is
+$\lambda_F$ on $F$. The statement to prove is that $\Phi(K_{\kappa,n})$ is a Hecke operator.
+
+\paragraph{Unfolding is an adjunction.}
+Let $p\colon\Hh\to\Gamma\backslash\Hh$. Summing over $\Gamma$ is the pushforward $p_!$, and
+\[
+\pet{p_!\,f}{F}_{\Gamma\backslash\Hh}=\pet{f}{p^*F}_{\Hh}
+\qquad\text{i.e.}\qquad p_!\dashv p^*\ \text{on the Petersson spaces}.
+\]
+The kernel $K_{\kappa,n}(\cdot,w)$ is $p_!$ of a single term per $\Gamma$-orbit of matrices, so pairing it with
+$F$ unfolds to an integral over all of $\Hh$ \grade{Lean: S3--S5, \texttt{LagrangianPetersson},
+\texttt{LagrangianCusp}}.
+
+\paragraph{Evaluation is representable.}
+On $\Hh$ the single term is the Bergman kernel $(z-\bar w)^{-\kappa}$, and
+\[
+\pet{F}{(\cdot-\bar w)^{-\kappa}}_{\Hh} = c\,F(w):\qquad \mathrm{ev}_w\cong\pet{-}{k_w},
+\]
+the Riesz--Yoneda form of the reproducing property: the functional ``evaluate at $w$'' is represented by one
+vector. Translating by the matrices of determinant $n$ turns this into the Hecke operator:
+\[
+\begin{tikzcd}[column sep=8em, row sep=4em]
+S_\kappa \arrow[r,"{f\,\mapsto\,\pet{f}{K_{\kappa,n}(\cdot,\,-\bar w)}}"] \arrow[d,"T^{\mathrm{prim}}_n"'] & \C\\
+S_\kappa \arrow[ur,"C_\kappa\,\mathrm{ev}_w"'] &
+\end{tikzcd}
+\qquad\qquad
+\Phi(K_{\kappa,n}) = C_\kappa\,T^{\mathrm{prim}}_n .
+\]
+\grade{Lean: S5b, \texttt{petersson\_heckeKernel\_hecke}, \texttt{petersson\_heckeKernel\_eigen},
+S62 \texttt{PeterssonHecke}.}
+
+\paragraph{Möbius over the content.}
+Every integral matrix of determinant $n$ is $g$ times a primitive one, so $\Mat_{\det=n}$ fibres over its content,
+\[
+\begin{tikzcd}[column sep=large]
+\Mat_{\det=n}\arrow[r,"\mathrm{content}"] & \{g:\ g^2\mid n\},\qquad
+\text{fibre over } g \;\cong\; \Mat^{\mathrm{prim}}_{\det=n/g^2},
+\end{tikzcd}
+\]
+which gives Zagier's full kernel $\omega_n=\sum_{g^2\mid n}g^{-\kappa}K_{\kappa,n/g^2}$, and Möbius inversion gives
+the primitive one, $K_{\kappa,n}=\sum_{g^2\mid n}\mu(g)\,g^{-\kappa}\,\omega_{n/g^2}$. On $F$ the operator
+$\Phi(\omega_n)$ is $C_\kappa\,n^{1-\kappa}a_F(n)$, so at $n=x^2$ the eigenvalue of $T^{\mathrm{prim}}_{x^2}$ is
+\[
+\mathrm{primAF}_F(x)=\sum_{ge=x}\mu(g)\,g^{-\kappa}\,(e^2)^{1-\kappa}\,a_F(e^2)
+\]
+\grade{Lean: \texttt{primAF\_eq}, \texttt{heckeKernel\_spectral}, S62 \texttt{HeckeSpectral}}.
+
+\paragraph{Shimura's Dirichlet series.}
+Summing the eigenvalues over $x$ is a Dirichlet series in the Hecke operators $T(x^2)$, and Shimura's identity
+evaluates it:
+\[
+\zeta(s+\kappa)\,\zeta(2s+2\kappa-2)\sum_{x\ge1}\mathrm{primAF}_F(x)\,x^{-s}=L(\Sym^2F,\,s+2\kappa-2)
+\]
+\grade{Lean: S6, \texttt{LSeries\_primAF}, S62 \texttt{LagrangianSymSq}}. Garrett's $\tau^0$ term is $s=0$,
+$\kappa=k$, giving $L(\Sym^2F,2k-2)/(\zeta(k)\zeta(2k-2))$; the $\tau^2$ term is $s=-2$, $\kappa=k+2$,
+giving $L(\Sym^2F,2k)/(\zeta(k)\zeta(2k-2))$, which is \texttt{heat\_spectral}.
+
+\section{The whole proof as one diagram}
+
+\[
+\begin{tikzcd}[column sep=2.6em, row sep=3.2em]
+\Lag(\Z^4) \arrow[r,"\Sigma"] \arrow[d,"\iota^*"'] &
+M_k(\Sp_4) \arrow[d,"\Delta^*"] & \\
+\Lag_{\mathrm{split}}\sqcup\bigsqcup_{x}\Lag_x \arrow[r,"\Sigma"'] &
+\C E_k\!\otimes\!E_k\oplus\bigoplus_x\C K_{k,x^2} \arrow[r,"1\oplus\Phi"] &
+\C E_k\!\otimes\!E_k\oplus\bigoplus_x \C\,C_k T^{\mathrm{prim}}_{x^2} \arrow[d,"\text{eigenvalues on }F"]\\
+& & \displaystyle E_k\!\otimes\!E_k+C_k\sum_F\frac{L(\Sym^2F,2k-2)}{\zeta(k)\zeta(2k-2)}\frac{F\otimes F}{\pet FF}
+\end{tikzcd}
+\]
+Read left to right: restrict the group, split the set, sum each piece, read each sum as an operator, diagonalise
+the operators. Each square commutes because $\Sigma$ preserves coproducts and $\Phi$ is linear.
+
+\section{What the diagram shows about positivity}
+
+Under $\Phi$, the degree-one kernel is the identity:
+\[
+\Phi(K_{\kappa,1})=C_\kappa\,T^{\mathrm{prim}}_1=C_\kappa\cdot\mathrm{id},\qquad
+(-1)^{\kappa/2}K_{\kappa,1}(z,-\bar w)=\frac{\pi}{2^{\kappa-3}(\kappa-1)}\sum_F\frac{F(z)\,\overline{F(w)}}{\pet FF},
+\]
+the reproducing kernel of $S_\kappa$ up to a positive constant. Its quadratic form is a sum of squares,
+\[
+(-1)^{\kappa/2}\sum_{i,j}c_i\,\bar c_j\,K_{\kappa,1}(z_i,-\bar z_j)
+=\frac{\pi}{2^{\kappa-3}(\kappa-1)}\sum_F\frac{\big|\sum_i c_iF(z_i)\big|^2}{\pet FF}\;\ge0
+\]
+\grade{Lean: \texttt{heckeKernel\_one\_posSemidef}, \texttt{spectralConst\_eq}, S62 \texttt{SpectralPositivity}}.
+At $x>1$ the operator $T^{\mathrm{prim}}_{x^2}$ is self-adjoint but has no sign. The full non-split sum is the
+operator with eigenvalues $L(\Sym^2F,2k-2)/(\zeta\zeta)$, so its positivity is exactly the positivity of those
+$L$-values, and those are positive. For real $\sigma>k$ the Rankin--Selberg identity
+\[
+\zeta(\sigma-k+1)\,L(\Sym^2F,\sigma)=\zeta(2\sigma-2k+2)\sum_{n\ge1}a_F(n)^2\,n^{-\sigma}
+\]
+has positive zeta values and a series of nonnegative terms with $a_F(1)=1$, so $L(\Sym^2F,\sigma)>0$; no Euler
+product is needed \grade{Lean: \texttt{LSeries\_symSq\_pos}, S62 \texttt{HeatPositivity}}. Garrett's
+$2k-2$ and the $\tau^2$ value $2k$ (weight $k+2$) both lie in this range. Hence every spectral weight of the
+$\tau^2$ pullback is positive, and
+\[
+\begin{aligned}
+&(-1)^{(k+2)/2}\,\zeta(k)\zeta(2k-2)\sum_{i,j}c_i\bar c_j\,H_k(z_i,-\bar z_j)\\
+&\qquad=\sum_F \underbrace{\frac{2(k+1)(2k-1)\,c_{k+2}\,L(\Sym^2F,2k)}{\pet FF}}_{>0}\Big|\sum_i c_iF(z_i)\Big|^2\ \ge0,
+\end{aligned}
+\]
+where $H_k$ is the corrected $\tau^2$ coefficient
+$(\tfrac12\partial_\tau^2-\tfrac1k\partial_z\partial_w)E\big|_{\tau=0}$. So the non-split $\tau^2$ pullback is a
+positive operator.
+\grade{Lean: \texttt{heatPl\_posSemidef}.} In the diagram of \S6 it is the arrow
+``eigenvalues on $F$'' landing in the positive cone.
+
+\section{Where each piece lives}
+
+\begin{center}\small
+\begin{tabular}{lll}
+Arrow & Content & Where\\\hline
+$\iota$, $\Delta$ & $\Sp_4\cong\Spin(3,2)$, Plücker pairing & S41, S42, \texttt{LagrangianNonSplitSum}\\
+$\iota^*$ & split $=\{x=0\}$; $\Lag_x\cong$ primitive $\det=x^2$ & \texttt{LagrangianHeckeSum}\\
+$\Sigma$ & orbit sums, $\tau^2$ coefficient $=\sum x^2K_{k+2,x^2}$ & \texttt{hasSum\_heat\_kernel}\\
+$p_!\dashv p^*$, $\mathrm{ev}_w$ & unfolding, reproducing kernel & \texttt{LagrangianPetersson}, \texttt{LagrangianCusp}\\
+$\Phi$ & $K_{\kappa,n}\mapsto C_\kappa T^{\mathrm{prim}}_n$ & \texttt{PeterssonHecke}, \texttt{HeckeSpectral}\\
+spec & Shimura's series, $L(\Sym^2F,\cdot)$ & \texttt{LagrangianSymSq}, \texttt{heat\_spectral}\\
+$K_{\kappa,1}$ & $=C_\kappa\cdot\mathrm{id}$, positive & \texttt{SpectralPositivity}\\
+$L>0$ & $L(\Sym^2F,\sigma)>0$, $\tau^2$ kernel positive & \texttt{HeatPositivity}\\
+$\tau^0$ & Garrett's formula, $E_k\otimes E_k$ from split & \texttt{GarrettPullback}\\
+$\tau^0$, $>0$ & cusp part positive semidefinite & \texttt{garrettCusp\_posSemidef}\\
+$\Sigma\in M_k$ & $E^{(2)}_k\in M_k(\Sp_4(\Z))$ & \texttt{SiegelEisenstein}\\
+$\Delta^*$ & Garrett as restriction; $\Phi E^{(2)}_k=E_k$ & \texttt{garrett\_restriction}
+\end{tabular}
+\end{center}
+
+\noindent Every arrow of the diagram is now in Lean at every weight $k>6$: the $\tau^0$ orbit sum fibred over
+$x$ (\texttt{hasSum\_tau0Fibre}), the split piece, which is $2E_k\otimes E_k$ for the
+two-signed Plücker sum (\texttt{splitHol\_eq}), and Shimura's series at $s=0$, and the left column is
+now a Siegel modular form (\S\ref{sec:siegel}).
+
+\section{The left column as a Siegel modular form}\label{sec:siegel}
+
+\grade{Lean: \texttt{siegelEisenstein2}, S62 \texttt{SiegelEisenstein}.} For $k>6$,
+$E^{(2)}_k=\tfrac12\sum_p\langle p,\pi(Z)\rangle^{-k}$ is an element of $M_k(\Sp_4(\Z))$ in the corpus's sense:
+holomorphic on $\mathbb H_2$, invariant of weight $k$, bounded on $\Im Z\ge 1$. Invariance is the cocycle
+relation $j(\delta\gamma,Z)=j(\delta,\gamma Z)\,j(\gamma,Z)$ together with the permutation $p\mapsto p\cdot\gamma^{(2)}$ of
+the Plücker points. Convergence and boundedness come from one identity. Write $Z=X+iY$, $p=(a,b,c,d,x)$,
+$P=\left(\begin{smallmatrix}b&-x\\-x&c\end{smallmatrix}\right)$, and translate $p$ by $X$:
+$P'=P+a\operatorname{adj}X$, $d'=\langle p,\pi(X)\rangle$. Then
+\[
+|\langle p,\pi(X+iY)\rangle|^2=d'^2+a^2\det(Y)^2+\operatorname{tr}\big((P'Y)^2\big),
+\]
+the cross terms cancelling by the Plücker relation $ad-bc=-x^2$ (\texttt{sq\_pair\_ge}). On $Y\ge\kappa$ this is at
+least $d'^2+a^2\kappa^4+\kappa^2\operatorname{tr}P'^2$, since $\operatorname{tr}(P^2E)$ and
+$\operatorname{tr}(PEPE)$ are sums of squares for $E\ge 0$; with $|X_{ij}|\le R$ it gives
+$|\langle p,\pi(Z)\rangle|\ge\kappa^2\|p\|/(6(1+R)^2)$ (\texttt{lower\_pairZ}). Holomorphy then follows from
+locally uniform convergence (TauCeti's uniform-limit theorem in several variables), boundedness from a shear
+into $|X_{ij}|\le\tfrac12$.
+
+Garrett's formula is now a statement about the restriction map $\Delta^*$ (\texttt{garrett\_restriction}),
+and the boundary enters through Siegel's $\Phi$:
+\[
+\begin{tikzcd}[column sep=large]
+M_k(\Sp_4(\Z)) \arrow[r,"\Delta^*"] \arrow[dr,"\Phi"'] & M_k\otimes M_k \arrow[d,"\mathrm{id}\otimes a_0"]\\
+& M_k
+\end{tikzcd}
+\qquad
+\Phi E^{(2)}_k=E_k .
+\]
+\grade{Lean: \texttt{siegelPhi\_siegelEisenstein2}} for even $k>6$: $\Phi F(z)=\lim_{\Im w\to\infty}F(\operatorname{diag}(z,w))$
+(the corpus's \texttt{tendsto\_siegelPhi}), and on Garrett's right-hand side $E_k(w)\to1$ while every cusp form
+$F(w)\to0$. The triangle is proved here for $E^{(2)}_k$ only, through Garrett's formula; for a general $F$ it needs
+$\Delta^*F\in M_k\otimes M_k$, which is not in Lean.
+
+\begin{thebibliography}{9}\small
+\bibitem{G} P.~B.~Garrett, \emph{Pullbacks of Eisenstein series; applications}, in Automorphic forms of several
+variables (Katata, 1983), Progr. Math. 46, Birkhäuser, 1984, 114--137.
+\bibitem{B} S.~Böcherer, \emph{Über die Funktionalgleichung automorpher $L$-Funktionen zur Siegelschen
+Modulgruppe}, J. reine angew. Math. 362 (1985), 146--168.
+\bibitem{PSR} I.~Piatetski-Shapiro, S.~Rallis, \emph{$L$-functions for the classical groups}, Lecture Notes in
+Math. 1254, Springer, 1987.
+\bibitem{Z} D.~Zagier, \emph{Modular forms whose Fourier coefficients involve zeta-functions of quadratic
+fields}, in Modular functions of one variable VI, Lecture Notes in Math. 627, Springer, 1977, 105--169.
+\bibitem{S} G.~Shimura, \emph{On the holomorphy of certain Dirichlet series}, Proc. London Math. Soc. (3) 31
+(1975), 79--98.
+\end{thebibliography}
+
+\end{document}

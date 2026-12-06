@@ -22,6 +22,10 @@ Im(γ z)^s`.
   of degree `−2s`.
 * `coprimeEisenstein_smul`: `E(γ z, s) = E(z, s)` for `γ ∈ SL(2, ℤ)`.
 * `im_sq_mul_laplacian_coprimeEisenstein`: **`y² Δ E(·, s) = s (s − 1) E(·, s)`**.
+
+The sorting of the pairs by their greatest common divisor is Mathlib's `gammaSetDivGcdSigmaEquiv`.
+
+Batch S22(c) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

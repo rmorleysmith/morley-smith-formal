@@ -1,7 +1,8 @@
 name = "TauTrack"
 version = "0.1.0"
 defaultTargets = ["TauTrack"]
-# The supporting files of the results added in December 2026 are not module-system files.
+# Our files are not module-system files; without this, Lake repeats an import warning along every
+# import path, and the logs of deep modules reach gigabytes.
 allowNonModules = true
 
 [leanOptions]

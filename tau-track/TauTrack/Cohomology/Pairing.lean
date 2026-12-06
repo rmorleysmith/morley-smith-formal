@@ -11,6 +11,8 @@ The bracket `{P, Q} = ⟨P ∣ T − P ∣ T⁻¹, Q⟩` of `TauTrack.Cohomology
 period polynomials (`periodPairing`), has `X^w − Y^w` in both radicals, so it descends to an
 antisymmetric bilinear form on `W_w ⧸ ⟨X^w − Y^w⟩ = H¹_par` (`parabolicPairing`,
 `parabolicPairing_mk`, `parabolicPairing_antisymm`).
+
+Batch S31(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

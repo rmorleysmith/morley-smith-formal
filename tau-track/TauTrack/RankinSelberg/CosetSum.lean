@@ -13,8 +13,8 @@ coprime pairs onto `PSL(2, ℤ)/Γ∞` whose fibres are `{v, −v}` (`cosetOfPai
 
 `∑_{γ ∈ PSL(2, ℤ)/Γ∞} Im(γ⁻¹ z)^σ = ½ ∑_{gcd(c, d) = 1} y^σ/|c z + d|^{2σ} = ½ E(z, σ)`
 
-(`tsum_imPow_coset`, as extended nonnegative reals), with `E(z, σ)` the coprime Eisenstein series
-of `Zeros/CoprimeEisenstein.lean`.
+(`two_mul_tsum_imPow_coset`, as extended nonnegative reals), with `E(z, σ)` the coprime Eisenstein
+series of `Zeros/CoprimeEisenstein.lean`.
 
 Part of S34(b) in `docs/ROADMAP.md` (Rankin–Selberg, step 4).
 -/

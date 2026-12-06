@@ -18,6 +18,17 @@ the character is trivial, the coset pairing is the integral over `𝒟`
 
 **`⟨Tₚ f, g⟩ = ⟨f, Tₚ g⟩`** on `S_k(SL(2, ℤ))`   (`peterssonInner_heckeTCuspLevelOne_prime`).
 
+## The pairing on `H¹_par`
+
+Haberland's formula in the form `{r_f, r̄_g} = −6 (2i)^{w+1} ⟨g, f⟩` (`bracket_conj_eq`), the
+isotropy of `H^{k−1,0}` and of its conjugate, and the level-one adjointness above give, for every
+even `w > 0` and every prime `p`,
+
+**`{Tₚ x, y} = {x, Tₚ y}`** on `H¹_par(SL(2, ℤ), V_w ⊗ ℂ)`
+(`parabolicPairing_heckeParabolic_prime`).
+
+This is Paşol–Popa, arXiv 1207.5766, Theorem 1, at primes.
+
 Part of S31(b) in `docs/ROADMAP.md`.
 -/
 

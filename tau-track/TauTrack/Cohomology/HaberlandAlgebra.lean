@@ -27,7 +27,7 @@ transformation law of `R` under `S` and `T` gives the two relations
 since `S i = i` and `S T ρ = ρ`. This file proves the algebra that turns them into the bracket:
 
 * `two_mul_pairing_of_fixed_S`: at `i`, whose stabiliser has order 2, `2⟨P, R_i⟩ = ⟨P, ρ⟩`;
-* `three_mul_pairing_of_fixed_W`: at `ρ`, whose stabiliser has order 3,
+* `three_mul_pairing_of_stabRho`: at `ρ`, whose stabiliser has order 3,
   `3⟨P, R_ρ⟩ = ⟨P, ρ⟩ + ⟨P ∣ T⁻¹, ρ⟩`;
 * `pairing_T_add_pairing_T`: `⟨P ∣ T, Q⟩ + ⟨P, Q ∣ T⟩ = ⟨P, Q⟩` for a period polynomial `P`
   and `Q ∣ S = −Q`;
@@ -159,7 +159,7 @@ theorem two_mul_pairing_of_fixed_S (hw : Even w) {P R ρ : homogeneousSubmodule 
 
 /-- **At `ρ`.** If `P` is a period polynomial and `R = (R ∣ T⁻¹ − ρ) ∣ S`, then
 `3⟨P, R⟩ = ⟨P, ρ⟩ + ⟨P ∣ T⁻¹, ρ⟩`. -/
-theorem three_mul_pairing_of_fixed_W (hw : Even w) {P R ρ : homogeneousSubmodule (Fin 2) K w}
+theorem three_mul_pairing_of_stabRho (hw : Even w) {P R ρ : homogeneousSubmodule (Fin 2) K w}
     (hP : P ∈ TauCeti.periodPolynomials K w) (hR : R = sl K w S (sl K w T⁻¹ R - ρ)) :
     3 * invariantPairing K w P R =
       invariantPairing K w P ρ + invariantPairing K w (sl K w T⁻¹ P) ρ := by
@@ -226,7 +226,7 @@ theorem six_mul_pairing_sub (hw : Even w) {P ρ R₁ R₂ : homogeneousSubmodule
   have hS : sl K w S P = -P := eq_neg_of_add_eq_zero_right
     (TauCeti.mem_periodPolynomials_iff.mp hP).1
   have h1 := two_mul_pairing_of_fixed_S hw hS hR₁
-  have h2 := three_mul_pairing_of_fixed_W hw hP hR₂
+  have h2 := three_mul_pairing_of_stabRho hw hP hR₂
   have h3 := pairing_T_add_pairing_T hw hP hρ
   rw [pairing_sl_T_right] at h3
   rw [bracket_apply, map_sub]

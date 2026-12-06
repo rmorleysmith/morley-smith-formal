@@ -13,6 +13,12 @@ public import TauCeti.Analysis.Matrix.PosDef
 * `IsBoundedAtInfinity F`: `F` is bounded on some region `Im Z ≥ c · 1`.
 * `SiegelModularForm n k`: holomorphic, invariant under the slash action of `Sp(2n, ℤ)` in
   weight `k`, and bounded at infinity.
+
+Source read for the definition (`docs/PROOF-OUTLINES.md`, "Sources read for the geometric side"):
+K. Hulek, G. K. Sankaran, *The Geometry of Siegel Modular Varieties*, Adv. Stud. Pure Math. 35
+(2002), 89–156, p. 99.
+
+Batch S2 (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

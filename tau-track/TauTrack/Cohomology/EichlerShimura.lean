@@ -22,6 +22,8 @@ line on both sides gives the statement.
 * `eichlerShimuraMap`: the map `S_k × S_k → H¹_par`.
 * `eichlerShimuraParabolic`: it is a linear equivalence.
 * `finrank_parabolicH1`: `dim H¹_par = 2 dim S_k`.
+
+Batch S13(b′) (`docs/ROADMAP.md`; `docs/PROOF-OUTLINES.md`, section S13(b')).
 -/
 
 @[expose] public section

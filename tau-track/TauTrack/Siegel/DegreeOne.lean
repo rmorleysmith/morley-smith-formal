@@ -13,6 +13,8 @@ as a modular form of level one and weight `k` in Mathlib's sense.
 * `spOf`: `SL(2, ℤ) → Sp(2, ℤ)`, and `exists_spOf`: it is onto.
 * `toSiegel_smul`, `j_spOf`: the two actions and the two automorphy factors agree.
 * `exists_modularForm`, `exists_siegelModularForm`: the two notions of modular form agree.
+
+Batch S2 (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

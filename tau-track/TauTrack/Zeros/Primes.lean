@@ -19,6 +19,8 @@ The zeros of `E₆` lie at the heights `1/(c² + d²)` and those of `E₄` at th
 
 The converse for `E₄` (every prime `p = 3` or `p ≡ 1 mod 3` is `c² − c d + d²`, the analogue of
 Fermat's theorem for the Eisenstein integers) is in `EisensteinPrimes.lean`.
+
+Batch S24(a), part (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

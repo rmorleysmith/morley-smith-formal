@@ -20,7 +20,16 @@ Integrality, multiplicativity and the recursion are TauCeti's
 (`exists_discriminant_qExpansion_coeff_eq_intCast`, `discriminant_qExpansion_coeff_mul`,
 `discriminant_qExpansion_coeff_prime_pow_add_two`). The product formula uses TauCeti's coefficient
 formula for the Hecke operators `Tₙ` at level one and the fact that `S₁₂` is spanned by `Δ`. The
-congruence uses the identity `E₄³ = E₁₂ + (720 − 65520/691) Δ`, proved with the Sturm bound.
+congruence uses the identity `E₄³ = E₁₂ + (720 − 65520/691) Δ`, proved with the Sturm bound
+(Mathlib's `ModularForm.sturm_bound_levelOne`).
+
+Sources recorded in `formalization.yaml`: multiplicativity and the recursion were conjectured by
+Ramanujan (*On certain arithmetical functions*, Trans. Cambridge Philos. Soc. 22, 1916) and proved
+by Mordell (*On Mr. Ramanujan's empirical expansions of modular functions*, Proc. Cambridge Philos.
+Soc. 19, 1917); the congruence modulo 691 is Ramanujan's. The proofs here go through Hecke
+operators and do not follow the text of either paper.
+
+Roadmap C3 (`docs/ROADMAP.md`, root `README.md`).
 -/
 
 @[expose] public section

@@ -12,7 +12,7 @@ Let `K` be the twelfth cyclotomic field. Its ring of integers contains both `ℤ
 
 * `chiTwelve`: the character `χ₁₂ = χ₋₄ χ₋₃` modulo `12`.
 * `twelveAF = ζ * χ₋₄ * χ₋₃ * χ₁₂`, a Dirichlet convolution of four characters.
-* `bell_normCoeff_one_twelve`: at every prime `p` the local factors agree,
+* `bellSeries_normCoeff_one_twelve`: at every prime `p` the local factors agree,
   `(1 − X^f)^{−g} = (1 − X)⁻¹(1 − χ₋₄(p)X)⁻¹(1 − χ₋₃(p)X)⁻¹(1 − χ₁₂(p)X)⁻¹`.
 * `normCoeff_one_twelve`, `dedekindZetaCoeff_twelve`: **the number of ideals of `𝓞 K` of norm `n`
   is `(ζ * χ₋₄ * χ₋₃ * χ₁₂)(n)`.**
@@ -30,6 +30,12 @@ Let `K` be the twelfth cyclotomic field. Its ring of integers contains both `ℤ
 | `≡ 11` | 2 | 2 | −1 | −1 | 1 |
 | `2` (ramified) | 2 | 1 | 0 | −1 | 0 |
 | `3` (ramified) | 2 | 1 | −1 | 0 | 0 |
+
+The quadratic cases `ζ_{ℚ(i)} = ζ·L(χ₋₄)` and `ζ_{ℚ(ρ)} = ζ·L(χ₋₃)` used in
+`dedekindZeta_twelve_eq_gaussian_mul` and `dedekindZeta_twelve_eq_eisenstein_mul` are those of
+`Zeros/IdealCount.lean`.
+
+Batch S24(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section
@@ -94,11 +100,11 @@ noncomputable def twelveAF : ArithmeticFunction ℂ :=
   ((ArithmeticFunction.zeta : ArithmeticFunction ℕ) : ArithmeticFunction ℂ) * charAF chiFour * charAF chiThree *
     charAF chiTwelve
 
-theorem bell_twelveAF {p : ℕ} (hp : p.Prime) :
-    bell p twelveAF = geomSeries 1 * geomSeries (chiFour (p : ZMod 4)) *
+theorem bellSeries_twelveAF {p : ℕ} (hp : p.Prime) :
+    bellSeries p twelveAF = geomSeries 1 * geomSeries (chiFour (p : ZMod 4)) *
       geomSeries (chiThree (p : ZMod 3)) * geomSeries (chiTwelve (p : ZMod 12)) := by
-  rw [twelveAF, bell_mul hp, bell_mul hp, bell_mul hp, bell_zeta hp, bell_charAF _ hp,
-    bell_charAF _ hp, bell_charAF _ hp]
+  rw [twelveAF, bellSeries_mul hp, bellSeries_mul hp, bellSeries_mul hp, bellSeries_zeta hp, bellSeries_charAF _ hp,
+    bellSeries_charAF _ hp, bellSeries_charAF _ hp]
 
 theorem isMultiplicative_twelveAF : twelveAF.IsMultiplicative :=
   ((ArithmeticFunction.isMultiplicative_zeta.natCast.mul
@@ -111,26 +117,26 @@ section Field
 variable (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {12} ℚ K]
 
 /-- One case of the comparison of local factors. -/
-theorem bell_normCoeff_one_twelve_aux {p k m f g : ℕ} [Fact p.Prime] (hn : 12 = p ^ k * m)
+theorem bellSeries_normCoeff_one_twelve_aux {p k m f g : ℕ} [Fact p.Prime] (hn : 12 = p ^ k * m)
     (hm : ¬ p ∣ m) (hord : orderOf (p : ZMod m) = f) (hf : f ≠ 0) (hg : g * f = m.totient)
     {a b c : ℂ} (ha : chiFour (p : ZMod 4) = a) (hb : chiThree (p : ZMod 3) = b)
     (hc : chiTwelve (p : ZMod 12) = c)
     (hpoly : (1 - (PowerSeries.X : PowerSeries ℂ) ^ f) ^ g =
       (1 - PowerSeries.C 1 * PowerSeries.X) * (1 - PowerSeries.C a * PowerSeries.X) *
         (1 - PowerSeries.C b * PowerSeries.X) * (1 - PowerSeries.C c * PowerSeries.X)) :
-    bell p (normCoeff K (1 : IdealArithmeticFunction K)) = bell p twelveAF := by
-  rw [bell_normCoeff_one_cyclotomic (K := K) hn hm (g := g) (by rw [hord]; exact hg), hord,
-    bell_twelveAF (Fact.out), ha, hb, hc]
+    bellSeries p (normCoeff K (1 : IdealArithmeticFunction K)) = bellSeries p twelveAF := by
+  rw [bellSeries_normCoeff_one_cyclotomic (K := K) hn hm (g := g) (by rw [hord]; exact hg), hord,
+    bellSeries_twelveAF (Fact.out), ha, hb, hc]
   exact stepSeries_pow_eq_geomSeries_mul hf hpoly
 
 /-- **The local factors of `ζ_{ℚ(ζ₁₂)}` and of `ζ L(χ₋₄) L(χ₋₃) L(χ₁₂)` agree at every prime.** -/
-theorem bell_normCoeff_one_twelve {p : ℕ} (hp : p.Prime) :
-    bell p (normCoeff K (1 : IdealArithmeticFunction K)) = bell p twelveAF := by
+theorem bellSeries_normCoeff_one_twelve {p : ℕ} (hp : p.Prime) :
+    bellSeries p (normCoeff K (1 : IdealArithmeticFunction K)) = bellSeries p twelveAF := by
   have : Fact p.Prime := ⟨hp⟩
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   by_cases h2 : p = 2
   · subst h2
-    refine bell_normCoeff_one_twelve_aux K (k := 2) (m := 3) (f := 2) (g := 1) (a := 0) (b := -1)
+    refine bellSeries_normCoeff_one_twelve_aux K (k := 2) (m := 3) (f := 2) (g := 1) (a := 0) (b := -1)
       (c := 0) (by norm_num) (by norm_num) (orderOf_eq_prime (by decide) (by decide))
       (by norm_num) (by decide) (chiFour_of_even (by norm_num))
       (chiThree_of_mod_three_eq_two (by norm_num))
@@ -139,7 +145,7 @@ theorem bell_normCoeff_one_twelve {p : ℕ} (hp : p.Prime) :
     ring
   by_cases h3 : p = 3
   · subst h3
-    refine bell_normCoeff_one_twelve_aux K (k := 1) (m := 4) (f := 2) (g := 1) (a := -1) (b := 0)
+    refine bellSeries_normCoeff_one_twelve_aux K (k := 1) (m := 4) (f := 2) (g := 1) (a := -1) (b := 0)
       (c := 0) (by norm_num) (by norm_num) (orderOf_eq_prime (by decide) (by decide))
       (by norm_num) (by decide) (chiFour_of_mod_four_eq_three (by norm_num))
       (chiThree_of_mod_three_eq_zero (by norm_num))
@@ -167,14 +173,14 @@ theorem bell_normCoeff_one_twelve {p : ℕ} (hp : p.Prime) :
   have h12 : Nat.totient 12 = 4 := by decide
   have hr : p % 12 = 1 ∨ p % 12 = 5 ∨ p % 12 = 7 ∨ p % 12 = 11 := by omega
   rcases hr with hr | hr | hr | hr
-  · refine bell_normCoeff_one_twelve_aux K (k := 0) (m := 12) (f := 1) (g := 4) (a := 1) (b := 1)
+  · refine bellSeries_normCoeff_one_twelve_aux K (k := 0) (m := 12) (f := 1) (g := 4) (a := 1) (b := 1)
       (c := 1) (by norm_num) hndvd (by rw [hcast 1 hr]; simp) (by norm_num) (by rw [h12])
       (chiFour_of_mod_four_eq_one (by omega)) (chiThree_of_mod_three_eq_one (by omega)) ?_ ?_
     · rw [chiTwelve_of_coprime hcop, chiFour_of_mod_four_eq_one (by omega),
         chiThree_of_mod_three_eq_one (by omega), mul_one]
     · simp only [_root_.map_one]
       ring
-  · refine bell_normCoeff_one_twelve_aux K (k := 0) (m := 12) (f := 2) (g := 2) (a := 1) (b := -1)
+  · refine bellSeries_normCoeff_one_twelve_aux K (k := 0) (m := 12) (f := 2) (g := 2) (a := 1) (b := -1)
       (c := -1) (by norm_num) hndvd
       (by rw [hcast 5 hr]; exact orderOf_eq_prime (by decide) (by decide)) (by norm_num)
       (by rw [h12]) (chiFour_of_mod_four_eq_one (by omega))
@@ -183,7 +189,7 @@ theorem bell_normCoeff_one_twelve {p : ℕ} (hp : p.Prime) :
         chiThree_of_mod_three_eq_two (by omega), one_mul]
     · simp only [_root_.map_one, _root_.map_neg]
       ring
-  · refine bell_normCoeff_one_twelve_aux K (k := 0) (m := 12) (f := 2) (g := 2) (a := -1) (b := 1)
+  · refine bellSeries_normCoeff_one_twelve_aux K (k := 0) (m := 12) (f := 2) (g := 2) (a := -1) (b := 1)
       (c := -1) (by norm_num) hndvd
       (by rw [hcast 7 hr]; exact orderOf_eq_prime (by decide) (by decide)) (by norm_num)
       (by rw [h12]) (chiFour_of_mod_four_eq_three (by omega))
@@ -192,7 +198,7 @@ theorem bell_normCoeff_one_twelve {p : ℕ} (hp : p.Prime) :
         chiThree_of_mod_three_eq_one (by omega), mul_one]
     · simp only [_root_.map_one, _root_.map_neg]
       ring
-  · refine bell_normCoeff_one_twelve_aux K (k := 0) (m := 12) (f := 2) (g := 2) (a := -1)
+  · refine bellSeries_normCoeff_one_twelve_aux K (k := 0) (m := 12) (f := 2) (g := 2) (a := -1)
       (b := -1) (c := 1) (by norm_num) hndvd
       (by rw [hcast 11 hr]; exact orderOf_eq_prime (by decide) (by decide)) (by norm_num)
       (by rw [h12]) (chiFour_of_mod_four_eq_three (by omega))
@@ -207,8 +213,8 @@ theorem bell_normCoeff_one_twelve {p : ℕ} (hp : p.Prime) :
 theorem normCoeff_one_twelve : normCoeff K (1 : IdealArithmeticFunction K) = twelveAF := by
   refine (ArithmeticFunction.IsMultiplicative.eq_iff_eq_on_prime_powers _
     isMultiplicative_one.normCoeff _ isMultiplicative_twelveAF).mpr fun p k hp => ?_
-  have h := congrArg (PowerSeries.coeff k) (bell_normCoeff_one_twelve K hp)
-  simpa only [coeff_bell] using h
+  have h := congrArg (PowerSeries.coeff k) (bellSeries_normCoeff_one_twelve K hp)
+  simpa only [coeff_bellSeries] using h
 
 /-- **The number of ideals of `𝓞 K` of norm `n`, `K = ℚ(ζ₁₂)`, is `(ζ * χ₋₄ * χ₋₃ * χ₁₂)(n)`.** -/
 theorem dedekindZetaCoeff_twelve {n : ℕ} (hn : n ≠ 0) :
@@ -255,8 +261,8 @@ end Field
 /-- The value of the convolution at a prime: `1 + χ₋₄(p) + χ₋₃(p) + χ₁₂(p)`. -/
 theorem twelveAF_prime {p : ℕ} (hp : p.Prime) :
     twelveAF p = 1 + chiFour (p : ZMod 4) + chiThree (p : ZMod 3) + chiTwelve (p : ZMod 12) := by
-  have h := congrArg (PowerSeries.coeff 1) (bell_twelveAF hp)
-  rw [coeff_bell, pow_one] at h
+  have h := congrArg (PowerSeries.coeff 1) (bellSeries_twelveAF hp)
+  rw [coeff_bellSeries, pow_one] at h
   rw [h]
   simp [PowerSeries.coeff_mul, Finset.Nat.antidiagonal_succ, geomSeries]
   ring

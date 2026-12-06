@@ -15,6 +15,8 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 The series is differentiated term by term (Mathlib `hasFDerivAt_tsum_of_isPreconnected`); the
 derivative of the term of index `x` is the term times `π i · tr(G(x) ·)`, of norm at most
 `π · |n| · t · exp(-π c t)` with `t = ∑ ‖x_i‖²`, on a region `Im Z ≥ c · 1`.
+
+Batch S3(a) (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

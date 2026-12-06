@@ -13,19 +13,21 @@ import Mathlib.Tactic
 # The integral structure on `H¹_par(SL(2, ℤ), V_w ⊗ ℂ)`
 
 The integral period polynomials modulo `X^w − Y^w`,
-`parabolicLattice w = W_w(ℤ) ⧸ ℤ (X^w − Y^w)`, map to `W_w(ℂ) ⧸ ℂ (X^w − Y^w)` by extending
+`PeriodPolyLattice w hw = W_w(ℤ) ⧸ ℤ (X^w − Y^w)`, map to `W_w(ℂ) ⧸ ℂ (X^w − Y^w)` by extending
 coefficients (`latticeMap`).
 
 * `isBaseChange_coeffMap`: binary forms over `ℂ` are the base change of binary forms over `ℤ`.
-* `isBaseChange_periodMap`: the same for period polynomials (kernels commute with flat base
+* `isBaseChange_periodSpaceMap`: the same for period polynomials (kernels commute with flat base
   change).
-* `isBaseChange_latticeMap`: **`W_w(ℂ) ⧸ ℂ (X^w − Y^w) = ℂ ⊗_ℤ parabolicLattice w`**.
+* `isBaseChange_latticeMap`: **`W_w(ℂ) ⧸ ℂ (X^w − Y^w) = ℂ ⊗_ℤ PeriodPolyLattice w hw`**.
 * `latticeConjugation_eq`: the conjugation attached to this lattice is conjugation of
   coefficients (`parabolicConjugation`).
 * `parabolicIntegralHodgeStructure`: **the Hodge structure of weight `k − 1` on the lattice**, in
   TauCeti's sense (`TauCeti.Hodge.HodgeStructure`).
 * `free_parabolicLattice`, `finrank_parabolicLattice_eq`: the lattice is free of rank
   `2 dim S_k` (`X^w − Y^w` is primitive); for `w = 10` the rank is two.
+
+Batch S31(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section
@@ -220,7 +222,7 @@ noncomputable def eisensteinPeriodInt (w : ℕ) (hw : Even w) : PeriodSpace ℤ 
 
 /-- **The lattice `H¹_par(SL(2, ℤ), V_w)`** in the period-polynomial model:
 integral period polynomials modulo `X^w − Y^w`. -/
-abbrev ParabolicLattice (w : ℕ) (hw : Even w) : Type :=
+abbrev PeriodPolyLattice (w : ℕ) (hw : Even w) : Type :=
   PeriodSpace ℤ w ⧸ ℤ ∙ eisensteinPeriodInt w hw
 
 theorem coe_periodSpaceMap (P : PeriodSpace ℤ w) :
@@ -250,7 +252,7 @@ theorem periodSpaceMap_mem_eisensteinLine (hw : Even w) {P : PeriodSpace ℤ w}
 
 /-- **The map from the lattice to the complex cohomology.** -/
 noncomputable def latticeMap (hw : Even w) :
-    ParabolicLattice w hw →ₗ[ℤ] PeriodSpace ℂ w ⧸ eisensteinLine hw :=
+    PeriodPolyLattice w hw →ₗ[ℤ] PeriodSpace ℂ w ⧸ eisensteinLine hw :=
   (ℤ ∙ eisensteinPeriodInt w hw).mapQ ((eisensteinLine hw).restrictScalars ℤ) (periodSpaceMap w)
     fun _ hP => periodSpaceMap_mem_eisensteinLine hw hP
 
@@ -288,7 +290,7 @@ theorem binaryConj_coeffMap (P : homogeneousSubmodule (Fin 2) ℤ w) :
   rw [h]
 
 /-- The conjugation on `H¹_par` fixes the lattice. -/
-theorem parabolicConjugation_latticeMap (hw : Even w) (v : ParabolicLattice w hw) :
+theorem parabolicConjugation_latticeMap (hw : Even w) (v : PeriodPolyLattice w hw) :
     (parabolicConjugation hw).toEquiv (latticeMap hw v) = latticeMap hw v := by
   obtain ⟨P, rfl⟩ := Submodule.Quotient.mk_surjective _ v
   rw [latticeMap_mk, parabolicConjugation, Conjugation.quotient_toEquiv_mk]
@@ -351,7 +353,7 @@ theorem leadCoeff_eisensteinPeriodInt (hw : Even w) (hw0 : w ≠ 0) :
 /-- **The lattice is torsion-free**: `X^w − Y^w` is primitive among the integral period
 polynomials. -/
 theorem isTorsionFree_parabolicLattice (hw : Even w) (hw0 : w ≠ 0) :
-    Module.IsTorsionFree ℤ (ParabolicLattice w hw) := by
+    Module.IsTorsionFree ℤ (PeriodPolyLattice w hw) := by
   have : Module.Free ℤ (homogeneousSubmodule (Fin 2) ℤ w) :=
     Module.Free.of_basis (TauCeti.binaryFormMonomialBasis ℤ w)
   rw [Module.isTorsionFree_iff_smul_eq_zero]
@@ -377,20 +379,20 @@ theorem isTorsionFree_parabolicLattice (hw : Even w) (hw0 : w ≠ 0) :
 
 /-- **The lattice is a free `ℤ`-module.** -/
 theorem free_parabolicLattice (hw : Even w) (hw0 : w ≠ 0) :
-    Module.Free ℤ (ParabolicLattice w hw) := by
+    Module.Free ℤ (PeriodPolyLattice w hw) := by
   have := isTorsionFree_parabolicLattice hw hw0
   infer_instance
 
 /-- **The rank of the lattice is the complex dimension of the cohomology.** -/
 theorem finrank_parabolicLattice (hw : Even w) (hw0 : w ≠ 0) :
-    Module.finrank ℤ (ParabolicLattice w hw) =
+    Module.finrank ℤ (PeriodPolyLattice w hw) =
       Module.finrank ℂ (PeriodSpace ℂ w ⧸ eisensteinLine hw) := by
   have := free_parabolicLattice hw hw0
   rw [← (isBaseChange_latticeMap hw).equiv.finrank_eq, Module.finrank_baseChange]
 
 /-- **The lattice has rank `2 dim S_k`.** -/
 theorem finrank_parabolicLattice_eq (hw : Even w) (hw0 : w ≠ 0) :
-    Module.finrank ℤ (ParabolicLattice w hw) =
+    Module.finrank ℤ (PeriodPolyLattice w hw) =
       2 * Module.finrank ℂ (CuspForm 𝒮ℒ ((w + 2 : ℕ) : ℤ)) := by
   rw [finrank_parabolicLattice hw hw0, finrank_parabolic hw hw0]
 
@@ -398,7 +400,7 @@ theorem finrank_parabolicLattice_eq (hw : Even w) (hw0 : w ≠ 0) :
 `(11, 0) + (0, 11)` and the Hecke action by `τ(n)`, this is the integral Hodge realisation
 of `Δ`. -/
 theorem finrank_parabolicLattice_ten :
-    Module.finrank ℤ (ParabolicLattice 10 (by decide)) = 2 := by
+    Module.finrank ℤ (PeriodPolyLattice 10 (by decide)) = 2 := by
   rw [finrank_parabolicLattice (by decide) (by decide)]
   exact finrank_parabolic_ten
 

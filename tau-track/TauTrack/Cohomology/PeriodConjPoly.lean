@@ -18,6 +18,8 @@ Conjugating the coefficients of a binary form of degree `w` is a conjugate-linea
 * `binaryConj_periodPolynomial`: **`conj(r_f) = −r_{f^c} ∣ ε`**, `ε = diag(−1, 1)`: the
   conjugate of the period polynomial of `f` is minus the period polynomial of `f^c` with `X`
   replaced by `−X` (for `w` even).
+
+Batch S31(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

@@ -35,7 +35,7 @@ statement; the `finrank` statement assumes `E(L)` finitely generated, as it is o
   and `y² + y = x³` (27a3) have rank 0 over `ℚ(√d)` for `d = −1, −3, 3`.** The twists are
   `y² = x³ − x`, `y² = x³ − 9x`, `y² = x³ − 9x` for 32a and `y² = x³ − 16`, `y² = x³ − 432` (27a1),
   `y² = x³ + 432` for 27a3, all of rank 0 over `ℚ` by the 2-descents of `Rank32`, `Rank288`,
-  `S52/Rank27`, `Rank432`, `RankFermat` and `Rank432b`.
+  `ParityDescent/Rank27`, `Rank432`, `RankFermat` and `Rank432b`.
   The concrete fields are `QSqrtNegOne`, `QSqrtNegThree`, `QSqrtThree`
   (`AdjoinRoot (X² − d)`), with `finrank_point_curve32a_QSqrtNegOne` and its five companions.
 * `finrank_point_curve32a_QZeta12`, `finrank_point_curve27a3_QZeta12`: **rank 0 over
@@ -57,7 +57,7 @@ twice (a tower of quadratic extensions), not as a general sum over characters.
 -/
 
 open Polynomial WeierstrassCurve Module
-open TauTrack.S52 (curve27a3 curve27a3Model variableChange27 variableChange27_smul
+open TauTrack.ParityDescent (curve27a3 curve27a3Model variableChange27 variableChange27_smul
   finrank_point_curve27a3Model)
 
 namespace TauTrack.Zeta12

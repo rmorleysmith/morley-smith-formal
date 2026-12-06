@@ -15,6 +15,11 @@ with `|z̄ − z| = 2y` and the Eichler integrals `e_j` bounded at `i∞`, while
 `e^{−2πy}`. Hence the integral of `G dz̄` along the top edge of the truncated fundamental domain
 tends to `0` as the truncation height `T → ∞` (`tendsto_topIntegral`). This is the boundary
 term at the puncture of S34(a): it vanishes for cusp forms.
+
+The bound on the `e_j` is TauCeti's `isZeroAtImInfty_eichlerIntegral`; the decay of `g` is Mathlib's
+`CuspFormClass.exp_decay_atImInfty`.
+
+Batch S34(c) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

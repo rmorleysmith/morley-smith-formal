@@ -20,6 +20,8 @@ times it is integer-valued on forms with integer coefficients.
 
   where `ι` is the map of the lattice into the complex cohomology, and
   `latticePairing_antisymm`.
+
+Batch S31(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section
@@ -151,7 +153,7 @@ theorem intPeriodPairing_apply (P Q : PeriodSpace ℤ w) :
 /-- **The integral pairing on the lattice** `L_w = W_w(ℤ) ⧸ ℤ (X^w − Y^w)`: it is `w!` times the
 pairing on parabolic cohomology. -/
 noncomputable def latticePairing (hw : Even w) :
-    ParabolicLattice w hw →ₗ[ℤ] ParabolicLattice w hw →ₗ[ℤ] ℤ :=
+    PeriodPolyLattice w hw →ₗ[ℤ] PeriodPolyLattice w hw →ₗ[ℤ] ℤ :=
   ((ℤ ∙ eisensteinPeriodInt w hw).liftQ
     ((ℤ ∙ eisensteinPeriodInt w hw).liftQ (intPeriodPairing w) (by
       rw [Submodule.span_singleton_le_iff_mem, LinearMap.mem_ker]
@@ -170,7 +172,7 @@ theorem latticePairing_mk (hw : Even w) (P Q : PeriodSpace ℤ w) :
   rfl
 
 /-- **The lattice pairing is `w!` times the pairing on the complex cohomology.** -/
-theorem latticePairing_cast (hw : Even w) (u v : ParabolicLattice w hw) :
+theorem latticePairing_cast (hw : Even w) (u v : PeriodPolyLattice w hw) :
     ((latticePairing hw u v : ℤ) : ℂ) =
       (w ! : ℂ) * parabolicPairing (K := ℂ) hw (latticeMap hw u) (latticeMap hw v) := by
   obtain ⟨P, rfl⟩ := Submodule.Quotient.mk_surjective _ u
@@ -180,7 +182,7 @@ theorem latticePairing_cast (hw : Even w) (u v : ParabolicLattice w hw) :
   rfl
 
 /-- **The lattice pairing is antisymmetric.** -/
-theorem latticePairing_antisymm (hw : Even w) (u v : ParabolicLattice w hw) :
+theorem latticePairing_antisymm (hw : Even w) (u v : PeriodPolyLattice w hw) :
     latticePairing hw v u = -latticePairing hw u v := by
   obtain ⟨P, rfl⟩ := Submodule.Quotient.mk_surjective _ u
   obtain ⟨Q, rfl⟩ := Submodule.Quotient.mk_surjective _ v

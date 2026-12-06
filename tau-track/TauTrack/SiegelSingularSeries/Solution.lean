@@ -1,11 +1,11 @@
-import TauTrack.S65.KaufholdCohen
+import TauTrack.SingularSeries.KaufholdCohen
 
 /-!
 # Solution: the local factors of the singular series of the genus-two Siegel Eisenstein series
 
-Restates `Challenge.lean` and proves it from `TauTrack.S65.PluckerSingularSeries` (multiplicativity
+Restates `Challenge.lean` and proves it from `TauTrack.SingularSeries.PluckerSingularSeries` (multiplicativity
 and the prime value, through the Veronese parametrisation of the cone `bc = x²` over `𝔽_p`) and
-`TauTrack.S65.KaufholdCohen` (Kaufhold's polynomial, through the content tower, the conductor
+`TauTrack.SingularSeries.KaufholdCohen` (Kaufhold's polynomial, through the content tower, the conductor
 chain and the root count of the binary form of `T`). Those files and the four they import
 (`PluckerRankTwo`, `PluckerPrimePowers`, `PluckerSublattice`, `PluckerContent`, `PluckerRootCount`)
 use Mathlib only.
@@ -46,7 +46,7 @@ noncomputable def kaufF (p : ℕ) (χ : ℂ) (α B : ℕ) : Polynomial ℂ :=
 /-- `1 + P + ⋯ + P^{n−1}`; at `P = p^s` this is `σ_s(p^{n−1})`. -/
 noncomputable def sigP (P : ℂ) (n : ℕ) : ℂ := ∑ i ∈ Finset.range n, P ^ i
 
-/-! ### The definitions agree with those of `TauTrack.S65` -/
+/-! ### The definitions agree with those of `SingularSeries/` -/
 
 theorem plSum_eq (T : ℤ × ℤ × ℤ) (a : ℕ) [NeZero a] : plSum T a = TauTrack.Siegel.plSum T a := by
   simp only [plSum, TauTrack.Siegel.plSum, TauTrack.Siegel.plTerm, one_mul, ePh,

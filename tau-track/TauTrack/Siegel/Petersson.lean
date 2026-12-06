@@ -15,6 +15,8 @@ public import TauTrack.Siegel.Form
 
 This is the first step towards the inner product `⟨F, G⟩ = ∫ conj(F) G (det Y)^k dμ` on cusp
 forms; the invariant measure, a fundamental domain and convergence are not done here.
+
+Batch S9(a) (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

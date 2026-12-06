@@ -1,0 +1,171 @@
+% The Hecke-kernel map: how the pieces of S62 relate (29 Nov 2026).
+% Build: pdflatex hecke-kernel-map.tex
+\documentclass[11pt]{article}
+\usepackage[a3paper,landscape,margin=1.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage{xcolor}
+\pagestyle{empty}
+
+\definecolor{geo}{HTML}{2E6DB4}   % geometry / lattices
+\definecolor{ana}{HTML}{C0392B}   % analysis / modular forms
+\definecolor{ari}{HTML}{1E8449}   % arithmetic / L-functions
+\definecolor{lean}{HTML}{6C3483}  % proved in Lean
+\definecolor{num}{HTML}{CA6F1E}   % numerics only
+\definecolor{open}{HTML}{7F8C8D}  % open
+
+\tikzset{
+  box/.style={draw, rounded corners=3pt, line width=0.9pt, align=center,
+    inner sep=6pt, fill=white, font=\small},
+  geobox/.style={box, draw=geo, fill=geo!6},
+  anabox/.style={box, draw=ana, fill=ana!6},
+  aribox/.style={box, draw=ari, fill=ari!6},
+  arr/.style={-{Stealth[length=2.6mm]}, line width=0.8pt},
+  proved/.style={arr, draw=lean},
+  numer/.style={arr, draw=num, dashed},
+  todo/.style={arr, draw=open, dotted, line width=1.1pt},
+  eq/.style={double, double distance=1.6pt, line width=0.5pt, draw=lean},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center},
+  region/.style={rounded corners=8pt, line width=0.6pt, inner sep=10pt},
+}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The off-diagonal of the Siegel series is a sum of Hecke kernels}\\[3pt]
+{\large From Lagrangians in $\mathbb{Z}^4$ to symmetric-square $L$-values \quad (S62, 29 November 2026)}
+\end{center}
+\vspace{4pt}
+
+\begin{tikzpicture}[node distance=1.2cm and 1.4cm]
+
+% ---------------- Row 1: geometry ----------------
+\node[geobox] (LG) {$\mathrm{LG}(2,4)(\mathbb{Z})$\\[2pt]
+  Lagrangian lattices $L\subset \mathbb{Z}^4 = H_1(E)\oplus H_1(E')$\\[2pt]
+  \scriptsize \emph{think:} a 2-plane on which the symplectic form vanishes};
+
+\node[geobox, right=2.2cm of LG] (pl) {Plücker point $(a,b,c,d,x)$\\[2pt]
+  on the $(3,2)$ null cone, $ad-bc=-x^2$\\[2pt]
+  \scriptsize \emph{think:} $\mathrm{Sp}(4)\cong\mathrm{Spin}(3,2)$; $x$ = how far from split};
+
+\node[geobox, below left=1.5cm and -1.2cm of LG] (split) {\textbf{split}, $x=0$\\[2pt]
+  $L=L_1\oplus L_2$\\[2pt]
+  \scriptsize \emph{think:} $E\times 0$ and $0\times E$, no coupling};
+
+\node[geobox, below right=1.5cm and -0.3cm of LG] (nonsplit) {\textbf{non-split}, $x\neq 0$\\[2pt]
+  $L=\Gamma_\varphi$, graph of an isogeny\\[2pt]
+  \scriptsize \emph{think:} $E \to E'$ of degree $x^2$};
+
+\node[geobox, right=2.2cm of nonsplit] (mats) {$\{M\in M_2(\mathbb{Z})\ \text{primitive},\ \det M = x^2\}$\\[2pt]
+  $=\mathrm{SL}_2(\mathbb{Z})\,\mathrm{diag}(1,x^2)\,\mathrm{SL}_2(\mathbb{Z})$\\[2pt]
+  \scriptsize \emph{think:} cyclic sublattices of index $x^2$};
+
+\node[geobox, right=2.2cm of mats] (span) {Hecke correspondence\\[2pt]
+  $Y \xleftarrow{\ \mathrm{src}\ } Y_0(x^2) \xrightarrow{\ \mathrm{tgt}\ } Y$\\[2pt]
+  \scriptsize \emph{think:} all degree-$x^2$ isogenies at once (S48's $T_n$ on $E\times E$)};
+
+% ---------------- Row 2: analysis ----------------
+\node[anabox, below=2.6cm of split, xshift=1.0cm] (siegel) {Siegel series (Plücker form)\\[2pt]
+  $E_k(Z)=\sum_{L}\langle p(L),\pi(Z)\rangle^{-k}$,\quad $Z=\begin{pmatrix} z&\tau\\ \tau&w\end{pmatrix}$\\[2pt]
+  \scriptsize \emph{think:} sum over Lagrangians; $\tau$ = coupling of the two curves};
+
+\node[anabox, below=2.6cm of mats, xshift=-1.2cm] (kernel) {\textbf{Hecke kernel}\\[2pt]
+  $K_{\kappa,n}(z,w)=\sum_{M}\big(M_{01}zw+M_{00}z+M_{11}w+M_{10}\big)^{-\kappa}$\\[2pt]
+  \scriptsize \emph{think:} $(z,1)\,MP\,(w,1)^{\!\top}$; small when $w$ is near $M$'s image of $z$};
+
+\node[anabox, right=1.6cm of kernel] (op) {Hecke operator\\[2pt]
+  $T_n\in\mathrm{End}(S_\kappa)$\\[2pt]
+  $T_nf(w)=C_\kappa\langle f, K_{\kappa,n}(\cdot,w)\rangle$\\[2pt]
+  \scriptsize \emph{think:} $\mathrm{End}(V)\cong V^\vee\otimes V$};
+
+\node[anabox, below=1.5cm of siegel] (tau) {Taylor in $\tau$ at $\tau=0$\\[2pt]
+  $\tau^0$: \ $E\otimes E$ \ (split) $+\ \sum_{x\neq0}K_{k,x^2}$\\[2pt]
+  $\tau^2$ (heat-corrected): \ $\sum_{x}(k{+}1)(2k{-}1)\,x^2\,K_{k+2,x^2}$\\[2pt]
+  \scriptsize \emph{think:} split terms die at $\tau^2$; only isogenies couple};
+
+\node[anabox, below=1.5cm of kernel] (cusp) {$K_{\kappa,x^2}(\cdot,w)\in S_\kappa(\mathrm{SL}_2(\mathbb{Z}))$\\[2pt]
+  modular in $z$ and $w$, holomorphic, $\to0$ at $i\infty$, symmetric\\[2pt]
+  \scriptsize \emph{think:} a cusp form in each variable};
+
+\node[anabox, right=1.6cm of cusp] (diag) {Spectral form\\[2pt]
+  $K_{\kappa,n}=C_\kappa\, n^{1-\kappa}\!\sum_f \lambda_f(n)\,\dfrac{f(z)f(w)}{\langle f,f\rangle}$\\[2pt]
+  \scriptsize \emph{think:} diagonalise $T_n$ in eigenforms};
+
+\node[anabox, below=1.2cm of cusp, xshift=-3.3cm] (twelve) {weight 12: \ $S_{12}=\mathbb{C}\Delta$\\[2pt]
+  $K_{12,x^2}=C_x\,\Delta(z)\Delta(w)$\\[2pt]
+  weight-10 $\tau^2$ coefficient $=A\,\Delta(z)\Delta(w)$\\[2pt]
+  \scriptsize \emph{think:} the shape of Igusa's $\chi_{10}$ at $\tau^2$};
+
+% ---------------- Row 3: arithmetic ----------------
+\node[aribox, below=4.6cm of diag, xshift=-10.5cm] (bell) {Bell series at each $p$\\[2pt]
+  $\sum_e a_f(p^{2e})X^e$ = even part of $\dfrac{1}{1-a_pX+p^{\kappa-1}X^2}$\\[2pt]
+  \scriptsize \emph{think:} CauchyDirichlet: Bell map, EigenSeries};
+
+\node[aribox, left=1.4cm of bell] (sym) {$\displaystyle\sum_{y\ge1}a_f(y^2)\,y^{-s}=\frac{L(\mathrm{Sym}^2 f,s)}{\zeta(2s-2\kappa+2)}$\\[2pt]
+  \scriptsize \emph{think:} Shimura; the adjoint $L$-function of $f$};
+
+\node[aribox, left=1.6cm of sym] (crit) {\textbf{Critical values}\\[2pt]
+  $\tau^{2j}$ coefficient $\ \propto\ \sum_f L(\mathrm{Sym}^2 f,\,2\kappa-2-2j)\,\dfrac{f\otimes f}{\langle f,f\rangle}$\\[2pt]
+  $j=0$: Garrett's pullback;\quad $j=1$: $L(\mathrm{Sym}^2 f, 2k)$\\[2pt]
+  \scriptsize \emph{think:} each order in $\tau$ reads off the next critical value (Zagier 1977)};
+
+% ---------------- Arrows ----------------
+\draw[proved] (LG) -- node[lab, above]{Plücker}(pl);
+\draw[proved] (LG) -- node[lab, left]{$x=0$}(split);
+\draw[proved] (LG) -- node[lab, right]{$x\neq0$}(nonsplit);
+\draw[proved] (nonsplit) -- node[lab, above]{Hecke matrix}(mats);
+\draw[eq] ([yshift=-3pt]nonsplit.east) -- ([yshift=-3pt]mats.west);
+\node[lab, text=lean, below=0pt of $(nonsplit.east)!0.5!(mats.west)$, yshift=-6pt]{\texttt{fiberEquiv}};
+\draw[proved] (mats) -- node[lab, above]{graph}(span);
+\draw[proved] (LG) to[bend right=12] node[lab, left, pos=0.4]{sum}(siegel);
+\draw[proved] (siegel) -- node[lab, right]{expand}(tau);
+\draw[proved] (split) to[bend right=25] node[lab, left]{$E(z)E(w)$}(tau.north west);
+\draw[proved] (mats) -- node[lab, right]{sum over $M$}(kernel);
+\draw[proved] (kernel) -- node[lab, above]{$x^2$-fibre}(tau.north east);
+\draw[proved] (kernel) -- node[lab, right]{S1--S2}(cusp);
+\draw[numer] (kernel) -- node[lab, above]{kernel $\leftrightarrow$ operator}(op);
+\draw[numer] (span) |- node[lab, pos=0.25, right]{push--pull}(op.east);
+\draw[todo] (op) -- node[lab, right]{S3--S5}(diag);
+\draw[numer] (cusp) -- node[lab, above]{expand}(diag);
+\draw[proved] (cusp) -- node[lab, right]{$\kappa=12$}(twelve);
+\draw[proved] (tau.south) |- node[lab, pos=0.3, left]{$k=10$}(twelve.west);
+\draw[todo] (diag) -- node[lab, right]{sum over $x$}(bell);
+\draw[todo] (bell) -- node[lab, above]{S6}(sym);
+\draw[numer] (sym) -- node[lab, above]{weight $x^{2j}$}(crit);
+\draw[numer] (tau.south) to[bend right=20] node[lab, left, pos=0.7]{same series}(crit.west);
+
+% ---------------- Regions ----------------
+\begin{scope}[on background layer]
+  \node[region, fill=geo!3, draw=geo!40, fit=(LG)(pl)(split)(nonsplit)(mats)(span)] (R1) {};
+  \node[region, fill=ana!3, draw=ana!40, fit=(siegel)(kernel)(op)(tau)(cusp)(diag)(twelve)] (R2) {};
+  \node[region, fill=ari!3, draw=ari!40, fit=(bell)(sym)(crit)] (R3) {};
+\end{scope}
+\node[anchor=north west, font=\bfseries\color{geo}] at (R1.north west) {\ Geometry: lattices and isogenies};
+\node[anchor=north west, font=\bfseries\color{ana}] at (R2.north west) {\ Analysis: modular forms};
+\node[anchor=south west, font=\bfseries\color{ari}] at (R3.south west) {\ Arithmetic: $L$-functions};
+
+% ---------------- Key ----------------
+\node[draw, rounded corners=4pt, fill=white, align=left, font=\small, inner sep=8pt,
+      anchor=north east] (key) at ($(R2.south east)+(0,-0.4)$) {%
+  \textbf{Key}\\[3pt]
+  \tikz[baseline=-0.5ex]\draw[proved] (0,0)--(0.9,0); \ proved in Lean\\
+  \tikz[baseline=-0.5ex]\draw[eq] (0,0)--(0.9,0); \ bijection proved in Lean\\
+  \tikz[baseline=-0.5ex]\draw[numer] (0,0)--(0.9,0); \ checked numerically (weight 12, to $10^{-10}$) or classical\\
+  \tikz[baseline=-0.5ex]\draw[todo] (0,0)--(0.9,0); \ open step (S3--S6 of the plan)\\[4pt]
+  \textcolor{geo}{\rule{8pt}{8pt}} geometry \quad
+  \textcolor{ana}{\rule{8pt}{8pt}} analysis \quad
+  \textcolor{ari}{\rule{8pt}{8pt}} arithmetic\\[4pt]
+  $\kappa$ weight of the kernel ($=k$ or $k{+}2$); \ $f$ normalised eigenform;\\
+  $\lambda_f(n)$ Hecke eigenvalue $=a_f(n)$; \ $\langle\cdot,\cdot\rangle$ Petersson product;\\
+  $C_\kappa=(-1)^{\kappa/2}\pi/(2^{\kappa-3}(\kappa-1))$; \ $P=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$;\\
+  Lean files: \texttt{SiegelEisenstein/LagrangianHecke}, \texttt{HeckeSum}, \texttt{Spectral}, \texttt{Cusp}};
+
+\end{tikzpicture}
+
+\vfill
+{\small\textbf{Reading it.} Top row: a Lagrangian is either split ($x=0$) or the graph of an isogeny of degree $x^2$, and the
+isogenies of a given degree are one Hecke double coset. Middle: summing over Lagrangians gives the Siegel series; its
+$\tau$-expansion kills split terms at order $\tau^2$, leaving Hecke kernels, which are cusp forms in each variable and
+the kernels of the operators $T_n$. Bottom: diagonalising $T_n$ and summing over $n=x^2$ turns the coupling into
+symmetric-square $L$-values. Credits: Hecke; Shimura; Zagier (1977); Garrett (1984); Böcherer (1985).}
+\end{document}

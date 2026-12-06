@@ -17,7 +17,8 @@ The shear `φ(u, v) = (u, h(u) + v)` maps the rectangle `[a₁, b₁] × [a₂, 
 between the graphs of `h + a₂` and `h + b₂` over `[a₁, b₁]`. It has Jacobian `1`, so it
 preserves area, and the pull-back of a one-form `P dx + Q dy` is
 `(P ∘ φ + h' · Q ∘ φ) du + (Q ∘ φ) dv`, whose curl is `(∂ₓQ − ∂ᵧP) ∘ φ` (the `h''` term is
-multiplied by `du(∂ᵥ) = 0`). Mathlib's divergence theorem on the rectangle then gives Green's
+multiplied by `du(∂ᵥ) = 0`). Mathlib's divergence theorem on the rectangle
+(`MeasureTheory.integral_divergence_prod_Icc_of_hasFDerivAt_of_le`) then gives Green's
 theorem for the sheared region (`integral_curl_shear`):
 
 `∫_{[a, b]} (∂ₓQ − ∂ᵧP)(φ p) dp = ∫_{bottom} (P + h' Q) du − ∫_{top} (P + h' Q) du
