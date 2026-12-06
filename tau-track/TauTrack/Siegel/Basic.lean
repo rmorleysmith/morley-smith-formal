@@ -11,6 +11,13 @@ definite. A real symplectic matrix `M = (A B; C D)` acts by `Z ↦ (A Z + B)(C Z
 * `isUnit_den`: `C Z + D` is invertible.
 * `isSiegel_act`: `(A Z + B)(C Z + D)⁻¹` is again in `ℍ_n`.
 * `den_mul`, `act_mul`: the cocycle relation and the action law.
+
+The group is Mathlib's `Matrix.symplecticGroup`. Reference recorded in `formalization.yaml`:
+H. Klingen, *Introductory Lectures on Siegel Modular Forms*, Cambridge Studies in Advanced
+Mathematics 20 (1990); the proof was written without the text, and chapter and page were not
+checked.
+
+Batch S1 (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

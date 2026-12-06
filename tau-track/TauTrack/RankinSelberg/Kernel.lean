@@ -18,14 +18,15 @@ Let `F : ℍ → ℝ` be continuous and nonnegative with finite moments `∫_�
 
 satisfies `Φ(1/t) = tΦ(t) + (t − 1)P` and decays faster than any power of `t`. So `Φ + P` is a pair
 for Mathlib's abstract functional equation (`kernelFEPair`; weight `1`, root number `1`, constant
-terms `P`), and its completed function `Λ_F` is meromorphic with `Λ_F(1 − s) = Λ_F(s)` and simple
-poles at `0`, `1` only, with residues `∓P`. For real `σ > 1`
+terms `P`), and its completed function `Λ_F` (`kernelΛ`) is meromorphic with `Λ_F(1 − s) = Λ_F(s)`
+(`kernelΛ_one_sub`) and simple poles at `0`, `1` only (`differentiableAt_kernelΛ`), with residues
+`∓P` (`tendsto_kernelΛ_residue_zero`, `tendsto_kernelΛ_residue_one`). For real `σ > 1`
 
 `Λ_F(σ) = π^{−σ} Γ(σ) ζ(2σ) ∫_𝒟 F(z) E(z, σ) dμ`   (`kernelΛ_ofReal`),
 
 with `E(z, σ) = ∑_{gcd(c, d) = 1} y^σ/|cz + d|^{2σ}`; in particular that integral is finite
-(`lintegral_coprimeEisenstein_ne_top`). Invariance of `F` is not needed here; it is what turns
-`∫_𝒟 F E(z, σ)` into a strip integral by unfolding (`Unfolding.lean`).
+(`IsKernel.lintegral_coprimeEisenstein_ne_top`). Invariance of `F` is not needed here; it is what
+turns `∫_𝒟 F E(z, σ)` into a strip integral by unfolding (`Unfolding.lean`).
 
 The level-one instance `F = |f|²yᵏ` is `Continuation.lean`; the level-`N` instance is the trace of
 `|f|²yᵏ` over the cosets of `Γ` (`Trace.lean`).

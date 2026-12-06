@@ -18,7 +18,10 @@ so for every `1`-periodic function `G` on `ℍ` (`setIntegral_strip_eq_iUnion`)
 `∫_{strip} G dμ = ∫_{⋃ γ⁻¹ 𝒟ᵒ} G dμ`.
 
 This is the unfolding step of the Rankin–Selberg method: with `G(z) = F(z) Im(z)^s` for `F`
-invariant under `PSL(2, ℤ)` the right side becomes `∫_𝒟 F(z) E(z, s) dμ`.
+invariant under `PSL(2, ℤ)` the right side becomes `∫_𝒟 F(z) E(z, s) dμ`. For measurable
+nonnegative invariant `F` and real `σ` (`lintegral_strip_eq_lintegral_fdo`)
+
+`∫_{strip} F(z) Im(z)^σ dμ = ∫_{𝒟ᵒ} F(z) ∑_{γ ∈ PSL(2, ℤ)/Γ∞} Im(γ⁻¹ z)^σ dμ`.
 
 Part of S34(b) in `docs/ROADMAP.md` (Rankin–Selberg, step 1).
 -/

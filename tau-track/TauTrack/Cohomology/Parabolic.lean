@@ -33,6 +33,8 @@ field of characteristic zero the forms fixed by `T` are the multiples of `Y^w`
 Implementation note. `Cochain R w` and `PeriodSpace R w` are definitions, not abbreviations, with
 their module structure declared once. With the bare types (submodules of submodules of
 `MvPolynomial`) Lean's unifier does not find the quotient-module instances.
+
+Batch S13(b′) (`docs/ROADMAP.md`; `docs/PROOF-OUTLINES.md`, section S13(b')).
 -/
 
 @[expose] public section

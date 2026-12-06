@@ -6,6 +6,16 @@ public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
 
 /-!
 # `η(z)² η(11z)²` is a Hecke eigenform
+
+* `hecke11 n`: the Hecke operator `Tₙ` on `S₂(Γ₀(11))`, TauCeti's Hecke operator on the space of
+  trivial character transported by `cuspFormCharSpaceOneEquiv`.
+* `coeff_hecke11`: **`a_m(Tₙ g) = ∑_{d ∣ (m, n), 11 ∤ d} d · a_{mn/d²}(g)`** (TauCeti's
+  `qExpansion_coeff_heckeRingHomCuspCharSpace_heckeTCompositeGamma0`).
+* `hecke11_eta11Form`: **`η(z)²η(11z)²` is an eigenform of every `Tₙ`**, with eigenvalue its `n`-th
+  coefficient: the space is spanned by the form (`cuspForm_eq_coeff_one_smul`, `Dimension.lean`).
+* `coeff11_mul`: **`a_m a_n = ∑_{d ∣ (m, n), 11 ∤ d} d · a_{mn/d²}`** for the coefficients of the form.
+
+Roadmap C4, first half (`docs/ROADMAP.md`, root `README.md`).
 -/
 
 @[expose] public section

@@ -20,6 +20,10 @@ inherits everything from the diagonal case: it is meromorphic with `Λ(1 − s) 
 `Λ_RS(f, g; s) = π^{−s}Γ(s)ζ(2s) · 2Γ(s + k − 1)(4π)^{−(s+k−1)} ∑ aₙ b̄ₙ n^{−(s+k−1)}`
 (`rsΛ₂_eq`).
 
+Distinct normalised level-one eigenforms are orthogonal
+(`peterssonInnerFd_levelOneNewformBasis_of_ne`), so for them `Λ_RS(f, g; s)` is entire
+(`differentiable_rsΛ₂_of_ne`).
+
 Part of S34(b) in `docs/ROADMAP.md` (Rankin–Selberg).
 -/
 

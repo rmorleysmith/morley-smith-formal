@@ -1,0 +1,18 @@
+{
+  "challenge_module": "MorleySmithFormal.NeutralSublattices.Challenge",
+  "solution_module": "MorleySmithFormal.NeutralSublattices.Solution",
+  "theorem_names": [
+    "NeutralSublattices.sq_norm_even_iff",
+    "NeutralSublattices.eisenstein_norm_dvd_three_iff",
+    "NeutralSublattices.eisenstein_norm_neg",
+    "NeutralSublattices.neutral_two_pair_weight",
+    "NeutralSublattices.neutral_two_shell_sum",
+    "NeutralSublattices.neutral_three_shell_sum",
+    "NeutralSublattices.mod_seven_not_universal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

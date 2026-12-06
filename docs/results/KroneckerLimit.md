@@ -1,0 +1,19 @@
+### `KroneckerLimit`: Kronecker's first limit formula and its values at `i` and `ρ`
+
+The files prove Kronecker's first limit formula for the real-analytic Eisenstein series `E*(z, s) = Σ_{(c,d) ≠ 0} y^s/∣cz + d∣^{2s}` of the torus `ℂ/(ℤ + ℤz)` (`realEisenstein`, `Zeros/RealEisenstein.lean`). The lattice is read row by row: each row `{cz + d : d ∈ ℤ}` is compared with its integral, a Beta value; the integrals add up to the term carrying the pole `π/(s − 1)`; and at `s = 1` the excesses of the rows over their integrals add up to `−2π log∣η(z)∣ − π²y/6`, by Euler's partial fractions of the cotangent and the logarithm of Dedekind's product. The limit `s → 1⁺` of the remainders is taken by Tannery's theorem. At the points `i` and `ρ`, where `E*` is a product of `ζ` and a Dirichlet `L`-function (`Zeros/TwoSquares.lean`, `Zeros/EisensteinLattice.lean`), the formula gives `L(1, χ)` and the value of `∣η∣` in terms of `L′(1, χ)`.
+
+| Result | Lean | File | Grade | Batch |
+|---|---|---|---|---|
+| One row at `s = 1`: for `z = u + ia` in the upper half-plane and `q = e^{2πiz}`, `Σ_{d ∈ ℤ} 1/((d − u)² + a²) = (π/a)(1 + 2·Re Σ_{n ≥ 1} qⁿ)`. | `TauTrack.KroneckerLimit.hasSum_inv_sq_add_sq` | `KroneckerLimit/CotangentRow.lean` | Lean | S54 |
+| For `z = x + iy` in the upper half-plane and `q = e^{2πiz}`: `log∣η(z)∣ = −πy/12 − Σ_{c ≥ 1} (1/c)·Re Σ_{n ≥ 1} (q^c)ⁿ`. | `TauTrack.KroneckerLimit.log_norm_eta` | `KroneckerLimit/EtaRows.lean` | Lean | S54 |
+| The row `c ≥ 1` at `s = 1`: `y·Σ_{d ∈ ℤ} 1/∣cz + d∣² = (π/c)(1 + 2·Re Σ_{n ≥ 1} q^{cn})`. | `TauTrack.KroneckerLimit.hasSum_row` | `KroneckerLimit/RowSum.lean` | Lean | S54 |
+| The rows at `s = 1` add up to eta: `Σ_{c ≥ 1} (y·Σ_{d ∈ ℤ} 1/∣cz + d∣² − π/c) = −2π log∣η(z)∣ − π²y/6`. | `TauTrack.KroneckerLimit.tsum_row_excess` | `KroneckerLimit/RowSum.lean` | Lean | S54 |
+| For `a > 0`, `s > 1/2` and real `u`: `∫_ℝ ((t + u)² + a²)^{−s} dt = a^{1−2s}·B(½, s − ½)`. | `TauTrack.KroneckerLimit.integral_rowFun` | `KroneckerLimit/RowBound.lean` | Lean | S54 |
+| A row against its integral: for `a > 0`, `s > 1/2` and real `u`, `∣Σ_{d ∈ ℤ} ((d + u)² + a²)^{−s} − ∫_ℝ ((t + u)² + a²)^{−s} dt∣ ≤ 2·a^{−2s}`. | `TauTrack.KroneckerLimit.abs_tsum_rowFun_sub_integral_le` | `KroneckerLimit/RowBound.lean` | Lean | S54 |
+| For `s > 1`: `E*(z, s) = 2y^s ζ(2s) + 2Σ_{c ≥ 1} y^s·S_c(s)` with `S_c(s) = Σ_{d ∈ ℤ} ∣cz + d∣^{−2s}`. | `TauTrack.KroneckerLimit.realEisenstein_eq_rows` | `KroneckerLimit/Formula.lean` | Lean | S54 |
+| Kronecker's first limit formula: for `z = x + iy` in the upper half-plane, `E*(z, s) − π/(s − 1) → 2π(γ − log 2 − log(√y·∣η(z)∣²))` as `s → 1⁺`, `γ` the Euler–Mascheroni constant. | `TauTrack.KroneckerLimit.tendsto_realEisenstein_sub_pole` | `KroneckerLimit/Formula.lean` | Lean | S54 |
+| If `A : ℝ → ℂ` is differentiable at `1` with derivative `A′`, `F(s) = A(s)ζ(s)` for real `s > 1`, and `F(s) − π/(s − 1) → K` as `s → 1⁺`, then `A(1) = π` and `K = γ·A(1) + A′`. | `TauTrack.KroneckerLimit.laurent_of_mul_zeta` | `KroneckerLimit/AtI.lean` | Lean | S54 |
+| `L(1, χ₋₄) = π/4`, from the residue `π` of the Epstein zeta function `E*(i, s) = 4ζ(s)L(s, χ₋₄)` of the square torus. | `TauTrack.KroneckerLimit.LFunction_chiFour_one` | `KroneckerLimit/AtI.lean` | Lean | S54 |
+| Eta at the point `i`: `2π(γ − log 2 − log∣η(i)∣²) = πγ + 4L′(1, χ₋₄)`. | `TauTrack.KroneckerLimit.kronecker_at_I` | `KroneckerLimit/AtI.lean` | Lean | S54 |
+| `3√3·L(1, χ₋₃) = π`, from the residue of `E*(ρ, s) = 6(√3/2)^s ζ(s)L(s, χ₋₃)` for the hexagonal torus. | `TauTrack.KroneckerLimit.LFunction_chiThree_one` | `KroneckerLimit/AtRho.lean` | Lean | S54 |
+| Eta at the point `ρ = e^{2πi/3}`: `2π(γ − log 2 − log(√(√3/2)·∣η(ρ)∣²)) = πγ + π log(√3/2) + 3√3·L′(1, χ₋₃)`. | `TauTrack.KroneckerLimit.kronecker_at_rho` | `KroneckerLimit/AtRho.lean` | Lean | S54 |

@@ -7,6 +7,18 @@ public import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 
 /-!
 # `S₂(Γ₀(11))` is spanned by `η(z)² η(11z)²`
+
+* `card_quotient_Γ₁₁`: the index of `Γ₀(11)` in `SL(2, ℤ)` is 12 (TauCeti's `Gamma0_prime_index`).
+* `cuspForm_eq_zero_of_coeff_one`: **a cusp form of weight 2 and level 11 whose coefficient of `q`
+  vanishes is zero.** Its norm to level one has weight 24 and vanishes to order at least 3 at `∞`
+  (TauCeti's `TauCeti.ModularForm.qExpansion_one_norm_order_eq`), so it is zero by the Sturm bound
+  at level one (Mathlib's `ModularForm.sturm_bound_levelOne`).
+* `cuspForm_eq_coeff_one_smul`: **every cusp form `g` of weight 2 and level 11 is `a₁(g)` times
+  `η(z)²η(11z)²`**; `finrank_cuspForm_Γ₁₁`: **the space has dimension 1.**
+* `eq_eta11Form_of_coeff`: **a modular form of weight 2 and level 11 whose `q`-expansion agrees with
+  that of `η(z)²η(11z)²` up to `q²` is equal to it** (TauCeti's `ModularForm.eq_of_sturm_bound`).
+
+Roadmap C4, first half (`docs/ROADMAP.md`, root `README.md`).
 -/
 
 @[expose] public section

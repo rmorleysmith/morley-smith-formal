@@ -16,7 +16,8 @@ that is `G = (π/2) L′(−1, χ₄)` for Catalan's constant `G = L(2, χ₄) =
 
 ## Proof
 
-Mathlib's functional equation for a primitive character `χ` modulo `N` is
+Mathlib's functional equation for a primitive character `χ` modulo `N`
+(`DirichletCharacter.IsPrimitive.completedLFunction_one_sub`) is
 `Λ(1 − s, χ) = N^{s − 1/2} ε(χ) Λ(s, χ⁻¹)`, where `L(s, χ) = Λ(s, χ)/Γ_ℝ(s + 1)` for `χ` odd and
 `ε(χ)` is the root number.
 
@@ -28,6 +29,8 @@ Mathlib's functional equation for a primitive character `χ` modulo `N` is
 * `hasDerivAt_inv_Gammaℝ_zero`: `1/Γ_ℝ` has derivative `1/2` at `0` (from the residue `2` of
   `Γ_ℝ` at `0`).
 * Then `L = Λ · (1/Γ_ℝ(· + 1))` and `1/Γ_ℝ(0) = 0` give `L′(−1) = Λ(−1)/2`.
+
+Batch S22(d) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

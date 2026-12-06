@@ -33,6 +33,11 @@ reads `Λ(2 − s) = 11^{s−1} Λ(s)` (`Λ_eta11_two_sub` for the form on `Γ�
 * F. Diamond and J. Shurman, *A first course in modular forms*, Springer, 2005, Theorem 5.10.2
   (the functional equation of a Fricke eigenvector).
 * LMFDB, newform 11.2.a.a: Fricke sign `−1`, sign of the functional equation `+1`.
+
+TauCeti's functional equation for Fricke eigenvectors is
+`frickeCompletedL_sub_eq_of_normalizedFrickeOperatorCusp_eq_smul`.
+
+Part of S35(e) in `docs/ROADMAP.md` (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

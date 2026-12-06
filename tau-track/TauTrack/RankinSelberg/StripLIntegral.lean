@@ -16,6 +16,15 @@ and measurable `D ⊆ ℍ`,
 
 and the strip `{0 ≤ Re z < 1}` is `[0, 1) × (0, ∞)` in coordinates (`toC_preimage_strip`).
 
+For a cusp form `f = ∑ aₙ qⁿ` of weight `k` and period `1`, and `s = σ + k − 1 > 0`
+(`lintegral_strip_eq_tsum`),
+
+`∫_{strip} |f|² yᵏ y^σ dμ = ∑ₙ |aₙ|² (4πn)^{−s} Γ(s)`:
+
+the integral in `x` is Parseval's identity for `q`-expansions (Mathlib's
+`UpperHalfPlane.hasSum_norm_sq_qExpansion_coeff_mul_exp`), the integral in `y` is the Gamma
+integral.
+
 Part of S34(b) in `docs/ROADMAP.md` (Rankin–Selberg, step 5).
 -/
 

@@ -28,6 +28,15 @@ For the `L`-function itself:
 These are instances of Manin's theorem on the periods of `Δ`; here they follow from the
 period relations alone. The ratio of `L(Δ, 1)` to the other odd values (which involves `691`)
 does not.
+
+Sources, as recorded in `RamanujanLValues/formalization.yaml`: Yu. I. Manin, *Periods of parabolic
+forms and p-adic Hecke series*, Mat. Sb. (N.S.) 92(134) (1973), 378–401; W. Kohnen and D. Zagier,
+*Modular forms with rational periods*, in Modular Forms (R. A. Rankin, ed.), Ellis Horwood, 1984,
+197–249, for period polynomials and the two period polynomials of `Δ`. Neither was consulted for
+this file; the citations are the ones given in TauCeti's module on period polynomials and
+`L`-values.
+
+Batch S31(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section
@@ -71,8 +80,8 @@ theorem finrank_periodPolynomials_ten : Module.finrank ℂ (TauCeti.periodPolyno
   have h := TauCeti.finrank_periodPolynomials_add_eq (K := ℂ) (w := 10) (by decide) (by decide)
   omega
 
-theorem bracket_deltaOdd_deltaEven : bracket ℂ 10 (deltaOdd ℂ) (deltaEven ℂ) = 261273600 := by
-  rw [bracket_antisymm (by decide), bracket_deltaEven_deltaOdd]
+theorem bracket_tenOddScaled_tenEven : bracket ℂ 10 (tenOddScaled ℂ) (tenEven ℂ) = 261273600 := by
+  rw [bracket_antisymm (by decide), bracket_tenEven_tenOddScaled]
   norm_num
 
 theorem bracket_self_ten (P : homogeneousSubmodule (Fin 2) ℂ 10) : bracket ℂ 10 P P = 0 := by
@@ -81,7 +90,7 @@ theorem bracket_self_ten (P : homogeneousSubmodule (Fin 2) ℂ 10) : bracket ℂ
 
 /-- The three period polynomials, as binary forms. -/
 noncomputable def tenBasisFun : Fin 3 → homogeneousSubmodule (Fin 2) ℂ 10 :=
-  ![TauCeti.eisensteinPeriodPolynomial ℂ 10, deltaEven ℂ, deltaOdd ℂ]
+  ![TauCeti.eisensteinPeriodPolynomial ℂ 10, tenEven ℂ, tenOddScaled ℂ]
 
 theorem eisensteinPeriodPolynomial_ten_ne_zero : TauCeti.eisensteinPeriodPolynomial ℂ 10 ≠ 0 := by
   intro h
@@ -92,20 +101,20 @@ theorem eisensteinPeriodPolynomial_ten_ne_zero : TauCeti.eisensteinPeriodPolynom
 /-- **`X¹⁰ − Y¹⁰`, `P⁺` and `43545600 P⁻` are linearly independent.** -/
 theorem linearIndependent_tenBasisFun : LinearIndependent ℂ tenBasisFun := by
   refine Fintype.linearIndependent_iff.mpr fun g hg => ?_
-  have hsum : g 0 • TauCeti.eisensteinPeriodPolynomial ℂ 10 + g 1 • deltaEven ℂ +
-      g 2 • deltaOdd ℂ = 0 := by
+  have hsum : g 0 • TauCeti.eisensteinPeriodPolynomial ℂ 10 + g 1 • tenEven ℂ +
+      g 2 • tenOddScaled ℂ = 0 := by
     rw [Fin.sum_univ_three] at hg
     exact hg
-  have he1 := bracket_eisenstein (K := ℂ) (w := 10) (by decide) (deltaEven_mem ℂ)
-  have he2 := bracket_eisenstein (K := ℂ) (w := 10) (by decide) (deltaOdd_mem ℂ)
-  have he1' : bracket ℂ 10 (TauCeti.eisensteinPeriodPolynomial ℂ 10) (deltaEven ℂ) = 0 := by
+  have he1 := bracket_eisenstein (K := ℂ) (w := 10) (by decide) (tenEven_mem ℂ)
+  have he2 := bracket_eisenstein (K := ℂ) (w := 10) (by decide) (tenOddScaled_mem ℂ)
+  have he1' : bracket ℂ 10 (TauCeti.eisensteinPeriodPolynomial ℂ 10) (tenEven ℂ) = 0 := by
     rw [bracket_antisymm (by decide), he1, neg_zero]
-  have he2' : bracket ℂ 10 (TauCeti.eisensteinPeriodPolynomial ℂ 10) (deltaOdd ℂ) = 0 := by
+  have he2' : bracket ℂ 10 (TauCeti.eisensteinPeriodPolynomial ℂ 10) (tenOddScaled ℂ) = 0 := by
     rw [bracket_antisymm (by decide), he2, neg_zero]
-  have h1 := congrArg (fun P => bracket ℂ 10 P (deltaOdd ℂ)) hsum
-  have h2 := congrArg (fun P => bracket ℂ 10 P (deltaEven ℂ)) hsum
+  have h1 := congrArg (fun P => bracket ℂ 10 P (tenOddScaled ℂ)) hsum
+  have h2 := congrArg (fun P => bracket ℂ 10 P (tenEven ℂ)) hsum
   simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul,
-    bracket_deltaEven_deltaOdd, bracket_deltaOdd_deltaEven, bracket_self_ten, he1', he2',
+    bracket_tenEven_tenOddScaled, bracket_tenOddScaled_tenEven, bracket_self_ten, he1', he2',
     map_zero, LinearMap.zero_apply, mul_zero, zero_add, add_zero] at h1 h2
   have hg1 : g 1 = 0 := by
     have : g 1 * (-261273600 : ℂ) = 0 := h1
@@ -129,8 +138,8 @@ theorem span_tenBasisFun :
     rintro _ ⟨i, rfl⟩
     fin_cases i
     · exact eisensteinPeriodPolynomial_mem_ten
-    · exact deltaEven_mem ℂ
-    · exact deltaOdd_mem ℂ
+    · exact tenEven_mem ℂ
+    · exact tenOddScaled_mem ℂ
   refine Submodule.eq_of_le_of_finrank_eq hle ?_
   rw [finrank_span_eq_card linearIndependent_tenBasisFun, finrank_periodPolynomials_ten]
   rfl
@@ -139,7 +148,7 @@ theorem span_tenBasisFun :
 theorem exists_ten_coords {P : homogeneousSubmodule (Fin 2) ℂ 10}
     (hP : P ∈ TauCeti.periodPolynomials ℂ 10) :
     ∃ α a b : ℂ,
-      P = α • TauCeti.eisensteinPeriodPolynomial ℂ 10 + a • deltaEven ℂ + b • deltaOdd ℂ := by
+      P = α • TauCeti.eisensteinPeriodPolynomial ℂ 10 + a • tenEven ℂ + b • tenOddScaled ℂ := by
   rw [← span_tenBasisFun] at hP
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).mp hP
   refine ⟨c 0, c 1, c 2, ?_⟩
@@ -148,26 +157,26 @@ theorem exists_ten_coords {P : homogeneousSubmodule (Fin 2) ℂ 10}
 
 /-! ## Coefficients -/
 
-theorem deltaEven_eq_basis :
-    deltaEven ℂ = TauCeti.binaryFormMonomialBasis ℂ 10 8 -
+theorem tenEven_eq_basis :
+    tenEven ℂ = TauCeti.binaryFormMonomialBasis ℂ 10 8 -
       (3 : ℂ) • TauCeti.binaryFormMonomialBasis ℂ 10 6 +
       (3 : ℂ) • TauCeti.binaryFormMonomialBasis ℂ 10 4 -
       TauCeti.binaryFormMonomialBasis ℂ 10 2 := by
   apply Subtype.ext
-  simp only [coe_deltaEven, Submodule.coe_add, Submodule.coe_sub, Submodule.coe_smul,
+  simp only [coe_tenEven, Submodule.coe_add, Submodule.coe_sub, Submodule.coe_smul,
     TauCeti.coe_binaryFormMonomialBasis, smul_eq_C_mul]
   rw [show (C (3 : ℂ) : MvPolynomial (Fin 2) ℂ) = 3 from rfl]
   norm_num
   ring
 
-theorem deltaOdd_eq_basis :
-    deltaOdd ℂ = (43545600 : ℂ) • ((4 : ℂ) • TauCeti.binaryFormMonomialBasis ℂ 10 9 -
+theorem tenOddScaled_eq_basis :
+    tenOddScaled ℂ = (43545600 : ℂ) • ((4 : ℂ) • TauCeti.binaryFormMonomialBasis ℂ 10 9 -
       (25 : ℂ) • TauCeti.binaryFormMonomialBasis ℂ 10 7 +
       (42 : ℂ) • TauCeti.binaryFormMonomialBasis ℂ 10 5 -
       (25 : ℂ) • TauCeti.binaryFormMonomialBasis ℂ 10 3 +
       (4 : ℂ) • TauCeti.binaryFormMonomialBasis ℂ 10 1) := by
   apply Subtype.ext
-  simp only [coe_deltaOdd, Submodule.coe_add, Submodule.coe_sub, Submodule.coe_smul,
+  simp only [coe_tenOddScaled, Submodule.coe_add, Submodule.coe_sub, Submodule.coe_smul,
     TauCeti.coe_binaryFormMonomialBasis, smul_eq_C_mul]
   rw [show (C (43545600 : ℂ) : MvPolynomial (Fin 2) ℂ) = 43545600 from rfl,
     show (C (4 : ℂ) : MvPolynomial (Fin 2) ℂ) = 4 from rfl,
@@ -196,7 +205,7 @@ theorem exists_deltaPeriod_coords :
           4 * (if j = 1 then 1 else 0))) := by
   obtain ⟨α, a, b, h⟩ := exists_ten_coords deltaPeriodPolynomial.2
   refine ⟨α, a, b * 43545600, fun j => ?_⟩
-  rw [h, eisensteinPeriodPolynomial_eq_basis, deltaEven_eq_basis, deltaOdd_eq_basis]
+  rw [h, eisensteinPeriodPolynomial_eq_basis, tenEven_eq_basis, tenOddScaled_eq_basis]
   simp only [map_add, map_sub, map_smul, Module.Basis.repr_self, Finsupp.coe_add,
     Finsupp.coe_sub, Finsupp.coe_smul, Pi.add_apply, Pi.sub_apply, Pi.smul_apply,
     Finsupp.single_apply, smul_eq_mul]

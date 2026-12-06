@@ -12,6 +12,12 @@ the presentation of `PSL(2, ℤ)` (`exists_hom_of_relations`):
 for `w` even and `2` invertible, a binary form `P` of degree `w` lies in the period-polynomial
 space `W_w = ker(1 + S) ∩ ker(1 + U + U²)` if and only if `P = φ(S)` for a 1-cocycle
 `φ : SL(2, ℤ) → V_w` with `φ(T) = 0`; and that cocycle is unique.
+
+* `mem_periodPolynomials_iff_exists_cocycle`: the equivalence.
+* `existsUnique_cocycle_of_mem_periodPolynomials`: the uniqueness.
+* `hasPresentation`: the hypothesis `HasPresentation G` of the converse holds for every group `G`.
+
+Batch S13(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

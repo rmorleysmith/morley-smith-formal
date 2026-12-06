@@ -1,20 +1,20 @@
-import TauTrack.S69.PsiLSeries
+import TauTrack.PsiRankinSelberg.PsiLSeries
 
 /-!
 # Solution: the functional equation of `L(ψ, s)` for a Hecke character of `ℚ(ζ₁₂)`
 
-Restates `Challenge.lean` and proves it from `TauTrack.S69`:
+Restates `Challenge.lean` and proves it from `TauTrack.PsiRankinSelberg`:
 
-* `ψ` on ideals is `S69/PsiIdeal.psiHom` (`psi_eq`), a monoid-with-zero homomorphism;
+* `ψ` on ideals is `PsiRankinSelberg/PsiIdeal.psiHom` (`psi_eq`), a monoid-with-zero homomorphism;
 * the ideal sum is the Rankin–Selberg series `L_RS(t) = Σ_N (Σ_{m²n = N} η(m) m³ aₙ b̄ₙ) N^{−t}`
   (`η` the character `χ₁₂χ̄₋₃` modulo 144)
   of the coefficients `aₙ` of `f₁ = ¼ Σ_{α ∈ ℤ[i]} Φ₁(α) q^{N(α)} ∈ S₂(Γ₀(144), χ₁₂)` and `bₙ` of
   `f₂ = η(2z)³η(6z)³`, coefficient by coefficient
-  (`S69/PsiLSeries.LSeries_rsCoeff_eq_tsum_ideals`, from the local identity at every prime);
-* `Λ = completedRS` is entire with `Λ(4 − t) = −Λ(t)` (`S69/RankinL`), by Shimura's unfolding of
+  (`PsiRankinSelberg/PsiLSeries.LSeries_rsCoeff_eq_tsum_ideals`, from the local identity at every prime);
+* `Λ = completedRS` is entire with `Λ(4 − t) = −Λ(t)` (`PsiRankinSelberg/RankinL`), by Shimura's unfolding of
   the Rankin–Selberg integral at `Γ₀(144)` and the computation of the sign cusp by cusp
-  (`S69/DualSign`); it is not identically zero because the first coefficient is `1`
-  (`S69/PsiLSeries.exists_completedRS_ne_zero`).
+  (`PsiRankinSelberg/DualSign`); it is not identically zero because the first coefficient is `1`
+  (`PsiRankinSelberg/PsiLSeries.exists_completedRS_ne_zero`).
 -/
 
 open NumberField Complex
@@ -26,9 +26,9 @@ open scoped nonZeroDivisors
 attribute [-instance] TauTrack.Zeta12.JacobiHecke.neZeroOfFactPrime
 -- The workshop's instances for `ℚ(ζ₁₂)` are switched off for the same reason: the definitions below
 -- use the instances declared here, as in `Challenge.lean`.
-attribute [-instance] TauTrack.S69.CycloTwelve.instNeZeroRatCastOfNatNat_tauTrack
-attribute [-instance] TauTrack.S69.CycloTwelve.isCyclotomicExtension_Kz
-attribute [-instance] TauTrack.S69.CycloTwelve.instNeZeroNatOfNat_tauTrack
+attribute [-instance] TauTrack.PsiRankinSelberg.CycloTwelve.instNeZeroRatCastOfNatNat_tauTrack
+attribute [-instance] TauTrack.PsiRankinSelberg.CycloTwelve.isCyclotomicExtension_Kz
+attribute [-instance] TauTrack.PsiRankinSelberg.CycloTwelve.instNeZeroNatOfNat_tauTrack
 
 namespace HeckeZeta12
 
@@ -83,25 +83,25 @@ open Classical in
 noncomputable def psi (𝔞 : Ideal (𝓞 (CyclotomicField 12 ℚ))) : ℂ :=
   if h : ∃ c : Fin 4 → ℤ, 𝔞 = Ideal.span {coordOf c} then psiC (Classical.choose h) else 0
 
-/-! ### The definitions agree with those of `TauTrack.S69` -/
+/-! ### The definitions agree with those of `TauTrack.PsiRankinSelberg` -/
 
-theorem zeta_eq : zeta = TauTrack.S69.CycloTwelve.ζ := rfl
+theorem zeta_eq : zeta = TauTrack.PsiRankinSelberg.CycloTwelve.ζ := rfl
 
-theorem coordOf_eq (c : Fin 4 → ℤ) : coordOf c = TauTrack.S69.CycloTwelve.coord c := rfl
+theorem coordOf_eq (c : Fin 4 → ℤ) : coordOf c = TauTrack.PsiRankinSelberg.CycloTwelve.coord c := rfl
 
 theorem psiC_eq (c : Fin 4 → ℤ) :
-    psiC c = TauTrack.S69.PsiIdeal.psiElt (TauTrack.S69.CycloTwelve.coord c) := by
-  simp only [TauTrack.S69.PsiIdeal.psiElt, TauTrack.S69.PsiIdeal.n1, TauTrack.S69.PsiIdeal.n2,
-    TauTrack.S69.PsiIdeal.phiI, TauTrack.S69.PsiIdeal.phiR, TauTrack.S69.PsiIdeal.coords_coord]
+    psiC c = TauTrack.PsiRankinSelberg.PsiIdeal.psiElt (TauTrack.PsiRankinSelberg.CycloTwelve.coord c) := by
+  simp only [TauTrack.PsiRankinSelberg.PsiIdeal.psiElt, TauTrack.PsiRankinSelberg.PsiIdeal.n1, TauTrack.PsiRankinSelberg.PsiIdeal.n2,
+    TauTrack.PsiRankinSelberg.PsiIdeal.phiI, TauTrack.PsiRankinSelberg.PsiIdeal.phiR, TauTrack.PsiRankinSelberg.PsiIdeal.coords_coord]
   rfl
 
-theorem psi_eq (𝔞 : Ideal (𝓞 (CyclotomicField 12 ℚ))) : psi 𝔞 = TauTrack.S69.PsiIdeal.psiHom 𝔞 := by
+theorem psi_eq (𝔞 : Ideal (𝓞 (CyclotomicField 12 ℚ))) : psi 𝔞 = TauTrack.PsiRankinSelberg.PsiIdeal.psiHom 𝔞 := by
   have hex : ∃ c : Fin 4 → ℤ, 𝔞 = Ideal.span {coordOf c} := by
-    obtain ⟨x, rfl⟩ := TauTrack.S69.PsiIdeal.exists_span 𝔞
-    exact ⟨TauTrack.S69.PsiIdeal.coords x, by rw [coordOf_eq, TauTrack.S69.PsiIdeal.coord_coords]⟩
+    obtain ⟨x, rfl⟩ := TauTrack.PsiRankinSelberg.PsiIdeal.exists_span 𝔞
+    exact ⟨TauTrack.PsiRankinSelberg.PsiIdeal.coords x, by rw [coordOf_eq, TauTrack.PsiRankinSelberg.PsiIdeal.coord_coords]⟩
   rw [psi, dif_pos hex]
   conv_rhs => rw [Classical.choose_spec hex]
-  rw [psiC_eq, TauTrack.S69.PsiIdeal.psiHom_span, coordOf_eq]
+  rw [psiC_eq, TauTrack.PsiRankinSelberg.PsiIdeal.psiHom_span, coordOf_eq]
 
 /-! ### The statements -/
 
@@ -114,7 +114,7 @@ theorem psi_top : psi ⊤ = 1 := by
 theorem summable_psi {t : ℂ} (ht : 5 / 2 < t.re) :
     Summable fun 𝔞 : (Ideal (𝓞 (CyclotomicField 12 ℚ)))⁰ ↦
       psi 𝔞 / (Ideal.absNorm (𝔞 : Ideal (𝓞 (CyclotomicField 12 ℚ))) : ℂ) ^ t := by
-  refine (TauTrack.S69.PsiLSeries.summable_idealTerm_psi ht).congr fun 𝔞 ↦ ?_
+  refine (TauTrack.PsiRankinSelberg.PsiLSeries.summable_idealTerm_psi ht).congr fun 𝔞 ↦ ?_
   rw [TauCeti.idealTerm, psi_eq]
   rfl
 
@@ -125,11 +125,11 @@ theorem functional_equation :
           ∑' 𝔞 : (Ideal (𝓞 (CyclotomicField 12 ℚ)))⁰,
             psi 𝔞 / (Ideal.absNorm (𝔞 : Ideal (𝓞 (CyclotomicField 12 ℚ))) : ℂ) ^ t) ∧
       (∀ t, Λ (4 - t) = -Λ t) ∧ Λ 2 = 0 := by
-  refine ⟨TauTrack.S69.RankinL.completedRS, TauTrack.S69.RankinL.differentiable_completedRS,
-    TauTrack.S69.PsiLSeries.exists_completedRS_ne_zero, fun t ht ↦ ?_,
-    TauTrack.S69.RankinL.completedRS_four_sub, TauTrack.S69.PsiLSeries.completedRS_two_eq_zero⟩
-  rw [TauTrack.S69.RankinL.completedRS_eq ht,
-    TauTrack.S69.PsiLSeries.LSeries_rsCoeff_eq_tsum_ideals (by linarith)]
+  refine ⟨TauTrack.PsiRankinSelberg.RankinL.completedRS, TauTrack.PsiRankinSelberg.RankinL.differentiable_completedRS,
+    TauTrack.PsiRankinSelberg.PsiLSeries.exists_completedRS_ne_zero, fun t ht ↦ ?_,
+    TauTrack.PsiRankinSelberg.RankinL.completedRS_four_sub, TauTrack.PsiRankinSelberg.PsiLSeries.completedRS_two_eq_zero⟩
+  rw [TauTrack.PsiRankinSelberg.RankinL.completedRS_eq ht,
+    TauTrack.PsiRankinSelberg.PsiLSeries.LSeries_rsCoeff_eq_tsum_ideals (by linarith)]
   simp only [psi_eq]
 
 end HeckeZeta12

@@ -10,6 +10,23 @@ public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 
 `η²` is a weight-one form with a character: `η² ∣[1] γ = χ(γ) η²` for every `γ ∈ SL(2, ℤ)`, where
 `χ(γ) = exp(2πi ψ(γ) / 12)` and `ψ(γ)` depends only on the entries of `γ` modulo 12 (`etaSqExponent`).
+
+* `etaSqExponent`, `etaSqExp`: the exponent `ψ`: `(a + d)c − bd(c² − 1) − 3c` for odd `c` and
+  `(a + d)c − bd(c² − 1) + 3d − 3 − 3cd` for even `c`, entries modulo 12.
+* `etaSqExponent_T`, `etaSqExponent_S`, `etaSqExponent_conj`: `ψ` changes by `+1` under right
+  multiplication by `T` and by `−3` under `S`, and `ψ(a, b, c, d) + ψ(a, −b, −c, d) = 0`; finite
+  checks over `ℤ/12`.
+* `etaSq_slash_T`, `etaSq_slash_S`: the multiplier on the generators, from `η(z + 1) = e^{2πi/24}η(z)`
+  (`eta_add_one`) and TauCeti's `TauCeti.ModularForm.eta_neg_one_div_sq`
+  (`η(−1/z)² = −iz·η(z)²`).
+* `etaSq_slash`: **`η² ∣[1] γ = exp(2πi ψ(γ)/12)·η²` for every `γ ∈ SL(2, ℤ)`**, by induction on
+  words in `S` and `T` (Mathlib's `SpecialLinearGroup.SL2Z_generators`).
+
+`Tones/formalization.yaml` records the closed formula for the multiplier of `η` (Knopp, *Modular
+Functions in Analytic Number Theory*, ch. 4; often attributed to Rademacher) as cited from memory;
+the exponent here is that formula squared, verified on the generators.
+
+Roadmap C4, first half (`docs/ROADMAP.md`, root `README.md`).
 -/
 
 @[expose] public section

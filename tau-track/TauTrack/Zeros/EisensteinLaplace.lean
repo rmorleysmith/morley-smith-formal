@@ -40,6 +40,8 @@ the series is the series of the Laplacians.
   The derivatives of a term are bounded by the term itself. On a disc around `z` the terms are
   bounded by a constant times `‖(c, d)‖^{−2s}` (Mathlib's bound on vertical strips), which is
   summable for `s > 1`.
+
+Batch S22(c) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

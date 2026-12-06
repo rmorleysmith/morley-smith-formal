@@ -19,6 +19,15 @@ is a Siegel modular form of degree `n` and weight `k`.
 * `siegelTheta_smul`: the transformation law `Θ_L(γ·Z) = det(CZ + D)^k · Θ_L(Z)` for every
   `γ ∈ Sp(2n, ℤ)`.
 * `thetaE8 n : SiegelModularForm n 4`: the theta series of the `E₈` lattice in degree `n`.
+
+References recorded in `SiegelTheta/formalization.yaml`: E. Freitag, *Siegelsche Modulfunktionen*,
+Grundlehren der mathematischen Wissenschaften 254, Springer (1983), for theta series as Siegel
+modular forms and for the generators of the Siegel modular group (the proof was written without
+the text; chapter and page were not checked; the volume number is stated from memory); H. Klingen,
+*Introductory Lectures on Siegel Modular Forms*, Cambridge Studies in Advanced Mathematics 20
+(1990), as background (not consulted for the proof; the series number is stated from memory).
+
+Batch S3 (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public noncomputable section

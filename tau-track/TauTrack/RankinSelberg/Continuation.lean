@@ -9,9 +9,10 @@ import Mathlib.Tactic
 
 For a level-one cusp form `f = ∑ aₙ qⁿ` of weight `k > 0`, `w(z) = |f(z)|² yᵏ` is a kernel in the
 sense of `Kernel.lean` (`isKernel_norm_sq`: its moments are bounded by the Rankin–Selberg integral).
-So, with `P = ∫_𝒟 w dμ = ⟨f, f⟩`, the completed Rankin–Selberg function `Λ_RS` is meromorphic
-with `Λ_RS(1 − s) = Λ_RS(s)` and simple poles at `0, 1` only, with residues `∓⟨f, f⟩`, and for
-real `σ > 1`
+So, with `P = ∫_𝒟 w dμ = ⟨f, f⟩` (`rsNorm`, `rsNorm_eq`), the completed Rankin–Selberg function
+`Λ_RS` (`rsΛ`) is meromorphic with `Λ_RS(1 − s) = Λ_RS(s)` (`rsΛ_one_sub`) and simple poles at
+`0, 1` only (`differentiableAt_rsΛ`), with residues `∓⟨f, f⟩` (`tendsto_rsΛ_residue_zero`,
+`tendsto_rsΛ_residue_one`), and for real `σ > 1`
 
 `Λ_RS(σ) = π^{−σ} Γ(σ) ζ(2σ) · 2 Γ(s) (4π)^{−s} ∑ |aₙ|² n^{−s}`,  `s = σ + k − 1`
 

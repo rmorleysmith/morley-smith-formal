@@ -18,7 +18,7 @@ half-plane is `y² Δ`.
 * `laplacian_log_im`: `Δ (log y) = −1/y²`, so `y² Δ (log y) = −1`.
 * `im_sq_mul_laplacian_im_rpow`: **`y² Δ (y^s) = s (s − 1) y^s`**: `y^s` is an eigenfunction of
   the hyperbolic Laplacian. (The real-analytic Eisenstein series is the sum of `Im(γ z)^s` over
-  cosets; that it is an eigenfunction with the same eigenvalue is not proved here.)
+  cosets; that it is an eigenfunction with the same eigenvalue is proved in `Zeros/EisensteinLaplace.lean`.)
 
 ## The potential
 
@@ -37,6 +37,8 @@ So `u` is a function on the orbifold `Γ \ ℍ` whose hyperbolic Laplacian is th
 away from the zeros of `f`: a uniform background fixed by the weight. At a zero of order `m`,
 `u` behaves like `m log |z − a|`, a point source; this local statement and the resulting count
 (Gauss's law, which is the valence formula) are not proved here.
+
+Batch S20(c), S21(c) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

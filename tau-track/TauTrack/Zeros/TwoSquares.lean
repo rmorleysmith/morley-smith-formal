@@ -30,6 +30,13 @@ ideals of norm `n` in a quadratic field of discriminant `D` is `∑_{d ∣ n} χ
 `χ_{−4} = χ₄`. Every nonzero ideal has exactly as many generators as there are units, which gives
 the count. The series is then regrouped by the value of `c² + d²` and compared with the Dirichlet
 series of `ζ * χ₄`, which is `ζ(s) L(s, χ₄)`.
+
+The TauCeti declarations used are `TauCeti.isPrincipalIdealRing_ringOfIntegers_four`,
+`TauCeti.NumberField.Units.card_units_of_isTotallyComplex_of_discr`,
+`TauCeti.NumberField.dedekindZetaCoeff_eq_sum_divisors` (the count of ideals) and
+`DirichletCharacter.LSeries_zetaMul`.
+
+Batch S22(a), (b) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

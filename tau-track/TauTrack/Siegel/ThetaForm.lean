@@ -18,6 +18,8 @@ Hence it is invariant under the subgroup `standardSubgroup n` they generate
 `Generation.lean` (`standardSubgroup_eq_top`). Here `thetaForm` builds the Siegel modular form
 `Θ_L` of weight `k` from the hypothesis `standardSubgroup n = ⊤`; `ThetaModular.lean` removes
 the hypothesis (`thetaModularForm`).
+
+Batch S3(d) (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section
@@ -83,7 +85,7 @@ theorem slash_gJ {L : Submodule ℤ E} [DiscreteTopology L] [IsZLattice ℝ L]
   have hden : j (ofInt (gJ (n := n))).1 Z.1 = Z.1.det := by rw [j, hval, den_J]
   have hact : thetaFun L (ofInt (gJ (n := n)) • Z) = Z.1.det ^ k * siegelTheta L Z.1 := by
     change siegelTheta L (ofInt (gJ (n := n)) • Z).1 = _
-    rw [smul_val, hval, siegelTheta_inversion_even hL hU hk Z.2]
+    rw [smul_val, hval, siegelTheta_act_J hL hU hk Z.2]
   rw [slash_apply, hden, hact, _root_.zpow_neg, zpow_natCast, ← mul_assoc,
     inv_mul_cancel₀ (pow_ne_zero k (IsSiegel.det_ne_zero Z.2)), one_mul]
   rfl

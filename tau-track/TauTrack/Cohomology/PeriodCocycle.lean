@@ -25,6 +25,8 @@ It is **parabolic** (for the cusp `∞`) if `φ(T) = 0`.
 The two conditions defining `W_w` are the cocycle condition applied to the relations `S² = −1`
 and `(TS)³ = −1`. The converse (every period polynomial is `φ(S)` for a parabolic cocycle) needs
 the presentation of `PSL(2, ℤ)` by these two relations and is not proved here.
+
+Batch S13(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

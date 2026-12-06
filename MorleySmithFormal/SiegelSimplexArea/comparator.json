@@ -1,0 +1,17 @@
+{
+  "challenge_module": "MorleySmithFormal.SiegelSimplexArea.Challenge",
+  "solution_module": "MorleySmithFormal.SiegelSimplexArea.Solution",
+  "theorem_names": [
+    "SiegelSimplexArea.gram_det_eq_sq_area",
+    "SiegelSimplexArea.conjMul_eq_inner_area",
+    "SiegelSimplexArea.normSq_gaussMul",
+    "SiegelSimplexArea.conj_dvd_imp_gram",
+    "SiegelSimplexArea.hecke_sq_euler_cancel",
+    "SiegelSimplexArea.hecke_sq_recurrence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

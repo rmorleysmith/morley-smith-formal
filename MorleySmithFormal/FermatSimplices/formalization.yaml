@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Pham's simplicial join, Fermat quartic Hodge counts, and K3 Frobenius traces"
+  description: >-
+    Simplicial combinatorics of Pham's polyhedron (alternating simplex sum (1 - d)^m and the
+    12 vertices, 48 edges, 64 triangles giving rank 27 for the Fermat quartic K3 surface), exact
+    Hodge-weight character counts (1, 19, 1) on the quartic surface and (21, 141, 21) on the
+    quartic fourfold, and the three trace values 20, 2, -4 of the Neron-Severi Galois action.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.AG", "math.NT"]
+  msc2020: ["14J28", "14J70", "14G15"]
+
+sources:
+  - title: "Formules de Picard-Lefschetz generalisees et ramification des integrales"
+    authors:
+      - "Frederic Pham"
+    id: "Bull. Soc. Math. France 93 (1965), 333-367"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Classical homology of Pham's simplicial join for Fermat hypersurfaces; the binomial alternating
+      sum and explicit quartic counts are proved directly in Lean 4 without following the text.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "The Hodge conjecture for Fermat varieties"
+    authors:
+      - "Tetsuji Shioda"
+    id: "Math. Ann. 245 (1979), 175-184"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Hodge-type decomposition of interior diagonal characters for Fermat hypersurfaces; the finite
+      counts for degree 4 in dimension 2 and 4 are verified directly in Lean 4 by decide.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      Mathlib BigOperators, Finset, Fintype.Pi, and decide/ring tactics.
+
+status:
+  scope: >-
+    Proves the binomial alternating sum for Pham's join, exact simplex counts for d=4, m=3, Hodge
+    character multiplicities for the Fermat quartic surface and fourfold, and the K3 Neron-Severi
+    trace set. Boundary matrices, the 48-line intersection lattice, and F_p point counts are verified
+    numerically in Note 19.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Written as a companion formalisation for Note 19 (Fermat hypersurfaces, Pham's simplices
+        and lattice gluing) in l-functions-and-physics, verified by lake build, Lean's Comparator,
+        and validate-yaml.py.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "Challenge.lean imports only Mathlib.Algebra.BigOperators.Fin and Mathlib.Data.Fintype.Pi."
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified by Lean kernel, Comparator, and schema validator; not reviewed by a person."
+
+alignment:
+  namespace: "FermatSimplices"
+  statements:
+    - source: "Alternating simplex sum for m-fold join equals (1 - d)^m"
+      lean: "FermatSimplices.pham_join_alt_sum"
+      module: "MorleySmithFormal.FermatSimplices.Challenge"
+      status: "proved"
+    - source: "Pham polyhedron counts 12, 48, 64 and Betti rank 27"
+      lean: "FermatSimplices.pham_quartic_surface_counts"
+      module: "MorleySmithFormal.FermatSimplices.Challenge"
+      status: "proved"
+    - source: "Fermat quartic surface Hodge character counts (1, 19, 1)"
+      lean: "FermatSimplices.fermat_quartic_surface_hodge"
+      module: "MorleySmithFormal.FermatSimplices.Challenge"
+      status: "proved"
+    - source: "Fermat quartic fourfold Hodge character counts (21, 141, 21)"
+      lean: "FermatSimplices.fermat_quartic_fourfold_hodge"
+      module: "MorleySmithFormal.FermatSimplices.Challenge"
+      status: "proved"
+    - source: "Three trace values 20, 2, -4 on Neron-Severi lattice"
+      lean: "FermatSimplices.fermat_k3_ns_trace"
+      module: "MorleySmithFormal.FermatSimplices.Challenge"
+      status: "proved"

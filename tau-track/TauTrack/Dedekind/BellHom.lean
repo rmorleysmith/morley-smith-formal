@@ -10,8 +10,8 @@ import Mathlib.Tactic
 /-!
 # The Bell series as a ring homomorphism
 
-The ring homomorphism `bellHom`, `bell_prod`, `bell_moebius` (the Bell series of the Möbius
-function is `1 − X`) and `eq_of_bell_eq` are in `TauTrack/CauchyDirichlet/Bell.lean`, over any
+The ring homomorphism `bellHom`, `bellSeries_prod`, `bellSeries_moebius` (the Bell series of the Möbius
+function is `1 − X`) and `eq_of_bellSeries_eq` are in `TauTrack/CauchyDirichlet/Bell.lean`, over any
 commutative ring. This file keeps the complex specialisations: Dirichlet characters and `ζ` as
 arithmetic functions, their Bell series, and their `L`-series.
 -/
@@ -28,16 +28,16 @@ namespace TauTrack
 noncomputable abbrev charAF {N : ℕ} (χ : DirichletCharacter ℂ N) : ArithmeticFunction ℂ :=
   toArithmeticFunction fun n => χ n
 
-theorem bell_charAF {N : ℕ} (χ : DirichletCharacter ℂ N) {p : ℕ} (hp : p.Prime) :
-    bell p (charAF χ) = geomSeries (χ p) := by
+theorem bellSeries_charAF {N : ℕ} (χ : DirichletCharacter ℂ N) {p : ℕ} (hp : p.Prime) :
+    bellSeries p (charAF χ) = geomSeries (χ p) := by
   ext k
-  rw [coeff_bell]
+  rw [coeff_bellSeries]
   simp [geomSeries, toArithmeticFunction, hp.ne_zero]
 
-theorem bell_zeta {p : ℕ} (hp : p.Prime) :
-    bell p ((ArithmeticFunction.zeta : ArithmeticFunction ℕ) : ArithmeticFunction ℂ) = geomSeries 1 := by
+theorem bellSeries_zeta {p : ℕ} (hp : p.Prime) :
+    bellSeries p ((ArithmeticFunction.zeta : ArithmeticFunction ℕ) : ArithmeticFunction ℂ) = geomSeries 1 := by
   ext k
-  rw [coeff_bell]
+  rw [coeff_bellSeries]
   simp [geomSeries, hp.ne_zero]
 
 theorem LSeriesSummable_charAF {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ}

@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.SymplecticGroup
   generate. `Generation.lean` proves `standardSubgroup n = ⊤`.
 
 This file and `Generation.lean` import only Mathlib.
+
+Batch S3(d) (Siegel track, `docs/ROADMAP.md`).
 -/
 
 @[expose] public section

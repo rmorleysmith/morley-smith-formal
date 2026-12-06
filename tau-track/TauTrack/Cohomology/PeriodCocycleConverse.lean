@@ -19,6 +19,8 @@ homomorphism `γ ↦ A_{γ, φ(γ)}⁻¹`, and `φ` is the cocycle.
 * `HasPresentation G`: the universal property of `PSL(2, ℤ)` for the target group `G`.
 * `exists_cocycle_of_mem_periodPolynomials`: for `w` even and `P ∈ W_w` there is a cocycle `φ`
   with `φ(T) = 0` and `φ(S) = P`.
+
+Batch S13(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

@@ -20,8 +20,12 @@ The analogue of `TwoSquares.lean` for the Eisenstein integers.
 * `realEisenstein_ρ_two`: `E*(ρ, 2) = (3π²/4) L(2, χ₋₃)`.
 
 The Eisenstein integers are realised as the ring of integers of a field `K` with
-`IsCyclotomicExtension {3} ℚ K`: a principal ideal ring (Mathlib) with six units, discriminant
-`−3`, and norm `N(a + b ζ) = a² − a b + b²` (TauCeti).
+`IsCyclotomicExtension {3} ℚ K`: a principal ideal ring (Mathlib's
+`IsCyclotomicExtension.Rat.three_pid`) with six units, discriminant `−3`, and norm
+`N(a + b ζ) = a² − a b + b²` (TauCeti). The number of ideals of norm `n` is TauCeti's
+`TauCeti.NumberField.dedekindZetaCoeff_eq_sum_divisors`.
+
+Batch S22(b), S24(c) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

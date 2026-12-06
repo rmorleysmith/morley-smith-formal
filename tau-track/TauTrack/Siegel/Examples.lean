@@ -11,6 +11,13 @@ public import TauCeti.NumberTheory.ModularForms.ThetaSeries.E8
 Through the degree-one comparison (`DegreeOne.exists_siegelModularForm`), every level-one modular
 form is a Siegel modular form of degree one. In particular the theta series of an even
 unimodular lattice of rank `2k` is a Siegel modular form of degree one and weight `k`.
+
+* `exists_theta_degreeOne`: the statement above; the level-one modular form is TauCeti's
+  `ZLattice.thetaForm`.
+* `siegelTheta_E8_diag`: `Θ⁽²⁾_{E₈}(diag(τ₁, τ₂)) = E₄(τ₁) E₄(τ₂)`, from `siegelTheta_fromBlocks`
+  and TauCeti's `thetaSeries_realModel_typeE₈RootLattice` (`Θ_{E₈} = E₄`).
+
+Batch S2 (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

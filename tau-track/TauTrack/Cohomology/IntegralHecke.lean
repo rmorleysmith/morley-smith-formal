@@ -19,6 +19,8 @@ coefficients (`periodAction_cmapAlg`). Since `Tₙ` on `H¹_par` is the action o
 * `charpoly_heckeParabolic`: **the characteristic polynomial of `Tₙ` on `H¹_par` has integer
   coefficients.**
 * `heckeLattice_ten`: on the rank-two lattice for `w = 10`, `Tₙ` is multiplication by `τ(n)`.
+
+Batch S31(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section
@@ -108,8 +110,8 @@ theorem coeffMap_mem_periodPolynomials_iff {P : homogeneousSubmodule (Fin 2) ℤ
 /-- **The Hecke operators preserve the lattice**: `Tₙ` of a lattice vector is a lattice
 vector. -/
 theorem heckeParabolic_latticeMap (hw : Even w) (hw0 : w ≠ 0) (n : ℕ) [NeZero n]
-    (v : ParabolicLattice w hw) :
-    ∃ v' : ParabolicLattice w hw,
+    (v : PeriodPolyLattice w hw) :
+    ∃ v' : PeriodPolyLattice w hw,
       heckeParabolic hw hw0 n (latticeMap hw v) = latticeMap hw v' := by
   obtain ⟨ξ, hξ⟩ := exists_periodRelation ℤ (n : ℤ)
   have hξℂ := periodRelation_cmapAlg hξ
@@ -141,11 +143,11 @@ theorem latticeMap_injective (hw : Even w) (hw0 : w ≠ 0) :
       (isBaseChange_latticeMap hw).equiv ((1 : ℂ) ⊗ₜ[ℤ] y) := by
     rw [IsBaseChange.equiv_tmul, IsBaseChange.equiv_tmul, one_smul, one_smul, h]
   have h2 := (isBaseChange_latticeMap hw).equiv.injective h1
-  exact Module.Flat.tensorProduct_mk_injective ℤ (ParabolicLattice w hw) ℂ (by simpa using h2)
+  exact Module.Flat.tensorProduct_mk_injective ℤ (PeriodPolyLattice w hw) ℂ (by simpa using h2)
 
 /-- **The Hecke operator `Tₙ` on the lattice.** -/
 noncomputable def heckeLattice (hw : Even w) (hw0 : w ≠ 0) (n : ℕ) [NeZero n] :
-    ParabolicLattice w hw →ₗ[ℤ] ParabolicLattice w hw :=
+    PeriodPolyLattice w hw →ₗ[ℤ] PeriodPolyLattice w hw :=
   AddMonoidHom.toIntLinearMap <| AddMonoidHom.mk'
     (fun v => (heckeParabolic_latticeMap hw hw0 n v).choose) fun u v => by
       apply latticeMap_injective hw hw0
@@ -163,7 +165,7 @@ noncomputable def heckeLattice (hw : Even w) (hw0 : w ≠ 0) (n : ℕ) [NeZero n
 
 /-- **The Hecke operator on the lattice is the restriction of the one on `H¹_par`.** -/
 theorem latticeMap_heckeLattice (hw : Even w) (hw0 : w ≠ 0) (n : ℕ) [NeZero n]
-    (v : ParabolicLattice w hw) :
+    (v : PeriodPolyLattice w hw) :
     latticeMap hw (heckeLattice hw hw0 n v) = heckeParabolic hw hw0 n (latticeMap hw v) :=
   (heckeParabolic_latticeMap hw hw0 n v).choose_spec.symm
 
@@ -176,7 +178,7 @@ instance instFinitePeriodSpaceComplex : Module.Finite ℂ (PeriodSpace ℂ w) :=
 characteristic polynomial of `Tₙ` on the lattice. -/
 theorem charpoly_heckeParabolic (hw : Even w) (hw0 : w ≠ 0) (n : ℕ) [NeZero n] :
     (heckeParabolic hw hw0 n).charpoly =
-      (@LinearMap.charpoly ℤ (ParabolicLattice w hw) _ _ _ (free_parabolicLattice hw hw0)
+      (@LinearMap.charpoly ℤ (PeriodPolyLattice w hw) _ _ _ (free_parabolicLattice hw hw0)
         inferInstance (heckeLattice hw hw0 n)).map (Int.castRingHom ℂ) := by
   have := free_parabolicLattice hw hw0
   have hconj : heckeParabolic hw hw0 n =
@@ -195,7 +197,7 @@ theorem charpoly_heckeParabolic (hw : Even w) (hw0 : w ≠ 0) (n : ℕ) [NeZero 
 
 /-- **On the rank-two lattice `H¹_par(SL(2, ℤ), V₁₀)`, `Tₙ` is multiplication by the integer
 `τ(n)`.** -/
-theorem heckeLattice_ten (n : ℕ) [NeZero n] (v : ParabolicLattice 10 (by decide)) :
+theorem heckeLattice_ten (n : ℕ) [NeZero n] (v : PeriodPolyLattice 10 (by decide)) :
     heckeLattice (w := 10) (by decide) (by decide) n v = ramanujanTau n • v := by
   apply latticeMap_injective (w := 10) (by decide) (by decide)
   rw [latticeMap_heckeLattice, heckeParabolic_ten, map_zsmul, Int.cast_smul_eq_zsmul]

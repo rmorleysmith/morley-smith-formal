@@ -15,6 +15,12 @@ public import TauTrack.LevelEleven.Integral
 * `hecke11_eta11Form`: `f` is an eigenform of every Hecke operator (`Hecke.lean`).
 * `newform11`: the integer coefficients, with `newform11_mul`, `newform11_mul_coprime`,
   `newform11_prime_pow` and `newform11_eleven_pow`.
+
+Reference recorded in `formalization.yaml`: Diamond and Shurman, *A First Course in Modular Forms*
+(Springer, 2005), for `S₂(Γ₀(11))` being spanned by `η(z)²η(11z)²` and for the Hecke relations; the
+proofs here do not follow the text.
+
+Roadmap C4, first half (`docs/ROADMAP.md`, root `README.md`).
 -/
 
 @[expose] public section

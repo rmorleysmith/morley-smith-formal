@@ -42,6 +42,8 @@ Weight 12 (`w = 10`), where `S₁₂ = ℂ Δ`:
 
 So `H¹_par(SL(2, ℤ), V₁₀)` is a Hodge structure of rank `2`, weight `11` and type
 `(11, 0) + (0, 11)` on which `Tₙ` is `τ(n)`: the Hodge realisation of the motive of `Δ`.
+
+Batch S31(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

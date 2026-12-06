@@ -21,6 +21,8 @@ It satisfies `⟨P ∣ M, Q⟩ = ⟨P, Q ∣ adj M⟩` (`invariantPairing_binary
 (`bracket_eisenstein`), because a period polynomial vanishes at `(1, 1)` and `(−1, 1)`.
 
 The descent to parabolic cohomology is in `TauTrack.Cohomology.Pairing`.
+
+Batch S31(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

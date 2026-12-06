@@ -6,6 +6,14 @@ public import Mathlib.Analysis.Normed.Ring.InfiniteProd
 
 /-!
 # The leading coefficient of `η(z)² η(11z)²`
+
+* `one_mem_strictPeriods_Γ₁₁`: `1` is a strict period of `Γ₀(11)` (the cusp `∞` has width 1).
+* `tendsto_tprod_one_sub_pow`: `∏ (1 − qⁿ) → 1` as `q → 0`.
+* `eta11_eq`: with `q = e^{2πiz}`, `η(z)²η(11z)² = q·∏ (1 − qⁿ)²·∏ (1 − q¹¹ⁿ)²`.
+* `tendsto_eta11_div_qParam`: `η(z)²η(11z)²/q → 1` as `Im z → ∞`.
+* `eta11Form_coeff_one`: **the coefficient of `q` in `η(z)²η(11z)²` is 1.**
+
+Roadmap C4, first half (`docs/ROADMAP.md`, root `README.md`).
 -/
 
 @[expose] public section

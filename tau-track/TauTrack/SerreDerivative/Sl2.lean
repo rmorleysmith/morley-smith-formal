@@ -20,6 +20,11 @@ They satisfy the relations of `sl₂`:
 This is the algebraic structure behind quasimodular forms: `E₂` is the one generator that `δ`
 does not kill, and a polynomial in `E₂, E₄, E₆` is a modular form exactly when `δ` kills it.
 (The last sentence is commentary; it is not proved here.)
+
+The three relations are `lie_weight_ramanujan`, `lie_weight_lowering`, `lie_ramanujan_lowering`;
+each is checked on the variables (Mathlib's `MvPolynomial.derivation_ext`).
+
+Batch S10(c) (`docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public noncomputable section

@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz-cd}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\newcommand{\Sha}{\mathord{\tikz[baseline=0pt,line width=0.55pt,x=0.62em,y=0.68em]{\draw (0,1)--(0,0)--(1,0)--(1,1); \draw (0.5,0)--(0.5,1);}}}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\definecolor{lean}{RGB}{0,110,60}
+\definecolor{scr}{RGB}{0,70,160}
+\definecolor{src}{RGB}{110,110,110}
+\definecolor{cnj}{RGB}{170,40,40}
+\newcommand{\Lean}{\textcolor{lean}{\textsf{[Lean]}}}
+\newcommand{\Script}{\textcolor{scr}{\textsf{[script]}}}
+\newcommand{\Source}{\textcolor{src}{\textsf{[source]}}}
+\newcommand{\Conj}{\textcolor{cnj}{\textsf{[conj]}}}
+\newcommand{\Open}{\textcolor{cnj}{\textsf{[open]}}}
+\newcommand{\tl}[1]{\texttt{#1}}
+
+\newcommand{\Lat}{\mathbf{Lat}}
+\newcommand{\Mf}{\mathbf{MF}}
+\newcommand{\Dir}{\mathbf{Dir}}
+\newcommand{\Cau}{\mathbf{Cau}}
+\newcommand{\Gal}{\mathbf{Rep}_{G_{\mathbb Q}}}
+\newcommand{\Mot}{\mathbf{Mot}}
+\newcommand{\HS}{\mathbf{HS}}
+\newcommand{\Hk}{\mathbf{Hecke}}
+\newcommand{\Ab}{\mathbf{AbVar}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\one}{\mathbb 1}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+
+\title{The corpus as a diagram\\[3pt]
+\large Objects, morphisms and the derivations we anchor against, S40--S69}
+\author{Formal workshop notes}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Key}
+
+\begin{tabular}{@{}ll@{}}
+\multicolumn{2}{@{}l}{\textbf{Grades} (attached to every statement)}\\
+\Lean & proved in \tl{tau-track}, standard axioms only\\
+\Script & checked exactly (integer or finite-field arithmetic) by an asserting script in \tl{scripts/numerics}\\
+\Source & a theorem from the literature, used as input; the author is named\\
+\Conj & a conjecture \qquad \Open\ not yet done by us, but in reach\\[4pt]
+\multicolumn{2}{@{}l}{\textbf{Arrows}}\\
+$A \to B$ & a morphism or functor \\
+$A \hookrightarrow B$ & an injection or inclusion (of fields, of subcategories)\\
+$A \twoheadrightarrow B$ & a surjection; for a functor, \emph{full} on the morphisms shown\\
+$A \xrightarrow{\ \sim\ } B$ & an isomorphism or equivalence\\
+$A \dashrightarrow B$ & a correspondence we expect but have not proved (\Conj\ or \Open)\\
+$\Rightarrow$ & a natural transformation between functors\\
+a square & \emph{commutes}: both paths give the same arrow; the grade of the square is written beside it\\[4pt]
+\multicolumn{2}{@{}l}{\textbf{Categories}}\\
+$\Lat$ & positive definite lattices with isometries (Gaussian $\Z[i]$, Eisenstein $\Z[\rho]$, $E_8$, \dots)\\
+$\Cau$ & the Cauchy algebra: $q$-expansions $\sum c_n q^n$, product $=$ additive convolution\\
+$\Dir$ & the Dirichlet algebra: arithmetic functions, product $=$ Dirichlet convolution $\star$\\
+$\Mf_k(N,\chi)$ & modular forms of weight $k$, level $\Gamma_0(N)$, nebentype $\chi$; $S_k$ the cusp forms\\
+$\Hk_K$ & Hecke (Gr\"o\ss en)characters of a number field $K$\\
+$\Gal$ & continuous $\ell$-adic representations of $G_\Q=\mathrm{Gal}(\bar\Q/\Q)$\\
+$\HS$ & rational Hodge structures; $\Mot$ Grothendieck motives (numerical), $\one$ the unit motive\\
+$\Ab$ & abelian varieties over $\Q$ up to isogeny\\[4pt]
+\multicolumn{2}{@{}l}{\textbf{Operators}}\\
+$\theta = q\,\tfrac{d}{dq}$ & Ramanujan's derivation on $\Cau$; \quad $D_\ell f(n)=\ell(n)f(n)$ for additive $\ell$, a derivation of $\Dir$\\
+$T_p$, $U_p$ & Hecke operators; \quad $\Phi$ the Siegel operator (restriction to the boundary)\\
+$\mathrm{Bell}_p$ & $f\mapsto \sum_k f(p^k)X^k$, the Bell series at $p$; \quad $\star$ Dirichlet convolution\\
+$N_{K/F}$ & the relative norm; \quad $\Ind$, $\Res$ induction and restriction of representations\\
+$L(\,\cdot\,,s)$, $\Lambda$ & an $L$-function and its completion by $\Gamma$-factors and conductor
+\end{tabular}
+
+\section{The spine}
+
+Every chapter of the corpus is a path through one diagram. Lattices give theta series; Dedekind's
+$\eta$ gives the cusp forms with no lattice in sight; both land in $\Cau$; the Mellin transform and
+the Bell map carry them to $\Dir$ and to Euler products; and on the far side sit Galois
+representations and motives.
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Lat \arrow[r,"\Theta"] \arrow[dr,"\text{ideal sums}"'] & \Mf_k(N,\chi) \arrow[r,hook,"q\text{-exp}"] \arrow[d,"L"]
+  & \Cau \arrow[d,"\text{Mellin}"] \\
+ & \text{Euler products} \arrow[r,hook] & \Dir \arrow[r,"\prod_p \mathrm{Bell}_p","\sim"'] & \prod_p \Q[[X]]\\
+\Hk_K \arrow[uu,"\text{CM theta}"] \arrow[ur,"L(\psi{,}\,s)"'] \arrow[r,"\Ind_K^\Q"'] & \Gal \arrow[u,"L"'] & \Mot \arrow[l,"H_\ell"] \arrow[r,"H_B"'] & \HS
+\end{tikzcd}
+\]
+\begin{itemize}
+\item The left triangle commutes for imaginary quadratic $K$: the theta series of a Hecke character
+  is a Hecke eigenform whose $L$-function is $L(\psi,s)$ (Hecke, Shimura) \Source. Our instances:
+  level 32 (\tl{modularity\_curve32}) and level 27 (\tl{modularity\_curve27}) \Lean.
+\item The Bell map is an isomorphism of rings \Lean\ (\tl{CauchyDirichlet/Bell.lean}); it is the
+  dictionary between multiplicative arithmetic and power series, one prime at a time.
+\item The bottom row is Grothendieck's picture: one motive, many realisations. Every comparison
+  isomorphism there is \Source; everything we prove lands in the top two rows and is read in the
+  bottom one.
+\end{itemize}
+
+\section{The two algebras and their derivations (DICTIONARY \S14)}
+
+$\theta$ on $\Cau$ and $D_\ell$ on $\Dir$ are both derivations; the Bell map intertwines them prime by
+prime. This square commutes \Lean\ (\tl{bell\_valDerivation}):
+\[
+\begin{tikzcd}[column sep=huge]
+\Dir \arrow[r,"\mathrm{Bell}_p"] \arrow[d,"D_{v_p}"'] & \Q[[X]] \arrow[d,"\theta=X\frac{d}{dX}"] \\
+\Dir \arrow[r,"\mathrm{Bell}_p"'] & \Q[[X]]
+\end{tikzcd}
+\qquad
+\begin{aligned}
+D_{\log} &= \sum_p \log p\; D_{v_p},\\
+L(D_{\log} f,s) &= -\tfrac{d}{ds}L(f,s),\\
+\Lambda &= \mu\star D_{\log}\zeta .
+\end{aligned}
+\]
+All three identities on the right are \Lean\ (\tl{LogDerivation.lean}). The last is von Mangoldt's
+$-\zeta'/\zeta = L(\Lambda,s)$, now read as the logarithmic derivative of a unit in $\Dir$
+(von Mangoldt; Cashwell--Everett 1959) \Source.
+
+\section{The eta--zeta ladder and the CM triangles (S54, S56)}
+
+For an elliptic curve $E$ with CM by $\Z[i]$ or $\Z[\rho]$ three objects give the same
+coefficients. The triangle commutes at every prime \Lean:
+\[
+\begin{tikzcd}[column sep=small,row sep=large]
+ & \#E(\mathbb F_p) \arrow[dl,"a_p=p+1-\#E"'] \arrow[dr,"\text{Jacobi triple product}"] & \\
+a_p(E) \arrow[rr,equal] & & c_p\bigl(\eta\text{-quotient}\bigr)
+\end{tikzcd}
+\qquad
+\begin{array}{ll}
+y^2=x^3-x: & \eta(4z)^2\eta(8z)^2\ (\text{level }32)\\
+y^2+y=x^3: & \eta(3z)^2\eta(9z)^2\ (\text{level }27)
+\end{array}
+\]
+The right-hand edge is our own: lattice-series bijections out of Jacobi's triple product
+(\tl{S54}). Gauss's forms at 27 and 32 are the $\Lat\to\Cau$ arrow on the Eisenstein and Gaussian
+lattices. Up the ladder, the Hodge rung on $E_i\times E_i$ reads the trace of Frobenius on $H^2$ as
+$\eta(4z)^6$ (\tl{trace\_H2\_eq\_eta}) \Lean, and the Dedekind zeta of $\Q(i)$ counts prime ideals as
+Eisenstein/Gaussian lattice-point norms (\tl{IdealSum}, \tl{IdealSumRho}) \Lean.
+
+\section{Hodge on products: four curves and the split (S43, S62)}
+
+On $X=E_i\times E_i$ the N\'eron--Severi group is spanned by four curves \Lean:
+\[
+NS(X)_\Q = \langle E\times 0,\ 0\times E,\ \Delta,\ \Gamma_i\rangle,\qquad \rho(X)=4 = h^{1,1}(X).
+\]
+The \emph{split}: theta series see the diagonal blocks of $H^1\otimes H^1$, the Hodge classes live in
+the cross terms $\Hom(H^1E,H^1E)$. Categorically, the cycle class map is a natural transformation,
+and Hodge's conjecture asks that it be full:
+\[
+\begin{tikzcd}[column sep=large]
+\Hom_{\Mot}(\one,h^2X) \arrow[r,"\mathrm{cl}",two heads] \arrow[d,"\sim"'] & \Hom_{\HS}(\one,H^2_B X) \arrow[d,"\sim"] \\
+\mathrm{End}(E)\otimes\Q \oplus \Q^2 \arrow[r,"\sim"'] & \bigl(H^1\!\otimes\! H^1\bigr)^{1,1}\cap H^2(X,\Q)
+\end{tikzcd}
+\quad\text{\Lean\ for }X=E_i\times E_i\ \text{(the base case).}
+\]
+The $L$-function of $H^2$ over $\Q$ factors \Lean\ (S62):
+\[
+L(H^2(E_i\times E_i),s)=\zeta(s-1)^3\,L(\chi_{-4},s-1)\,L(\eta(4z)^6,s),
+\]
+with a pole of order $3$ at $s=2$; on the Galois side the invariants of $\mathrm{diag}(\chi(p),1,1,1)$
+on $NS$ have rank 3 \Lean. Tate's conjecture is the commuting square ``pole order $=$ rank of
+invariant cycles'', which holds here.
+
+\section{The boundary: Siegel's $\Phi$ and the lifts (S46, S55, S62, S65, S66)}
+
+The Siegel operator is restriction to the boundary of $\mathcal A_2$; Garrett's pullback is
+restriction to the diagonal $\mathcal H\times\mathcal H\hookrightarrow\mathcal H_2$. Both squares
+commute \Lean\ (\tl{SiegelEisenstein/SiegelEisenstein.lean}, \tl{SiegelEisenstein/GarrettPullback.lean}):
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\Mf_k(\mathrm{Sp}_4(\Z)) \arrow[r,"\Phi"] \arrow[d,"\iota^*"'] & \Mf_k(\mathrm{SL}_2(\Z)) \\
+\Mf_k\otimes \Mf_k & J_{k,1} \arrow[u,"\Phi\circ V"'] \arrow[ul,"V\ (\text{Maass lift})"]
+\end{tikzcd}
+\qquad
+\begin{aligned}
+\Phi\,E^{(2)}_k &= E_k,\\
+\iota^* E^{(2)}_k &= E_k\otimes E_k + c_k\,\Delta\otimes\Delta\ (k=12),\\
+\chi_{10}&=\text{Maass lift of }\phi_{10,1},\ \phi_{10,1}=\eta^{18}\vartheta_1^2.
+\end{aligned}
+\]
+The Fourier coefficients of $E^{(2)}_k$ are local densities; at a good prime the singular series is
+$S_T(p)=p\,N_p(T)-(p+1)$ by the Veronese count, and $S_T=\mu\star(\mu^2\chi_\Delta\,\mathrm{id})$ in
+$\Dir$ \Lean\ (S65). That is the boundary seen through the Dirichlet algebra.
+
+\section{BSD by explicit cycles: the chain for 27a3 (S48, S51, S56)}
+
+\[
+\begin{tikzcd}[column sep=large]
+E(\Q)\otimes\Q \arrow[r,"\text{descent}"] & \mathrm{Sel} \arrow[r,two heads] & \Sha[p]
+\end{tikzcd}
+\qquad
+\frac{L(E,1)}{\Omega_E}=\frac{1}{9}=\frac{\#\Sha\cdot\prod c_p}{\#E(\Q)_{\mathrm{tors}}^2}.
+\]
+For $E=$ 27a3: rank 0 by our 3-descent \Lean; $L(f,1)=\Omega/9$ \Lean;
+$\Sha[2]=\Sha[3]=0$ \Lean\\ (\tl{sha\_torsionBy\_three\_E27Q}); BSD then follows from
+finiteness of $\Sha$ and $\Sha[p]=0$ for $p\ge5$ (Kolyvagin, Rubin for CM) \Source.
+
+\section{The curve $P$: from Jacobi sums to Rankin--Selberg (S68, S69)}
+
+$P$ is a piece of $y^{12}=x(1-x)^2$ with CM by $K=\Q(\zeta_{12})$. Its field diagram and the
+splitting of its Hecke character:
+\[
+\begin{tikzcd}[column sep=small,row sep=normal]
+ & K=\Q(\zeta_{12}) \arrow[dl,dash,"N_1"'] \arrow[dr,dash,"N_2"] & \\
+\Q(i) \arrow[dr,dash] & & \Q(\rho) \arrow[dl,dash]\\
+ & \Q &
+\end{tikzcd}
+\qquad
+\psi=\bigl(\Phi_1\circ N_{K/\Q(i)}\bigr)\cdot\bigl(\Phi_2\circ N_{K/\Q(\rho)}\bigr).
+\]
+\begin{itemize}
+\item \textbf{Jacobi sums $\to\psi$.} $\psi(\mathfrak p)=\alpha_1\alpha_2\alpha_9$ with
+  $\alpha_u=-J(\chi^u,\chi^{2u})$ equals $\chi_f(\pi)\,\sigma_1(\pi)^2\sigma_7(\pi)^3\sigma_{11}(\pi)$
+  at twelve split primes \Lean\ (\tl{JacobiHecke}); Weil's theorem gives it at every prime \Source.
+\item \textbf{Product formula.} On units, $\chi_f(\varepsilon)\prod_t\sigma_t(\varepsilon)^{m_t}=1$, so
+  $\psi$ is trivial on $K^\times$ \Lean\ (\tl{product\_formula\_zeta}, \tl{\_eps}).
+\item \textbf{Tate's global formula.} $W=W_\infty\,\chi_u(12)\,\tau/\sqrt{144}$, with $\tau=-12$, so
+  $W=-1$ \Lean\ (\tl{tateW\_eq}).
+\item \textbf{The split} is a commuting triangle of characters \Script\ (\tl{zeta12\_rankin\_split.py};
+  Lean: S69 stage 1(b), in progress):
+\end{itemize}
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\mathbb A_K^\times/K^\times \arrow[r,"\psi"] \arrow[d,"(N_1{,}N_2)"'] & \C^\times\\
+\mathbb A_{\Q(i)}^\times/\Q(i)^\times\times \mathbb A_{\Q(\rho)}^\times/\Q(\rho)^\times \arrow[ur,"\Phi_1\cdot\Phi_2"'] &
+\end{tikzcd}
+\qquad
+\begin{aligned}
+\Phi_1(\alpha)&=\omega_1(\alpha)\,\bar\alpha,\ \ \alpha\equiv1\ (2+2i),\\
+\Phi_2(\beta)&=\omega_2(\beta)\,\beta^2 .
+\end{aligned}
+\]
+Mackey's formula, since $\Q(i)$ and $\Q(\rho)$ are linearly disjoint, turns this into a tensor product
+of Galois representations, hence of modular forms \Source:
+\[
+\begin{tikzcd}[column sep=huge]
+\Ind_K^\Q\psi \arrow[r,"\sim"] \arrow[d,"L"'] & \Ind_{\Q(i)}^\Q\Phi_1\ \otimes\ \Ind_{\Q(\rho)}^\Q\Phi_2 \arrow[d,"L"]\\
+L(P,s) \arrow[r,equal] & L(f_1\otimes f_2,s)
+\end{tikzcd}
+\qquad
+\begin{aligned}
+f_1&\in S_2(\Gamma_0(288),\chi_{12}),\ \text{coefficients in }\Q(\sqrt{-2}),\\
+f_2&=\eta(2z)^3\eta(6z)^3\in S_3(\Gamma_0(12),\chi_{-3}).
+\end{aligned}
+\]
+The Rankin--Selberg identity, exact at every $p<200$ \Script, with the local factor
+\tl{rankin\_local} \Lean:
+\[
+L(P,s)=(1+27\cdot 9^{-s})\,L(2s-3,\chi_{-4})\sum_{n\ge1}a_n(f_1)\,a_n(f_2)\,n^{-s},
+\qquad \Lambda(4-s)=-\Lambda(s),
+\]
+with $\Lambda(s)=20736^{s/2}\Gamma_\C(s)\Gamma_\C(s-1)L(P,s)$. The analytic functional equation is
+\Open\ (S69 stages 2--5); stage 6 checks that its sign is Tate's $W=-1$.
+
+\section{The whole picture}
+
+\[
+\begin{tikzcd}[column sep=2.4em,row sep=3.2em]
+ & \Lat \arrow[d,"\Theta"] & \text{Jacobi sums} \arrow[d,"\text{Weil}"] & \\
+\eta,\ \text{eta quotients} \arrow[r] & \Mf_k(N,\chi) \arrow[d,shift right=1.5ex,"\text{lifts}"'] & \Hk_K \arrow[l,"\text{CM theta}"'] \arrow[d,"\Ind"] & \text{Tate's }W \arrow[l,dashed,"\text{sign}"']\\
+ & \Mf_k(\mathrm{Sp}_{2n}) \arrow[u,shift right=1.5ex,"\Phi"'] & \Gal & \Mot \arrow[l,"H_\ell"'] \arrow[d,"H_B"]\\
+\Cau \arrow[r,"\mathrm{Bell}","\sim"'] & \Dir \arrow[u,dashed,"\text{local densities}"] & \Ab \arrow[ur,"h"] \arrow[u,"T_\ell"] & \HS
+\end{tikzcd}
+\]
+Reading the diagram: every solid arrow has at least one instance in \tl{tau-track}; dashed arrows are
+the routes in progress (the sign comparison of S69 stage 6, and the Siegel series as a Dirichlet-algebra
+object, S65). The three conjectures we keep in view are statements about single arrows: Hodge and Tate
+ask that the realisations $H_B$ and $H_\ell$ be full on maps out of $\one$; BSD asks that the order of
+$L$ at the centre equal the rank of $\mathrm{Ext}^1_{\Mot}(\one,h^1E(1))$ \Conj.
+
+\section*{Where to look}
+\begin{tabular}{@{}ll@{}}
+Bell map, derivations & \tl{CauchyDirichlet/Bell.lean}, \tl{LogDerivation.lean}; DICTIONARY \S14\\
+CM triangles & \tl{S54/}, \tl{S56/}; \tl{modularity\_curve32}, \tl{modularity\_curve27}\\
+Four curves, $H^2$ & \tl{S43/}, \tl{S62/} (\tl{IdealSum}, \tl{TatePole}, \tl{GaloisTate})\\
+Boundary & \tl{SiegelEisenstein/SiegelEisenstein.lean}, \tl{SiegelEisenstein/GarrettPullback.lean}, \tl{SingularSeries/KaufholdCohen.lean}, \tl{Hub/}\\
+BSD 27a3 & \tl{S56/}, docs/STATUS-2026-11-28.md\\
+$P$, $\psi$, $W$ & \tl{Zeta12/JacobiHecke}, \tl{TateGlobal}, \tl{RootNumberLocal}; \tl{PsiRankinSelberg/LocalRankin}\\
+Plans & docs/S69-RANKIN-SELBERG-P.md, docs/ROADMAP.md\\ & docs/CATEGORY-TRANSLATION.tex (S43--S48)
+\end{tabular}
+
+\end{document}

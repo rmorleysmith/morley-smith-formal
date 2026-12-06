@@ -17,7 +17,10 @@ sets `D ⊆ ℍ` to integrals over the corresponding sets of `ℝ × ℝ`:
 with the same statement for integrability (`integrableOn_upperHalfPlane_iff`). For the standard
 fundamental domain, the set of `ℝ × ℝ` is `{|x| ≤ 1/2, √(1 − x²) ≤ y}` (`toC_preimage_fd`). The
 Petersson product of two cusp forms is then a plane integral of `ḡ f yʷ`
-(`peterssonInner_fd_eq_plane`), the shape that Green's theorem produces.
+(`setIntegral_fd`; for the Petersson integrand, `setIntegral_areaIntegrand` in `Formula.lean`), the
+shape that Green's theorem produces.
+
+Batch S34(c) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

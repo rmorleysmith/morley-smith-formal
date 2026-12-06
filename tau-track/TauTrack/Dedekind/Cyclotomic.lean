@@ -10,13 +10,16 @@ import Mathlib.Tactic
 
 Let `K` be the `n`-th cyclotomic field and `p` a prime with `n = p^k m`, `p ∤ m`. Let `f` be the
 order of `p` modulo `m`. TauCeti's splitting law says that every prime above `p` has residue
-degree `f`, and that there are `g = φ(m)/f` of them.
+degree `f`, and that there are `g = φ(m)/f` of them (`inertiaDegIn_eq_orderOf`,
+`ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul`).
 
 * `absNorm_eq_pow_orderOf`: every prime of `𝓞 K` above `p` has norm `p^f`.
-* `bell_normCoeff_one_cyclotomic`: **the Bell series at `p` of the ideal-counting function of `K`
+* `bellSeries_normCoeff_one_cyclotomic`: **the Bell series at `p` of the ideal-counting function of `K`
   is `(1 + X^f + X^{2f} + …)^g = (1 − X^f)^{−g}`.**
 * `stepSeries_pow_eq_geomSeries_mul`: if `(1 − X^f)^g = (1 − X)(1 − aX)(1 − bX)(1 − cX)` then
   `(1 − X^f)^{−g}` is the product of the four geometric series: the identity of Euler factors.
+
+Batch S24(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section
@@ -45,9 +48,9 @@ theorem absNorm_eq_pow_orderOf (hn : n = p ^ k * m) (hm : ¬ p ∣ m) {P : Ideal
     Ideal.inertiaDegIn_eq_inertiaDeg (span {(p : ℤ)}) P (K ≃ₐ[ℚ] K)]
 
 /-- **The local factor of `ζ_K` at `p` for a cyclotomic field.** -/
-theorem bell_normCoeff_one_cyclotomic (hn : n = p ^ k * m) (hm : ¬ p ∣ m) {g : ℕ}
+theorem bellSeries_normCoeff_one_cyclotomic (hn : n = p ^ k * m) (hm : ¬ p ∣ m) {g : ℕ}
     (hg : g * orderOf (p : ZMod m) = m.totient) :
-    bell p (normCoeff K (1 : IdealArithmeticFunction K)) =
+    bellSeries p (normCoeff K (1 : IdealArithmeticFunction K)) =
       stepSeries (orderOf (p : ZMod m)) ^ g := by
   have hm0 : m ≠ 0 := by rintro rfl; exact hm (dvd_zero p)
   have hφ : 0 < m.totient := Nat.totient_pos.mpr (Nat.pos_of_ne_zero hm0)
@@ -56,7 +59,7 @@ theorem bell_normCoeff_one_cyclotomic (hn : n = p ^ k * m) (hm : ¬ p ∣ m) {g 
     intro h0
     rw [h0, mul_zero] at hg
     omega
-  refine bell_normCoeff_one hf (fun P hP => absNorm_eq_pow_orderOf hn hm hP) ?_
+  refine bellSeries_normCoeff_one hf (fun P hP => absNorm_eq_pow_orderOf hn hm hP) ?_
   exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hf) (hcount.trans hg.symm)
 
 end Cyclotomic

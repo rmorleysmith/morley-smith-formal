@@ -192,7 +192,7 @@ theorem latticePairing_nondegenerate (hw0 : w ≠ 0) : (latticePairing hw).Nonde
       exact (mul_eq_zero.mp this).resolve_left hne
   rw [bilinForm_def, LinearMap.BilinForm.nondegenerate_congr_iff] at hC
   exact LinearMap.BilinForm.nondegenerate_of_nondegenerate_baseChange ℂ _
-    (Module.Free.chooseBasis ℤ (ParabolicLattice w hw)) hC
+    (Module.Free.chooseBasis ℤ (PeriodPolyLattice w hw)) hC
 
 end Nondegenerate
 

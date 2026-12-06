@@ -1,4 +1,4 @@
-import TauTrack.S52.Rank27
+import TauTrack.ParityDescent.Rank27
 
 /-!
 # `y² = x³ − 9x` has rank 0: complete 2-descent over `ℚ³`

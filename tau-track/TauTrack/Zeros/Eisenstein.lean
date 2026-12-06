@@ -24,7 +24,7 @@ divisors of `E₄` and `E₆` completely.
 
 ## Proof
 
-TauCeti's valence formula for a nonzero form of weight `k`:
+TauCeti's valence formula (`valence_formula`) for a nonzero form of weight `k`:
 
   `N + (1/2) ord_i + (1/3) ord_ρ + ord_∞ = k/12`,
 
@@ -37,6 +37,8 @@ with `N` the sum of the orders over the other orbits, all four terms integers `�
   `orderOfVanishingOnOrbit_eq_zero_of_weight_mul_ellipticOrder_lt_twelve`). For `E₄` this
   excludes every orbit but that of `ρ`. For `E₆` it excludes the orbits with `e = 1`, and the
   orbit of `ρ` is excluded because `E₄` vanishes there and `E₄`, `E₆` have no common zero.
+
+Batch S21(a) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

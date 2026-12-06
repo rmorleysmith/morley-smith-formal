@@ -16,7 +16,8 @@ For real `s` and `z` in the upper half-plane,
 is the sum over all pairs; the sum over coprime pairs differs from it by the factor `ζ(2s)`.
 
 * `summable_epsteinTerm`: **the series converges for `s > 1`**, by Mathlib's bound
-  `|c z + d|^{−k} ≤ r(z)^{−k} ‖(c, d)‖^{−k}` and the convergence of `∑ ‖(c, d)‖^{−k}` for `k > 2`.
+  `|c z + d|^{−k} ≤ r(z)^{−k} ‖(c, d)‖^{−k}` (`EisensteinSeries.summand_bound`) and the convergence
+  of `∑ ‖(c, d)‖^{−k}` for `k > 2` (`EisensteinSeries.summable_one_div_norm_rpow`).
 * `epsteinTerm_smul`: the term of `(c, d)` at `γ z` is the term of `(c, d) γ` at `z`.
 * `realEisenstein_smul`: **`E*(γ z, s) = E*(z, s)` for `γ ∈ SL(2, ℤ)`**.
 * `realEisenstein_I`: **`E*(i, s) = ∑ (c² + d²)^{−s}`**, the Epstein zeta function of the square
@@ -30,6 +31,8 @@ Each term is an eigenfunction of the hyperbolic Laplacian with eigenvalue `s (s 
 differentiated term by term, so that `E*(·, s)` itself is an eigenfunction, is in
 `EisensteinLaplace.lean`; the sum over coprime pairs is in `CoprimeEisenstein.lean`. The
 continuation to complex `s` and the functional equation `s ↔ 1 − s` are in `EisensteinFE.lean`.
+
+Batch S22(c) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

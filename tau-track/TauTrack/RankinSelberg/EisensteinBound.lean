@@ -10,7 +10,7 @@ import Mathlib.Tactic
 
 For `z` in the standard fundamental domain `𝒟` and `1 < σ ≤ 2`,
 
-`(σ − 1) E(z, σ) ≤ C E(z, 3)`   (`sub_one_mul_coprimeEisenstein_le`),
+`(σ − 1) E(z, σ) ≤ C E(z, 3)`   (`exists_sub_one_mul_coprimeEisenstein_le`),
 
 with `C` independent of `z` and `σ`, and `E` the coprime Eisenstein series. This is the
 domination needed to let `σ → 1⁺` under the Rankin–Selberg integral.

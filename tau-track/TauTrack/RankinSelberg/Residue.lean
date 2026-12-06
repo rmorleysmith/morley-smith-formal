@@ -21,7 +21,7 @@ Proof. Multiply the Rankin–Selberg identity (`rankinSelberg`) by `σ − 1` an
   `(s − 1) E*(z, s) → π`, and `E* = ζ(2s) E`);
 * on `𝒟`, `(σ − 1) E(z, σ) ≤ C E(z, 3)` for `σ ∈ (1, 2]` (`EisensteinBound.lean`), and
   `∫_𝒟 |f|² yᵏ E(z, 3) dμ < ∞` by the identity at `σ = 3` and Hecke's bound `aₙ = O(n^{k/2})`
-  (Mathlib's `CuspFormClass.qExpansion_isBigO`) (`lintegral_E3_ne_top`);
+  (Mathlib's `CuspFormClass.qExpansion_isBigO`) (`lintegral_ne_top`);
 * so by dominated convergence `(σ − 1) ∫_𝒟 |f|² yᵏ E(z, σ) dμ → (6/π) ⟨f, f⟩`
   (`tendsto_sub_one_mul_lintegral`); the right side of the identity is
   `2 (σ − 1) Γ(s) (4π)^{−s} D(s)`, `s = σ + k − 1`.

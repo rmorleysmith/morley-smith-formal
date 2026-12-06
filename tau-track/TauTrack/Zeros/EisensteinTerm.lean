@@ -13,7 +13,8 @@ The real-analytic Eisenstein series is `E(z, s) = ∑ Im(γ z)^s`, the sum over
 * `norm_gradient_im_sq`: for `g` holomorphic, `|∇ Im g|² = |g'|²`.
 * `laplacian_im_rpow_comp`: for `g` holomorphic with `Im g > 0`,
   **`Δ (Im g)^s = s (s − 1) (Im g)^{s−2} |g'|²`**. Proof: `Im g` is harmonic, so the chain rule
-  `Δ (F ∘ q) = F''(q) |∇q|² + F'(q) Δq` (TauCeti) leaves only the first term.
+  `Δ (F ∘ q) = F''(q) |∇q|² + F'(q) Δq` (TauCeti's `ContDiffAt.laplacian_comp`) leaves only the
+  first term.
 * `im_mobius`, `hasDerivAt_mobius`: for real `a, b, c, d` with `a d − b c = 1`,
   `Im((a z + b)/(c z + d)) = y / |c z + d|²` and the derivative is `1/(c z + d)²`.
 * `im_sq_mul_laplacian_mobius_rpow`: **`y² Δ (Im(γ z)^s) = s (s − 1) Im(γ z)^s`** for
@@ -23,6 +24,8 @@ The real-analytic Eisenstein series is `E(z, s) = ∑ Im(γ z)^s`, the sum over
 The convergence of the series for `s > 1` is in `RealEisenstein.lean`; that it may be
 differentiated term by term, hence that `E(z, s)` itself is an eigenfunction, is in
 `EisensteinLaplace.lean`.
+
+Batch S22(c) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

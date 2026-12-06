@@ -24,6 +24,8 @@ For a lattice `L` in a Euclidean space and a tuple `x = (x_i)_{i ∈ n}` of vect
 * `siegelTheta_fromBlocks`: `Θ^{(n+m)}(diag(Z₁, Z₂)) = Θ^{(n)}(Z₁) · Θ^{(m)}(Z₂)`.
 * `siegelTheta_orthSum`: `Θ_{L ⊕ M}(Z) = Θ_L(Z) · Θ_M(Z)` in every degree.
 * `siegelTheta_m1`: in degree one this is the theta series `ZLattice.thetaSeries`.
+
+Batch S3(a), (b) (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

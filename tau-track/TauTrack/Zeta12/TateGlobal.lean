@@ -40,8 +40,8 @@ So `W = −1` in every convention.
 
 **In Lean elsewhere (S69, 2 Dec 2026).** This `W` is the sign of the functional equation
 `Λ(ψ, 4 − t) = W · Λ(ψ̄, t)` of the completed L-function of `ψ` over the ideals of `ℤ[ζ₁₂]`:
-`S69/RankinTate.completedRS_four_sub_tateW` and `S69/PsiLSeries.functional_equation_psi`, proved by
-the Rankin–Selberg unfolding (`S69/DualSign`), an independent computation of the same `−1`.
+`PsiRankinSelberg/RankinTate.completedRS_four_sub_tateW` and `PsiRankinSelberg/PsiLSeries.functional_equation_psi`, proved by
+the Rankin–Selberg unfolding (`PsiRankinSelberg/DualSign`), an independent computation of the same `−1`.
 
 **Not in Lean.**
 - The Jacobi-sum formula at every prime (Weil), which `JacobiHecke` checks at the twelve split primes

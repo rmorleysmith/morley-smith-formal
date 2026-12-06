@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattice blackboard</title>
+<style>
+:root{--bg:#faf9f5;--card:#f0eee6;--tp:#1f1e1d;--ts:#5f5e5a;--tm:#888780;--bd:#d3d1c7;--bds:#b4b2a9;--acc:#185fa5;--accbg:#e6f1fb}
+@media (prefers-color-scheme: dark){:root{--bg:#1f1e1d;--card:#2c2c2a;--tp:#f1efe8;--ts:#c2c0b6;--tm:#888780;--bd:#444441;--bds:#5f5e5a;--acc:#85b7eb;--accbg:#0c447c}}
+body{background:var(--bg);color:var(--tp);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}
+h2{font-size:18px;font-weight:500;margin:40px 0 4px}
+p{margin:6px 0 14px;color:var(--ts);font-size:15px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.lbl{font-size:13px;color:var(--ts)}
+button{font:inherit;font-size:13px;min-width:40px;padding:4px 10px;background:transparent;color:var(--tp);border:1px solid var(--bds);border-radius:8px;cursor:pointer}
+button.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--ts);margin:4px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border-radius:8px;padding:12px 14px}
+.card .k{font-size:13px;color:var(--ts)}.card .v{font-size:22px;font-weight:500}.card .n{font-size:12px;color:var(--tm)}
+svg text{font-family:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>The lattice blackboard</h1>
+<p>Three pictures for the curve <code>y² + y = x³</code> and the hexagonal lattice <code>ℤ[ω]</code>. Equations: <code>docs/batches/S56-pictures.md</code>. Lean: <code>modularity_curve27</code>, <code>trace_H2_curve27</code>. Everything on this page is computed in the browser, including the point counts.</p>
+
+<h2>1. The curve is a sum of two lattice points</h2>
+<p>Circle of radius <code>√p</code>. The two green points on it are <code>α</code> and <code>ᾱ</code>; their sum is <code>a_p</code>.</p>
+<div class="row"><span class="lbl">Prime p</span><span id="btns" class="row" style="margin:0"></span></div>
+<svg id="bd" width="100%" viewBox="0 0 680 470" role="img"><title>Hexagonal lattice and circle of norm p</title></svg>
+<div class="leg">
+  <span><svg width="10" height="10"><circle cx="5" cy="5" r="2" fill="#888780"/></svg> all of ℤ[ω]</span>
+  <span><svg width="10" height="10"><circle cx="5" cy="5" r="4" fill="#1D9E75"/></svg> the points 1 + 3ℤ[ω]</span>
+  <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#EF9F27"/></svg> those on the circle: α and ᾱ</span>
+  <span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="#D85A30" stroke-width="3"/></svg> α + ᾱ</span>
+</div>
+<div class="cards">
+  <div class="card"><div class="k">Weight 1: count on circle</div><div class="v" id="m0"></div><div class="n">theta series of the lattice</div></div>
+  <div class="card"><div class="k">Weight α: α + ᾱ</div><div class="v" id="m1"></div><div class="n">the curve, η(3z)²η(9z)²</div></div>
+  <div class="card"><div class="k">Weight α²: α² + ᾱ²</div><div class="v" id="m2"></div><div class="n">the surface E × E</div></div>
+  <div class="card"><div class="k">Points of y² + y = x³</div><div class="v" id="m3"></div><div class="n">counted over 𝔽ₚ, = p − a</div></div>
+</div>
+
+<h2>2. The four curves sit at one point</h2>
+<p>The six Frobenius eigenvalues on <code>H²(E × E)</code>, divided by <code>p</code>. Four are pinned at 1; two are at twice the angle of <code>α</code>.</p>
+<div class="row"><span class="lbl">Prime p</span><span id="b2" class="row" style="margin:0"></span></div>
+<svg id="s2" width="100%" viewBox="0 0 680 440" role="img"><title>Eigenvalues of Frobenius on H² of E × E, divided by p</title></svg>
+<div class="leg">
+  <span><svg width="10" height="10"><circle cx="5" cy="5" r="4" fill="#1D9E75"/></svg> the four curves</span>
+  <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#EF9F27"/></svg> α²/p and ᾱ²/p</span>
+  <span><svg width="10" height="10"><circle cx="5" cy="5" r="3" fill="none" stroke="#888780" stroke-width="1.5"/></svg> α/√p and ᾱ/√p</span>
+</div>
+<div class="cards">
+  <div class="card"><div class="k">Four curves contribute</div><div class="v" id="c0"></div><div class="n">3p + (p/3)·p</div></div>
+  <div class="card"><div class="k">The rest: α² + ᾱ²</div><div class="v" id="c1"></div><div class="n">coefficient of η(3z)²η(9z)²·Θ(3z)</div></div>
+  <div class="card"><div class="k">Total trace on H²</div><div class="v" id="c2"></div><div class="n">= 2p + a², from the point count</div></div>
+</div>
+
+<h2>3. The spiral</h2>
+<p>Ring <code>n</code> carries the products <code>αʲᾱⁿ⁻ʲ</code>. The strands cross on the positive real axis at the Hodge classes. Rings are drawn evenly spaced; the true radii are <code>p^{n/2}</code>.</p>
+<div class="row"><span class="lbl">Prime p</span><span id="b3" class="row" style="margin:0"></span></div>
+<div class="row"><label class="lbl" for="ng">Rungs (power of E)</label><input type="range" id="ng" min="1" max="6" step="1" value="4" style="flex:1"><span id="ngo" style="font-size:14px;font-weight:500">4</span></div>
+<svg id="s3" width="100%" viewBox="0 0 680 480" role="img"><title>The spiral of powers of a lattice point</title></svg>
+<div class="leg">
+  <span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="#EF9F27" stroke-width="2"/></svg> multiply by α</span>
+  <span><svg width="22" height="10"><line x1="0" y1="5" x2="22" y2="5" stroke="#7F77DD" stroke-width="2"/></svg> multiply by ᾱ</span>
+  <span><svg width="10" height="10"><circle cx="5" cy="5" r="4" fill="#1D9E75"/></svg> crossing on the axis: Hodge classes (count shown)</span>
+  <span><svg width="10" height="10"><circle cx="5" cy="5" r="4" fill="#EF9F27"/></svg> the rungs αᵏ</span>
+</div>
+</main>
+<script>
+const SV='http://www.w3.org/2000/svg';
+function mk(svg){return function(n,a,t){const e=document.createElementNS(SV,n);for(const k in a)e.setAttribute(k,a[k]);if(t!==undefined)e.textContent=t;svg.appendChild(e);return e;};}
+function clr(svg){svg.querySelectorAll(':not(title)').forEach(e=>e.remove());}
+function isP(n){if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;}
+function count(p){let c=0;for(let y=0;y<p;y++){const r=(y*y+y)%p;for(let x=0;x<p;x++)if((x*x*x)%p===r)c++;}return c;}
+function pt(p){for(let u=-60;u<=60;u++)for(let v=3;v<=60;v+=3)if(((u%3)+3)%3===1&&u*u-u*v+v*v===p)return[u,v];return null;}
+function ang(h){return Math.atan2(h[1]*Math.sqrt(3)/2,h[0]-h[1]/2);}
+function mark(box,p){box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.p===p));}
+function buttons(box,list,fn){list.forEach(p=>{const b=document.createElement('button');b.textContent=p;b.dataset.p=p;b.onclick=()=>fn(p);box.appendChild(b);});}
+const TP='var(--tp)',TS='var(--ts)',BD='var(--bds)';
+
+const s1=document.getElementById('bd'),e1=mk(s1),bx1=document.getElementById('btns');
+function draw1(p){
+  clr(s1);
+  const cx=340,cy=235,R=Math.sqrt(p),u0=Math.min(38,200/R),s3=Math.sqrt(3)/2;
+  const X=(u,v)=>cx+(u-v/2)*u0,Y=(u,v)=>cy-(v*s3)*u0;
+  e1('line',{x1:30,y1:cy,x2:650,y2:cy,stroke:BD,'stroke-width':0.5});
+  e1('line',{x1:cx,y1:15,x2:cx,y2:455,stroke:BD,'stroke-width':0.5});
+  e1('circle',{cx:cx,cy:cy,r:R*u0,fill:'none',stroke:TS,'stroke-width':1,'stroke-dasharray':'4 4'});
+  const N=Math.ceil(330/u0)+2,hit=[];let all=0;
+  for(let u=-N;u<=N;u++)for(let v=-N;v<=N;v++){
+    const x=X(u,v),y=Y(u,v);if(x<32||x>648||y<17||y>453)continue;
+    const n=u*u-u*v+v*v,sub=((u%3)+3)%3===1&&((v%3)+3)%3===0;
+    if(n===p){all++;if(sub)hit.push([u,v]);}
+    if(sub&&n!==p)e1('circle',{cx:x,cy:y,r:4,fill:'#1D9E75'});
+    else if(!sub)e1('circle',{cx:x,cy:y,r:n===p?4:2,fill:n===p?'none':'#888780',stroke:'#888780','stroke-width':n===p?1.5:0,opacity:n===p?1:0.6});
+  }
+  const tr=hit.length?(2*hit[0][0]-hit[0][1]):0;
+  if(hit.length){
+    e1('line',{x1:cx,y1:cy,x2:cx+tr*u0,y2:cy,stroke:'#D85A30','stroke-width':4,'stroke-linecap':'round'});
+    hit.forEach(h=>{const x=X(h[0],h[1]),y=Y(h[0],h[1]);
+      e1('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'#EF9F27','stroke-width':1.5});
+      e1('line',{x1:x,y1:y,x2:cx+tr*u0,y2:cy,stroke:'#EF9F27','stroke-width':1,'stroke-dasharray':'3 3',opacity:0.8});
+      e1('circle',{cx:x,cy:y,r:7,fill:'#EF9F27'});
+      e1('text',{x:x+12,y:y+(h[1]>0?-8:16),'font-size':13,fill:TP},h[1]>0?'α':'ᾱ');});
+    e1('text',{x:cx+tr*u0+(tr<0?-10:10),y:cy+20,'font-size':13,fill:TP,'text-anchor':tr<0?'end':'start'},'α + ᾱ = '+tr);
+  } else e1('text',{x:cx,y:40,'font-size':13,fill:TS,'text-anchor':'middle'},'No lattice point has norm '+p+': the circle misses the lattice');
+  e1('text',{x:cx+R*u0*0.72+8,y:cy-R*u0*0.72-6,'font-size':12,fill:TS},'radius √'+p);
+  e1('circle',{cx:cx,cy:cy,r:2.5,fill:TP});
+  document.getElementById('m0').textContent=all;
+  document.getElementById('m1').textContent=tr;
+  document.getElementById('m2').textContent=hit.length?(tr*tr-2*p):0;
+  document.getElementById('m3').textContent=count(p)+' = '+p+(tr<0?' + '+(-tr):' − '+tr);
+  mark(bx1,p);
+}
+buttons(bx1,[7,13,19,31,37,43,5,11,17],draw1);draw1(7);
+
+const s2=document.getElementById('s2'),e2=mk(s2),bx2=document.getElementById('b2'),CX=300,CY=220,RR=170;
+function base2(){clr(s2);
+  e2('line',{x1:60,y1:CY,x2:560,y2:CY,stroke:BD,'stroke-width':0.5});
+  e2('line',{x1:CX,y1:20,x2:CX,y2:420,stroke:BD,'stroke-width':0.5});
+  e2('circle',{cx:CX,cy:CY,r:RR,fill:'none',stroke:TS,'stroke-width':1});}
+function lab2(lines,x,y){lines.forEach((l,i)=>e2('text',{x:x,y:y+i*17,'font-size':12,fill:TS},l));}
+function one2(p){
+  base2();const h=pt(p);
+  if(h){const th=ang(h),a=2*h[0]-h[1];
+    [1,-1].forEach(s=>{
+      e2('circle',{cx:CX+RR*Math.cos(th),cy:CY-s*RR*Math.sin(th),r:4,fill:'none',stroke:'#888780','stroke-width':1.5});
+      const x=CX+RR*Math.cos(2*th),y=CY-s*RR*Math.sin(2*th);
+      e2('line',{x1:CX,y1:CY,x2:x,y2:y,stroke:'#EF9F27','stroke-width':1.5});
+      e2('circle',{cx:x,cy:y,r:7,fill:'#EF9F27'});
+      e2('text',{x:x+(Math.cos(2*th)<0?-12:12),y:y+(s>0?-10:18),'font-size':13,fill:TP,'text-anchor':Math.cos(2*th)<0?'end':'start'},s>0?'α²/p':'ᾱ²/p');});
+    for(let i=0;i<4;i++)e2('circle',{cx:CX+RR+i*11,cy:CY,r:5,fill:'#1D9E75'});
+    lab2(['E × 0','0 × E','the diagonal Δ','the graph of ω'],CX+RR+56,CY-26);
+    e2('text',{x:CX+RR+56,y:CY-46,'font-size':13,fill:TP},'four curves, all at 1');
+    document.getElementById('c0').textContent='4·'+p+' = '+4*p;
+    document.getElementById('c1').textContent=a*a-2*p;
+    document.getElementById('c2').textContent=(2*p+a*a)+' = 2·'+p+' + '+(a<0?'('+a+')':a)+'²';
+  } else {
+    for(let i=0;i<3;i++)e2('circle',{cx:CX+RR+i*11,cy:CY,r:5,fill:'#1D9E75'});
+    e2('circle',{cx:CX-RR,cy:CY,r:5,fill:'#1D9E75'});
+    e2('circle',{cx:CX+RR,cy:CY-14,r:6,fill:'#EF9F27'});e2('circle',{cx:CX-RR,cy:CY-14,r:6,fill:'#EF9F27'});
+    lab2(['E × 0','0 × E','the diagonal Δ'],CX+RR+46,CY-10);
+    e2('text',{x:CX-RR-12,y:CY+20,'font-size':12,fill:TS,'text-anchor':'end'},'the graph of ω');
+    e2('text',{x:CX,y:40,'font-size':13,fill:TS,'text-anchor':'middle'},'p ≡ 2 (mod 3): no lattice point, the fourth curve flips to −1');
+    const a=p-count(p);
+    document.getElementById('c0').textContent='3·'+p+' − '+p+' = '+2*p;
+    document.getElementById('c1').textContent=0;
+    document.getElementById('c2').textContent=(2*p+a*a)+' = 2·'+p+' + 0²';
+  }
+  mark(bx2,p);
+}
+function all2(){
+  base2();let n=0;
+  for(let p=7;p<3000;p++){if(!isP(p)||p%3!==1)continue;const h=pt(p);if(!h)continue;n++;const th=ang(h);
+    [1,-1].forEach(s=>e2('circle',{cx:CX+RR*Math.cos(2*th),cy:CY-s*RR*Math.sin(2*th),r:2.5,fill:'#EF9F27',opacity:0.75}));}
+  for(let i=0;i<4;i++)e2('circle',{cx:CX+RR+i*11,cy:CY,r:5,fill:'#1D9E75'});
+  e2('text',{x:CX+RR+56,y:CY-12,'font-size':13,fill:TP},'four curves');
+  e2('text',{x:CX+RR+56,y:CY+6,'font-size':12,fill:TS},'at 1 for all '+n+' primes');
+  e2('text',{x:CX,y:40,'font-size':13,fill:TS,'text-anchor':'middle'},'Every prime p ≡ 1 (mod 3) below 3000, drawn together');
+  document.getElementById('c0').textContent='4p';document.getElementById('c1').textContent='wanders';document.getElementById('c2').textContent='2p + a²';
+  mark(bx2,0);
+}
+buttons(bx2,[7,13,19,31,37,43,5,11],one2);
+{const b=document.createElement('button');b.textContent='All primes';b.dataset.p=0;b.onclick=all2;bx2.appendChild(b);}
+one2(7);
+
+const s3=document.getElementById('s3'),e3=mk(s3),bx3=document.getElementById('b3');let P3=7;
+function binom(n,k){let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);}
+function strand(m,sgn,N,th,dr,col,w){
+  let d='';for(let t=m;t<=N+0.001;t+=0.05){const a=sgn*(t-2*m)*th,r=dr*t;d+=(d?'L':'M')+(340+r*Math.cos(a)).toFixed(1)+' '+(240-r*Math.sin(a)).toFixed(1);}
+  e3('path',{d:d,fill:'none',stroke:col,'stroke-width':w,opacity:m===0?0.95:0.45});}
+function draw3(){
+  clr(s3);
+  const N=+document.getElementById('ng').value;document.getElementById('ngo').textContent=N;
+  const th=ang(pt(P3)),dr=210/N,sup='²³⁴⁵⁶';
+  e3('line',{x1:340,y1:240,x2:660,y2:240,stroke:BD,'stroke-width':0.5});
+  for(let n=1;n<=N;n++){e3('circle',{cx:340,cy:240,r:dr*n,fill:'none',stroke:'var(--bd)','stroke-width':0.5});
+    e3('text',{x:340-dr*n*0.707-4,y:240+dr*n*0.707+12,'font-size':12,fill:'var(--tm)','text-anchor':'end'},n===1?'E':'E'+sup[n-2]);}
+  for(let m=0;m<N;m++){strand(m,1,N,th,dr,'#EF9F27',m===0?2:1);strand(m,-1,N,th,dr,'#7F77DD',m===0?2:1);}
+  for(let n=0;n<=N;n++)for(let j=0;j<=n;j++){
+    const a=(2*j-n)*th,r=dr*n,x=340+r*Math.cos(a),y=240-r*Math.sin(a),hod=2*j===n;
+    e3('circle',{cx:x,cy:y,r:hod?6:4.5,fill:hod?'#1D9E75':'#EF9F27'});
+    if(hod&&n>0)e3('text',{x:x+9,y:y-9,'font-size':12,fill:TP},String(binom(n,j)));
+    if(j===n&&n>0)e3('text',{x:x+(Math.cos(a)<0?-9:9),y:y+(Math.sin(a)>0?-8:16),'font-size':12,fill:TS,'text-anchor':Math.cos(a)<0?'end':'start'},n===1?'α':'α'+sup[n-2]);
+  }
+  mark(bx3,P3);
+}
+buttons(bx3,[7,13,19,31,37,43],p=>{P3=p;draw3();});
+document.getElementById('ng').oninput=draw3;draw3();
+</script>
+</body>
+</html>

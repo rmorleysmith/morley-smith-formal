@@ -24,6 +24,9 @@ integral over `𝒟ᵒ` against the coset sum, which is `E(z, σ)/2` (`two_mul_t
 the strip integral is `∑ |aₙ|² (4πn)^{−s} Γ(s)` (`lintegral_strip_eq_tsum`: Parseval in `x`, the
 Gamma integral in `y`).
 
+The identity is that of Rankin (Proc. Cambridge Philos. Soc. 35 (1939)) and Selberg (Arch. Math.
+Naturvid. 43 (1940)); the references are recorded in `docs/batches/S41-progress.md`.
+
 Part of S34(b) in `docs/ROADMAP.md` (Rankin–Selberg, step 6).
 -/
 

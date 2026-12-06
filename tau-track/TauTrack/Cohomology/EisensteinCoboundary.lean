@@ -14,8 +14,10 @@ parabolic cohomology is the quotient of the period polynomials by that line.
 
 * `act_T_Y_pow`: `Y^w ∣ T = Y^w`.
 * `act_S_Y_pow`: `Y^w ∣ S = X^w`.
-* `eisensteinCocycle`, `isCocycle_eisensteinCocycle`, `eisensteinCocycle_T`,
+* `yPowCoboundary`, `isCocycle_eisensteinCocycle`, `eisensteinCocycle_T`,
   `eisensteinCocycle_S`: the coboundary of `Y^w` and its values.
+
+Batch S13(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section
@@ -46,24 +48,24 @@ theorem act_S_Y_pow :
   simp [Fin.sum_univ_two, ModularGroup.coe_S]
 
 /-- The coboundary of `Y^w`. -/
-noncomputable def eisensteinCocycle (γ : SL(2, ℤ)) : homogeneousSubmodule (Fin 2) R w :=
+noncomputable def yPowCoboundary (γ : SL(2, ℤ)) : homogeneousSubmodule (Fin 2) R w :=
   act (yPow R w) γ - yPow R w
 
 theorem isCocycle_eisensteinCocycle :
-    IsCocycle (eisensteinCocycle : SL(2, ℤ) → homogeneousSubmodule (Fin 2) R w) :=
+    IsCocycle (yPowCoboundary : SL(2, ℤ) → homogeneousSubmodule (Fin 2) R w) :=
   IsCocycle.coboundary (yPow R w)
 
 /-- The coboundary of `Y^w` is parabolic. -/
 theorem eisensteinCocycle_T :
-    (eisensteinCocycle T : homogeneousSubmodule (Fin 2) R w) = 0 := by
-  rw [eisensteinCocycle, act_T_Y_pow, sub_self]
+    (yPowCoboundary T : homogeneousSubmodule (Fin 2) R w) = 0 := by
+  rw [yPowCoboundary, act_T_Y_pow, sub_self]
 
 /-- **Its value at `S` is the Eisenstein period polynomial `X^w − Y^w`.** -/
 theorem eisensteinCocycle_S :
-    (eisensteinCocycle S : homogeneousSubmodule (Fin 2) R w) =
+    (yPowCoboundary S : homogeneousSubmodule (Fin 2) R w) =
       TauCeti.eisensteinPeriodPolynomial R w := by
   apply Subtype.ext
-  rw [eisensteinCocycle, TauCeti.coe_eisensteinPeriodPolynomial]
+  rw [yPowCoboundary, TauCeti.coe_eisensteinPeriodPolynomial]
   change (act (yPow R w) S : MvPolynomial (Fin 2) R) - (yPow R w : MvPolynomial (Fin 2) R) = _
   rw [act_S_Y_pow]
   rfl

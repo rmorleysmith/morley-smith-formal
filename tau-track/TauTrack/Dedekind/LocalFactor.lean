@@ -10,13 +10,19 @@ import Mathlib.Tactic
 /-!
 # Bell series, and the local factor of `ζ_K` at a rational prime
 
-* `bell p f = ∑_k f(p^k) X^k`, the Bell series of an arithmetic function at `p`.
-* `bell_mul`: for `p` prime, `bell p (f * g) = bell p f * bell p g` (Dirichlet convolution becomes
+* `bellSeries p f = ∑_k f(p^k) X^k`, the Bell series of an arithmetic function at `p`.
+* `bellSeries_mul`: for `p` prime, `bellSeries p (f * g) = bellSeries p f * bellSeries p g` (Dirichlet convolution becomes
   multiplication of power series).
 * `geomSeries_mul`: `(∑ aᵏ Xᵏ)(1 − aX) = 1`; `stepSeries_mul`: `(∑_{f ∣ i} Xⁱ)(1 − X^f) = 1`.
-* `bell_normCoeff_one`: **the local factor of `ζ_K` at `p`**. If every prime of `𝓞 K` above `p`
+* `bellSeries_normCoeff_one`: **the local factor of `ζ_K` at `p`**. If every prime of `𝓞 K` above `p`
   has norm `p^f` and there are `g` of them, then the Bell series at `p` of the ideal-counting
   function is `(∑_{f ∣ i} Xⁱ)^g = (1 − X^f)^{−g}`.
+
+`bellSeries_normCoeff_one` rests on TauCeti's `normCoeff_apply_prime_pow_eq_prod_localArithmeticFactor`
+(the ideal count at `p^k` is the value at `p^k` of the product of the local factors at the primes
+above `p`) and on Mathlib's `ofPowerSeries_pow`.
+
+Batch S24(b) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section
@@ -28,7 +34,7 @@ namespace TauTrack
 
 /-! ## Bell series
 
-`bell`, `coeff_bell`, `bell_mul`, `bell_ofPowerSeries`, `bell_congr` are in
+`bellSeries`, `coeff_bellSeries`, `bellSeries_mul`, `bellSeries_ofPowerSeries`, `bellSeries_congr` are in
 `TauTrack/CauchyDirichlet/Bell.lean`, over any commutative ring. -/
 
 /-! ## Two geometric series -/
@@ -95,10 +101,10 @@ theorem localArithmeticFactor_one_eq {P : HeightOneSpectrum (𝓞 K)} {f : ℕ} 
 /-- **The local factor of `ζ_K` at `p`.** If every prime of `𝓞 K` above `p` has norm `p^f` and
 there are `g` of them, the Bell series at `p` of the ideal-counting function is
 `(1 + X^f + X^{2f} + …)^g`. -/
-theorem bell_normCoeff_one {f g : ℕ} (hf : f ≠ 0)
+theorem bellSeries_normCoeff_one {f g : ℕ} (hf : f ≠ 0)
     (hN : ∀ P ∈ (span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K), absNorm P = p ^ f)
     (hg : ((span {(p : ℤ)} : Ideal ℤ).primesOver (𝓞 K)).ncard = g) :
-    bell p (normCoeff K (1 : IdealArithmeticFunction K)) = stepSeries f ^ g := by
+    bellSeries p (normCoeff K (1 : IdealArithmeticFunction K)) = stepSeries f ^ g := by
   classical
   have hinj : Function.Injective (HeightOneSpectrum.asIdeal (R := 𝓞 K)) :=
     fun P Q h => HeightOneSpectrum.ext h
@@ -131,8 +137,8 @@ theorem bell_normCoeff_one {f g : ℕ} (hf : f ≠ 0)
     rw [Finset.prod_congr rfl fun P hP =>
       localArithmeticFactor_one_eq hf (hN _ (hfin.mem_toFinset.mp hP)), Finset.prod_const, hcard,
       map_pow]
-  rw [← bell_ofPowerSeries hp.out.one_lt (stepSeries f ^ g), ← hprod]
-  exact bell_congr fun k =>
+  rw [← bellSeries_ofPowerSeries hp.out.one_lt (stepSeries f ^ g), ← hprod]
+  exact bellSeries_congr fun k =>
     normCoeff_apply_prime_pow_eq_prod_localArithmeticFactor isMultiplicative_one hp.out _ hS k
 
 end NumberField

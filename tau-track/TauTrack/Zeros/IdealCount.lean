@@ -8,9 +8,10 @@ import Mathlib.Tactic
 # Convolving `ζ` with a character counts ideals: `ℤ[i]` and `ℤ[ρ]`
 
 For a quadratic field `K` of discriminant `D`, TauCeti proves that the number of ideals of `𝓞 K`
-of norm `n` is `(1 * χ_D)(n) = ∑_{d ∣ n} χ_D(d)`, the Dirichlet convolution of the constant
+of norm `n` is `(1 * χ_D)(n) = ∑_{d ∣ n} χ_D(d)`
+(`TauCeti.NumberField.dedekindZetaCoeff_eq_sum_divisors`), the Dirichlet convolution of the constant
 function `1` (whose Dirichlet series is `ζ`) with the character `χ_D`. This file states the two
-cases used in the workshop in concrete terms, and reads the earlier results through them.
+cases used in this library in concrete terms, and reads the earlier results through them.
 
 For `K = ℚ(i)` (any field with `IsCyclotomicExtension {4} ℚ K`):
 
@@ -27,6 +28,8 @@ For `K = ℚ(i)` (any field with `IsCyclotomicExtension {4} ℚ K`):
 
 For `K = ℚ(ρ)` (`IsCyclotomicExtension {3} ℚ K`) the same with `χ₋₃`, six units, `E₄`, and
 `E*(ρ, s) = 6 (√3/2)^s ζ_{ℚ(ρ)}(s)`.
+
+Batch S24(a), (b), quadratic case (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

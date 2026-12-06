@@ -5,6 +5,16 @@ public import TauCeti.NumberTheory.ModularForms.Degeneracy
 
 /-!
 # `η(z)² η(11z)²` is invariant under `Γ₀(11)` in weight 2
+
+* `eta11`: the function `η(z)²η(11z)²` on the upper half-plane.
+* `etaSq_smul`: `η(γz)² = exp(2πi ψ(γ)/12)·(cz + d)·η(z)²`, the multiplier of `EtaSq.lean` written
+  on values.
+* `etaSqExp_conjScale`: for `γ ∈ Γ₀(11)` with conjugate `γ′` by `diag(11, 1)` (TauCeti's
+  `conjScale`), `ψ(γ) + ψ(γ′) = 0`, because `11 ≡ −1 (mod 12)`.
+* `eta11_slash`: **`η(z)²η(11z)² ∣[2] γ = η(z)²η(11z)²` for `γ ∈ Γ₀(11)`**: the multipliers of
+  `η(z)²` and `η(11z)²` cancel.
+
+Roadmap C4, first half (`docs/ROADMAP.md`, root `README.md`).
 -/
 
 @[expose] public section

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "MorleySmithFormal.EllipticStationarity.Challenge",
+  "solution_module": "MorleySmithFormal.EllipticStationarity.Solution",
+  "theorem_names": [
+    "EllipticStationarity.S_smul_I",
+    "EllipticStationarity.ST_smul_rho",
+    "EllipticStationarity.normForm_smul",
+    "EllipticStationarity.fderiv_eq_zero_of_mobius_inv",
+    "EllipticStationarity.fderiv_eq_zero_at_I",
+    "EllipticStationarity.fderiv_eq_zero_at_rho",
+    "EllipticStationarity.hessian_isotropic_of_rot120_inv",
+    "EllipticStationarity.hessian_diagonal_invariant_at_I"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

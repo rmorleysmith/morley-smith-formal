@@ -19,6 +19,8 @@ is a commutative graded `ℂ`-algebra. This is the degree-`n` version of Mathlib
 * `SiegelModularForm.instGCommRing`, `instGAlgebra`: the graded commutative `ℂ`-algebra.
 * `SiegelModularForm.evalAlgHom`: evaluation `M_* → (ℍ_n → ℂ)`, an algebra homomorphism.
 * `SiegelModularForm.pow`: the `m`-th power of a form of weight `k`, of weight `m * k`.
+
+Batch S10(a) (Siegel track, `docs/ROADMAP.md`; outline in `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public noncomputable section

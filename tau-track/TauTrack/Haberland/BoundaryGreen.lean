@@ -21,6 +21,8 @@ domain `{|x| ≤ 1/2, h(x) ≤ y ≤ h(x) + T}`. Its vertical sides cancel becau
 `1`-periodic, so (`green_boundaryG`)
 
 `∫∫ −2i f ḡ (z̄ − z)ʷ = ∫_arc G dz̄ − ∫_top G dz̄`.
+
+Batch S34(c) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "MorleySmithFormal.FermatSimplices.Challenge",
+  "solution_module": "MorleySmithFormal.FermatSimplices.Solution",
+  "theorem_names": [
+    "FermatSimplices.pham_join_alt_sum",
+    "FermatSimplices.pham_quartic_surface_counts",
+    "FermatSimplices.fermat_quartic_surface_hodge",
+    "FermatSimplices.fermat_quartic_fourfold_hodge",
+    "FermatSimplices.fermat_k3_ns_trace"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

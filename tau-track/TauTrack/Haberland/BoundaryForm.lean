@@ -27,6 +27,8 @@ domain, and the reflection of the arc integral.
 
   with `r̄_f` the period polynomial with conjugated coefficients. With `six_mul_integral_arc`:
   `6 ∫_arc G dz̄ = conj {r̄_f, r_g}` (`six_mul_integral_bottom`).
+
+Batch S34(c) (`docs/ROADMAP.md`, `docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

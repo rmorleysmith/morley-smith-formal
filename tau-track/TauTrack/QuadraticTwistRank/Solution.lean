@@ -117,10 +117,10 @@ theorem finrank_curve27a3 :
       (CyclotomicField 12 ℚ)).toAffine.Point = 0 := by
   have h0 := rank_point_curve27a3_of_sq_eq_neg_one_of_sq_eq_neg_three (K := QiBase) (L := QZeta12)
     rtsI_sq rts_sq_root_QZeta12
-  have h := rank_le_tower (TauTrack.S52.curve27a3.baseChange ℚ)
+  have h := rank_le_tower (TauTrack.ParityDescent.curve27a3.baseChange ℚ)
   rw [rts_baseChange_baseChange (K := ℚ) (L := QZeta12), h0,
-    show TauTrack.S52.curve27a3.baseChange ℚ = ⟨0, 0, 1, 0, 0⟩ by
-      ext <;> simp [TauTrack.S52.curve27a3]] at h
+    show TauTrack.ParityDescent.curve27a3.baseChange ℚ = ⟨0, 0, 1, 0, 0⟩ by
+      ext <;> simp [TauTrack.ParityDescent.curve27a3]] at h
   exact finrank_eq_zero_of_rank_eq_zero (le_antisymm h zero_le)
 
 end QuadraticTwistRank

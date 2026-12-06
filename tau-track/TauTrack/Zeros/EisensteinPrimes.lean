@@ -24,6 +24,8 @@ Let `x² + x + 1 ≡ 0 (mod p)` and `k = ⌊√p⌋`. There are `(k + 1)² > p` 
 `a² + a b + b² ≡ b² (x² + x + 1) ≡ 0 (mod p)`. Also `0 < a² + a b + b² ≤ 3 k² < 3 p`, so
 `a² + a b + b²` is `p` or `2p`. It is not `2p`: `a² + a b + b²` is even only when `a`, `b` are both
 even, and then it is divisible by `4`. Take `c = a`, `d = −b`.
+
+Batch S24(a) (`docs/PROOF-OUTLINES.md`).
 -/
 
 @[expose] public section

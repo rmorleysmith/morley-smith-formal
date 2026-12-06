@@ -1,0 +1,70 @@
+# kind	old	new	why (read by scripts/apply_renames.py; printed in docs/NAMING-MAP.md)
+file	Manin/Bilinear2.lean	Manin/RiemannBilinear.lean	the file proves the first of Riemann's bilinear relations for Manin symbols
+file	Manin/Bilinear.lean	Manin/PeterssonSymbols.lean	the Petersson product in terms of Manin symbols
+file	LatticeLadder/AtRhoRungsFiveSix.lean	LatticeLadder/AtRhoRungFive.lean	nothing on rung 6 is in the file
+file	LatticeLadder/KunnethTrace.lean	LatticeLadder/PlanePowers.lean	the coefficients of `(1 + At + Nt²)ⁿ`; no cohomology is defined
+file	RankinSelberg/SturmZagier.lean	RankinSelberg/SymSquarePeriods.lean	the Sturm–Zagier rationality theorem is not proved there
+file	CyclesOnTori/ShiodaInose.lean	CyclesOnTori/NeronSeveriProduct.lean	it computes `NS` and `T` of `E_i × E_{Ni}`; the Shioda–Inose link is quoted, not proved
+file	EtaQuotients/PrimeLevelFunction.lean	EtaQuotients/RootFunction.lean	the theorems hold at every level `N > 1`, not only at primes
+file	CMCurves/Hodge27Form.lean	CMCurves/KunnethTrace27Form.lean	identities for the integer `2p + a_p²`; no Hodge structure in the file
+file	CMCurves/Hodge27.lean	CMCurves/KunnethTrace27.lean	as above
+file	CMCurves/Hodge16.lean	CMCurves/KunnethTrace16.lean	as above
+decl	intersection_eq_zero	riemannBilinear_first	an equality of two sums, not a vanishing
+decl	addOrderOf_dvd	addOrderOf_cuspIntegral_zero_infty_dvd	the order of the class of `∫₀^{i∞} f` divides `1 + p − n`
+decl	four_dvd_card_curve32	four_dvd_sub_frobeniusTrace_curve32	the statement is about `p + 1 − a_p`, no cardinality
+decl	eight_dvd_card_curve32	eight_dvd_sub_frobeniusTrace_curve32	as above
+decl	three_dvd_card_curve27	three_dvd_sub_frobeniusTrace_curve27	as above
+decl	nine_dvd_card_curve27	nine_dvd_sub_frobeniusTrace_curve27	as above
+decl	BirchSwinnertonDyer.centreClause_classGroup	centreClause_classGroup	the full name repeated `BirchSwinnertonDyer` twice
+prefix	kunnethPoly	planePowerPoly	the polynomial `(1 + At + Nt²)ⁿ`; no Künneth formula is proved
+prefix	kunnethTr	planePowerCoeff	its coefficients (every declaration whose name contains `kunnethTr`)
+prefix	trace_H2	kunnethTrace	identities for `2p + a_p²` (the trace on `H²` by Künneth is `[hand]`)
+prefix_	supersingular	jZero_pointCount	congruences for `j` and point counts; supersingularity is not defined in Lean
+decl	E_pred_prime_ρ	E_pred_ρ_of_mod_three	no primality hypothesis: `5 ≤ p`, `p ≡ 2 (mod 3)`
+decl	E_pred_prime_I	E_pred_I_of_mod_four	no primality hypothesis: `5 ≤ p`, `p ≡ 3 (mod 4)`
+prefix	rung4	rungI	the `4` marked the CM point `i` (level 32), and clashed with the index `k = 4` of a rung
+decl	rungFun	rungIFun	the rungs at `i`
+decl	rungCoeff	rungICoeff	as above
+decl	rung_eulerProduct	rungI_eulerProduct	as above
+decl	rung_eulerProduct_of_re	rungI_eulerProduct_of_re	as above
+decl	eisensteinCocycle	yPowCoboundary	the coboundary of `Y^w`
+decl	ParabolicLattice	PeriodPolyLattice	it is `W_w(ℤ)/ℤ(X^w − Y^w)`; its relation to integral cohomology is not addressed
+prefix	deltaEven	tenEven	period polynomials of degree 10, not of `Δ` until the comparison is made
+prefix	deltaOdd	tenOddScaled	as above; it carries the factor 43545600
+prefix	deltaEvenClass	tenEvenClass	the classes and integral forms of the same period polynomials
+prefix	deltaEvenInt	tenEvenInt	the classes and integral forms of the same period polynomials
+prefix	deltaEvenLattice	tenEvenLattice	the classes and integral forms of the same period polynomials
+prefix	deltaOddClass	tenOddClass	the classes and integral forms of the same period polynomials
+prefix	deltaOddInt	tenOddInt	the classes and integral forms of the same period polynomials
+prefix	deltaOddLattice	tenOddLattice	the classes and integral forms of the same period polynomials
+prefix	deltaOddPrimLattice	tenOddPrimLattice	the classes and integral forms of the same period polynomials
+prefix	deltaOddPrim	tenOddPrim	the classes and integral forms of the same period polynomials
+decl	three_mul_pairing_of_fixed_W	three_mul_pairing_of_stabRho	the hypothesis is invariance under the stabiliser of `ρ`
+decl	parabolicPairing_ten_nondegenerate	parabolicPairing_ten_leftSeparating	only left separation is stated
+decl	hasPoleOfOrder_nsTensor	hasPoleOfOrder_prod_nsChar	a product over characters with hard-coded multiplicities
+decl	hasPoleOfOrder_nsTensor_shift	hasPoleOfOrder_prod_nsChar_shift	as above
+decl	tensorCharPoly_inert	tensorCharPoly_of_odd	it holds for every odd integer
+decl	tensorCharPoly_split	tensorCharPoly_of_gaussSign_ne_zero	its hypothesis is `gaussSign π ≠ 0`
+decl	gap_sixty_four	eight_mul_eight_eq_sixty_four	an arithmetic identity
+decl	integralHodgeConjectureFor_EiEi	span_fourCurves_eq_hodgeClasses_hodgeI	the ℤ-span of four Plücker vectors is the type-(1,1) lattice of `hodgeI`; no cycle class map
+decl	hodgeConjectureFor_EiEi	span_fourCurves_rational_hodgeClasses_hodgeI	its rational form
+decl	spE_linearIndependent	eq_zero_of_sum_smul_spE_eq_zero	not stated with `LinearIndependent`
+prefix	heckeCycle	isogenyCycle	sums of graphs of isogenies of `E_i`; the Hecke correspondence is a reading
+prefix	bell	bellSeries	Mathlib's `bell` is the Bell numbers
+decl	rademacherPhi_mul_modEq	rademacherPhi_mul_cocycle_mod_twelve	an existence of `k` with `… + 12k`, not an `Int.ModEq`
+decl	finrank_hodgeClasses_five	finrank_hodgeClasses_fiveIsogeny	the value is 3, for the 5-isogenous pair
+decl	finrank_hodgeClasses_XxX	finrank_hodgeClasses_of_equiv_kunnethModel	no `X × X` in the statement: a transfer along an assumed isomorphism
+decl	hodgeConjectureFor_XxX	hodgeConjectureFor_of_equiv_kunnethModel	as above
+decl	hodgeConjectureFor_Y	hodgeConjectureFor_of_equiv_yModel	as above
+decl	siegelTheta_inversion_even	siegelTheta_act_J	it states `Θ_L(J·Z)` with `act J Z`
+file	HodgeStructures/SiegelLambdaTwo.lean	HodgeStructures/SiegelHOneZero.lean	it computes `H^{1,0}` of `siegelHodgeStructure Z` and a vector spanning the `(2,0)`-line at `i·1₂`; no structure on `Λ²` is built
+file	HeckeCharacters/GaussNonvanishing.lean	HeckeCharacters/GaussNonvanishingReal.lean	the non-vanishing is proved at real `σ` only
+decl	gcd_jacobian	gcd_sub_factorial_factorial_eq_one	a fact about `Nat.gcd` of factorials (used for the Jacobian)
+decl	gcd_jacobian_four	gcd_two_factorial_two_factorial_eq_two	as above
+decl	gcd_prym	gcd_sub_factorial_two_pow_mul_factorial_eq_two	as above (used for the Prym variety)
+decl	gcd_prym_six	gcd_three_factorial_eight_mul_three_factorial_eq_six	as above
+prefix	fluxLattice	scaledGaussLattice	the lattice `√c·ℤ[i]`; "flux" is a physical reading
+decl	finrank_hodge_Ei_four_two	finrank_hodge_Ei_four_degree_two	the last index is the degree, while in `finrank_rationalHodge_Ei_four_two` it is `p` of type `(p, p)`
+decl	finrank_hodge_Ei_four_four	finrank_hodge_Ei_four_degree_four	as above
+decl	card_selmerGroup₂_curve37Model_le_two_of_two	card_selmerGroup₂_curve37Model_le_two_anyLoc	`≤ 2` for every family of auxiliary local conditions; nothing in it is "of two"
+decl	card_selmerGroup₂_curve37Model_eq_two'	card_selmerGroup₂_curve37Model_eq_two_anyLoc	`= 2` for every such family (`Descent/Rank37.lean` has the unprimed name for TauCeti's places)
