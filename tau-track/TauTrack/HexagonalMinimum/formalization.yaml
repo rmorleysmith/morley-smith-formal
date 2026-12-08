@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The hexagonal lattice minimises the theta and Epstein zeta functions; y⁶|Δ| is largest at ρ"
+  description: >-
+    For τ in the upper half-plane and Q_τ(c, d) = |cτ + d|²/Im τ, the norm form of the
+    covolume-one lattice (Im τ)^{−1/2}(ℤτ + ℤ): (1) for every t > 0 the theta function
+    Θ_τ(t) = ∑ exp(−πt Q_τ(c, d)) over (c, d) ∈ ℤ² converges and is smallest at the hexagonal
+    point ρ = −1/2 + i√3/2 (Montgomery 1988); (2) for every real s > 1 the Epstein zeta function
+    E(τ, s) = ∑ Q_τ(c, d)^{−s} over (c, d) ≠ 0 converges and is smallest at ρ (Rankin 1953,
+    Cassels 1959, Ennola 1964, Diananda 1964); (3) (Im τ)⁶|Δ(τ)| ≤ (Im ρ)⁶|Δ(ρ)| for Mathlib's
+    discriminant Δ = η²⁴. Method: SL(2, ℤ)-invariance reduces (1) to the fundamental domain, Jacobi
+    inversion Θ(1/t) = tΘ(t) to t ≥ 1, and the reflection τ ↦ −τ̄ to Re τ ≥ 0. The cusp Im τ ≥ 3/2
+    is direct (the vectors (0, ±1) against an upper bound for Θ_ρ, where the hexagonal norm
+    c² − cd + d² never takes the value 2). On the compact part, a lattice inequality at ρ in which
+    the six units of ℤ[ρ] cancel the linear terms reduces the comparison to a six-term inequality
+    in (x, y) at t = 1; near ρ + 1 it follows from Conway's topograph relation, and elsewhere from
+    a cover by 85 boxes, each one rational inequality checked by norm_num with π and √3 between
+    rational bounds. (2) follows from (1) by the Mellin transform, and (3) from (2) by Kronecker's
+    first limit formula.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11H06", "11E45", "11M36", "11F27"]
+
+sources:
+  - title: "Minimal theta functions"
+    authors:
+      - "Hugh L. Montgomery"
+    id: "Glasgow Mathematical Journal 30 (1988)"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Statement (1). Montgomery reduces to the fundamental domain and proves two monotonicity
+      lemmas from Jacobi's triple product: Θ decreases in 0 ≤ Re τ ≤ 1/2, and increases in Im τ
+      on Re τ = 1/2. The Lean proof keeps the reduction and replaces the two lemmas by a lattice
+      inequality at ρ, Conway's topograph relation near ρ + 1 and an exact cover by 85 boxes.
+      Cited from memory; the paper was not consulted for this file, and its page numbers were
+      not checked.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "A minimum problem for the Epstein zeta-function; On a problem of Rankin about the Epstein zeta-function; A lemma about the Epstein zeta-function; Notes on two lemmas concerning the Epstein zeta-function"
+    authors:
+      - "Robert A. Rankin"
+      - "J. W. S. Cassels"
+      - "V. Ennola"
+      - "P. H. Diananda"
+    id: "Proceedings of the Glasgow Mathematical Association 1 (1953), 4 (1959), 6 (1964), 6 (1964)"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Statement (2): the Epstein zeta function of a planar lattice of covolume one is smallest at
+      the hexagonal lattice for s > 1. The Lean proof derives it from (1) through the Mellin
+      transform, as Montgomery notes. Cited from memory; the papers were not consulted for this
+      file.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571"
+    relationship: "builds-on"
+    note: >-
+      Imported as a dependency (tag main-2026-12-01). Used: the real Epstein zeta function of
+      ℤτ + ℤ with its summability, the logarithmic period log(4π Im τ |η(τ)|⁴) with its
+      SL(2, ℤ)-invariance, and Kronecker's first limit formula in the form of the limit of
+      E(τ, s) − π/(s − 1) at s = 1. A search of Mathlib and of this TauCeti commit on
+      8 December 2026 (octo, then exact-term grep for "Montgomery", "minimal theta",
+      "hexagonal") found no statement of (1), (2) or (3); the hits for "Montgomery" are TauCeti's
+      Montgomery curves.
+
+status:
+  scope: >-
+    Fully proved. Not included: the value (3Γ(1/3)⁶/(32π⁴))⁶ of (Im ρ)⁶|Δ(ρ)| (Chowla–Selberg) and
+    Deligne's minimum of the stable Faltings height at j = 0, which the workshop repository
+    (morley-smith-workshop, Szpiro/MontgomeryDeligne.lean) derives from (3); uniqueness of the
+    minimum up to SL(2, ℤ); higher dimensions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The author asked how far the corpus's lattices and theta series reach towards the
+        Faltings height and Szpiro's inequality, as a model. Claude, through Claude Code, found
+        that the Epstein minimum at ρ was the input needed, reduced it to Montgomery's theorem,
+        found the lattice inequality at ρ and the box cover (generated by bisection in exact
+        rational arithmetic by a script), and wrote the Lean proofs; the Lean kernel and
+        Comparator verified the result.
+      cost:
+        wall_time: "about a day, across several sessions"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "The Challenge imports only Mathlib; the proof depends on TauCeti (AI-written, Apache-2.0)."
+
+fidelity:
+  divergences: >-
+    The theta and Epstein functions are written as sums over ℤ × ℤ of the lattice ℤτ + ℤ with the
+    factor 1/Im τ, which is the covolume-one normalisation. In the Epstein sum the term at (0, 0)
+    is (Im τ/0)^s, which Lean evaluates to 0 for s ≠ 0, so the sum is over the non-zero vectors.
+    Summability is stated separately, so that the tsum is the value of a convergent series.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Not independently reviewed."
+
+alignment:
+  namespace: "HexagonalMinimum"
+  statements:
+    - source: "Θ_τ(t) converges for t > 0"
+      lean: "HexagonalMinimum.summable_theta"
+      module: "TauTrack.HexagonalMinimum.Challenge"
+      status: "proved"
+    - source: "Θ_ρ(t) ≤ Θ_τ(t) for all τ and t > 0 (Montgomery)"
+      lean: "HexagonalMinimum.theta_minimal"
+      module: "TauTrack.HexagonalMinimum.Challenge"
+      status: "proved"
+    - source: "E(τ, s) converges for s > 1"
+      lean: "HexagonalMinimum.summable_epstein"
+      module: "TauTrack.HexagonalMinimum.Challenge"
+      status: "proved"
+    - source: "E(ρ, s) ≤ E(τ, s) for all τ and s > 1 (Rankin, Cassels, Ennola, Diananda)"
+      lean: "HexagonalMinimum.epstein_minimal"
+      module: "TauTrack.HexagonalMinimum.Challenge"
+      status: "proved"
+    - source: "(Im τ)⁶|Δ(τ)| ≤ (Im ρ)⁶|Δ(ρ)|"
+      lean: "HexagonalMinimum.discriminant_max"
+      module: "TauTrack.HexagonalMinimum.Challenge"
+      status: "proved"

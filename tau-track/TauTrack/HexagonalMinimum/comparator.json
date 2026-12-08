@@ -1,0 +1,8 @@
+{
+  "challenge_module": "TauTrack.HexagonalMinimum.Challenge",
+  "solution_module": "TauTrack.HexagonalMinimum.Solution",
+  "theorem_names": ["HexagonalMinimum.summable_theta", "HexagonalMinimum.theta_minimal",
+    "HexagonalMinimum.summable_epstein", "HexagonalMinimum.epstein_minimal",
+    "HexagonalMinimum.discriminant_max"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -222,6 +222,7 @@ import TauTrack.HeckeCharacters.GaussianPsi
 import TauTrack.HeckeCharacters.PrincipalIdealDomain
 import TauTrack.HeckeCharacters.SquareSplit
 import TauTrack.HeckeZeta12.Solution
+import TauTrack.HexagonalMinimum.Solution
 import TauTrack.HodgeOnPowers.CodimTwo
 import TauTrack.HodgeOnPowers.CodimTwoFour
 import TauTrack.HodgeOnPowers.CodimTwoFourData
@@ -339,6 +340,7 @@ import TauTrack.LatticeWalks.RhoTwoTorsion
 import TauTrack.LatticeWalks.RibetWalk
 import TauTrack.LatticeWalks.SiegelCharTwo
 import TauTrack.LatticeWalks.SiegelWalk
+import TauTrack.LerchFormula.Solution
 import TauTrack.LevelEleven.Basic
 import TauTrack.LevelEleven.CuspForm
 import TauTrack.LevelEleven.Dimension
@@ -660,6 +662,10 @@ import TauTrack.Systole.Extrema
 import TauTrack.Systole.Maximum
 import TauTrack.Systole.Saddle
 import TauTrack.Systole.Squeeze
+import TauTrack.Szpiro.ArchimedeanTerm
+import TauTrack.Szpiro.Montgomery
+import TauTrack.Szpiro.MontgomeryBoxes
+import TauTrack.Szpiro.MontgomeryLattice
 import TauTrack.TatePoles.FermatQuartic
 import TauTrack.TatePoles.LocalRankinSelberg
 import TauTrack.TatePoles.PoleCount
@@ -698,6 +704,7 @@ import TauTrack.Zeros.EisensteinTerm
 import TauTrack.Zeros.EisensteinTheta
 import TauTrack.Zeros.EisensteinValues
 import TauTrack.Zeros.IdealCount
+import TauTrack.Zeros.LerchStirling
 import TauTrack.Zeros.OddDerivative
 import TauTrack.Zeros.Potential
 import TauTrack.Zeros.Primes
