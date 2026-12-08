@@ -6803,3 +6803,782 @@ File `tau-track/TauTrack/SiegelDiagonal/OrderTwo.lean`. Notation: `φ_c(τ, z) =
    (`A(1, ±1, 1) = c₀(3) = 1`, `A(1, r, 1) = 0` for `|r| ≥ 2`). Uniqueness of `q`-expansions
    (`qExpansion_coeff_unique`) and `τ(1) = 1` give `λ₂ = −8π²`. So
    `φ_{10,1}(τ, 0) = 0`, `∂_zφ_{10,1}(τ, 0) = 0`, `∂_z²φ_{10,1}(τ, 0) = −8π²Δ(τ) ≠ 0`.
+
+## `11.4.a.a ≡ E₄` modulo the prime `(61, √3 − 8)` (4 Dec 2026)
+
+Setting: `g = η(z)²η(11z)² = q − 2q² − q³ + 2q⁴ + …` (`eta11Form`, weight 2), `E₂* = E₂(z) − 11E₂(11z)
+= −10 − 24∑σ*(n)qⁿ` with `σ*(n) = σ(n) − 11σ(n/11)` (TauCeti's `correctedE2 11`), `E₄(z)`, `E₄(11z)`
+(Mathlib's `E₄`, TauCeti's `levelRaise`). All on `Γ₀(11)`; Sturm's bound for weight 4 is
+`4·12/12 = 4` (TauCeti's `eq_of_sturm_bound`, used as in `LevelEleven/Dimension.lean`).
+Numerics: `scripts/numerics/s73_eleven_four_mod61.py` (integer asserts to `n = 400`).
+1. **The weight-4 identity.** `61·E₂*² = 50·E₄(z) + 6050·E₄(11z) + 8064·g² − 1728·g·E₂*`.
+   Both sides lie in `M₄(Γ₀(11))`; compare `q⁰, …, q⁴` (products by `PowerSeries.coeff_mul`).
+2. **Integer coefficients.** With `G₂(n)`, `GE(n)`, `EE(n)` the integer convolutions of the
+   coefficients of `g·g`, `g·E₂*`, `E₂*·E₂*`, step 1 reads, for `n ≥ 1`,
+   `61·EE(n) = 12000σ₃(n) + 1452000σ₃(n/11) + 8064G₂(n) − 1728GE(n)`.
+3. **An integral basis from the mod-5 congruence.** `h = (6g² − gE₂*)/10` has integer
+   coefficients: `6G₂ − GE = 6G₂ + 10g + 24·(g ⋆ σ*)` is even, and modulo 5 it is
+   `G₂ − g ⋆ σ* = g ⋆ (g − σ*) ≡ 0`, by `a_n(g) ≡ σ*(n) (mod 5)` (`newform11_modEq_sigmaStar`,
+   `ElevenFive/Congruence.lean`). So the weight-2 Eisenstein congruence of `11a` makes the weight-4
+   lattice integral. `h = q + q² − q³ − 4q⁴ + q⁵ − 13q⁶ + …`.
+4. **The newform.** `f = h + √3·g² = q + (1 + √3)q² + (−1 − 4√3)q³ + …` (LMFDB 11.4.a.a, one
+   embedding; `S₄(Γ₀(11))` is the Galois orbit `{f, f^σ}`, `T₂` has `λ² − 2λ − 2`).
+5. **The congruence.** Reduce `ℤ[√3] → 𝔽₆₁`, `√3 ↦ 8` (`8² = 64 ≡ 3`). Then
+   `17280·(h(n) + 8G₂(n)) = 61·(EE(n) + 2304G₂(n)) − 12000σ₃(n) − 1452000σ₃(n/11)` by steps 2–3,
+   and modulo 61 (`17280 ≡ 17 ≡ −12000`, `1452000 ≡ 17`, and `121 ≡ −1`):
+   `a_n(f) ↦ h(n) + 8G₂(n) ≡ σ₃(n) − σ₃(n/11) (mod 61)` for every `n ≥ 1`.
+   Classical reading: the Eisenstein series `(E₄(z) − E₄(11z))/240` has `U₁₁`-eigenvalue `11³ ≡ −11`, and
+   `61 = (11⁴ − 1)/240 = (11⁴ − 1)·|B₄|/8`; at weight 2 the same expression `(11² − 1)/24 = 5` is
+   Mazur's Eisenstein prime for `11a` (sources in `docs/LATTICE-WALKS.md` §1).
+   Since `a₁₁(f) = −11·ε₁₁` must be `≡ −11`, the Atkin–Lehner sign is `ε₁₁ = +1`, the root number is
+   `+1`.
+6. **Eigenform.** `T₂f = (1 + √3)f` by Sturm (coefficients up to `q⁸`); every `T_n` commutes with
+   `T₂`, and the `(1 + √3)`-eigenspace of `T₂` is a line once `dim S₄(Γ₀(11)) = 2`; that dimension by
+   division: a cusp form `F` of weight 4 over `g` (no zeros in `ℍ`, order one step at each cusp) is
+   in `M₂(Γ₀(11)) = ℂE₂* ⊕ ℂg`, the S52 `EtaPairEigen` argument with weights `4 − 2`. Write
+   `Tₙf = x f + y f^σ` (`f^σ = f_{−√3}`); applying `T₂` gives `y(1 − √3 − (1 + √3)) = 0`, so `y = 0`,
+   and `x = a₁(Tₙf) = a_n(f)`. Done 4 Dec 2026 (`EisensteinCongruences/ElevenFourEigen.lean`).
+7. **Fricke sign and root number.** `E₂(−1/u) = u²E₂(u) − (πi/ζ(2))u` (Mathlib, `E2_slash_action` at
+   `S`); in `E₂*(−1/(11z)) = E₂(−1/(11z)) − 11E₂(−1/z)` the linear terms cancel:
+   `E₂*(−1/(11z)) = −11z²E₂*(z)`, the law of `g` (`eta11_frickeGL_smul`). So every `F ∈ S₄(Γ₀(11))`
+   has `F(−1/(11z)) = 121z⁴F(z)`, the normalized Fricke operator (`11^{−1}` times the weight-4 slash
+   by `(0 −1; 11 0)`) fixes `F`, and TauCeti's functional equation gives `Λ₁₁(4 − s) = i⁴Λ₁₁(s)`.
+   Done 4 Dec 2026 (`EisensteinCongruences/ElevenFourFricke.lean`). With `k = 3` odd and sign `+1`, neither holomorphic
+   Saito–Kurokawa lift exists at level 11 (Schmidt 2007, via Berger–Klosin §4.2).
+
+## `5.4.a.a ≡ E₄` modulo 13 (4 Dec 2026)
+
+Setting: `f = η(z)⁴η(5z)⁴ = q − 4q² + 2q³ + 8q⁴ − 5q⁵ − …` (S52's `etaPairCuspForm 5 4`, LMFDB
+5.4.a.a), `E₂* = E₂(z) − 5E₂(5z) = −4 − 24∑σ*(n)qⁿ` with `σ*(n) = σ(n) − 5σ(n/5)` (TauCeti's
+`correctedE2 5`), `E₄(z)`, `E₄(5z)`. All on `Γ₀(5)` (index 6); Sturm's bound for weight 4 is
+`4·6/12 = 2`, so `q⁰, q¹, q²` decide every identity. `dim M₄(Γ₀(5)) = 3`, `dim S₄(Γ₀(5)) = 1`
+(S52's `finrank_cuspForm_etaPair`), so here no integral-basis step is needed.
+Numerics: `scripts/numerics/s73_five_four_mod13.py` (integer asserts to `n = 400`).
+1. **The character is trivial.** The character of `η⁴(z)η⁴(5z)` on `Γ₀(5)` is
+   `d ↦ (−1/d)⁴(5/d)⁴ = 1` (S52's `etaPairChar_apply`; each Kronecker symbol is `±1` for `d`
+   prime to 5), so `f ∈ S₄(Γ₀(5))` (TauCeti's `cuspFormCharSpaceOneEquiv`).
+2. **The weight-4 identity.** `13·E₂*² = 8·E₄(z) + 200·E₄(5z) + 576·f`: compare `q⁰` (`208 = 8 + 200`),
+   `q¹` (`13·192 = 1920 + 576`), `q²` (`13·1152 = 17280 − 2304`).
+3. **The congruence.** For `n ≥ 1`, `576·a_n(f) = 13·EE(n) − 1920σ₃(n) − 48000σ₃(n/5)`; modulo 13
+   (`576 ≡ 4`, `−1920 ≡ 4`, `−48000 ≡ −4`, and 4 is a unit): `a_n(f) ≡ σ₃(n) − σ₃(n/5) (mod 13)`.
+   Classical reading: `13 = numerator of (5⁴ − 1)/240 = 13/5`, Dummigan–Fretwell's `(p, k) = (5, 4)`;
+   `25 ≡ −1 (mod 13)` as `121 ≡ −1 (mod 61)` at level 11, and `a₅(f) = −5 ≡ 5³ (mod 13)`.
+   Steps 1–3 done 4 Dec 2026 (`EisensteinCongruences/FiveFourCongruence.lean`, `congruence13`).
+4. **Eigenform.** Every Hecke operator preserves the line `S₄(Γ₀(5)) = ℂf` (S52's
+   `heckeT_prime_etaPairCuspForm`).
+5. **Fricke sign and root number.** `η(−1/u)² = −iuη(u)²` at `u = 5z` and `u = z` gives
+   `η²(z)η²(5z)` at `−1/(5z)` equal to `−5z²·η²(z)η²(5z)`; squaring, `f(−1/(5z)) = 25z⁴f(z)`. The
+   normalized Fricke operator (`5^{−1}` times the weight-4 slash) fixes `f`; `Λ₅(4 − s) = i⁴Λ₅(s)`,
+   root number `+1` (consistent with `a₅ = −5 = −5^{k/2−1}·ε₅`). Done 4 Dec 2026
+   (`EisensteinCongruences/FiveFourFricke.lean`).
+
+## The Galois side of the congruences: `ρ̄^{ss} ≅ 1 ⊕ χ̄³` at levels 5 and 11 (4 Dec 2026)
+
+Setting: a finite Galois `L/ℚ` containing a primitive `ℓ`-th root of unity `ζ`; `χ̄ : Gal(L/ℚ) → 𝔽_ℓˣ`
+by `g(ζ) = ζ^{χ̄(g)}` (Mathlib's `IsPrimitiveRoot.autToPow`); `E = 1 ⊕ χ̄³` on `𝔽_ℓ²`, the diagonal
+matrices `diag(1, χ̄(g)³)`. A representation `ρ` of `Gal(L/ℚ)` on a finite-dimensional `𝔽_ℓ`-space
+satisfies the **Frobenius condition** for `(a, S)` if at every prime `𝔭` of `ℚ` with norm `q ∉ S`,
+unramified in `L`, every arithmetic Frobenius `σ` at a prime above `𝔭` has
+`charpoly ρ(σ) = X² − ā_q X + q³`. (Deligne's `ρ̄_f` for `f` of weight 4, reduced at `λ`, factors
+through such an `L` and satisfies it with `S = {ℓ, N}`; that existence is cited, not formalised.)
+1. **Frobenius on `ζ`.** At `𝔭 ∤ ℓ`, a Frobenius `σ` has `χ̄(σ) = q` (TauCeti's
+   `IsArithFrobAt.autToPow_eq_absNorm`); the norm of a prime of `𝓞 ℚ` is a rational prime
+   (`Rat.HeightOneSpectrum.prime_absNorm_asIdeal`).
+2. **The Eisenstein shape.** If `ā_q = 1 + q³` (the congruences `congruence13`, `congruence61` at
+   `n = q` prime, `σ₃(q) = 1 + q³`), then `X² − ā_q X + q³ = (X − 1)(X − χ̄(σ)³)`.
+3. **Chebotarev.** For any `g`, the primes whose Frobenius class is `[g]` form an infinite set
+   (TauCeti's `infinite_frobeniusPrimeSet`); remove the finitely many with norm in `S` (the norm is
+   injective on the primes of `𝓞 ℚ`, `Rat.HeightOneSpectrum.absNorm_asIdeal_injective`) and take `𝔭`
+   in what remains, with `g` itself a Frobenius at some `Q | 𝔭`
+   (`exists_isArithFrobAt_of_mem_frobeniusPrimeSet_mk`). By 1–2,
+   `charpoly ρ(g) = (X − 1)(X − χ̄(g)³) = charpoly E(g)` for **every** `g`.
+4. **Brauer–Nesbitt.** Equal characteristic polynomials at every element give `ρ^{ss} ≅ E^{ss}`
+   (TauCeti's `nonempty_equiv_semisimplification_iff_charpoly_eq`, any field). `E` is a sum of two
+   lines (TauCeti's `ofLinearCharacter`), so it is semisimple and `E^{ss} ≅ E`: **`ρ^{ss} ≅ E`**.
+5. **Witness and converse.** `E` itself satisfies the Frobenius condition (steps 1–2). Conversely, if
+   `ρ^{ss} ≅ E` then `ρ` has the characteristic polynomials of `E` everywhere, so it satisfies the
+   condition. Under the congruence, the Frobenius condition is **equivalent** to `ρ^{ss} ≅ 1 ⊕ χ̄³`.
+
+Done in Lean, standard axioms only (`EisensteinCongruences/EisensteinGalois.lean`): `charpoly_eq_of_frobCondition`
+(steps 1–3), `frobCondition_eisRep` (witness), `frobCondition_iff` (steps 4–5), `heckePoly_five`,
+`heckePoly_eleven`, and the two instances `five_four_galois` (`ℓ = 13`, `S ∋ 5, 13`) and
+`eleven_four_galois` (`ℓ = 61`, `ā_n = h(n) + 8G₂(n)`, `S ∋ 11, 61`).
+
+## Ribet's lemma by the lattice walk (5 Dec 2026)
+
+TauCeti already proves Ribet's lemma in Ribet's form (`TauCeti.exists_stable_lattice_nonsplit_reduction`,
+Invent. Math. 34 (1976) Prop. 2.1): distinct residual characters, a compact group, a henselian
+coefficient ring, and a proof that diagonalises one `ρ(g₀)` with `χ(g₀) ≠ ψ(g₀)` by Hensel's lemma.
+The route here walks along the lattices instead, as in Bellaïche's generalisation (Rend. Sem. Mat.
+Univ. Padova 109 (2003)). It needs no second character value, no topology and no completeness.
+
+Setting: `O` a DVR with uniformiser `ϖ`, `G` a monoid, `ρ : G → M₂(O)` multiplicative with
+`ϖ | c_g` (the reduction is upper triangular, `ρ̄ = (ā b̄; 0 d̄)`), and `b·E₀₁ ∈ O-span ρ(G)` for some
+`b ≠ 0` (true when `K[ρ(G)] = M₂(K)`, that is, `ρ ⊗ K` absolutely irreducible).
+1. **The defect quadratic.** `Q_g(Y) = b_g + Y(a_g − d_g) − c_g Y²`. The line `(Y, 1)` is stable under
+   `ρ(g)` iff `Q_g(Y) = 0`. `Q` is `O`-linear in the matrix, and `Q_{E₀₁} = 1`.
+2. **The lattices `P_{n,Y} = (ϖⁿ Y; 0 1)`.** `P⁻¹ρ(g)P = (a − Yc, Q_g(Y)/ϖⁿ; ϖⁿc, cY + d)`. It is
+   integral iff `ϖⁿ | Q_g(Y)` for every `g` ("`Y` is good at depth `n`"). Its reduction is upper
+   triangular with the same diagonal `ā, d̄`, since `ϖ | c`.
+3. **Split ⇒ go one step deeper.** The reduction `(ā β̄; 0 d̄)` is split iff `β̄ = x̄(d̄ − ā)` for one
+   `x̄ ∈ k` (conjugate by `(1 x̄; 0 1)`). Then `Q_g(Y + ϖⁿx) = ϖⁿ(β_g + x(a′ − d′)_g − ϖⁿc_g x²)`, which
+   is divisible by `ϖⁿ⁺¹`. So `Y + ϖⁿx` is good at depth `n + 1`.
+4. **The walk stops.** If `Y` is good at depth `n`, then `ϖⁿ | Q_M(Y)` for all `M` in the `O`-span of
+   `ρ(G)` (the condition defines a submodule). Hence `ϖⁿ | Q_{bE₀₁}(Y) = b`. Since `b ≠ 0`, depth
+   `v(b) + 1` is never reached, so some lattice `P_{n,Y}` has non-split reduction.
+5. **The other order.** `P₀ = (0 1; ϖ 0)` turns `ρ` into `(d, c/ϖ; ϖb, a)`, still upper triangular
+   mod `ϖ`, with the diagonal swapped. The span condition transfers through `M ↦ adj(P₀)·M·P₀`
+   (`E₁₀ ↦ −E₀₁`), so step 4 applies with `b·E₁₀` in place of `b·E₀₁`.
+6. **Witnesses.** The Iwahori monoid `{M : ϖ | M₁₀}` satisfies every hypothesis. The principal
+   congruence monoid `{M ≡ 1 mod ϖ}` does too, and there both residual characters are trivial, so
+   it is a case Ribet's form does not cover.
+
+Done in Lean, standard axioms only (`LatticeWalks/RibetWalk.lean`): `defect_eq_zero_iff` (1), `conj_walkRep`
+(2), `good_succ` (3), `pow_dvd_of_good`, `exists_good_not_split` (4), `ribet_lemma`, `ribet_lemma_swap`
+(5), `ribet_lemma_both`, `exists_smul_mem_span_of_span_eq_top`, `ribet_lemma_of_span_eq_top`,
+`resSplit_iff`, `iwahori_hyps`, `principal_hyps`, `principal_ribet` (6). From a residual stable line
+`k v` with character `χ`: a shear `(1 0; y 1)` (`ȳ = v₁/v₀`) or the flip `(0 1; 1 0)` (`v₀ = 0`) gives
+triangular reduction with `χ` in the corner (`exists_triangular`). Full rank transfers with
+`b ↦ b·det(P)²` (`fullRank_conj`, through `adj(P)·P M adj(P)·P = det(P)²M`). Then
+`ribet_lemma_of_stable_line` gives both orders. Bellaïche's paper is
+Rend. Sem. Mat. Univ. Padova 109 (2003), 45–62 (checked on Numdam, 5 Dec 2026).
+
+## Ribet's lemma for the Siegel parabolic (5 Dec 2026)
+
+The walk of the previous section, with matrices in place of numbers. Setting: `O` a DVR, `G` a
+monoid, `ρ : G → M_{n⊕m}(O)` with blocks `(A B; C D)` and `C̄ = 0`. For the symplectic case
+`n = m = l`, `ρᵀJρ = νJ` with `ν` unit valued, and `2 ≠ 0` in `k`.
+1. **The Riccati defect.** `R_M(Y) = B + AY − YD − YCY`. The graph of `Y` is `M`-stable iff
+   `R_M(Y) = 0`, the fixed-point equation of `Z ↦ (AZ + B)(CZ + D)⁻¹`. `R` is linear in `M`, and
+   `R_{(0 E; 0 0)} = E`.
+2. **The lattices `P = (ϖᵉ·1 Y; 0 1)`.** `P⁻¹MP = (A − YC, R/ϖᵉ; ϖᵉC, CY + D)`. It is integral iff
+   `ϖᵉ ∣ R_g(Y)` for every `g`. Its reduction keeps `C̄ = 0` and the diagonal blocks `Ā, D̄`.
+3. **Split ⇒ one step deeper.** Every complement of `kⁿ ⊕ 0` is a graph `graph X̄`. It is stable iff
+   `β̄ + Ā′X̄ − X̄D̄′ = 0` (a Sylvester equation). Then
+   `R(Y + ϖᵉX) = ϖᵉ(β + A′X − XD′) − ϖ²ᵉXCX`, which is divisible by `ϖᵉ⁺¹` since `ϖ ∣ C`.
+4. **The walk stops.** `ϖᵉ ∣ R_M(Y)` on the whole `O`-span of `ρ(G)`, so `ϖᵉ ∣ b` when
+   `b·(0 E_{ij}; 0 0)` lies in it. This is Ribet's lemma in block form.
+5. **Symplectic.**
+   - `PᵀJP = ϖᵉJ` iff `Yᵀ = Y`. Then `σ = P⁻¹ρP` satisfies `σᵀJσ = νJ`: cancel `ϖᵉ` in
+     `ϖᵉ·σᵀJσ = (Pσ)ᵀJ(Pσ) = (ρP)ᵀJ(ρP) = ν·ϖᵉJ`.
+   - The reduction satisfies `ĀᵀD̄ = D̄ᵀĀ = ν̄` and `D̄ᵀβ̄ = β̄ᵀD̄`. So if `X̄` solves step 3's equation,
+     so does `X̄ᵀ`: multiply `β̄ + ĀX̄ᵀ − X̄ᵀD̄` on the left by `D̄ᵀ` and use `β̄ᵀ = D̄ᵀX̄ᵀ − X̄ᵀĀᵀ`; `D̄ᵀ`
+     is invertible because `ν̄ ≠ 0`.
+   - `(X̄ + X̄ᵀ)/2` is then a symmetric solution. A fixed section of `O → k` lifts it to a symmetric
+     `X`, so `Y + ϖᵉX` stays symmetric.
+   - The walk through symmetric `Y` therefore stops only where no complement is stable at all.
+6. **Witness.** The Siegel congruence monoid `{M ∈ Sp₂ₗ(O) : C̄ = 0}` contains `1` and
+   `(1 E_{ii}; 0 1)`, so `b = 1` and `ν = 1`.
+
+Done in Lean, standard axioms only (`LatticeWalks/SiegelWalk.lean`):
+- step 1: `riccati_eq_zero_iff`, `riccati_single`;
+- step 2: `conj_walkFun`, `walkRep`, `walkFun_blocks`;
+- step 3: `good_succ_of`, `good_succ`;
+- step 4: `pow_dvd_of_good`, `exists_good_not_split` (with a property `Q` carried along the walk),
+  `block_ribet`;
+- step 5: `latMat_symplectic`, `latMat_symplectic_iff`, `symplectic_of_conj`, `symplectic_blocks`,
+  `walkFun_reduced`, `transpose_solves`, `average_solves`, `symplectic_step`, `siegel_ribet`;
+- the span hypothesis from `K[ρ(G)] = M(K)`: `exists_smul_mem_span_of_span_eq_top` (any size),
+  `block_ribet_of_span_eq_top`, `siegel_ribet_of_span_eq_top`;
+- step 6: `siegelMonoid_hyps`, `siegel_ribet_witness`.
+
+Sudarshan (arXiv:2610.19434, abstract read) treats `GSp₂ₙ(ℤ_p)`, `p` odd, through the building, with
+extension graphs among multiplicity-free residual factors.
+
+## Ribet's lemma for the Klingen parabolic (5 Dec 2026)
+
+The walk of the Siegel section for a line, with the lattices identified. Setting: coordinates
+`(e₀ | W | e_∞)` and the form `J = kForm J₀ 1 = (0 E; −Eᵀ J₁)`, with `E = (0 ⋯ 0 1)`,
+`J₁ = (J₀ 0; 0 0)` and `J₀` alternating and unimodular. `ρᵀJρ = νJ`, and the reduction stabilises
+`k·e₀`. No `2 ≠ 0` is needed.
+1. **The walk is unchanged.** Take `n = {e₀}` and `m = W ⊕ {e_∞}` in `block_ribet`. It gives `e` and
+   `Y = (x, z)` with `P = (ϖᵉ Y; 0 1)`, and the walk `τ = P⁻¹ρP` has non-split reduction.
+2. **Gram matrix.** `PᵀJP = (0 ϖᵉE; −ϖᵉEᵀ J₁ + YᵀE − EᵀY)`, and `YᵀE − EᵀY = (0 xᵀ; −x 0)`.
+3. **Correction.** Let `N = (1 v; 0 1)` with `J₀v = −xᵀ`. Then `EN = E`, `vᵀJ₀ = x` (transpose and use
+   `J₀ᵀ = −J₀`), and `xv = vᵀJ₀v = 0` (the diagonal of `J₀` is zero: pair the terms `(i, j)` and
+   `(j, i)`). Multiplying out, `Nᵀ(J₁ + YᵀE − EᵀY)N = J₁`. So `P′ = P·(1 0; 0 N)` has
+   `P′ᵀJP′ = kForm J₀ ϖᵉ` and `det P′ = ϖᵉ`.
+4. **Transport.** `σ = (1 0; 0 N⁻¹) τ (1 0; 0 N)` satisfies `ρP′ = P′σ`. Its Gram relation
+   `σᵀ(P′ᵀJP′)σ = ν(P′ᵀJP′)` is formal. A splitting `X̄` for `σ` gives the splitting `X̄N̄⁻¹` for `τ`.
+5. **Shape.**
+   - The lower-left block of `σ` is `ϖᵉC′` with `C̄′ = 0`.
+   - In the `(e₀, ·)` row of `σᵀJ_eσ = νJ_e` every term carries `ϖᵉ`. Cancel it and reduce:
+     `ᾱ(ĒD̄) = ν̄Ē`, so `d̄ = 0` and `ᾱδ̄ = ν̄`.
+   - For `e ≥ 1` the `(m, m)` block reduces to `D̄ᵀJ̄₁D̄ = ν̄J̄₁`. Its blocks give
+     `D̄₀ᵀJ̄₀D̄₀ = ν̄J̄₀`, so `D̄₀ᵀJ̄₀` is invertible, and `D̄₀ᵀJ̄₀c̄ = 0` gives `c̄ = 0`.
+6. **Decoupling.** If `D̄ = (D̄₀ 0; 0 δ̄)`, then `β̄ + ᾱX̄ − X̄D̄` with `X̄ = (x̄, z̄)` is
+   `(ā + ᾱx̄ − x̄D̄₀, b̄ + ᾱz̄ − z̄δ̄)`. So a split needs both column blocks split.
+7. **Witness.** The transvection `(1 E; 0 1)` is the lattice matrix of step 2 with `ϖ = 1`,
+   `e = 0` and `Y = E`. There `YᵀE − EᵀY = 0`, so it is symplectic for every `J₀`, and the Klingen
+   congruence monoid gives `b = 1`, `ν = 1`.
+
+Done in Lean, standard axioms only (`LatticeWalks/KlingenWalk.lean`):
+- step 2: `latMat_gram`;
+- step 3: `alt_quad`, `corr_gram`, `paraLat_gram`, `det_paraLat`;
+- step 4: `bdiag_conj`, `conj_paraFun`, `similitude_of_conj`, `resSplit_of_bdiag_conj`;
+- step 5: `paraFun_blocks`, `kE_row`, `kJ₁_rel`, `para_shape`;
+- step 6: `resSplit_iff_decouple`;
+- the theorem: `klingen_ribet` (conclusion `KlingenRibet`), `klingen_ribet_of_span_eq_top`;
+- step 7: `transvection_symplectic`, `klingenMonoid_hyps`, `klingen_ribet_witness`,
+  `genusTwo_J₀`, `klingen_ribet_witness_genusTwo`.
+
+## Ribet's lemma for an isotropic `r`-plane (5 Dec 2026)
+
+The Klingen section for a plane `L` of rank `r`. Setting: coordinates `(L | W | L′)` and the form
+`J = iForm J₀ 1 = (0 E; −Eᵀ J₁)`, with `E = (0 1)`, `J₁ = (J₀ 0; 0 0)` and `J₀` alternating and
+unimodular. `ρᵀJρ = νJ`, the reduction stabilises `L`, and `2 ≠ 0` in `k`.
+1. **Gram matrix and defect.** For `Y = (x z)` and `N = (1 v; 0 1)` with `v = −J₀⁻¹xᵀ`,
+   `Nᵀ(J₁ + YᵀE − EᵀY)N = (J₀ 0; 0 −coiso Y)` with `coiso Y = z − zᵀ − xJ₀⁻¹xᵀ`. (As in the Klingen
+   section, `J₀v = −xᵀ` and `vᵀJ₀ = x`. Now also `vᵀ = xJ₀⁻¹`, since `J₀⁻¹` is alternating, so the
+   corner is `zᵀ − z + vᵀxᵀ = zᵀ − z + xJ₀⁻¹xᵀ`.) So `P′ᵀJP′ = iForm J₀ ϖᵉ` iff `coiso Y = 0`.
+2. **Moving the defect.** For `X = (ξ ζ)`, `X·N⁻¹ = (ξ, ζ − ξv)`. Expanding
+   `coiso(Y + ϖᵉXN⁻¹)`, the terms linear in `x` are `ϖᵉ(ξJ₀⁻¹xᵀ + xJ₀⁻¹ξᵀ)` from `−ξv + vᵀξᵀ`
+   and `−ϖᵉ(xJ₀⁻¹ξᵀ + ξJ₀⁻¹xᵀ)` from the quadratic term; they cancel. What is left is
+   `ϖᵉ(ζ − ζᵀ − ϖᵉξJ₀⁻¹ξᵀ)`.
+3. **Relations at a lattice of the right type.** Let `σ = (α (a b); ϖᵉC′ (D₀ c; d δ))`, a similitude
+   of `iForm J₀ ϖᵉ` with `C̄′ = 0`.
+   - The `(L, ·)` row, divided by `ϖᵉ` and reduced, gives `ᾱᵀ(d̄ δ̄) = ν̄(0 1)`. So `ᾱᵀδ̄ = ν̄`, and
+     `d̄ = 0` since `ᾱᵀ` is invertible.
+   - The `(W ⊕ L′)²` block is `ϖᵉ(βᵀED − DᵀEᵀβ) + DᵀJ₁D = νJ₁`. Its `WW` part reduces to
+     `D̄₀ᵀJ̄₀D̄₀ = ν̄J̄₀`. So `D₀ᵀJ₀` has unit determinant in `O`.
+   - Its `WL′` part is `ϖᵉ(aᵀδ − dᵀb) + D₀ᵀJ₀c = 0`. So `c = ϖᵉc₁` with
+     `c₁ = −(D₀ᵀJ₀)⁻¹(aᵀδ − dᵀb)`.
+   - Its `L′L′` part is `ϖᵉ(bᵀδ − δᵀb) + ϖ²ᵉc₁ᵀJ₀c₁ = 0`. Divide by `ϖᵉ` and reduce:
+     `b̄ᵀδ̄ − δ̄ᵀb̄ + ϖ̄ᵉc̄₁ᵀJ̄₀c̄₁ = 0`.
+4. **Corner lemma** (over `k`, bars dropped). Let `(ξ ζ)` solve `β + αX − XD = 0`. Its `W` columns
+   give `a = ξD₀ − αξ`, and its `L′` columns give `b = ϖᵉξc₁ + ζδ − αζ`.
+   - From `D₀ᵀJ₀c₁ = −aᵀδ`: `(D₀ᵀJ₀)⁻¹ = ν⁻¹D₀J₀⁻¹` and `D₀J₀⁻¹D₀ᵀ = νJ₀⁻¹`, so
+     `c₁ = D₀J₀⁻¹ξᵀ − J₀⁻¹ξᵀδ`.
+   - Expanding with `q = ξJ₀⁻¹ξᵀ`: `δᵀξc₁ − c₁ᵀξᵀδ − c₁ᵀJ₀c₁ = νq − δᵀqδ`.
+   - Substitute `b` into the corner relation of step 3 and use `αᵀδ = δᵀα = ν`. With
+     `Δ = ζᵀ + ϖᵉq − ζ` it becomes `δᵀΔδ = νΔ`.
+   - From `αδᵀ = ν`, `Δδ = ν⁻¹αδᵀΔδ = αΔ`. So `(ξ, ζᵀ + ϖᵉq)` is again a solution, because its
+     `L′` columns differ from those of `(ξ ζ)` by `αΔ − Δδ = 0`.
+5. **Step.** Average the two solutions and lift: `ξ = lift ξ̄`, `ζ = ½(Z + Zᵀ + ϖᵉξJ₀⁻¹ξᵀ)` with
+   `Z = lift ζ̄`. Then `ζ − ζᵀ = ϖᵉξJ₀⁻¹ξᵀ` exactly, since `ξJ₀⁻¹ξᵀ` is alternating, so by step 2
+   `coiso` stays `0`. The reduction of `(ξ ζ)` is the average, which solves for `σ`, so `(ξ ζ)N⁻¹`
+   solves for the walk (step 4 of the Klingen section). `good_succ_of` continues the walk.
+6. **Theorem.** Run `exists_good_not_split` with the invariant `coiso Y = 0`, true at `Y = 0`.
+   Steps 1 and 3 give the shape. For `e ≥ 1`, `ϖ̄ᵉ = 0`, so `c̄ = 0` and `b̄ᵀδ̄ = δ̄ᵀb̄`, and the
+   decoupling of the Klingen section applies.
+7. **Witness.** The transvection `(1 E_{i₀,i₀′}; 0 1)` has `Y = (0, E_{i₀i₀})`, so `coiso Y = 0` and
+   `YᵀE − EᵀY = 0`. It is symplectic, and the congruence monoid gives `b = 1`, `ν = 1`.
+
+Done in Lean, standard axioms only (`LatticeWalks/IsotropicWalk.lean`):
+- step 1: `iJ₁_add`, `inv_transpose_of_alt`, `corr_gram`, `paraLat_gram'`, `paraLat_gram_iff`,
+  `det_paraLat`;
+- step 2: `coiso_step`;
+- step 3: `iE_mul`, `gram_iJ₁`, `iE_row`, `para_rel`;
+- step 4: `c₁_eq`, `corner_identity`, `corner_solves`, `corner_step`;
+- step 5: `average_cols`, `sylvester_paraFun`, `walkFun_eq`, `iso_step`;
+- step 6: `isotropic_ribet` (conclusion `IsotropicRibet`), `isotropic_ribet_of_span_eq_top`;
+- step 7: `transvection_symplectic`, `isoMonoid_hyps`, `isotropic_ribet_witness`,
+  `isotropic_ribet_witness_genusThree` (`GSp₆`, `r = 2`).
+
+## Ribet's lemma for an isotropic plane in every residue characteristic (5 Dec 2026)
+
+Goal: `isotropic_ribet` without `2 ≠ 0` in `k` (`docs/LATTICE-WALKS.md` §9). The only use of `½` was the
+averaging in step 5 of the previous section.
+
+1. **Alternating without `½`.** For `K` skew with zero diagonal, `vᵀKv = 0`: the involution
+   `(a, b) ↦ (b, a)` pairs the terms with sum `0`, and fixes only diagonal terms, which vanish. So
+   `ξKξᵀ` has zero diagonal. `J₀⁻¹` is alternating: `(J₀⁻¹)ᵢᵢ = (J₀⁻¹J₀J₀⁻¹)ᵢᵢ`, and
+   `(J₀⁻¹)ᵀ = −J₀⁻¹` makes this `−(vᵀJ₀v)` with `v` the `i`-th row of `J₀⁻¹`.
+2. **Upper part.** An alternating `A` is `U − Uᵀ` for its strictly upper part `U` (any linear
+   order on the index), and `U` commutes with reduction.
+3. **Coisotropic splitting.** `ResSplitCo`: a residual stable complement `(ξ̄ ζ̄)` with
+   `ζ̄ − ζ̄ᵀ = ϖ̄ᵉξ̄J̄₀⁻¹ξ̄ᵀ`. It implies `ResSplit`.
+4. **Step.** Lift `ξ = lift ξ̄`, `N = lift ζ̄`. The defect `A = ϖᵉξJ₀⁻¹ξᵀ − (N − Nᵀ)` is alternating
+   (step 1) and reduces to `0` (step 3). Put `ζ = N − Uᵀ`. Then `ζ − ζᵀ = ϖᵉξJ₀⁻¹ξᵀ` and the
+   reduction of `(ξ ζ)` is `(ξ̄ ζ̄)`, so `coiso` stays `0` (`coiso_step`) and `good_succ_of`
+   continues the walk.
+5. **Stopping.** The argument of `exists_good_not_split` works for any continuation predicate. Run
+   it with `coiso Y = 0` and `ResSplitCo` of the adapted walk.
+6. **Theorem.** The shape comes from `para_rel` as before (no `2` is used there). For `e ≥ 1`,
+   `c̄ = d̄ = 0` and `ϖ̄ᵉ = 0`, so a middle solution `x` and a symmetric corner solution `z` give the
+   coisotropic complement `(x z)`. Hence the middle link is non-split, or the corner has no
+   symmetric splitting.
+7. **Witness.** The congruence monoid of `docs/LATTICE-WALKS.md` §7 with alternating `J₀`, for example `GSp₆` with
+   `r = 2`; `2` may vanish in `k`.
+
+Done in Lean, standard axioms only (`LatticeWalks/CoisoWalk.lean`):
+- step 1: `quad_alt`, `diag_quad_alt`, `inv_diag_of_alt`;
+- step 2: `upperPart`, `upperPart_sub_transpose`, `upperPart_map`, `upperPart_zero`;
+- step 3: `ResSplitCo`, `resSplit_of_resSplitCo`;
+- step 4: `co_step`;
+- step 5: `exists_good_not`;
+- step 6: `resSplitCo_of_decouple`, `isotropic_ribet_co` (conclusion `IsotropicRibetCo`);
+- step 7: `isotropic_ribet_co_witness`, `isotropic_ribet_co_witness_genusThree`.
+
+8. **Characteristic 2 is sharp** (`LatticeWalks/SiegelCharTwo.lean`). Let
+   `σ(A) = (A, E₁₂·adj(A)ᵀ − A·E₁₂; 0, adj(A)ᵀ)`.
+   - It is multiplicative, since `adj(AB) = adj(B)adj(A)`.
+   - `A·S = S·adj(A)ᵀ` for `S = (0 1; −1 0)`, entry by entry. So `adj(A)·S·adj(A)ᵀ = det(A)·S`, and
+     the corner term `adj(A)·B − Bᵀ·adj(A)ᵀ = adj(A)(E − Eᵀ)adj(A)ᵀ − det(A)(E − Eᵀ)` vanishes,
+     giving `σᵀJσ = det(A)·J`.
+   - `E₁₂` splits `σ`.
+   - A symmetric `z` must satisfy `−1 + 2z₀₁ = 0` at `s = S`, which fails if `2 = 0`.
+   - If `2 ≠ 0`, `z = ½(E₁₂ + E₂₁)` gives `E₁₂ − z = ½S` and the equation becomes
+     `½(S·adj(A)ᵀ − A·S) = 0`.
+
+   Done in Lean: `mul_sS`, `exFun_mul`, `exFun_symplectic`, `exRep_symplectic`, `exRep_resSplit`,
+   `exRep_not_symSplit`, `exRep_symSplit`, `siegel_charTwo_padic`.
+
+9. **The odd-order criterion** (`LatticeWalks/OddOrder.lean`, `docs/LATTICE-WALKS.md` §10). Suppose the residual plane
+   action `ᾱ` and multiplier `ν̄` factor through a finite group `Γ` with `|Γ|` invertible in `k`.
+   - **Averaging with a multiplier.** An alternating `Δ` with `α(γ)Δα(γ)ᵀ = μ(γ)Δ` is `Y − Yᵀ`
+     for an equivariant `Y`. Take `Y = |Γ|⁻¹ Σ_γ μ(γ)⁻¹α(γ)Uα(γ)ᵀ`, `U` the strictly upper part
+     of `Δ`. Re-index `γ ↦ gγ` for equivariance. For `Y − Yᵀ`, each term is `μ(γ)⁻¹μ(γ)Δ = Δ`.
+   - **Two complements.** A stable complement `(ξ ζ)` gives a second, `(ξ ζᵀ + ϖ̄ᵉq)`, by
+     `corner_step`. In the splitting expression, the plane columns read
+     `β₂ + ᾱZ − ξD₁₂ − Zδ̄`, so the difference `Δ = ζ − ζᵀ − ϖ̄ᵉq` has `ᾱΔ = Δδ̄`. With
+     `ᾱᵀδ̄ = ν̄`, that is `ᾱΔᾱᵀ = ν̄Δ`. `Δ` is alternating by step 1.
+   - **Correct.** Averaging gives `Y`. Multiply `ᾱYᾱᵀ = ν̄Y` on the right by `δ̄` to get
+     `ᾱY = Yδ̄`. Then `(ξ ζ − Y)` is stable (the `W`-columns do not see `Z`, since `d̄ = 0`) and
+     coisotropic.
+   - **Conclusion.** The final lattice of step 6 has no coisotropic complement, so none at all. In
+     characteristic 2, `|Γ|` odd is enough (`(2m + 1 : k) = 1`).
+   - **Witness.** `ρ̄₁₁ = 1` and `ν = 1`, with `Γ` trivial.
+
+   Done in Lean: `exists_equivariant_sub_transpose`, `sylvester_cols`, `exists_co_of_two`,
+   `resSplitCo_of_resSplit`, `isotropic_ribet_of_card`, `isotropic_ribet_of_odd`, `isoMonoidOne`,
+   `isotropic_ribet_of_card_witness`, `isotropic_ribet_of_card_witness_genusThree`.
+
+10. **Corollaries** (`LatticeWalks/OddOrder.lean`, `docs/LATTICE-WALKS.md` §11).
+    - **Through a homomorphism.** Replace `Γ` by the image of `φ : H → Γ'` (`rangeRestrict` is
+      onto). `|image|` divides `|Γ'|`, so `|Γ'| ≠ 0` in `k` is enough.
+    - **Galois form.** `ρ̄₁₁` is multiplicative because `C̄ = 0` (block product,
+      `(ρ(gh))₁₁ = ρ₁₁ρ₁₁ + ρ₁₂ρ₂₁`). For a group it lands in units, `toHomUnits`. Pair it with
+      `ν̄`. The hypothesis becomes `p ∤ |image|`, by `CharP.cast_eq_zero_iff`.
+    - **Diagonal plane.** The diagonal entries are characters (`Finset.sum_eq_single`). Map
+      `(kˣ)^r × kˣ → M_r(k)` by `diag`. Its order `(q − 1)^{r+1}` is `±1` in `k`, since
+      `(q : k) = 0`.
+    - **Plane = line over `k'`.** `(|k'| : k) = 0`, read off a diagonal entry of
+      `ι(|k'|) = |k'|·1`. So `|k'ˣ × kˣ| = (q' − 1)(q − 1)` is `1` in `k`.
+    - **Line.** With one plane index, `ζ − ζᵀ = 0` and `qᵢᵢ = 0`, so `X` itself is coisotropic.
+
+    Done in Lean: `natCast_card_range_ne_zero`, `isotropic_ribet_of_hom`, `planeRes`, `planeImage`,
+    `isotropic_ribet_galois`, `natCast_card_diag_ne_zero`, `diagUnits`, `diagMat`,
+    `isotropic_ribet_diagonal`, `isotropic_ribet_field`, `resSplitCo_of_resSplit_subsingleton`,
+    `isotropic_ribet_subsingleton`.
+
+11. **The `2`-torsion of `E_ρ`, and Ribet's lemma at `2` for a CM plane**
+    (`LatticeWalks/RhoTwoTorsion.lean`, `docs/LATTICE-WALKS.md` §12).
+    - **Order two.** `4x³ + 1 = (2y + 1)²` on `y² + y = x³`, and `−(x, y) = (x, −y − 1)`, so
+      `2P = 0` iff `4x³ + 1 = 0`.
+    - **`S₃` over `ℚ`.** `v₂(−1/4) = −2` is prime to `3`, so `X³ + 1/4` is irreducible. One real
+      root and two non-real ones make the image all of `S₃` (Mathlib's prime-degree criterion).
+    - **`C₃` over `ℚ(ζ₃)`.** A cube root of `−1/4` in `ℚ(ζ₃)` would have norm a rational cube root
+      of `1/16` (`v₂ = −4`). So the cubic stays irreducible, and Kummer theory gives `ℤ/3`, acting
+      by one cube root of unity `η` on all roots.
+    - **CM matrix.** Chord through `(x, −½)` and `(ηx, −½)`: slope `0`, third point
+      `x₃ = −x − ηx = η²x`. So `[η]` has matrix `c = [[0, 1], [1, 1]]` in the basis `(P, [η]P)`.
+      Its commutant is `{a + bc}`.
+    - **No involutions.** In characteristic `2`, `M = a + bc` and `M² = 1` give `b² = 0` and
+      `(a − 1)² = 0`. Likewise `m² = 1` in `kˣ` gives `m = 1`. By Cauchy the image of the plane
+      and the multiplier has odd order. Step 10's Galois form then gives non-split.
+
+    Done in Lean: `four_cube_add_one`, `neg_some_eq_self_iff`, `two_y_add_one`, `not_cube_rat`,
+    `irreducible_twoCubic`, `galActionHom_twoCubic_bijective`, `card_gal_twoCubic`,
+    `not_cube_K3`, `galK3Equiv`, `card_gal_twoCubic_K3`, `gal_K3_root`, `equation_cm`, `add_cm`,
+    `cMat_mul_self`, `cMat_pow_three`, `mul_cMat_comm_iff`, `eq_one_of_comm_cMat`,
+    `units_eq_one_of_mul_self`, `not_two_dvd_card`, `isotropic_ribet_cm_two`.
+
+## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
+
+`TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
+
+1. **Characters.** With `ϖ ∣ σ₁₀`, the residues `ā = σ̄₀₀` and `d̄ = σ̄₁₁` are multiplicative: in `(σ_gσ_h)₀₀` and `(σ_gσ_h)₁₁`
+   the cross terms carry `σ₁₀`. On a group they are nonzero (`d̄(g)d̄(g⁻¹) = 1`).
+2. **Cocycle.** `(σ_gσ_h)₀₁ = σ_g,₀₀σ_h,₀₁ + σ_g,₀₁σ_h,₁₁` gives `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`. Divide by `d̄(g)d̄(h)`
+   (`field_simp`) to get `c(gh) = ψ(g)c(h) + c(g)`, `ψ = ā/d̄`.
+3. **Coboundary iff split.** `c = ψx − x` iff `b̄ = x(ā − d̄)`, and `ResSplit` is `b̄ = x(d̄ − ā)`, so take `x ↦ −x`. Mathlib's
+   `H1π_eq_zero_iff` turns this into the vanishing of the class.
+4. **Ribet's lemma in `H¹`.** `ribet_lemma` gives `P`, `σ` with the same residual diagonal as `ρ` and `¬ ResSplit σ`. So
+   `c_σ` is a cocycle for the character of `ρ` itself, with nonzero class. The swap uses `ribet_lemma_swap`, whose diagonal is
+   reversed, so the character is `d̄/ā`.
+5. **Modulo `ϖ det P`.** `P(σ_g − σ_{g′}) = (ρ_g − ρ_{g′})P`. Multiply by `adj P`: `det P·(σ_g − σ_{g′}) = adj P (ρ_g − ρ_{g′}) P`.
+   If `ρ_g − ρ_{g′} = ϖ det P·M`, cancel `det P` (a domain). Residues mod `ϖ` then agree, so `c(g) = c(g′)`.
+6. **Inflation and continuity.** `ρ(n) = 1` gives `Pσ(n) = P`, so `σ(n) = 1` (`cancel_left`) and `c(gn) = c(g)`. The congruence
+   subgroup `{ρ ≡ 1 mod m}` is a subgroup, by `ρ(gh) − 1 = (ρg − 1)ρh + (ρh − 1)` and `ρ(g⁻¹) − 1 = −ρ(g⁻¹)(ρg − 1)`. Step 5
+   makes `c` constant on its cosets, so `c` is locally constant when the subgroup is open (cosets `g • U` are open).
+7. **`G_{K,S}`.** A hom trivial on the kernel of a surjection descends (`surjInv`; well defined since `ρ(xy⁻¹) = 1`). TauCeti's
+   `ker_restrictionS_eq_inertiaOutsideSubgroup` identifies the kernel of `G_K → G_{K,S}`. The descended `ρ_S` has the same
+   range, so the span hypothesis transfers, and step 4 runs on `G_{K,S}`.
+   - From local inertia: `inertiaOutsideSubgroup_le_iff_of_isClosed` with `H = ker ρ`.
+8. **At `q ∣ N`: the Frobenius criterion** (`RibetLocal.lean`).
+   - For `ψ(t) = 1`, the cocycle identity gives `c(tt′) = c(t) + c(t′)` and `c(tⁿ) = n c(t)`.
+   - Expanding `c((Ft)F⁻¹)` and `0 = c(FF⁻¹)` gives `c(FtF⁻¹) = ψ(F)c(t)`.
+   - If `c(FtF⁻¹) = c(t^q)`, then `(ψ(F) − q)c(t) = 0`.
+9. **Unipotent inertia.**
+   - `(M − 1)² = 0` has `(0,0)` entry `(a − 1)² + bc` and `(1,1)` entry `cb + (d − 1)²`. Reducing with `ϖ ∣ c` gives
+     `(ā − 1)² = 0 = (d̄ − 1)²`, so `ψ = 1` on unipotent elements.
+   - `ρ(x) = ρ(y)` gives `σ(x) = σ(y)` by `cancel_left`, so `ρ(FtF⁻¹) = ρ(t)^q` becomes `c(FtF⁻¹) = c(t^q)`.
+10. **The tame relation** (`RibetLocalGalois.lean`).
+    - TauCeti's `toTameQuotient_mul_toTameQuotient_mul_inv` gives `σ τ σ⁻¹ = τ^q` in `G/P`.
+    - `eq_of_map_eq` along `toTameQuotient` (kernel `P`, killed by `ρ`) gives `ρ(στσ⁻¹) = ρ(τ^q)`.
+    - The decomposition map is `absoluteGaloisGroupMap τ ∘ absoluteGaloisGroupRestrictEquiv`. Its domain is
+      `Field.absoluteGaloisGroup` (algebraic closure), where TauCeti's tame theory lives.
+11. **Numbers.** In characteristic `ℓ`, `q³ = q` iff `ℓ ∣ q³ − q` (`CharP.intCast_eq_zero_iff`). Also `(q³)⁻¹ = q` iff
+    `q⁴ = 1`. `norm_num` checks `13 ∤ 120`, `13 ∣ 624`, `61 ∤ 1320` and `61 ∣ 14640`.
+12. **`H¹_ur = 0` when `ψ(F) ≠ 1`** (`RibetLocalTrivial.lean`).
+    - `c(a⁻¹) = −ψ(a⁻¹)c(a)` from `c(a⁻¹a) = 0`, so `{c = 0}` is a subgroup (`lawKernel`).
+    - `c − d x` is again a cocycle; with `x = c(F)/(ψ(F) − 1)` it vanishes at `F` (`ψ(F)x − x = (ψ(F) − 1)x`) and on `J`
+      (`ψ = 1`, `c = 0`). `sup_le` and `Subgroup.zpowers_le` give `⟨F⟩ ⊔ J ≤ lawKernel`.
+    - `{c = d x}` is closed (`IsLocallyConstant.comp₂`, `isClosed_fiber`); `closure_minimal` and
+      `Subgroup.topologicalClosure_coe` extend it to the closure, which is `⊤` by TauCeti's
+      `topologicalClosure_zpowers_sup_inertiaSubgroup`.
+13. **Restriction.** `resCocycle ι z = z ∘ ι` (`mem_cocycles₁_iff`); `H1π_eq_zero_iff`, `coboundaries₁` as a range and
+    `d₀₁_hom_apply` turn the vanishing of its class into `∃ x, z(ι h) = ψ(ι h)x − x`.
+14. **Local constancy on `G_{K_v}`.** `ψ = ā/d̄` is `1` on the congruence subgroup mod `ϖ` (residues of the diagonal are `1`), so
+    constant on its cosets. The cocycle uses `isLocallyConstant_extFun` for `ρ ∘ ι`, `σ ∘ ι`. Both need only
+    `IsOpen (congrSubgroup (ρ ∘ ι) m)` for `m ≠ 0`.
+15. **`B₄`.** `bernoulli_four` and `norm_num` give `num(B₄) = −1`; a prime dividing `−1` would be a unit.
+16. **Primitive vectors** (`RibetOrdinary.lean`). For `w ≠ 0`, some `w i = uϖ^m` (`eq_unit_mul_pow_irreducible`), so
+    `ϖ^{m+1}` does not divide both entries. `Nat.find` gives the least such exponent `N = m + 1`; `ϖ^m` divides both,
+    and the quotient `w'` is primitive.
+17. **Eigenline to lattice.** `det P • (adj P · ρ) = adj P ρ (P adj P) = adj P P σ adj P = det P • (σ · adj P)`; cancel
+    `det P` (`smul_right_injective`). So `σ (adj P w) = ε (adj P w)`; it is nonzero since `P (adj P w) = det P • w`. Divide
+    by `ϖ^n` the same way.
+18. **Second eigenline splits.** Entries of `σ w = ε w` mod `ϖ`: `āu + b̄v = ε̄u`, `d̄v = ε̄v`. If `v = 0` then `u ≠ 0`
+    (primitive) and `ε̄ = ā` everywhere. Otherwise `ε̄ = d̄` and `b̄v = (d̄ − ā)u`; `field_simp` and `linear_combination`.
+    The restricted cocycle is `extCocycle` of `σ ∘ ι` by `rfl`, so `H1π_extCocycle_eq_zero_iff` finishes.
+19. **Ordinarity of the examples** (`OrdinaryExamples.lean`). `congruence13` and `congruence61` at `n = ℓ`;
+    `σ₃(p) = 1 + p³` from `Nat.Prime.sum_divisors`; `decide` on the residues.
+20. **FL splitting** (`FLSplit.lean`). `LinearMap.exists_rightInverse_of_surjective` (projective `V`) lifts `V` into
+    `Fil^b E`. `δ = φ^b s₀ − s₀ψ` has `p δ = ψ − ψ = 0` (`hom_phi`, `concentrated_phi_self`), so `δ ∈ Fil^{b+1}` and
+    `φ^b δ = ϖ φ^{b+1} δ = 0`. The section `s = s₀ + δψ⁻¹` (`LinearEquiv.ofBijective`) is checked in degrees `< b`
+    (both sides `ϖ • _ = 0`), `= b`, and `> b` (`x = 0`).
+21. **Peu ramifié witness.** A section `s` sends `1` into `Fil^1 = W e₂` with second entry `1`, so `s 1 = e₂`;
+    `hom_phi` in degree `1` gives `s 1 = φ^1(s 1) = y e₁ + e₂`, so `y = 0`.
+22. **The period object** (`FLRankOne.lean`). `frobDiv π n x` picks `y` with `π^n y = x` (choice) and returns
+    `(−1)^n π^n y^p`. It is independent of `y`: `π^n(y − y′) = 0` gives `π^n(y − y′)^p = 0` (one factor suffices), and
+    `sub_pow_char`. Additivity and `𝔽_p`-linearity: `add_pow_char`, `smul_pow`, `ZMod.pow_card`. The axiom
+    `φ_i = 0 · φ_{i+1}`: `φ_i(π^{i+1} w) = (−1)^i π^i π^p w^p` and `π^{i+p} = 0` (`linear_combination`).
+23. **Galois endomorphisms.** If `g π = cπ`, then `g(π^i y) = π^i (c^i g y)` and `(c^i)^p = c^i`, so
+    `g ∘ φ_i = φ_i ∘ g`. `g` is `𝔽_p`-linear because ring maps out of `ZMod p` are unique (`Subsingleton`).
+24. **Hom out of rank one.** `f ↦ f 1`; inverse `toSpanSingleton x`. Degree `i < j`: `φ_i = 0 · φ_{i+1}` on both sides.
+    Degree `j`: `φ_j(a x) = a u x`. Degree `i > j`: `a = 0`.
+25. **The rank-one equation.** `x = π^j(ι a + πz)`, `(ι a + πz)^p = ι a^p` (`π^p = 0`). Multiply
+    `(−1)^j π^j ι a^p = u π^j(ι a + πz)` by `π^{p−2−j}` to get `ι((−1)^j a^p − u a) π^{p−2} = 0`, so `(−1)^j a^p = u a`
+    (`free`). Then `u π^{j+1} z = 0` and `u` is a unit. Converse: `linear_combination` with `((−1)^j)² = 1`.
+26. **Dimension and actions.** Two solutions `c, c′` with `c ≠ 0`: `(c′/c)^p = c′/c`, so `c′/c ∈ ⊥ = range(𝔽_p)`
+    (`Subfield.mem_bot_iff_pow_eq_self`, `Subfield.bot_eq_of_zmod_algebra`). Existence: `c^{p−1} = (−1)^j u`
+    (`IsAlgClosed.exists_pow_nat_eq`). Inertia: `g(ι c π^j) = ι c (ζπ)^j`. Frobenius: `ι(c^p) π^j = (−1)^j u · ι c π^j`.
+27. **The model.** `AdjoinRoot (X^{p−1})`: `root^{p−1} = mk(X^{p−1}) = 0` (`mk_self`); `g = X·divX g + C(g₀)`
+    (`X_mul_divX_add`); `X^{p−1} ∣ C a · X^{p−2}` forces `a = 0` (`X_pow_dvd_iff`, `coeff_C_mul_X_pow`). Inertia and
+    Frobenius by `AdjoinRoot.lift` (`eval₂_X_pow`, then `root^{p−1} = 0`). `CharP` via `of.injective_of_degree_ne_zero`.
+28. **Continuous coefficients** (`RibetContinuous.lean`). `CharMod ψ := κ` with `⊥` topology and `g • x = ψ(g)x`.
+    `ContinuousSMul` from `IsLocallyConstant.iff_exists_open` on `g ker ψ ×ˢ {x}`. `ker(ā/d̄)` open by
+    `Subgroup.isOpen_mono` from `congrSubgroup ρ ϖ` (`extChar_eq_one_of_mem_congrSubgroup`).
+29. **Cocycles transfer.** `mem_Z1_iff` is `Continuous ∧ IsCocycle₁`; `IsCocycle₁` in `CharMod ψ` matches
+    `mem_cocycles₁_iff` after `charRep_ρ_apply` (defeq); `IsCoboundary₁` matches `coboundaries₁ = range d₀₁`.
+    `H1pi_eq_zero_iff`, `mem_B1_iff`, then `extFun_mem_coboundaries₁_iff`.
+30. **Descent.** `resS ⁻¹' congrSubgroup ρ_S m = congrSubgroup ρ m` by `galRepS_resS`; open by
+    `isQuotientMap_restrictionS … |>.isOpen_preimage`. The walk on `ρ_S` (`ribet_lemma`) gives `P`, `σ`, `hdiag`,
+    non-split; `isLocallyConstant_extFun` at `ϖ det P ≠ 0`.
+31. **Inflation and finiteness.** On `G_K` use `σ ∘ res` (`ρ g P = P σ(res g)` from `galRepS_resS`); a splitting of
+    `σ ∘ res` splits `σ` (surjectivity). Finite: `finite_H1_galoisGroupS` and `Finite.of_equiv` along
+    `explicitH1AddEquivContinuousCohomology`.
+32. **Local restriction** (`Selmer.lean`). `charLocalRes ψ ι := explicitMap1 … ι (AddMonoidHom.id κ)`; the compatibility
+    `f(ι d • m) = d • f m` is `rfl`. `ContinuousSMul D (CharMod (ψ.comp ι))`: compose `continuous_smul` with
+    `ι.continuous.prodMap continuous_id`, and pass between the two synonyms by `id`, continuous because both are discrete.
+    Vanishing: `explicitMap1_mk`, `H1pi_eq_zero_iff`, `mem_B1_iff`, then flip the equations.
+33. **Selmer group.** `⨅ v, (L v).comap (charLocalRes ψ (ι v))`; membership by `AddSubgroup.mem_iInf` and `rfl`; finite
+    by `Subtype.finite` inside `finite_H1_charMod`.
+34. **`H¹_ur = 0`.** `H0 = FixedPoints.addSubgroup`; `ψ(g)x = x` with `ψ g ≠ 1` gives `x = 0`. Then
+    `natCard_unramifiedH1_eq_natCard_H0`, `AddSubgroup.card_bot`, `AddSubgroup.eq_bot_of_card_eq`. Outside `S`:
+    `mem_unramifiedH1_iff`, `explicitRes1_mk`, coboundary of `0`, `localToGaloisGroupS_eq_one_of_mem_inertia`,
+    `map_one_of_mem_Z1`.
+35. **Criteria on any lattice.** Ordinary line: the proof of `ribet_class_res_eq_zero_of_eigenline` with the lattice as
+    input (`adjugate_mulVec_eigen`, `exists_eq_pow_smul_primitive`, `resSplit_of_eigenvector`). Frobenius: rewrite the goal
+    `ResSplit (σ ∘ ι)` as `extFun (σ ∘ ι) ∈ coboundaries₁` (`extFun_mem_coboundaries₁_iff`), unbundle
+    (`mem_coboundaries₁_charRep_iff`), then `law_vanish_inertia_iff_coboundary` and `law_eq_zero_of_frob` with
+    `conj_eq_of_eq` on `ρ ∘ ι`, `σ ∘ ι`.
+36. **One lattice.** `ribet_lemma` on `ρ_S`; the cocycle is `contExtCocycle`; `charLocalRes … = 0 ↔ ResSplit (σ ∘ ι)` by
+    `charLocalRes_mk_eq_zero_iff`, `extFun_mem_coboundaries₁_iff` (backwards) and `mem_coboundaries₁_charRep_iff`, closed
+    by `rfl`. At TauCeti's `G_{K_v}`, the Frobenius criterion is applied to `ι ∘ e` with
+    `e = absoluteGaloisGroupRestrictEquiv` (Mathlib's `G_{K_v}` ≃ TauCeti's), and `resSplit_comp_of_surjective` along `e`
+    brings the splitting back.
+37. **Local order** (`LocalOrder.lean`). `natCard_H1_eq_mul p Kv (CharMod ψ)`, then
+    `natCard_H2_eq_natCard_H0_internalHom` with `ℓ • x = 0` on `CharMod ψ` (`CharP.cast_eq_zero`). `H⁰` is `⊤` or `⊥`
+    by `ψ g = 1`. For the dual, `φ((ψ g − m)x) = 0` with `m = ω(g).val`, then invert `ψ g − m`. `#Hom(κ, μ_ℓ) = #κ` by
+    `kummerCoeffAddEquivZMod` and `natCard_addMonoidHom_zmod`. `p^{d·v_p(#κ)}` is `#κ^d` or `1` by
+    `FiniteField.card` and `Nat.multiplicity_prime_pow`.
+38. **`ω` at `v ∤ ℓ`.** `ω(restrict σ) = q` from `hσ.apply_of_pow_eq_one` and `modularCyclotomicCharacter.unique`;
+    `ω = 1` on inertia from `apply_eq_self_of_mem_inertiaSubgroup_of_pow_eq_one`. For `ω^j = 1` everywhere: the kernel of
+    `(powMonoidHom j) ∘ ω ∘ restrict` is open (contains the fixing group of `Kv(ζ)`), hence closed. It contains
+    `zpowers σ ⊔ I`, so contains its closure, which is `⊤` (`topologicalClosure_zpowers_sup_inertiaSubgroup`).
+39. **`ω` at `v = ℓ` over `ℚ`.** `Φ_ℓ` irreducible over `ℚ_[ℓ]` (TauCeti), carried to `v.adicCompletion ℚ` by
+    `padicEquiv` (`Polynomial.mapEquiv`, `map_cyclotomic`), then `modularCyclotomicCharacter_surjective_of_irreducible`.
+    `ω^n = 1` everywhere iff `ℓ − 1 ∣ n` by surjectivity and `IsCyclic.exponent_eq_card`.
+40. **Selmer index.** `f : H¹_{L′} → H¹(D_{v₀})` the local restriction. `ker f` injects into `H¹_L`, since all other
+    conditions hold. `#H¹_{L′} = #ker f · #range f` (`AddSubgroup.card_ker_mul_card_range`).
+41. **Stickelberger kills an eigenvector** (`Herbrand.lean`). Apply `f` to TauCeti's principal ideal
+    `∏_σ (σ⁻¹ • I) ^ ⌊b c(σ)/m⌋` (`Ideal.isPrincipal_prod_inv_smul_pow_mul_div`); equivariance turns `f([σ⁻¹ I])` into
+    `χ(σ)⁻¹ f([I])`; the scalar is a sum over `(ℤ/m)ˣ` (`Fintype.sum_equiv` along `galEquivZMod`), nonzero by
+    `decide +kernel` at `b = 2`.
+42. **Equivariant Artin map** (`ClassArtin.lean`). `classArtin` is TauCeti's ray-class Artin map at `Modulus.one` through
+    `oneEquivClassGroup`. For a prime `P` of `F` and `Q` over it, `conjAut τ (Art P)` is a Frobenius at `τ • Q`
+    (`isArithFrobAt_conjAut`), and `τ • Q` lies over `σ • P`; uniqueness at unramified primes gives
+    `Art([σP]) = τ Art([P]) τ⁻¹`. Nonzero ideals by `UniqueFactorizationMonoid.induction_on_prime`.
+43. **The cocycle field** (`HerbrandSelmer.lean`). `ψ̃ = inflChar F₀ χ`. On `F₀.fixingSubgroup`, `ψ̃ = 1`, so
+    `z(nm) = z n + z m` and `z(gng⁻¹) = ψ̃(g) z n` (`cocycle_conj_of_eq_one`). `cocycleKer` is open (contains the open
+    `fixingSubgroup` of a finite field meeting the kernel of the locally constant `z`) and normal; `cocycleField` is its
+    fixed field, finite and Galois by `InfiniteGalois.isOpen_iff_finite`, `normal_iff_isGalois`. Descend `z` along
+    `liftNormal` (`descendCocycle`) and check it is a cocycle of `Gal(L₀/ℚ)` (`descendCocycle_mul`).
+44. **Unramified everywhere.** At `v ∉ S`: `L₀.fixingSubgroup ⊇ (maxUnramifiedOutside).fixingSubgroup`
+    (`le_maxUnramifiedOutside_of_fixingSubgroup_le`). At `v ∈ S`: an element of the stabiliser of `w` comes from
+    `G_{ℚ_v}` (TauCeti's `AlgHom.exists_absoluteGaloisGroupMap_apply_eq_of_mem_stabilizer`, after changing the embedding by
+    conjugation, `exists_sepClosureEmbMap_eq_conj`); local triviality `z(ι d) = ψ(ι d) x − x` and `ψ̃ = 1` on `N` give
+    `z = 0` there, so it fixes `L₀` (`eq_one_of_mem_stabilizer`). Inertia `≤` stabiliser gives `IsUnramifiedAt`; infinite
+    places from `IsTotallyComplex`. Then `isAdmissibleModulus_of_isUnramifiedAt`.
+45. **Vanishing and the coboundary.** `cocycle_eq_zero_of_classGroup_eigen` on `Gal(L₀/ℚ)` gives `z = 0` on `N`; the
+    commutator `(ab)⁻¹(ba)` restricts to `1` on the abelian `F₀` (`mem_fixingSubgroup_commutator`), so
+    `exists_eq_coboundary_of_eq_zero` with `x = z(δ)/(ψ(δ) − 1)`. For the class in `H1 G_S`, lift along the surjective
+    `restrictionS` and `mem_B1_iff`.
+46. **Index bound and the examples.** `L₁ v = ⊥` on `S`, `⊤` off it; `natCard_selmerH1_le (L := L₁)`; `Sel(L₁) = ⊥` by
+    step 45, `AddSubgroup.card_bot`. Cyclotomic case: `F₀ = ℚ⟮ζ⟯` (`intermediateField_adjoin_isCyclotomicExtension`),
+    `χ = cycloGalPow`, `inflChar = cycloPow` by `cycloCharMod_eq_galEquivZMod`, `ZMod.natCast_zmod_val` and `simp`; `δ` lifts
+    `galEquivZMod⁻¹(−1)` (`j` odd); `F₀ ≤ ℚ_S` by `le_maxUnramifiedOutside_iff` and `isUnramifiedAt_of_natCast_notMem`.
+    Local orders transported by `natCard_H1_charMod_congr` (`subst`). Equality: `ℓ • c = 0` in `H¹` (`CharP.cast_eq_zero`
+    on the cocycle), so `addOrderOf c = ℓ` divides `#Sel ≤ ℓ`.
+47. **Any residue field** (5 Dec 2026). The examples take `κ` with `[CharP κ ℓ]`, `#κ = ℓ`. Herbrand's hypothesis for
+    `κ`-valued maps: `stickelbergerScalar_map` along `φ = ZMod.castHom (dvd_refl ℓ) κ`, then `ZMod.castHom_injective`.
+    `δ`: `Ring.neg_one_ne_one_of_char_ne_two` with `ringChar.eq κ ℓ`.
+48. **Trace and determinant** (`RibetSelmerOrder.lean`). `(a − 1)(d − 1) = ad − (a + d) + 1 = 0` by `linear_combination`.
+    If `a x ≠ 1` and `d y ≠ 1` then `d x = 1` and `a y = 1`; at `xy` one of `a(xy) = a x`, `d(xy) = d y` is not `1`.
+    Then `a = χ ∧ d = 1` or the reverse by cancelling in the trace.
+49. **The join.** `extChar (res g) = ā(g) d̄(g)⁻¹` (`extChar_apply`, `galRepS_resS`). With `ā = ω^j`, `d̄ = 1`: the walk's
+    `ψ` is `ω^j` on `G_ℚ`, so the bound applies to `extChar`, and `natCard_eq_of_le_of_ne_zero` with the nonzero Ribet
+    class gives `#H¹ = ℓ`. With `ā = 1`, `d̄ = ω^j`: `ψ = ω^{j′}`, `j + j′ = ℓ − 1`
+    (`ZMod.units_pow_card_sub_one_eq_one`). `ribet_class_mem_selmerH1` with `L = strictAtCond` (`⊥` at `ℓ`, `⊤` elsewhere;
+    `hord` at `ℓ`, `ite_eq_right` elsewhere) and `natCard_selmerH1_eq_of_mem`.
+50. **Whole `H¹`.** `ω³`: the Selmer bound with `L = ⊤`, then `selmerH1_top`, `AddSubgroup.card_top`. `ω⁻³`:
+    `natCard_selmerH1_le (L := strictAtCond) (L' := ⊤) v₀`; away from `v₀`, `⊤ ≤ L v` by `ite_eq_right` and
+    `natGenerator_injective`; the local factor is `ℓ` by `natCard_H1_charMod_congr` and `natCard_H1_ell13_cycloPow`.
+51. **Cocycle from an equivariant hom** (`KummerPlane.lean`, `extendCocycle_mul`). `z(g) = f(g g₁^{i(g)})` with
+    `g g₁^{i(g)} ∈ N` (`Classical.choose`). Any other `i` gives the same value: the two differ by `g₁^d ∈ N`, and
+    `f(g₁^d) = 0` (`extendCocycle_eq`). Then `g h g₁^{i+j} = (g g₁^i) · g₁^{−i}(h g₁^j)g₁^{i}`, the second factor is in
+    `N` by normality, and `ψ(g) = ψ(g₁^{−i})`. With `g₁ = g₀^ℓ`: `u^ℓ = u` in `(ℤ/ℓ)ˣ`, so `g₁^d ∈ N` iff `g₀^d ∈ N`,
+    and `f(g₁^d) = ℓ f(g₀^d) = 0`.
+52. **Kummer equivariance** (`kummerLog_conj_of_eigen`). `K_X(g n g⁻¹) = ω(g) K_{g⁻¹X}(n)` (`kummerLog_conj`), and
+    `σ(X^ℓ)γ^ℓ = (X^ℓ)^E` gives `K_{σX} = E K_X` (`kummerLog_apply_of_eigen`). With `E = ω(σ)^a`, Fermat
+    `u · u⁻¹^a = u^j` for `a + j = ℓ` (`units_zmod_mul_inv_pow`).
+53. **Unramified tower** (`mem_maxUnramifiedOutside_of_pow_eq_tower`). `E = F₀⟮X⟯`, `L = E.restrictScalars ℚ` with an
+    explicit `RingEquiv` and `AlgEquiv.ofRingEquiv`; `RingOfIntegers.mapAlgEquiv … |>.isUnramifiedIn_iff` transports.
+    Upper layer: TauCeti's `isUnramifiedIn_adjoin_simple_of_pow_eq_of_valuation_eq_one`; lower: `IsUnramifiedAt.comp`.
+54. **Eigen units** (`kummerW_eigen`). `σ(kummerW) = ∏_c P(ζ^{ec})^{c^{−a}}`; reindex `c ↦ e c`
+    (`prod_units_eigen`); exponents agree modulo `ℓ`, so the ratio is an `ℓ`-th power in `F₀`. `S`-unit: the cofactor
+    identity `P(x)B(x) = N` at every `t^c` (`evalSparse_mul_of_forall`, from `pow_of_coprime` and `geom_sum_eq_zero`),
+    each a `linear_combination` of `x^ℓ − 1` and `Φ_ℓ(x)`.
+55. **Independence** (`pow_mul_pow_eq_one_of_testPrime`). `minpoly ℤ (integralPowerBasis.gen) = Φ_ℓ`
+    (`cyclotomic_eq_minpoly`), so `PowerBasis.lift r` with `Φ_ℓ(r) = 0` is a ring map `𝓞 F₀ → 𝔽_p`, `ζ ↦ r`
+    (`map_kummerW`). Apply it to `y^ℓ = W₁^A W₂^B`, raise to `m`, `ZMod.pow_card_sub_one_eq_one`. Then `orderOf_eq_prime`.
+    The `ℓ = 61` values need `decide +kernel` (the elaborator's `decide` hits `maxRecDepth`); about 8 s each.
+56. **Count and examples.** `le_natCard_H1_of_independent`: the map `(A, B) ↦ [A c₁ + B c₂]` from `(ℤ/ℓ)²` is injective
+    because a coboundary vanishes on `T` where `ψ = 1`. `natCard_H1_five_four_nine`: `le_antisymm` with §3h's bound; `F₀ =
+    ℚ(ζ)` inside `Ω`, `t = (zeta_spec 13 ℚ F₀).toInteger`, `S`-integrality of `5` by `natCast_notMem_asIdeal_rat`.
+57. **Local `ℓ`-th powers by norms** (`KummerLine.lean`, `eq_of_norm_pow_sub_one_lt`). `Vˡ − 1 = ∏_{μ} (V − μ)`
+    (`pow_sub_pow_eq_prod_sub_mul`) and `‖Vˡ − 1‖ < ‖1 − ζ‖ˡ` give a root `μ = ζⁱ` with `‖V − μ‖ < ‖1 − ζ‖`, so `‖V‖ = 1`.
+    `h` fixes `Vˡ`, so `hV = ζʲ V`; `h` fixes `μ` and keeps norms, so `‖(ζʲ − 1)V‖ < ‖1 − ζ‖`; `‖1 − ζʲ‖ = ‖1 − ζ‖` for
+    `ℓ ∤ j` (`norm_one_sub_pow_eq`), so `j = 0`. The bound: `‖ℓ‖ = ‖1 − ζ‖^{ℓ−1}` from `∏ (1 − ζᵏ) = ℓ`
+    (`prod_pow_sub_one_eq_order`), so `‖ℓ (1 − ζ)²‖ = ‖1 − ζ‖^{ℓ+1}` and `‖ℓ²‖ = ‖1 − ζ‖^{2ℓ−2}`, both `< ‖1 − ζ‖ˡ` for
+    `ℓ ≥ 3` (`norm_sub_one_lt_of_eq`).
+58. **Lists modulo `ℓ²`** (`lAdd`, `lMul`, `lFold`, `lMulMod`, `lPow`, `lSparse`, `lKummer`). Evaluation `lEval a t =
+    Σ aᵢ tⁱ` is a ring map for each operation when `tⁿ = 1` and `m = 0` (`lEval_lMulMod`, `lEval_lPow` for `e < 2ᵏ`).
+    `kummerW_eq_prod_range'` reindexes `∏_{c ∈ (ℤ/ℓ)ˣ}` as `∏_{c=1}^{ℓ−1}` (`Finset.prod_nbij'`, `Units.mk0`), so
+    `lEval (lKummer …) t = kummerW … t`. The list identity read in `ℤ[X] ⧸ (Xˡ − 1, m)` and pulled back by
+    `Ideal.mem_span_pair` gives an integer polynomial `r`, evaluated by `eval₂ (Int.castRingHom _)` (not `aeval`: the
+    `ℤ`-algebra on `SeparableClosure` is not reducibly the default one).
+59. **Coboundary from the kernel** (`exists_eq_coboundary_of_ker`). If `ψ(δ) ≠ 1` for some `δ`, the cocycle trick
+    (`exists_eq_coboundary_of_eq_zero`, commutators lie in `ker χ`); if `ψ = 1`, `z` is additive and `z(gᵉ) = e z(g) = 0`.
+60. **Local vanishing** (`charLocalRes_eq_zero_of_congr`). `charLocalRes_mk_eq_zero_iff`, then (59) with
+    `χ = cycloCharMod ℚ ℓ ∘ sepClosureEmbMap τ` and `e = ℓ − 1` (`ZMod.units_pow_card_sub_one_eq_one`). On `ker χ`,
+    `n = sepClosureEmbMap τ d` fixes `F₀` (`mem_fixingSubgroup_iff_cycloCharMod`), and `τ (n V) = d (τ V)`
+    (`sepClosureEmbMap_commutes`); (57) in `ℚ_ℓˢ` with `algebraicExtensionNormedField`, `‖d x‖ = ‖x‖` by
+    `spectralNorm_eq_of_equiv` (pass the normalized norm with `@`: the completion's own `NormedField` wins instance
+    search), `‖ℓ‖ < 1` by `normalizedAbsoluteValue_natCast` and `natCastValuation_eq_zero_iff`.
+61. **The line** (`selmerH1_strictAtCond_eq_zmultiples`). `V = X₁ˣ X₂ g`: `kummerLog_mul_pow` and
+    `kummerLog_mul_natCast`; membership by (60) at `natGen v = ℓ` and `⊤` elsewhere; nonzero because a coboundary
+    vanishes on `ker ω`, so `X₁ˣ X₂` is fixed there and `W₁ˣ W₂` is an `ℓ`-th power in `𝓞 F₀`
+    (`exists_pow_eq_of_forall_fixed`), against independence; then `natCard_selmerH1_eq_of_mem`, `addOrderOf_eq_prime`,
+    `Nat.card_zmultiples`, `AddSubgroup.eq_of_le_of_card_ge`.
+62. **Examples** (`KummerLineData.lean`). `thirteen_line_lists` by one `decide +kernel` (2 s);
+    `sixtyOne_line_lists` from `sixtyOne_lKummer₁`, `sixtyOne_lKummer₂` and a final check. Each Kummer product is
+    proved from twelve block theorems of five factors (step 78).
+    `exists_kummerW_mul_pow_eq` at `t = ζ`, `push_cast; ring` for `169 = 13²`.
+63. **The Ribet class on the line** (`RibetKummerLine.lean`). `zmultiples_eq_and_exists_nsmul_of_mem`: from
+    `Nat.card_zmultiples`, `addOrderOf g = ℓ`; write `z = m • g`, so `ℓ • z = 0` (`smul_comm`,
+    `addOrderOf_nsmul_eq_zero`) and `addOrderOf z = ℓ` (`addOrderOf_eq_prime`); `⟨z⟩ = H` by
+    `AddSubgroup.eq_of_le_of_card_ge`; `n = (m % ℓ).toNat` with `mod_addOrderOf_zsmul`, `n ≠ 0` since `z ≠ 0`.
+    `ribet_class_mem_selmerLine`: `ribet_class_mem_selmerH1` with `strictAtCond` (ordinary line at `ℓ`, `⊤` elsewhere),
+    then the lemma. Examples: `ψ = ā/d̄ = ω⁻³` from `extChar_galRepS_restrictionS` and `cycloPow_mul_cycloPow_eq_one`,
+    then `selmerH1_strict_five_four_nine` / `selmerH1_strict_eleven_four_fiftySeven` give the line and its order.
+    The `ContinuousSMul` instance is a hypothesis (a `Prop`, so it agrees with `continuousSMul_charMod_galRepS`).
+64. **Chebotarev for `ρ mod ϖ`** (`DeligneBridge.lean`, `charpoly_residue_eq_of_residualFrob`). `F₀ = ℚ(ζ_ℓ)` by
+    `HasEnoughRootsOfUnity.exists_isPrimitiveRoot` and `intermediateField_adjoin_isCyclotomicExtension`;
+    `N = congrSubgroup ρ ϖ ⊓ F₀.fixingSubgroup`, open (`hU.inter F₀.fixingSubgroup_isOpen`), normal
+    (`congrSubgroup_normal`: `ρ(gng⁻¹) − 1 = ρ(g)(ρ(n) − 1)ρ(g)⁻¹`; `InfiniteGalois.normal_iff_isGalois`).
+    `L = fixedField N`: `fixingSubgroup_fixedField`, finite by `isOpen_iff_finite`, Galois by `normal_iff_isGalois`.
+    Chebotarev: `infinite_frobeniusPrimeSet` minus the finitely many `𝔭` over `S`,
+    `exists_isArithFrobAt_of_mem_frobeniusPrimeSet_mk`, `isUnramifiedAt_of_mem_frobeniusPrimeSet`. `ω(g) = q`:
+    `cycloCharMod_eq_of_forall` with `apply_eq_pow_absNorm_of_pow_eq_one` on `μ_ℓ ⊆ L`. Close with
+    `ZMod.val_natCast`, `← CharP.cast_eq_mod`, `heckePoly_eq`. Converse (`residualFrob_of_charpoly`): the same chain
+    backwards; `residualFrob_iff` pairs them.
+65. **Stable line** (`exists_stable_line`). `R = toLinAlgEquiv' ∘ ρ` as a `Representation`; compare with
+    `E = ofLinearCharacter 1 ⊕ ofLinearCharacter χ` by `Matrix.charpoly_toLin'`, `charpoly_prod_apply`,
+    `charpoly_ofLinearCharacter_apply`. Irreducible: `nonempty_equiv_semisimplification_iff_charpoly_eq` and
+    `nonempty_equiv_semisimplification_of_isIrreducible` give `R ≅ E`; take the image of `(1, 0)`. Reducible: a
+    `Subrepresentation` `W ≠ ⊥, ⊤` has `finrank W = 1` (`Submodule.finrank_lt`, `one_le_finrank_iff`), so
+    `finrank_eq_one_iff'` gives the line and the eigenvalues by `choose`.
+66. **Trace and determinant on a triangular lattice** (`diag_add_mul_of_charpoly`). Reduce `ρ(g)P = Pτ(g)`
+    (`Matrix.map_mul`); `P mod ϖ` invertible (`RingHom.map_det`, `isUnit_iff_isUnit_det`), so
+    `τ̄ = P̄⁻¹ρ̄P̄` and `charpoly_units_conj'`. `charpoly_fin_two`, `trace_fin_two`, `det_fin_two` with `τ̄₁₀ = 0`;
+    compare coefficients `1` and `0` of `X² − C(1 + c)X + C c`.
+67. **The Eisenstein lattice** (`exists_lattice`). `exists_stable_line` with `χ.toHomUnits`, `exists_triangular`,
+    then `diag_eq_or_eq_of_trace_det` on `resA`, `resD` (`resA_mul`, `resD_mul`). Case `(χ, 1)`: the second half of
+    `ribet_lemma_both` on `τ` with span constant `b·det P²` (`fullRank_conj`); compose `P Q`. Transport
+    (`congrSubgroup_le_of_conj`): `det P • (σ(g) − 1) = adj P (ρ(g) − 1) P` (`det_smul_sub_one_eq`), then
+    `mul_dvd_mul_iff_right`. Openness by `Subgroup.isOpen_mono`.
+68. **From `NewformRep`** (`NewformRep.exists_eisensteinLattice` and the examples).
+    `exists_smul_mem_span_of_span_eq_top` over `FractionRing O`; (64) gives the characteristic polynomials; (67)
+    the lattice; `conj_eq_one`, `fullRank_conj`, `adjugate_mulVec_eigen`, `adjugate_mulVec_ne_zero` carry the rest, and
+    `ā = 1` turns `ε̄(t) ≠ 1` into `HasOrdinaryLine` (`hasOrdinaryLine_galRepS`, through
+    `galRepS_localToGaloisGroupS`, which is `galRepS_resS`). Examples: the congruence over `k` is that of `EisensteinCongruences/` over `ZMod ℓ`
+    pushed by `ZMod.castHom`; `ψ = extChar …` by `resS_surjective` and `eq_inv_of_mul_eq_one_right`
+    (`eq_extChar_of_cycloPow`); `obtain rfl` substitutes `ψ`, and the §3j (L7) theorem finishes with the composed
+    lattice `P Q`.
+69. **The `ω³` twist from `NewformRep`** (`exists_lattice_swap`, `NewformRep.ribet_H1_line_five_four_three`). Apply
+    the second half of `ribet_lemma_both` to the lattice of (67): diagonal `(χ, 1)`. In the examples,
+    `eq_extChar_of_cycloPow_swap` (`inv_one`, `mul_one`), `obtain rfl`, then `continuousSMul_charMod_galRepS`,
+    `ribet_natCard_H1_five_four_three` for `#H¹ = ℓ` and `ribet_class_selmer` for `z`. The relation on `G_ℚ` is
+    `galRepS_resS` backwards. `⟨[z]⟩ = ⊤` by `AddSubgroup.eq_top_of_card_eq`, `Nat.card_zmultiples`,
+    `addOrderOf_eq_prime` with `nsmul_H1_charMod_eq_zero`.
+70. **`ζ(−3)` as a rational** (`ZetaLoop.lean`, `eq_inv_of_cast_eq_riemannZeta_neg_three`). `Rat.cast_injective`
+    into `ℂ`, Mathlib's `riemannZeta_neg_three`, `simp`. Valuations by `padicValRat.div`, `.mul`, `.inv`, `.self`,
+    `.of_nat` (now `multiplicity`) and `multiplicity_eq_zero_of_not_dvd`, after rewriting the rational as a quotient
+    of `ℕ`-casts (`26/5`, `122`, `120`).
+71. **The primitive Selmer group is zero** (`natCard_selmerH1_bot_five_four_nine_eq_zeta`). Relax the zero
+    conditions at an auxiliary place `v₀` over `2 ∉ S`: `natCard_selmerH1_le_cycloPow` with `hL` from "zero on `S`"
+    and `#H¹(ℚ₂, κ(ω^j)) = 1` (`natCard_H1_cycloPow` with `2^{j}, 2^{j−1} ≢ 1`, by `decide`). Then `#Sel ≤ 1` and
+    `Nat.card_pos` give `1 = ℓ^0`.
+72. **Relaxed at `q`** (`natCard_selmerH1_strict_five_four_nine_eq_zeta`). Rewrite `r = 1/120` and the valuation
+    `1`; §3j's `natCard_selmerH1_strict_five_four_nine` closes.
+73. **Ramified at `q`** (`charLocalRes_ne_zero_of_mem_strict_five_four_nine`,
+    `NewformRep.ribet_class_ramified_five_four_nine`). If the restriction at `q` vanished, the class would lie in the
+    Selmer group with conditions `if w ∈ S then ⊥ else ⊤` (by `mem_selmerH1_iff`, cases `natGen w = q` with
+    `natGenerator_injective`, and `natGen w = ℓ` from `strictAtCond`), which has one element (71), so
+    `AddSubgroup.eq_bot_of_card_eq`. For `ρ_f`: §3k's class spans `Sel_strict`, so it lies in it
+    (`hsel ▸ AddSubgroup.mem_zmultiples _`).
+74. **`ζ(−11)` and Ramanujan at primes** (`RibetDelta.lean`). `riemannZeta_neg_ofNat_eq_bernoulli 11` with TauCeti's
+    `bernoulli_twelve`, `push_cast`, `norm_num`. `σ₁₁(q) = 1 + q¹¹` by `sigma_apply_prime_pow` at `q¹` and
+    `Finset.sum_range_succ`. Then `CharP.intCast_eq_intCast` turns `ramanujanTau_congr` into an equality in `k`.
+75. **The class of `ρ_Δ`** (`NewformRep.ribet_class_delta`). As (68): `exists_eisensteinLattice` with (74),
+    `obtain rfl := eq_extChar_of_cycloPow (j := 11)` (`11 + 679 = 690`), and `ribet_class_mem_selmerH1` with
+    `strictAtCond S 691 τ` (ordinary line at 691, `⊤` elsewhere). Use `have` before `obtain`.
+76. **Lower bound and class group** (`NewformRep.le_natCard_selmerH1_delta`, `NewformRep.ribet_delta_classGroup`).
+    `addOrderOf_eq_prime` with `nsmul_H1_charMod_eq_zero`, `Nat.card_zmultiples`, `AddSubgroup.card_le_of_le`
+    `(zmultiples_le.2 _)`. For the class group, `exists_classGroup_hom_ne_zero_of_locallyTrivial`: the set-up of
+    `natCard_selmerH1_le_cycloPow` (`F₀`, `χ`, `hinfl`, `hδ` from `−1`, `hF₀S`), then `by_contra`, `push Not`, and
+    `H1_eq_zero_of_locallyTrivial` with `hHerb` from the negation.
+77. **A witness for the Steinberg shape** (`SteinbergWitness.lean`, `steinberg_shape_witness`). Take `G` to be the units
+    of `iwahori ϖ`, with `t = (1 0; ϖ 1)` and `F = (1 0; 0 q)` built as `Units` by hand. `iwahoriRep (g ^ k)` comes
+    from `Int.induction_on` (the inverse via `inv_mul_cancel`), and `conj_zpow` moves `F` inside. `hspan` holds with
+    `b = 1`: `single 0 1 1 = (1 1; 0 1) − 1`. `ψ(F) = q̄⁻¹ ≠ q̄` follows from `q̄² ≠ 1`. For `ℤ_[5]`, decide in `ZMod 5`
+    through `PadicInt.residueField`.
+78. **Kernel checks in blocks** (`KummerLineData.lean`, `lKummerFrom_of_blocks`). The kernel's memory for one
+    `decide +kernel` grows with the work (about 0.5 GB per Kummer factor at `ℓ = 61`) and is freed only between
+    declarations. Write the product as `lKummerFrom … s n init` (`foldr` over `List.range' s n`), split it by
+    `List.range'_append_1` and `List.foldr_append`, store the partial products as data (computed by a Python replica
+    of the list functions), and prove each five-factor block as its own theorem; a descending induction joins them,
+    and a `match` on `k < 12` hands it the twelve block theorems.
+- Pitfalls:
+  - `galEquivZMod` needs `open IsCyclotomicExtension.Rat`; `push_neg` is deprecated (`push Not`).
+  - The Stickelberger scalar at `ℓ = 691` over `(ZMod 691)ˣ` took three minutes and more than 16 GB by `decide +kernel`
+    (the units' `Fintype` and `a⁶⁷⁹` by repeated products). Moved to `ℕ` first (`a⁻⁶⁷⁹ = a¹¹`, `Finset.sum_bij'` to
+    `univ.erase 0`, `Finset.sum_erase`, `Fin.sum_univ_eq_sum_range`, `ZMod.natCast_eq_zero_iff`) it takes a second.
+  - `exact_mod_cast` does not move `(120 : ℂ)⁻¹` to `ℚ`; `Rat.cast_injective (α := ℂ) (by rw [hr, …]; simp)` does.
+  - `padicValNat.mul`, `padicValNat_self`, `padicValNat.eq_zero_of_not_dvd` are deprecated here (`padicValNat` is
+    `multiplicity`); `padicValRat.mul`/`.self` with `multiplicity_eq_zero_of_not_dvd` work.
+  - `ResidueField` in a `local notation` needs `open IsLocalRing` in the section (the quotation precheck fails
+    otherwise); copy `DeligneBridge`'s opens.
+  - The coercion `Z1 → H1` needs `ContinuousSMul` in the statement. Without a hypothesis, put it in the conclusion
+    (`∃ _ : ContinuousSMul …, …`); a binder of class type is a local instance for the rest of the statement. When
+    destructuring such a result, name the instance (`obtain ⟨_, -, -, h⟩`): `-` clears it together with `h`.
+  - Inside `theorem NewformRep.foo`, the bare name `foo` resolves to the theorem being declared. Call the root
+    theorem by its full name (`TauTrack.GaloisSelmer.ribet_class_kummerLine_five_four_nine`).
+  - The `11.4.a.a` example hits `maxRecDepth` while matching the `G_S` types (diagnostics: `galoisGroupS`,
+    `maxUnramifiedOutside`, `IntermediateField.adjoin` unfolded); `set_option maxRecDepth 8000` suffices. The `5.4.a.a`
+    example does not need it.
+  - `adjugate_mulVec_eigen`, `adjugate_mulVec_ne_zero`, `adjugate_mul_eq_of_mul_eq` already exist (`RibetOrdinary`);
+    grep before proving transport lemmas.
+  - `rw [Matrix.isUnit_iff_isUnit_det, ← RingHom.map_det]` fails on `(P.map f).det`; state
+    `(P.map f).det = f P.det` from `(RingHom.map_det f P).symm` first.
+  - `obtain ⟨…⟩ := ribet_class_mem_selmerH1 …` needs about 300 000 heartbeats at `whnf`; `have h := …` is fast.
+    A type mismatch inside a hypothesis lambda (`le_top` for `⊤ ≤ L v`) also surfaced as a `whnf` timeout at the
+    declaration. Bisect with `sorry`, and pass `(ψ := ψ)` explicitly to `natCard_selmerH1_le` and `strictAtCond`.
+  - `if_pos`/`if_neg` are deprecated at this toolchain: `ite_eq_left`/`ite_eq_right`.
+  - `natCard_H1_eq_mul` wants `Kv : Type`, `[FinitePadicExtension Kv p]`; the completions of `ℚ` get it from TauCeti's
+    `instFinitePadicExtensionAdicCompletion` with `p = natGenerator v`.
+  - `padicEquiv` needs the `Algebra ℚ` instance pinned: `let : Algebra ℚ (v.adicCompletion ℚ) :=
+    HeightOneSpectrum.instAlgebraAdicCompletion _ ℚ v`. `DivisionRing.toRatAlgebra` is a different instance.
+  - `Field.absoluteGaloisGroup Kv` (Mathlib, `AlgebraicClosure`) has no function coercion by itself; write
+    `DFunLike.coe (F := Gal(AlgebraicClosure Kv/Kv)) g x`. Bridge to TauCeti's `SeparableClosure` version by
+    `coe_absoluteGaloisGroupRestrictEquiv_apply` used with `.trans`, not `rw`.
+  - `((x : ZMod ℓ) : κ)` does not coerce; go through `ZMod.castHom (dvd_refl ℓ) κ` and `ZMod.cast_eq_val`.
+  - `Nontrivial ℚ_[p]` and `StrongRankCondition ℚ_[p]` time out by search for `p = natGenerator v`; give them by
+    `DivisionRing.toNontrivial` and `commRing_strongRankCondition`.
+  - `padicValNat.prime_pow` and friends are deprecated; use `Nat.padicValNat_def` with `Nat.multiplicity_prime_pow`.
+  - `𝓀[K]` for TauCeti's local fields is the scoped notation of `ValuativeRel` (`open ValuativeRel`), not the `Valued` one.
+  - Mathlib's `groupCohomology` needs `k` and `G` in one universe. Put `O` and `G` in `Type u`, and write `charRep.{u}` in
+    statements, or elaboration gets stuck on `max` constraints.
+  - `charRep` must be an `abbrev`. Otherwise `extFun σ : G → k` does not typecheck as an element of `G → charRep ψ`.
+  - `AbsoluteGaloisGroup` is TauCeti's (`open TauCeti`), not Mathlib's.
+  - `g • U` needs `open scoped Pointwise`. The coset element is `(fun x ↦ g • x) n`; use `show … (g * n) …`, not
+    `rw [smul_eq_mul]`.
+  - `IsLocallyConstant` is a plain `def` (preimages open), with no `.congr`. Rewrite the function by `funext` first.
+  - `lawKernel (law_sub_coboundary hc x)` does not elaborate: give the function, `lawKernel (c := fun g ↦ c g - (ψ g * x - x))`.
+  - `((-30⁻¹ : ℚ)).num = -1` is not `rfl`; `norm_num` or `decide +kernel` proves it.
+  - TauCeti's `FilteredFrobeniusModule` files need their oleans built first
+    (`lake build TauCeti.Algebra.Category.FilteredFrobeniusModule.Concentrated`).
+  - An element `x` of a `ModuleCat.of W (W × W)` object has no `.2` by field notation; state helper lemmas with
+    `x : W × W` and apply them by defeq.
+  - Rewriting `s 0 = 0` under `E.phi i ⟨s 0, _⟩` hits the membership proof (motive error). Prove
+    `∀ hm, E.phi i ⟨s 0, hm⟩ = 0` first and rewrite with that.
+  - `TauCeti.periodHom` exists (de Rham periods), and so do several `period`s: our names are `flPeriod`, `flPeriodHom`.
+  - Elements of `flPeriod π hπ` live in the `ModuleCat` carrier, not syntactically in `R`. State helper lemmas with
+    `x : R` and apply them by defeq. `ζ • (x : R)` still elaborates with the carrier's `SMul`, so `rw [Algebra.smul_def]`
+    fails. Use `Eq.trans ?_ (Algebra.smul_def ζ (y : R)).symm` instead.
+  - `homRankOneEquiv` needs `E` in the universe of `W` (`concentrated` on `V = W`). So the tame section takes
+    `k R : Type`.
+  - `Subfield.mem_bot_iff_pow_eq_self` takes `F` and `p` explicitly and needs `CharP F p`. Get that from
+    `charP_of_injective_algebraMap (algebraMap (ZMod p) k).injective p`.
+  - A type synonym `CharMod ψ := κ`: `ψ g * x` with `x : CharMod ψ` has no `HMul`; write `(show κ from x)`. But
+    `show … from f` inside a statement leaves a `have` that `rw` cannot see through; use a named cast
+    (`CharMod.ofFun ψ f`) instead.
+  - `cocycles₁ (charRep ψ)` in a statement needs `charRep.{u}`, or universe unification gets stuck.
+  - `(z : H1 G _)` with the module as `_` leaves a metavariable; spell the module out.
+  - TauCeti's `RestrictedRamification.Cohomology` needs its oleans built first (about 9800 jobs).
+  - `(show κ from x : CharMod ψ)` still has type `κ`, so it does not give a map between two `CharMod` synonyms. Use
+    `(id : CharMod ψ₁ → CharMod ψ₂)`.
+  - A `def` in a section with `[IsDomain O] [IsDiscreteValuationRing O]` takes both, so lemmas about it cannot `omit` them.
+  - `v.adicCompletion K` is a nonarchimedean local field by TauCeti's instance (`isNonarchimedeanLocalField_adicCompletion`,
+    finite residue ring found automatically for `𝓞 K`), so `unramifiedH1 (v.adicCompletion K) M` elaborates directly.
+  - **The `ℚ_v` instance diamond.** For `K = ℚ`, `Algebra ℚ (v.adicCompletion ℚ)` synthesises as
+    `DivisionRing.toRatAlgebra`, while TauCeti's decomposition maps use `instAlgebraAdicCompletion`; lemmas stated at
+    `K = ℚ` then fail to apply. State them for a generic number field `K` (`SepClosureEmb K v`, `sepClosureEmbMap`) and
+    specialise.
+  - A section with `local notation "Ω" => SeparableClosure ℚ` breaks named arguments `(Ω := …)`: the notation fires inside
+    the binder name. Give the expected type instead.
+  - `IsLocallyConstant z` for `z : G_S → κ` needs a topology on `κ`; state it for `fun h ↦ (z h : CharMod ψ)` and use
+    `IsLocallyConstant.iff_continuous`.
+  - `nsmul_eq_mul` does not fire on `ℓ • (x : CharMod ψ)`: prove `∀ x : κ, ℓ • x = 0` and apply it by defeq.
+  - `rw [← h]` with `h : Nat.card … = 13` fails (the `13` also sits in `Fact (Nat.Prime 13)`): use `(…).trans h.le`.
+  - `local instance` declares a global name: `factPrimeThirteen` already exists in `LocalOrder`; use a fresh name.
+  - A single `decide +kernel` over both `ℓ = 61` Kummer products "failed to reduce" after 3 minutes; split into stored
+    list equalities and `rw` them first.
+  - `X ^ 61` written with a literal exponent elaborates through `Monoid.npow`, while `exists_kummerClass`'s `X ^ ℓ` uses
+    the subtype's `Pow` on `SeparableClosure ℚ`; matching them at `61` unfolds the power and hits `maxRecDepth` (13 is
+    fine). Feed `exists_kummerClass` output to the generic theorem (variable `ℓ`) instead.
+

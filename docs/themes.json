@@ -121,6 +121,17 @@
     "GaussianSurface",
     "HeckeZeta12"
    ]
+  },
+  {
+   "id": "galois",
+   "title": "The Galois strand",
+   "short": "Galois",
+   "blurb": "From Eisenstein congruences to Selmer classes: the newforms 5.4.a.a and 11.4.a.a congruent to `E₄` modulo 13 and modulo a prime above 61, with residual representation `1 ⊕ χ̄³`; Ribet's lemma by walks through stable lattices, for `GL₂`, the Siegel and Klingen parabolics of `GSp(4)` and any isotropic subspace, in every residue characteristic; the Ribet class in Galois cohomology, its local conditions, exact Selmer orders from Herbrand and Stickelberger, and `Δ` modulo 691.",
+   "folders": [
+    "EisensteinCongruences",
+    "LatticeWalks",
+    "GaloisSelmer"
+   ]
   }
  ],
  "links": [
@@ -196,6 +207,11 @@
    "to": "hodge",
    "label": "orders of poles count classes (Tate)",
    "at": 0.4
+  },
+  {
+   "from": "bsd",
+   "to": "galois",
+   "label": "Selmer groups again: there they bound ranks and Ш, here the Ribet class bounds a class group"
   }
  ],
  "batches": [
@@ -290,6 +306,10 @@
   {
    "id": "S72",
    "title": "The E₈ / Siegel base"
+  },
+  {
+   "id": "S74",
+   "title": "The Galois strand: from Eisenstein congruences to Selmer classes"
   }
  ],
  "forward": [

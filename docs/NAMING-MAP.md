@@ -18,6 +18,7 @@ Generated from `docs/naming-map.tsv` by `scripts/apply_naming_map.py --markdown`
 | `CMCurves` | the two CM curves `y² + y = x³` (level 27, `ℤ[ρ]`) and `y² = x³ − x` (level 32, `ℤ[i]`): point counts, Gauss's theorems, their eta quotients as lattice series (Jacobi's triple product), modularity at every prime, Frobenius on `H²` of `E × E` | 19 |
 | `CyclesOnTori` | classes of subtori, graphs, divisors and isogeny cycles on complex tori and on `E_i × E_i`; intersections, integral classes, the Abel–Jacobi curve | 15 |
 | `Descent` | 2-descents: the ranks of 37a1, 389a1, 5077a1, the cubic fields they use, parity of valuations at 2, Selmer groups and `Ш[2]` | 10 |
+| `EisensteinCongruences` |  | 6 |
 | `EisensteinLine` | level-one Eisenstein series in `E₄`, `E₆`; the line `E₄³ − λE₆²`; supersingular zeros | 5 |
 | `EpsteinZeta` | Epstein zeta functions of lattices: functional equation, the Gaussian integers, class zeta functions, planar lattices | 4 |
 | `EtaQuotients` | eta quotients as modular forms and as functions on `X₀(N)`; congruences with `Δ`; Rademacher's `Φ`; Siegel functions | 10 |
@@ -31,6 +32,7 @@ Generated from `docs/naming-map.tsv` by `scripts/apply_naming_map.py --markdown`
 | `KroneckerLimit` | Kronecker's first limit formula and its values at `i` and `ρ` | 7 |
 | `LatticeCounts` | counts of lattice points as Lambert series: `r₂(N) = 4Σχ₋₄(d)`, the hexagonal lattice and `χ₋₃`, the pentagonal numbers | 5 |
 | `LatticeLadder` | the ladder of lattice-point series `Σ αᵏ q^{N(α)}` at `ρ` and at `i`, rung by rung, with the Eisenstein factors: the cubic system at `ρ`, Ramanujan's identity for `Σσ(n)xⁿ`, four and eight squares | 25 |
+| `LatticeWalks` |  | 8 |
 | `LevelThirtySeven` | four lattices of level 37, their theta series, and the cusp form of 37a1 | 5 |
 | `ManinSymbols` | Manin symbols at prime level: the linear system, `T₂`, certificates at 37 and 389 | 5 |
 | `MixedHodge` | extensions of `ℤ(m)` by a Hodge structure: points of a torus, the Tate parameter | 3 |
@@ -627,6 +629,12 @@ Generated from `docs/renames.tsv` (applied by `scripts/apply_renames.py`). The p
 | `Descent/RankLower389.lean` | `S51/Rank389.lean` |
 | `Descent/RankLower5077.lean` | `S51/Rank5077.lean` |
 | `Descent/ShaTwo.lean` | `S51/ShaTwo.lean` |
+| `EisensteinCongruences/EisensteinGalois.lean` | `S73/EisensteinGalois.lean` |
+| `EisensteinCongruences/ElevenFourCongruence.lean` | `S73/ElevenFourCongruence.lean` |
+| `EisensteinCongruences/ElevenFourEigen.lean` | `S73/ElevenFourEigen.lean` |
+| `EisensteinCongruences/ElevenFourFricke.lean` | `S73/ElevenFourFricke.lean` |
+| `EisensteinCongruences/FiveFourCongruence.lean` | `S73/FiveFourCongruence.lean` |
+| `EisensteinCongruences/FiveFourFricke.lean` | `S73/FiveFourFricke.lean` |
 | `EisensteinLine/CMZeros.lean` | `S56/CMZeros.lean` |
 | `EisensteinLine/LambdaLine.lean` | `S55/LambdaLine.lean` |
 | `EisensteinLine/Supersingular.lean` | `S55/EisensteinSupersingular.lean` |
@@ -729,6 +737,14 @@ Generated from `docs/renames.tsv` (applied by `scripts/apply_renames.py`). The p
 | `LatticeLadder/RungBell.lean` | `S56/RungBell.lean` |
 | `LatticeLadder/RungForms.lean` | `S56/RungForms.lean` |
 | `LatticeLadder/SigmaThree.lean` | `S56/SigmaThree.lean` |
+| `LatticeWalks/CoisoWalk.lean` | `S73/CoisoWalk.lean` |
+| `LatticeWalks/IsotropicWalk.lean` | `S73/IsotropicWalk.lean` |
+| `LatticeWalks/KlingenWalk.lean` | `S73/KlingenWalk.lean` |
+| `LatticeWalks/OddOrder.lean` | `S73/OddOrder.lean` |
+| `LatticeWalks/RhoTwoTorsion.lean` | `S73/RhoTwoTorsion.lean` |
+| `LatticeWalks/RibetWalk.lean` | `S73/RibetWalk.lean` |
+| `LatticeWalks/SiegelCharTwo.lean` | `S73/SiegelCharTwo.lean` |
+| `LatticeWalks/SiegelWalk.lean` | `S73/SiegelWalk.lean` |
 | `LevelThirtySeven/Cusp.lean` | `S52/Cusp37.lean` |
 | `LevelThirtySeven/HeckeTwo.lean` | `S52/Hecke37.lean` |
 | `LevelThirtySeven/Shells.lean` | `S52/Shells37.lean` |

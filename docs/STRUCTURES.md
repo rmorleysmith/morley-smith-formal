@@ -1126,6 +1126,386 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `N = 2M` the same single use of `T` suffices: the odd part rides along inside one Gauss sum.
   - Account: an unpublished working note, P2 stage 4.
 
+### 1.44 Stable lattices as approximate common fixed points: the defect quadratic (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `LatticeWalks/RibetWalk.lean`: `defect`, `defect_eq_zero_iff`, `Good`,
+  `walkRep`, `good_succ`, `pow_dvd_of_good`, `ribet_lemma`, `ribet_lemma_swap`, `ribet_lemma_both`,
+  `ribet_lemma_of_span_eq_top`, `exists_triangular`, `ribet_lemma_of_stable_line`, `resSplit_iff`,
+  `principal_ribet` (`docs/LATTICE-WALKS.md` §4).
+- **Statement.**
+  - For `M = (a b; c d)`, `Q_M(Y) = b + Y(a − d) − cY²` vanishes iff `(Y, 1)` is an eigenvector, iff
+    `Y` is a fixed point of `Y ↦ (aY + b)/(cY + d)`. It is linear in `M`, and `Q_{E₀₁} = 1`.
+  - The lattice spanned by `ϖⁿe₀` and `Ye₀ + e₁` is `ρ(G)`-stable iff `ϖⁿ ∣ Q_g(Y)` for every `g`. So the
+    stable lattices along a ray of the tree are the common fixed points of `ρ(G)` on `ℙ¹`, known to
+    precision `ϖⁿ`.
+  - A split reduction lets the approximation go one step deeper. A nonzero `b` with `b·E₀₁` in the span
+    bounds the depth by `v(b)`, because `Q` vanishes to order `n` on the whole span. Ribet's lemma
+    follows, with no condition on the residual characters.
+- **Classical link.** Ribet, Invent. Math. 34 (1976), Prop. 2.1 (distinct characters; in TauCeti).
+  Bellaïche, Rend. Sem. Mat. Univ. Padova 109 (2003), 45–62 (any `n`, via the Bruhat–Tits building).
+  Serre, *Trees*, for the tree. Our link reaching the classical result: the walk is carried by one
+  quadratic per group element, and the bound comes from linearity of `Q` in the matrix, not from
+  compactness or completeness.
+- **Could parallel.**
+  - `Q_g` is the Möbius fixed-point equation. The same equation over `ℍ` gives the fixed points of
+    elliptic and hyperbolic elements (S30, S56 orbifold points). Over `ℚ_p` its approximate roots are
+    the tree's ends.
+  - In genus two (`Sp(4)`, S41/S42), the analogue for Lagrangian lattices uses the fixed-point
+    equation of `Z ↦ (AZ + B)(CZ + D)⁻¹`. Done in Lean: 1.45.
+
+### 1.45 The matrix Riccati defect: Ribet's walk for the Siegel parabolic (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `LatticeWalks/SiegelWalk.lean`: `riccati`, `riccati_eq_zero_iff`,
+  `block_ribet`, `latMat_symplectic`, `symplectic_of_conj`, `transpose_solves`, `symplectic_step`,
+  `siegel_ribet`, `siegel_ribet_of_span_eq_top`, `siegel_ribet_witness` (`docs/LATTICE-WALKS.md` §5).
+- **Statement.**
+  - For `M = (A B; C D)`, `R_M(Y) = B + AY − YD − YCY` vanishes iff the graph of `Y` is `M`-stable,
+    iff `Y` is a fixed point of Siegel's `Z ↦ (AZ + B)(CZ + D)⁻¹`. It is linear in `M`, and
+    `R_{(0 E; 0 0)} = E`. This is 1.44's defect quadratic with matrices in place of numbers.
+  - The lattice of `(ϖᵉ Y; 0 1)` is stable iff `ϖᵉ` divides every `R_g(Y)`. A split reduction (a
+    Sylvester equation) lets the approximation go one step deeper. A nonzero `b` with
+    `b·(0 E; 0 0)` in the span bounds the depth.
+  - In `GSp₂ₗ` the lattice is self-dual up to `ϖᵉ` iff `Y` is symmetric. Transposition of the
+    Sylvester equation is the symplectic orthogonal of a complement. With `2 ≠ 0` a complement can
+    be averaged to a Lagrangian one, so the walk stays among symmetric `Y`. It stops at a non-split
+    extension with the same Lagrangian sub and the same similitude factor.
+- **Classical link.**
+  - Siegel, *Symplectic geometry*, Amer. J. Math. 65 (1943): Lagrangian graphs and the Möbius
+    action.
+  - Bellaïche (2003): `GLₙ` through the building.
+  - Sudarshan, arXiv:2610.19434 (abstract read): `GSp₂ₙ(ℤ_p)`, `p` odd, extension graphs through the
+    building of `GSp₂ₙ(ℚ_p)`.
+  - Our link reaching the classical result: one matrix Riccati equation per group element carries
+    the walk. The symplectic condition enters only through `Yᵀ = Y` and the transpose symmetry of
+    the residual Sylvester equation.
+- **Could parallel.**
+  - Over `ℍ₂` the same equation gives the fixed points of `Sp₄(ℤ)` elements, and so the orbifold
+    points of the Siegel threefold (S41, S58). Over `ℚ_p` its approximate solutions are the ends of
+    the building seen from one apartment.
+  - The Klingen parabolic (`1 + 2 + 1`, Saito–Kurokawa shape): done in 1.46. It needs no third
+    block: the walk for the line is the two-block walk, and its lattices are paramodular.
+  - The Lagrangian Plücker points of the key fact "genus two is orthogonal" (S41
+    `SymplecticOrthogonal`, S42 `WeightTwoPlucker`) are, on the open cell, the graphs with `Y = Yᵀ`.
+
+### 1.46 Ribet's walk for an isotropic line runs through paramodular lattices (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `LatticeWalks/KlingenWalk.lean`: `latMat_gram`, `corr_gram`,
+  `paraLat_gram`, `para_shape`, `resSplit_iff_decouple`, `klingen_ribet`,
+  `klingen_ribet_of_span_eq_top`, `klingen_ribet_witness_genusTwo` (`docs/LATTICE-WALKS.md` §6).
+- **Statement.**
+  - For a symplectic form `(0 E; −Eᵀ J₁)` adapted to an isotropic line `L`, the walk lattice
+    `(ϖᵉ Y; 0 1)` of 1.45 has Gram matrix `(0 ϖᵉE; −ϖᵉEᵀ J₁ + YᵀE − EᵀY)`.
+  - For a line, a unipotent change of basis fixing `E` removes `YᵀE − EᵀY`, for **every** `Y`. So the
+    lattice is `ϖᵉL ⊕ M₀ ⊕ L′`, paramodular of level `ϖᵉ`. Here `L′` is the orthogonal of the
+    approximate complement, always isotropic since it is a line.
+  - So Ribet's lemma for the Klingen parabolic holds with no `2 ≠ 0` and no condition on `Y`. It
+    ends at a paramodular lattice with the same multiplier and non-split reduction.
+  - For `e ≥ 1` the reduced form is degenerate with stable radical `⟨e₀, e_∞⟩`. The reduction is then
+    `(χ₁ a b; 0 ρ₂ 0; 0 0 χ₃)`, and **`a` or `b` is non-split** (the Sylvester equation decouples).
+- **Classical link.**
+  - Paramodular groups: Roberts–Schmidt, LNM 1918 (2007). The entry pattern was compared, the book
+    not re-read.
+  - Saito–Kurokawa congruences and Bloch–Kato classes: Brown, Compositio 143 (2007) (abstract read).
+  - Klingen–Eisenstein congruences and adjoint Selmer groups: Urban, Duke 106 (2001) (abstract read).
+  - The dual group swaps the Siegel and Klingen parabolics. So the automorphic Klingen family meets
+    the Galois Siegel shape (1.45), and Saito–Kurokawa lifts meet the Galois Klingen shape (this
+    entry).
+  - Our link reaching the classical result: the walk of 1.45, read for a line, already is the
+    Klingen walk. The symplectic structure only identifies its lattices: a hyperplane's orthogonal
+    is a line, and every line is isotropic.
+- **Could parallel.**
+  - DPRT's Harder-type congruences of `docs/LATTICE-WALKS.md` §1–§2 (`λ_F(p) ≡ a_p(g) + p + p⁴ (mod 13)` for a
+    paramodular `F`) have the Galois Klingen shape `ε ⊕ ρ_g ⊕ ε⁴`. The corner class `b` is then of
+    the rank-one type of 1.44 (twisted `1 ⊕ χ̄³`), and `a` is the Harder/Bloch–Kato class.
+  - The automorphic paramodular level of `F` and the Galois-side paramodular lattice are different
+    objects; their relation is not claimed.
+  - A general isotropic `r`-plane interpolates between 1.46 (`r = 1`) and 1.45 (`r = l`): done in
+    1.47. The condition on `Y` is `z − zᵀ = xJ₀⁻¹xᵀ`, and averaging and `2 ≠ 0` return.
+
+### 1.47 Ribet's walk for an isotropic plane: the coisotropy defect (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `LatticeWalks/IsotropicWalk.lean`: `paraLat_gram_iff`, `coiso_step`,
+  `para_rel`, `corner_solves`, `iso_step`, `isotropic_ribet`, `isotropic_ribet_of_span_eq_top`,
+  `isotropic_ribet_witness_genusThree` (`docs/LATTICE-WALKS.md` §7).
+- **Statement.**
+  - For the parabolic of an isotropic plane `L` of rank `r`, the walk lattice of 1.45, corrected
+    as in 1.46, has Gram matrix `(0 ϖᵉE; −ϖᵉEᵀ (J₀ 0; 0 −coiso Y))`. The **coisotropy defect**
+    `coiso Y = z − zᵀ − xJ₀⁻¹xᵀ` is one `r × r` alternating matrix. The lattice has polarisation
+    type `(1, …, 1, ϖᵉ, …, ϖᵉ)` iff the defect vanishes.
+  - One rule covers all three cases: the defect is identically `0` for a line (1.46), and is
+    `z − zᵀ` when `W = ∅` (1.45).
+  - A step moves the defect by `ϖᵉ(ζ − ζᵀ − ϖᵉξJ₀⁻¹ξᵀ)`, and a corner lemma (the plane form of
+    `transpose_solves`) lets averaging keep it at `0`. So Ribet's lemma holds for every isotropic
+    plane when `2 ≠ 0`, with the same multiplier and non-split reduction.
+  - For `e ≥ 1` the middle does not reach `L′`, the corner extension obeys the Siegel relation
+    `b̄ᵀδ̄ = δ̄ᵀb̄`, and the non-split class decouples into middle or corner.
+- **Classical link.**
+  - For `e = 1` the lattices are the vertex lattices `ϖΛ^∨ ⊂ Λ ⊂ Λ^∨` of the building of `Sp₂ₗ`,
+    and `r` is the vertex type (standard; not re-read).
+  - Sudarshan, arXiv:2610.19434 (abstract read): paths in the building for `GSp₂ₙ(ℤ_p)`,
+    residually multiplicity-free. Bellaïche–Chenevier, Astérisque 324 (2009): generalized matrix
+    algebras, including the polarised setting (not re-read).
+  - Our link reaching the classical result: the defect `coiso` unifies the self-duality condition
+    of 1.45 (symmetric `Y`) and the automatic paramodularity of 1.46 as one alternating `r × r`
+    matrix.
+- **Could parallel.**
+  - Tate modules of abelian varieties with a stable isotropic subspace modulo `p`. In that reading
+    the lattice is an isogenous abelian variety with polarisation of `p`-type
+    `(1^{l−r}, (pᵉ)^r)`. Not formalised.
+  - For `l ≥ 3`, Siegel forms give `GSpin₂ₗ₊₁`-valued representations, so the symplectic shape
+    belongs to abelian varieties and to `SO₂ₗ₊₁`-forms, not to Siegel forms.
+
+### 1.48 Ribet's walk for an isotropic plane in characteristic 2: coisotropic splitting (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `LatticeWalks/CoisoWalk.lean`: `inv_diag_of_alt`,
+  `upperPart_sub_transpose`, `co_step`, `exists_good_not`, `isotropic_ribet_co`,
+  `isotropic_ribet_co_witness_genusThree` (`docs/LATTICE-WALKS.md` §9); `LatticeWalks/SiegelCharTwo.lean`:
+  `exFun_symplectic`, `exRep_not_symSplit`, `exRep_symSplit`, `siegel_charTwo_padic`;
+  `LatticeWalks/OddOrder.lean`: `exists_equivariant_sub_transpose`, `resSplitCo_of_resSplit`,
+  `isotropic_ribet_of_card`, `isotropic_ribet_of_odd`, `isotropic_ribet_of_card_witness_genusThree`
+  (`docs/LATTICE-WALKS.md` §10). The walk also keeps the reductions on the plane, the middle and the dual plane
+  (`isotropic_ribet_keeps`, `docs/LATTICE-WALKS.md` §8).
+- **Statement.**
+  - The walk of 1.47 needs `½` only to make a residual stable complement coisotropic. The lift
+    needs none: the alternating defect, which is `0` modulo `ϖ`, is `U − Uᵀ` for its strictly
+    upper part `U`.
+  - In every residue characteristic the walk ends at a lattice of the same type with **no
+    coisotropic stable complement** to the plane. For `e ≥ 1`, the middle link is non-split or
+    the corner has **no symmetric splitting**.
+  - In characteristic 2 this is weaker than "non-split", and the walk cannot give more. In Lean
+    (`LatticeWalks/SiegelCharTwo.lean`), a representation of `GL₂(O)` in `GSp₄(O)` with multiplier `det`,
+    `σ(A) = (A, E₁₂adj(A)ᵀ − AE₁₂; 0, adj(A)ᵀ)`, splits in every characteristic. It has a
+    symmetric splitting iff `2 ≠ 0` in `k` (`exRep_not_symSplit`, `exRep_symSplit`, over `ℤ₂`:
+    `siegel_charTwo_padic`).
+  - **The odd-order criterion.** If the residual action on the plane, with the multiplier,
+    factors through a finite group `Γ` of order invertible in `k` (odd order when `2 = 0`), the
+    final lattice is **non-split** (`isotropic_ribet_of_card`). The two stable complements
+    `(ξ ζ)` and `(ξ ζᵀ + ϖ̄ᵉq)` differ by an alternating `Δ` with `ᾱΔᾱᵀ = ν̄Δ`. Averaging the
+    strictly upper part of `Δ` over `Γ`, twisted by `μ⁻¹`, gives `Y` with `Y − Yᵀ = Δ`, and
+    `(ξ ζ − Y)` is coisotropic. Only the plane and the multiplier enter `Γ`. For a line,
+    `Δ` is `1 × 1` and so `0`, which is why the Klingen walk needs no condition on `2`.
+  - **Corollaries (`docs/LATTICE-WALKS.md` §11).** Galois form (`isotropic_ribet_galois`: finite `k`,
+    `p ∤ |image of plane and multiplier|`); a diagonal plane (`isotropic_ribet_diagonal`) or a
+    plane that is a line over a finite field `k'` (`isotropic_ribet_field`, a nonsplit Cartan)
+    needs no condition at all. Tori have order prime to `p`.
+  - **Link with the `ℚ(ζ₁₂)` table.** `χ₋₄(ℓ)`, `χ₋₃(ℓ)` decide split / inert / ramified, hence
+    whether a CM plane action is a torus. At `ℓ = 2`, `E_ρ[2]` has image `GL₂(𝔽₂) ≅ S₃` over `ℚ`
+    (the `docs/LATTICE-WALKS.md` §9 group), and `𝔽₄ˣ ≅ C₃` over the `χ₋₃` field `ℚ(√−3)`, where the full conclusion
+    returns. In Lean (`LatticeWalks/RhoTwoTorsion.lean`, `docs/LATTICE-WALKS.md` §12): `card_gal_twoCubic` (`6`),
+    `card_gal_twoCubic_K3` (`3`), `gal_K3_root` (Galois acts by one cube root of unity), `add_cm`
+    (`[η]` has matrix `c = [[0, 1], [1, 1]]` on `E_ρ[2]`), and `isotropic_ribet_cm_two`: a plane
+    action commuting with `c` in characteristic `2` gives non-split, since the commutant `k[c]`
+    and `kˣ` have no involutions. The sign character of `S₃` is `χ₋₃` (discriminant `−27/16`),
+    so the obstruction at `2` is the table's own row.
+- **Classical link.** The obstruction is the cokernel of `Δ ↦ Δ − Δᵀ` on equivariant tensors. The
+  docstring of TauCeti's
+  `finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible` states that
+  this map is onto when `|G|` is invertible in `k`, in every characteristic, by averaging (TauCeti's
+  `Representation.exists_mem_invariantForms_sub_flip_eq`, Maschke's argument). So the obstruction
+  needs an image of even order. Our link reaching the classical fact: the walk's continuation
+  condition is that surjectivity, applied to the corner extension. `LatticeWalks/OddOrder.lean` proves the
+  version twisted by the multiplier, for matrices, without `½`.
+- **Could parallel.** Polarised `2`-adic Galois representations (abelian varieties at `p = 2`),
+  where symmetric versus alternating is the usual characteristic-2 subtlety of quadratic and
+  symplectic forms. Not formalised.
+
+### 1.50 The Ribet class: a non-split lattice is a cocycle, cut out by `ρ` modulo `ϖ · det P` (5 Dec 2026)
+
+- **Status.** Lean, standard axioms (S74, `docs/S74-GALOIS-SELMER.md`).
+  - `GaloisSelmer/RibetClass.lean`: `charRep`, `extChar`, `extCharSwap`, `extFun`, `extFun_mem_cocycles₁`,
+    `extFun_mem_coboundaries₁_iff`, `H1π_extCocycle_eq_zero_iff`, `ribet_class`, `ribet_class_swap`, `ribet_class_both`,
+    `dvd_sub_of_conj`, `extFun_eq_of_dvd`, `conj_eq_one`, `extFun_mul_of_eq_one`, `congrSubgroup`,
+    `extFun_mul_of_mem_congrSubgroup`, `isLocallyConstant_extFun`.
+  - `GaloisSelmer/RibetUnramified.lean`: `descend`, `galRepS`, `ribet_class_unramifiedOutside`,
+    `trivial_on_inertiaOutside_of_local`.
+  - At `q ∣ N` (5 Dec 2026): `GaloisSelmer/RibetLocal.lean` (`law_conj`, `law_eq_zero_of_frob`,
+    `res_diag_eq_one_of_unipotent`, `ribet_class_unramified_at`) and `GaloisSelmer/RibetLocalGalois.lean`
+    (`map_frob_conj_eq_pow`, `ribet_class_unramified_at_place`, `examples_at_level`, `ribet_class_unramified_outside_and_at`).
+  - Locally trivial iff unramified (5 Dec 2026): `GaloisSelmer/RibetLocalTrivial.lean` (`lawKernel`,
+    `law_vanish_inertia_iff_coboundary`, `resCocycle`, `ribet_class_res_eq_zero_iff_unramified`,
+    `ribet_class_res_eq_zero_at_place`, `not_dvd_bernoulli_four_num`).
+  - At `ℓ` (5 Dec 2026): `GaloisSelmer/RibetOrdinary.lean` (`exists_eq_pow_smul_primitive`, `resSplit_of_eigenvector`,
+    `ribet_class_res_eq_zero_of_eigenline`), `GaloisSelmer/OrdinaryExamples.lean` (`five_four_ordinary`,
+    `eleven_four_ordinary`), `GaloisSelmer/FLSplit.lean` (`exists_comp_eq_id_of_ker_le_fil`, `not_exists_comp_eq_id_peu`).
+  - The FL functor in rank one (5 Dec 2026): `GaloisSelmer/FLRankOne.lean` (`flPeriod`, `flPeriodHom`, `homRankOneEquiv`,
+    `IsTamePeriod.mem_rankOne_iff`, `hom_rankOne_inertia`, `hom_rankOne_frob`, `hom_rankOne_eq_smul`,
+    `isTamePeriod_adjoinRoot`, `flRankOne_adjoinRoot`, `exists_hom_rankOne_zmod`).
+  - Continuous cohomology (5 Dec 2026): `GaloisSelmer/RibetContinuous.lean` (`CharMod`, `continuousSMul_charMod`,
+    `extFun_mem_Z1`, `H1pi_contExtCocycle_eq_zero_iff`, `isOpen_congrSubgroup_galRepS`, `ribet_class_continuous`,
+    `ribet_class_continuous_inflation`, `finite_H1_charMod`, `ribet_class_continuous_finite`).
+  - The Selmer subgroup (5 Dec 2026): `GaloisSelmer/Selmer.lean` (`charLocalRes`, `selmerH1`, `unramifiedH1_charMod_eq_bot`,
+    `charLocalRes_mem_unramifiedH1_of_not_mem`, `HasOrdinaryLine`, `FrobCriterion`, `resSplit_comp_of_hasOrdinaryLine`,
+    `resSplit_comp_of_frobCriterion`, `ribet_class_selmer`, `ribet_class_mem_selmerH1`, `finite_selmerH1_galoisGroupS`).
+  - Exact Selmer orders (5 Dec 2026): `GaloisSelmer/Herbrand.lean` (`stickelbergerScalar`,
+    `eq_zero_of_stickelbergerScalar_ne_zero`, `cyclotomic13_eigen_eq_zero`, `cyclotomic61_eigen_eq_zero`),
+    `GaloisSelmer/ClassArtin.lean` (`classArtin`, `classArtin_mk0_smul`, `cocycle_eq_zero_of_classGroup_eigen`),
+    `GaloisSelmer/HerbrandSelmer.lean` (`cocycleField`, `isAdmissibleModulus_one_of_locallyTrivial`,
+    `H1_eq_zero_of_locallyTrivial`, `natCard_selmerH1_le_of_herbrand`, `natCard_selmerH1_le_cycloPow`,
+    `natCard_selmerH1_five_four_three`, `_five_four_nine`, `_eleven_four_three`, `_eleven_four_fiftySeven`).
+  - The join (5 Dec 2026): `GaloisSelmer/RibetSelmerOrder.lean` (`diag_eq_or_eq_of_trace_det`, `ribet_natCard_H1_eq`,
+    `ribet_natCard_selmerH1_eq`, `natCard_H1_five_four_three_le`, `natCard_H1_five_four_nine_le`, `ribet_five_four`,
+    `ribet_eleven_four` and siblings; cab2f7c, 896ed30).
+- **Statement.**
+  - For `σ` with reduction `(ā b̄; 0 d̄)`, `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`, so `c = b̄/d̄` is a 1-cocycle of `k(ā/d̄)`. It is a
+    coboundary `ψx − x` exactly when `b̄ = −x(d̄ − ā)`, which is `ResSplit` (1.44).
+  - So Ribet's walk produces a nonzero class in `H¹(G, k(ā/d̄))`, and the swapped walk one in `H¹(G, k(d̄/ā))`.
+  - The class of the lattice `P O²` depends on `ρ` only modulo `ϖ · det P`. From `det P·σ = adj P·ρ·P`, a congruence of `ρ`
+    modulo `ϖ det P` is a congruence of `σ` modulo `ϖ`.
+  - Hence three conditions come from one lemma: it vanishes where `ρ` is trivial (unramified outside `S`); it lives on `G_{K,S}`
+    (TauCeti's `inertiaOutsideSubgroup` is the kernel of `G_K → G_{K,S}`); it is locally constant when the congruence
+    subgroup is open.
+  - So the class is a continuous class of `G_{K,S}` with values in the discrete `k(ā/d̄)`, nonzero. Continuity changes
+    neither cocycles nor coboundaries in degree one, only which functions are allowed. It therefore sits in a finite group
+    when `S` and `k` are finite (TauCeti's `finite_H1_galoisGroupS`, Hermite).
+  - At a prime of the level where `ρ` is tame and unipotent on inertia, the cocycle restricted to inertia is additive, and
+    Frobenius acts on it by `ψ(F)` (cocycle identity) and by `q` (tame relation). So it vanishes unless `ψ(Frob_q) = q`.
+    For `1 ⊕ χ̄^{k−1}` at prime level `q`, with `ψ = χ̄^{−(k−1)}`, the exceptional case `q^{−(k−1)} = q` is `q^k ≡ 1`. That is
+    Billerey–Menares' condition for the congruence to exist at level `q`.
+  - When `ψ(Frob_q) ≠ 1`, `H¹_ur(G_q, k(ψ)) = 0`: a cocycle vanishing on inertia is `d x` with `x = c(F)/(ψ(F) − 1)` on
+    `⟨F⟩ ⊔ I`, hence on its closure, which is `G_q`. So the restriction to `G_q` is zero iff the class is unramified at `q`.
+  - With Fontaine–Laffaille at `ℓ` and Herbrand's theorem (cited), the `χ̄^{1−k}` class unramified at `q` would give
+    `A(ω^{1−k}) ≠ 0`, so `ℓ ∣ B_k`. Hence: if `q^k ≢ 1` then `ℓ ∣ B_k`. With local matching at `q` this is the necessity half
+    of Billerey–Menares' theorem, by Ribet's 1976 argument at prime level (`docs/S74-GALOIS-SELMER.md` §3a). For `k = 4`,
+    `ℓ ∤ B₄`, so the `χ̄⁻³` class of `5.4.a.a` mod 13 and `11.4.a.a` mod 61 is ramified at `q`.
+  - At `ℓ`, two eigenlines split the reduction: an eigenvector of `σ̄ = (ā b̄; 0 d̄)` off the sub line forces
+    `b̄ = x(d̄ − ā)`. The ordinary line of `ρ` (inertia by `χ^{k−1}`) is carried to the walk's lattice by `adj P`. On the
+    Fontaine–Laffaille side the same asymmetry is a jump count: an extension whose kernel has all jumps above the quotient's
+    splits (the defect lands where `φ^b = ϖφ^{b+1}` vanishes), and the other orientation carries the peu ramifié line.
+  - The period object of that functor, mod `p`, is ring theory: on an `𝔽_p`-algebra with `π^{p−1} = 0`, `Fil^i = π^i R`
+    and `φ_i(π^i y) = (−1)^i π^i y^p` (that is `p^{−i}φ` read through `π^{p−1} = −p`). On the rank-one object of jump `j`
+    with `φ^j = u`, `Hom` is `{c π^j : c^p = (−1)^j u c}`, a line over `𝔽_p`. Inertia `π ↦ ζπ` acts by `ζ^j` and Frobenius
+    by `(−1)^j u`. So the rule "jump `j` ↔ `ω^j`" used in the previous bullet is a theorem on the tame period
+    `k[π]/(π^{p−1})`; its comparison with `A_cris` and with `O_{K̄}/p` is cited.
+  - The local conditions are properties of `ρ`, not of the lattice. An ordinary line, or unipotent inertia with
+    `ψ(Frob) ∉ {1, q}`, splits the reduction of every lattice `P⁻¹ρP` with the same diagonal reduction. So the walk's one
+    lattice, chosen before any place, satisfies all of them at once, and the class lies in the Selmer group
+    `⋂_v res_v⁻¹(L_v)` of `H¹(G_{K,S}, k(ψ))`. At `q` with `ψ|_{G_q} ≠ 1`, "unramified" and "strict" coincide, since
+    `#H¹_ur = #H⁰ = 1`.
+  - The local groups have order `#k^{[ψ = 1] + [ψ = ω] + [p = ℓ][K_v : ℚ_p]}` (Tate's local Euler characteristic and
+    duality, TauCeti's). For `ψ = ω^{a+1}` at `v ∤ ℓ` the brackets are `q^{a+1} ≡ 1` and `q^a ≡ 1`, since the kernel of
+    `ω^j` is closed and contains `⟨Frob⟩ ⊔ I`. For the examples `H¹(ℚ_q, ω³) = 0` (the condition at `q` is empty) and
+    `H¹(ℚ_q, ω⁻³)` is a line of ramified classes, because `q⁴ ≡ 1 (mod ℓ)`. The exponent `4 = k` that makes `q^k ≡ 1`
+    (Billerey–Menares' level condition) is also the exponent that makes the dual `ω⁴` trivial at `q`, so `H²(ℚ_q, ω⁻³) ≠ 0`.
+    The congruence condition and the local Euler characteristic count the same thing. Relaxing one place multiplies a Selmer
+    group by at most the local order (S74 §3f).
+  - A class locally trivial at every place of `S` cuts out, on `Gal(ℚˢ/ℚ(μ_ℓ))`, an abelian extension of `ℚ(μ_ℓ)`
+    unramified everywhere, on which `Gal(ℚ(μ_ℓ)/ℚ)` acts through `ψ`. The Artin map is Galois-equivariant, so the class
+    becomes a `ψ`-eigenvector of `Cl(ℚ(μ_ℓ)) ⊗ 𝔽_ℓ`, which Stickelberger kills when its scalar `∑ ⌊2c(σ)/ℓ⌋ψ(σ)⁻¹` is
+    nonzero. So the strict Selmer group is zero, and relaxing one place gives `#Sel ≤ #H¹(ℚ_{v₀}) = ℓ`. For both examples
+    and both twists the Selmer group of the Ribet class is a line (S74 §3g). The order of the full `H¹(G_{ℚ,S})` is not
+    needed for this.
+  - Trace and determinant alone fix the twist: `(ā − 1)(d̄ − 1) = 0` pointwise, and a group is not a union of two proper
+    subgroups. So `ψ = ā/d̄` is `χ` or `χ⁻¹`, with no reducibility argument. For `ψ = ω³` the local `H¹` at `q` vanishes,
+    so relaxing everywhere loses nothing, and the same bound gives the whole `H¹(G_{ℚ,S}, k(ω³))`: a line, the value from
+    Tate's global Euler characteristic, here without it. For `ω⁻³` one more relaxed place gives `≤ ℓ²`, the upper half
+    of the expected plane (S74 §3h).
+  - The lower half comes from units. An `S`-unit `W` of `ℚ(μ_ℓ)` in the `ω^a` eigenspace modulo `ℓ`-th powers gives a
+    Kummer homomorphism `n ↦ dlog_ζ(n W^{1/ℓ} / W^{1/ℓ})` on `ker ω` that transforms by `ω^{ℓ−a}`. An equivariant,
+    `ℓ`-torsion homomorphism on a normal subgroup with cyclic quotient extends to a cocycle along the powers of one
+    element, `g₀^ℓ` with `ω(g₀)` a generator; no splitting of `1 → ker ω → G → (ℤ/ℓ)ˣ → 1` is needed. The `ω⁴`
+    projections of `1 + ζ` and of a unit above `q` are independent modulo `ℓ`-th powers, as two test primes show by
+    reduction. So `H¹(G_{ℚ,S}, k(ω⁻³))` is a plane for both examples: one dimension from the cyclotomic units, one from
+    the prime `q` (S74 §3i). The `ω³` side is a line and the `ω⁻³` side a plane, and the difference is the one prime `q`
+    with `q⁴ ≡ 1`.
+  - Inside the plane the strict condition at `ℓ` picks one line, and it can be named: `[x c₁ + c₂]` with `W₂ W₁ˣ`
+    congruent to an `ℓ`-th power modulo `ℓ λ²`, `x = 3` for 13 and `x = 31` for 61. Its local triviality is a statement
+    about norms: an automorphism that fixes `ζ` and keeps distances cannot move an `ℓ`-th root of a unit that lies within
+    `‖1 − ζ‖ˡ` of `1`. So the plane is the strict line plus the direction of the cyclotomic unit `1 + ζ`, which is what
+    relaxing the condition at `ℓ` adds (S74 §3j).
+  - The two constructions meet on that line. Ribet's lattice walk gives a class from the modular form (`ρ` reduced
+    modulo `ϖ`); Kummer theory gives one from units of `ℚ(μ_ℓ)`. Both lie in the strict line of order `ℓ`, so the walk's
+    class is `n • [x c₁ + c₂]` with `0 < n < ℓ`: the extension class of the Eisenstein congruence is, up to a unit of
+    `𝔽_ℓ`, the Kummer class of the `ω⁴` part of `π (1 + ζ)ˣ` (S74 §3j (L7), in Lean given §3h's inputs on `ρ`).
+- **The bridge to `ρ_f` (6 Dec 2026).** §3h's inputs on `ρ` now come from named classical inputs on Deligne's `ρ_f`
+  (`NewformRep`, S74 §3k). Under the congruence `ā_q = 1 + q^{w−1}`, Eichler–Shimura modulo `ϖ` at finite level is
+  equivalent to `ρ̄^{ss} ≅ 1 ⊕ ω^{w−1}` on all of `G_ℚ` (Chebotarev in both directions, `residualFrob_iff`). Brauer–Nesbitt
+  gives a stable line, the walk gives a lattice with diagonal `(1, ω^{w−1})` in either order, and its swapped half fixes
+  the order (`exists_lattice`). Every hypothesis (open congruence subgroups, unramified, span, ordinary line) moves along
+  a change of lattice. Both orders come from `ρ_f`: the class of `(1 *; 0 ω³)` spans the strict Selmer line of `ω⁻³`,
+  and the class of `(ω³ *; 0 1)` spans all of `H¹(ω³)`.
+- **The ζ(−3) loop (6 Dec 2026).** The `ω⁻³` Selmer orders are `ℓ^{v_ℓ(ζ(−3))} = 1` (zero on `S`) and
+  `ℓ^{v_ℓ((q⁴ − 1)ζ(−3))} = ℓ` (free at `q`). The `ρ_f` class is ramified at `q` from `NewformRep` alone (S74 §3l;
+  the framing with Tate classes is 1.75).
+- **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
+  Ribet (1976) and standard (`[memory]`); see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
+  classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
+  (their proof uses a constant term instead; whether this route is in the literature is not known to us). Our link: the walk's lattice
+  (1.44) gives the class with an explicit depth `n = v(det P)`. So the field cut out by the class sits inside the field of
+  `ρ mod ϖ^{n+1}`, a finite level read off from the walk rather than from compactness. The rank-one value of the
+  Fontaine–Laffaille functor is theirs (1982); `ω` through `(−p)^{1/(p−1)}` is Serre's fundamental character of level 1
+  (1972). Our link reaches it on TauCeti's category through the tame period alone, with no `A_cris`. The Eisenstein
+  lattice of `ρ_f` with the non-split extension in a prescribed order is Ribet's (1976) choice of lattice; our link
+  reaches it from the walk's two orders (1.44) and Chebotarev with TauCeti's Brauer–Nesbitt. Selmer structures
+  are Bloch–Kato's and Mazur–Rubin's; `#H¹_ur = #H⁰` is classical (Serre, *Galois cohomology* II.5.5 `[memory]`) and is
+  TauCeti's theorem here. The step from a vanishing eigenspace to a vanishing Selmer group is Herbrand's half of Herbrand–Ribet read
+  cohomologically (Washington §6.3 `[memory]`); the Selmer lines are the Greenberg–Wiles prediction. Our link reaches the
+  exact order with one relaxed place and no Poitou–Tate. It also reaches the global value `dim H¹(G_{ℚ,S}, k(ω³)) = 1`
+  (Tate's global Euler characteristic with `H² = 0`) this way. The plane is Kummer theory over `ℚ(μ_ℓ)` with the
+  `ω`-eigenspace decomposition of the `S`-units mod `ℓ`-th powers (Washington §6, §10 `[memory]`); Tate's global Euler
+  characteristic predicts `dim H¹(G_{ℚ,S}, k(ω⁻³)) = 1 + dim H²`, and our link reaches the value `2` from explicit units and
+  the local count, with no Poitou–Tate. The strict line is Kummer's and Hilbert's condition for a unit of `ℚ(μ_ℓ)` to be
+  a local `ℓ`-th power at `λ`: congruent to an `ℓ`-th power modulo `λ^{ℓ+1}` (Hilbert's *Zahlbericht*, on primary and
+  hyperprimary numbers `[memory]`), with `x` read off Kummer's logarithmic derivatives (`φ₄(1 + T) = (2⁴ − 1)B₄/4`). Our
+  link reaches the sufficiency half of that criterion by a norm argument on TauCeti's spectral norm, with no Hensel
+  lemma.
+- **Could parallel.**
+  - The same reading for the `GSp₄` walks (1.45–1.48): the off-diagonal block of a non-split Klingen or Siegel lattice
+    should be a cocycle with values in `Hom` between the Levi blocks. That is the shape of the genus-two Selmer classes of
+    Urban and Skinner–Urban. Not checked in Lean.
+  - The depth bound `n ≤ v(b)` (1.44) bounds the level `ϖ^{n+1}` of the class's field by the congruence modulus, an
+    effective version of the usual statement.
+
+### 1.75 Poles and values: Tate classes in `H⁰`, Selmer classes in `H¹` (6 Dec 2026)
+
+- **Status.** Both instances are in Lean with standard axioms; the framing that joins them is a reading.
+  - `H¹` side: `GaloisSelmer/ZetaLoop.lean` (S74 §3l; 33bc45a, bd5b5df, 07499ea): `zetaLoop_five_four_nine`,
+    `zetaLoop_eleven_four_fiftySeven`, `charLocalRes_ne_zero_of_mem_strict_five_four_nine`,
+    `NewformRep.ribet_class_ramified_five_four_nine` and their `61` siblings.
+  - `H⁰` side: `GaussianSurface/GaloisTate.lean`, `tate_EiEi_rat` (with the modelled Frobenius action; the
+    `ℓ`-adic realisation is in a batch not yet published).
+- **Statement.**
+  - (`H¹`) Take `r = ζ(−3) = 1/120` and `ψ = ω^{1−k} = ω⁻³` (`k = 4`), for `5.4.a.a` mod 13 and `11.4.a.a` mod 61.
+    The Selmer group of `κ(ψ)` that is zero at every place of `S` has `ℓ^{v_ℓ(r)} = 1` element. The one strict at `ℓ`
+    and free at `q` has `ℓ^{v_ℓ((q⁴ − 1) r)} = ℓ`. Every nonzero class of the second restricts nonzero to `q`, so the
+    Ribet class of `ρ_f` is ramified at its level.
+  - (`H¹`, primitive part nonzero; S74 §3m, `RibetDelta.lean`, 2405d8b) For `Δ` mod 691, with `ζ(−11) = 691/32760`, the
+    Ribet class of `ρ_Δ` is a nonzero class of `H¹(G_{ℚ,{691}}, k(ω⁻¹¹))` that is zero at 691. So `#Sel ≥ 691^{v₆₉₁}`.
+    Read backwards, Herbrand's step gives a nonzero `ω⁻¹¹`-part of `Hom(Cl(ℚ(μ₆₉₁)), k)`. That is Ribet's theorem at
+    691, given `NewformRep` (Deligne's `ρ_Δ`, cited), and the Stickelberger scalar vanishes there.
+  - (`H⁰`) For `E_i × E_i` over `ℚ`, the classes of `NS` fixed by every Frobenius have rank 3. That is the order
+    of the pole of `L(H², s)` at `s = 2` (S62, `tate_EiEi_rat`).
+- **The reading.** These are one conjecture read in two degrees. For a Galois representation `V`:
+  - `H⁰(ℚ, V) = Hom(1, V)` counts invariants, and Tate matches its rank with the order of a pole;
+  - `H¹_f(ℚ, V) = Ext¹_f(1, V)` counts extensions, and Bloch–Kato match its size with a special value.
+
+  Relaxing a place `q` adds `#H⁰(ℚ_q, κ(ψ⁻¹ω))` by local duality. That is the residual form of the dual Euler factor
+  (here `1 − q⁴`). In both examples it carries the whole `ℓ`, because `ℓ ∤ B₄`.
+- **Classical link.**
+  - Poles and cycles: Tate (1965).
+  - The order formula: Bloch–Kato (1990, Tamagawa numbers); Mazur–Wiles (1984): the `ω^{1−k}`-part of the class
+    group of `ℚ(μ_ℓ)` and the `ℓ`-part of `ζ(1 − k)`.
+  - Its two directions: Herbrand (1932) and Ribet (1976); `Δ` mod 691 is Ribet's example, from Ramanujan's (1916)
+    congruence.
+  - Euler factors at relaxed places: Greenberg's imprimitive Selmer groups `[memory]`.
+  - The congruence `q^k ≡ 1`: Billerey–Menares.
+
+  Our links reach this formula in two instances, primitive and imprimitive. The Selmer groups are computed from units,
+  Herbrand is applied through Stickelberger, one place is relaxed (an auxiliary place over `2` for the primitive group),
+  and neither Poitou–Tate nor Iwasawa theory is used. They also reach the ramification of Ribet's class at the level
+  (Ribet 1976, prime level) from `NewformRep`, without Fontaine–Laffaille.
+- **Could parallel.**
+  - *Weight `k`*: the same template for even `k`, `ℓ > k + 1`, a prime `q` with `q^k ≡ 1` and `ℓ ∤ B_k`, once a
+    Kummer line exists. Where `ℓ ∣ B_k` the primitive group is nonzero and Ribet's converse enters. Done for
+    `k = 12`, `ℓ = 691` (lower bound). Next in line: `k = 16`, `ℓ = 3617` (`B₁₆ = −3617/510`), and `k = 18`,
+    `ℓ = 43867` (`B₁₈ = 43867/798`). They need the congruences of the level-one cusp forms `ΔE₄` and `ΔE₆` with
+    `E₁₆` and `E₁₈`.
+  - *The upper bound*: `#Sel ≤ 691` needs Mazur–Wiles or an Euler system (cyclotomic units, Thaine–Kolyvagin–Rubin).
+    Neither is in the libraries.
+  - *Degree two*: Bloch–Kato at the edge `s = 2` for `H²(E_i × E_i)`, where `H⁰ ≠ 0`, puts the Tate classes into the
+    leading term through a regulator. S62's pole and an `ℓ`-adic realisation of `NS` would be the inputs; `E_ρ × E_ρ` likewise.
+  - *The split*: in both degrees the arithmetic sits in a cross term. For the Tate classes it is `Γ_i` in `End(E)`; for
+    the Selmer classes it is the off-diagonal entry `*` of the lattice `(1 *; 0 ω³)`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

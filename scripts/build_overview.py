@@ -28,7 +28,8 @@ GRADES = ["Lean", "Lean, given inputs", "script", "hand"]
 GRADE_CLASS = {"Lean": "g-lean", "Lean, given inputs": "g-cond", "script": "g-script", "hand": "g-hand"}
 # positions of the themes on the map (centre x, centre y) in a 960 x 610 drawing
 POS = {"ladder": (480, 60), "eta": (150, 215), "cm-tori": (480, 215), "l-functions": (810, 215),
-       "boundary": (150, 400), "siegel": (480, 400), "hodge": (810, 400), "bsd": (480, 560)}
+       "boundary": (150, 400), "siegel": (480, 400), "hodge": (810, 400), "bsd": (480, 560),
+       "galois": (150, 560)}
 BOX_W, BOX_H = 196, 62
 
 
@@ -162,8 +163,8 @@ def main():
         s = min(sx, sy)
         return (px + dx * s, py + dy * s)
 
-    svg = ['<svg class="map" viewBox="0 0 960 610" role="img" aria-label="The eight themes of the library '
-           'and the thirteen links between them; each link is listed below the figure.">',
+    svg = [f'<svg class="map" viewBox="0 0 960 610" role="img" aria-label="The {len(T["themes"])} themes of the library '
+           f'and the {len(T["links"])} links between them; each link is listed below the figure.">',
            '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
            'orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>']
     for i, l in enumerate(links, 1):

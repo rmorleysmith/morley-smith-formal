@@ -22003,6 +22003,1576 @@
    "grade": "Lean",
    "grade_text": "Lean",
    "batch": "S69"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "On `Γ₀(11)`: `g = η(z)²η(11z)²` has integer coefficients `a_n(g)`, with `a₃, …, a₁₀ = −1, 2, 1, 2, −2, 0, −2, −2`; `E₂* = −10 − 24∑σ*(n)qⁿ`; `E₄(z) = 1 + 240∑σ₃(n)qⁿ` and `E₄(11z)` restricted and level-raised to `Γ₀(11)`; and the coefficients `G₂`, `GE`, `EE` of `g²`, `gE₂*`, `E₂*²` are the Cauchy products of those of `g` and `E₂*`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_gF",
+    "TauTrack.EisensteinCongruences.ElevenFour.newform11_vals",
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_eF",
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_E₄",
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_e4",
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_e4b",
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_gg",
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_ge",
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_ee"
+   ],
+   "file": "EisensteinCongruences/ElevenFourCongruence.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "**The weight-4 identity at level 11**: `61·E₂*² = 50·E₄(z) + 6050·E₄(11z) + 8064·g² − 1728·g·E₂*` in `M₄(Γ₀(11))`, by Sturm's bound (coefficients `q⁰, …, q⁴`).",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.weight4_identity"
+   ],
+   "file": "EisensteinCongruences/ElevenFourCongruence.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "For `n ≥ 1`, `61·EE(n) = 12000σ₃(n) + 1452000σ₃(n/11) + 8064G₂(n) − 1728GE(n)`. For every `j`, `10 ∣ 6a_j(g) − a_j(E₂*)`, by the congruence `a_j(g) ≡ σ*(j) (mod 5)` of 11a; hence `h = (6g² − gE₂*)/10` has integer coefficients `h(n)`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_identity",
+    "TauTrack.EisensteinCongruences.ElevenFour.ten_dvd_term",
+    "TauTrack.EisensteinCongruences.ElevenFour.ten_dvd",
+    "TauTrack.EisensteinCongruences.ElevenFour.hI",
+    "TauTrack.EisensteinCongruences.ElevenFour.hI_spec"
+   ],
+   "file": "EisensteinCongruences/ElevenFourCongruence.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "`f = h + √3·g² = (6/10 + √3)·g² − (1/10)·g·E₂*` has `a_n(f) = h(n) + √3·G₂(n)`, and `f = q + (1 + √3)q² + (−1 − 4√3)q³ + (−4 + 2√3)q⁴ + ⋯` with `a₁₁(f) = −11`: the coefficients of LMFDB 11.4.a.a at `β ↦ √3`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.fPlus",
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_fPlus",
+    "TauTrack.EisensteinCongruences.ElevenFour.fPlus_low"
+   ],
+   "file": "EisensteinCongruences/ElevenFourCongruence.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "**The congruence modulo 61**: `h(n) + 8·G₂(n) ≡ σ₃(n) − σ₃(n/11) (mod 61)` for every `n ≥ 1`. Since `8² ≡ 3 (mod 61)`, this is `a_n(f) ≡ σ₃(n) − σ₃(n/11)` modulo the prime `(61, √3 − 8)` of `ℤ[√3]`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.congruence61"
+   ],
+   "file": "EisensteinCongruences/ElevenFourCongruence.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "`M₂(Γ₀(11)) = ℂE₂* + ℂg`. For a cusp form `F` of weight 4 on `Γ₀(11)`, `F/g` is a modular form of weight 2 (`g` has no zeros on `ℍ`, and the quotient is bounded at every cusp); hence **`S₄(Γ₀(11)) = ℂg² + ℂgE₂*`**.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.M2_span",
+    "TauTrack.EisensteinCongruences.ElevenFour.eta11Form_ne_zero'",
+    "TauTrack.EisensteinCongruences.ElevenFour.isBoundedAtImInfty_div_slash4",
+    "TauTrack.EisensteinCongruences.ElevenFour.ratio",
+    "TauTrack.EisensteinCongruences.ElevenFour.cuspForm_span"
+   ],
+   "file": "EisensteinCongruences/ElevenFourEigen.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "The Hecke operators `Tₙ` on `S₄(Γ₀(11))` (TauCeti) satisfy `a_m(TₙF) = ∑ d³·a_{mn/d²}(F)`, the sum over the divisors `d` of `gcd(m, n)` with `11 ∤ d`, and commute with each other (by TauCeti's Atkin–Lehner anti-involution).",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.hk",
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_hk",
+    "TauTrack.EisensteinCongruences.ElevenFour.hk_comm"
+   ],
+   "file": "EisensteinCongruences/ElevenFourEigen.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "For `f_s = (6/10 + s)·g² − (1/10)·g·E₂*`: `a_n(f_s) = h(n) + s·G₂(n)`, and `f_{√3} = f`; for `s² = 3`, `T₂f_s = (1 + s)f_s` by Sturm's bound (coefficients up to `q⁸`); `f_s ≠ 0`, and for `s ≠ 0` the forms `f_s`, `f_{−s}` span `S₄(Γ₀(11))`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.fS",
+    "TauTrack.EisensteinCongruences.ElevenFour.coeff_fS",
+    "TauTrack.EisensteinCongruences.ElevenFour.coe_fS_sqrt",
+    "TauTrack.EisensteinCongruences.ElevenFour.hG_vals",
+    "TauTrack.EisensteinCongruences.ElevenFour.hk_two_fS",
+    "TauTrack.EisensteinCongruences.ElevenFour.fS_ne_zero",
+    "TauTrack.EisensteinCongruences.ElevenFour.exists_eq_fS_add"
+   ],
+   "file": "EisensteinCongruences/ElevenFourEigen.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "**`f_s` is a Hecke eigenform** for `s² = 3`: `Tₙf_s = a_n(f_s)·f_s` for every `n ≥ 1`, since `Tₙf_s` lies in the `(1 + s)`-eigenspace of `T₂`, which is the line `ℂf_s`. In particular `f = f_{√3}` is the normalised eigenform with the coefficients of 11.4.a.a.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.hk_fS",
+    "TauTrack.EisensteinCongruences.ElevenFour.hk_fPlus"
+   ],
+   "file": "EisensteinCongruences/ElevenFourEigen.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "**11.4.a.a is congruent to `E₄` modulo `(61, √3 − 8)`**: the Hecke eigenform `f ∈ S₄(Γ₀(11))` has `a_n(f) = h(n) + √3·G₂(n)` with `h`, `G₂` integer valued and `h(n) + 8G₂(n) ≡ σ₃(n) − σ₃(n/11) (mod 61)`, so under `ℤ[√3] → 𝔽₆₁`, `√3 ↦ 8`, it reduces to the Eisenstein series with coefficients `σ₃(n) − σ₃(n/11)`, that is `(E₄(z) − E₄(11z))/240`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.eleven_four_eisenstein_61"
+   ],
+   "file": "EisensteinCongruences/ElevenFourEigen.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "`E₂(−1/u) = u²E₂(u) − (πi/ζ(2))·u`, and `E₂*(−1/(11z)) = −11z²·E₂*(z)`, the same law as `g`; hence `f_s(−1/(11z)) = 121z⁴·f_s(z)`, and **the Fricke eigenvalue of `f_s` is `+1`** for every `s`, in particular for 11.4.a.a.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.E2_S_smul",
+    "TauTrack.EisensteinCongruences.ElevenFour.correctedE2_fricke",
+    "TauTrack.EisensteinCongruences.ElevenFour.fS_fricke",
+    "TauTrack.EisensteinCongruences.ElevenFour.fS₁",
+    "TauTrack.EisensteinCongruences.ElevenFour.normalizedFrickeOperatorCusp_fS"
+   ],
+   "file": "EisensteinCongruences/ElevenFourFricke.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "**The functional equation of 11.4.a.a, root number `+1`**: `Λ₁₁(4 − s) = Λ₁₁(s)` for `Λ₁₁(s) = 11^{s/2}(2π)^{−s}Γ(s)L(f, s)` (TauCeti's functional equation for Fricke eigenforms).",
+   "lean": [
+    "TauTrack.EisensteinCongruences.ElevenFour.frickeCompletedL_fS_four_sub"
+   ],
+   "file": "EisensteinCongruences/ElevenFourFricke.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "The character `d ↦ (−1/d)⁴(5/d)⁴` of `f = η(z)⁴η(5z)⁴` is trivial (a Kronecker symbol with coprime arguments has fourth power `1`), so `f ∈ S₄(Γ₀(5))`; `[SL₂(ℤ) : Γ₀(5)] = 6`; `f = q − 4q² + 2q³ + 8q⁴ − 5q⁵ + ⋯` (LMFDB 5.4.a.a); and `E₂* = E₂(z) − 5E₂(5z) = −4 − 24∑σ*(n)qⁿ`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.FiveFour.kroneckerSym_pow_four",
+    "TauTrack.EisensteinCongruences.FiveFour.etaPairChar_five",
+    "TauTrack.EisensteinCongruences.FiveFour.f5",
+    "TauTrack.EisensteinCongruences.FiveFour.coe_f5",
+    "TauTrack.EisensteinCongruences.FiveFour.card_quotient_Γ₅",
+    "TauTrack.EisensteinCongruences.FiveFour.coeff_fF",
+    "TauTrack.EisensteinCongruences.FiveFour.newform5_one",
+    "TauTrack.EisensteinCongruences.FiveFour.newform5_two",
+    "TauTrack.EisensteinCongruences.FiveFour.newform5_vals",
+    "TauTrack.EisensteinCongruences.FiveFour.coeff_eF"
+   ],
+   "file": "EisensteinCongruences/FiveFourCongruence.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "**The weight-4 identity at level 5**: `13·E₂*² = 8·E₄(z) + 200·E₄(5z) + 576·f` in `M₄(Γ₀(5))`, by Sturm's bound (coefficients `q⁰, q¹, q²`); for `n ≥ 1`, `13·EE(n) = 1920σ₃(n) + 48000σ₃(n/5) + 576a_n(f)`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.FiveFour.weight4_identity",
+    "TauTrack.EisensteinCongruences.FiveFour.coeff_identity"
+   ],
+   "file": "EisensteinCongruences/FiveFourCongruence.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "**5.4.a.a is congruent to `E₄` modulo 13**: `a_n(f) ≡ σ₃(n) − σ₃(n/5) (mod 13)` for every `n ≥ 1`, the coefficients of `(E₄(z) − E₄(5z))/240`; at `n = 5` it reads `a₅ = −5 ≡ 5³`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.FiveFour.congruence13"
+   ],
+   "file": "EisensteinCongruences/FiveFourCongruence.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "With `G(z) = η(z)²η(5z)²` and `f = G²`: `G(−1/w) = −(w²/5)·G(w/5)` and `G(−1/(5z)) = −5z²·G(z)`, so `f(−1/(5z)) = 25z⁴·f(z)`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.FiveFour.g5",
+    "TauTrack.EisensteinCongruences.FiveFour.f5_eq_sq",
+    "TauTrack.EisensteinCongruences.FiveFour.g5_S_smul",
+    "TauTrack.EisensteinCongruences.FiveFour.g5_frickeGL_smul",
+    "TauTrack.EisensteinCongruences.FiveFour.f5_fricke"
+   ],
+   "file": "EisensteinCongruences/FiveFourFricke.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "**The Fricke eigenvalue of 5.4.a.a is `+1`**, and **`Λ₅(4 − s) = Λ₅(s)`** for `Λ₅(s) = 5^{s/2}(2π)^{−s}Γ(s)L(f, s)`: root number `+1`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.FiveFour.f5₁",
+    "TauTrack.EisensteinCongruences.FiveFour.normalizedFrickeOperatorCusp_f5",
+    "TauTrack.EisensteinCongruences.FiveFour.frickeCompletedL_f5_four_sub"
+   ],
+   "file": "EisensteinCongruences/FiveFourFricke.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "If `a = 1 + c` in a commutative ring, `X² − aX + c = (X − 1)(X − c)`. With `χ̄` the mod-`ℓ` cyclotomic character of `Gal(L/ℚ)` (`hζ.autToPow ℚ`), `1 ⊕ χ̄³` on `𝔽_ℓ²` is the product of two of TauCeti's one-dimensional representations, is semisimple, and `g` acts on it with characteristic polynomial `(X − 1)(X − χ̄(g)³)`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.EisensteinGalois.heckePoly_eq",
+    "TauTrack.EisensteinCongruences.EisensteinGalois.cubeChar",
+    "TauTrack.EisensteinCongruences.EisensteinGalois.eisRep",
+    "TauTrack.EisensteinCongruences.EisensteinGalois.charpoly_eisRep"
+   ],
+   "file": "EisensteinCongruences/EisensteinGalois.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "`FrobCondition L ρ a S`: at every prime `q ∉ S` unramified in `L`, every arithmetic Frobenius at a prime of `𝓞_L` above `q` acts on `ρ` with characteristic polynomial `X² − ā_qX + q³`. If `ℓ ∈ S` and `ā_q = 1 + q³` at every prime `q ∉ S`, then `1 ⊕ χ̄³` satisfies it (`χ̄(Frob_q) = q`).",
+   "lean": [
+    "TauTrack.EisensteinCongruences.EisensteinGalois.FrobCondition",
+    "TauTrack.EisensteinCongruences.EisensteinGalois.natCast_notMem",
+    "TauTrack.EisensteinCongruences.EisensteinGalois.frobCondition_eisRep"
+   ],
+   "file": "EisensteinCongruences/EisensteinGalois.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "Under that congruence, if `ρ` satisfies `FrobCondition`, then every `g ∈ Gal(L/ℚ)` acts on `ρ` with the characteristic polynomial `(X − 1)(X − χ̄(g)³)` of `1 ⊕ χ̄³` (Chebotarev: every `g` is a Frobenius at infinitely many primes).",
+   "lean": [
+    "TauTrack.EisensteinCongruences.EisensteinGalois.charpoly_eq_of_frobCondition"
+   ],
+   "file": "EisensteinCongruences/EisensteinGalois.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "**`ρ^{ss} ≅ 1 ⊕ χ̄³`.** Under that congruence, a finite-dimensional representation `ρ` of `Gal(L/ℚ)` over `𝔽_ℓ` satisfies `FrobCondition` exactly when its semisimplification is isomorphic to `1 ⊕ χ̄³` (Chebotarev, then Brauer–Nesbitt).",
+   "lean": [
+    "TauTrack.EisensteinCongruences.EisensteinGalois.frobCondition_iff"
+   ],
+   "file": "EisensteinCongruences/EisensteinGalois.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "**Level 5, Galois side.** `a_q(5.4.a.a) ≡ 1 + q³ (mod 13)` and `X² − a_qX + q³ ≡ (X − 1)(X − q³)` at every prime `q ≠ 5`; for `L` containing a primitive 13th root of unity and `S ∋ 5, 13`, a representation of `Gal(L/ℚ)` over `𝔽₁₃` has Frobenius characteristic polynomials `X² − a_q(5.4.a.a)X + q³` at the good primes exactly when `ρ^{ss} ≅ 1 ⊕ χ̄₁₃³`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.EisensteinGalois.newform5_prime",
+    "TauTrack.EisensteinCongruences.EisensteinGalois.heckePoly_five",
+    "TauTrack.EisensteinCongruences.EisensteinGalois.five_four_galois"
+   ],
+   "file": "EisensteinCongruences/EisensteinGalois.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "EisensteinCongruences",
+   "result": "**Level 11, Galois side.** With `ā_n = h(n) + 8G₂(n)`, the reduction of `a_n(11.4.a.a) = h(n) + √3·G₂(n)` modulo `(61, √3 − 8)` (residue field `𝔽₆₁`): `ā_q ≡ 1 + q³ (mod 61)` and `X² − ā_qX + q³ ≡ (X − 1)(X − q³)` at every prime `q ≠ 11`; for `L` containing a primitive 61st root of unity and `S ∋ 11, 61`, a representation of `Gal(L/ℚ)` over `𝔽₆₁` has Frobenius characteristic polynomials `X² − ā_qX + q³` at the good primes exactly when `ρ^{ss} ≅ 1 ⊕ χ̄₆₁³`.",
+   "lean": [
+    "TauTrack.EisensteinCongruences.EisensteinGalois.a11",
+    "TauTrack.EisensteinCongruences.EisensteinGalois.a11_prime",
+    "TauTrack.EisensteinCongruences.EisensteinGalois.heckePoly_eleven",
+    "TauTrack.EisensteinCongruences.EisensteinGalois.eleven_four_galois"
+   ],
+   "file": "EisensteinCongruences/EisensteinGalois.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "For `M = (a b; c d) ∈ M₂(O)` and `Y ∈ O`, the defect `Q_M(Y) = b + Y(a − d) − cY²` is `O`-linear in `M`, vanishes exactly when the line through `(Y, 1)` is `M`-stable, and equals `1` at `M = E₀₁`. If `ϖⁿ ∣ Q_{ρ(g)}(Y)` for every `g`, `ρ` acts on the lattice `P_{n,Y}O²`, `P_{n,Y} = (ϖⁿ Y; 0 1)`, `det P_{n,Y} = ϖⁿ`. If that reduction splits (`β̄ = x̄(d̄ − ā)` for some `x̄ ∈ k`, equivalently the reduced matrices share an eigenvector `(x̄, 1)` off `k e₀`), then `Y + ϖⁿx` is good at depth `n + 1`; if `b·E₀₁` lies in the `O`-span of `ρ(G)`, a good `Y` at depth `n` forces `ϖⁿ ∣ b`; so for `b ≠ 0` the walk stops at a non-split lattice.",
+   "lean": [
+    "TauTrack.LatticeWalks.RibetWalk.defect",
+    "TauTrack.LatticeWalks.RibetWalk.defect_eq_zero_iff",
+    "TauTrack.LatticeWalks.RibetWalk.defect_single",
+    "TauTrack.LatticeWalks.RibetWalk.Good",
+    "TauTrack.LatticeWalks.RibetWalk.latMat",
+    "TauTrack.LatticeWalks.RibetWalk.det_latMat",
+    "TauTrack.LatticeWalks.RibetWalk.walkRep",
+    "TauTrack.LatticeWalks.RibetWalk.conj_walkRep",
+    "TauTrack.LatticeWalks.RibetWalk.ResSplit",
+    "TauTrack.LatticeWalks.RibetWalk.resSplit_iff",
+    "TauTrack.LatticeWalks.RibetWalk.good_succ",
+    "TauTrack.LatticeWalks.RibetWalk.pow_dvd_of_good",
+    "TauTrack.LatticeWalks.RibetWalk.exists_good_not_split"
+   ],
+   "file": "LatticeWalks/RibetWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**Ribet's lemma for `GL₂`, without distinct characters** (Ribet 1976, Prop. 2.1; Bellaïche 2003): let `ρ : G → M₂(O)` have upper-triangular reduction and let `b·E₀₁` lie in the `O`-span of `ρ(G)` for some `b ≠ 0`. Then on some lattice `PO²` (`det P ≠ 0`, `ρ(g)P = Pσ(g)`) the reduction is upper triangular with the same diagonal `ā, d̄` and is not split. With `b·E₁₀` in the span the same holds with diagonal `d̄, ā` (through `P₀ = (0 1; ϖ 0)`), and when `b·M` lies in the span for every `M` both orders hold.",
+   "lean": [
+    "TauTrack.LatticeWalks.RibetWalk.ribet_lemma",
+    "TauTrack.LatticeWalks.RibetWalk.swapMat",
+    "TauTrack.LatticeWalks.RibetWalk.ribet_lemma_swap",
+    "TauTrack.LatticeWalks.RibetWalk.ribet_lemma_both"
+   ],
+   "file": "LatticeWalks/RibetWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "If `ρ(G)` spans `M₂(K)` over the fraction field `K`, then `b·M` lies in the `O`-span of `ρ(G)` for one `b ≠ 0` and every `M`, and this transfers along a change of lattice; so both non-split orders exist when `K[ρ(G)] = M₂(K)`. If the reduction fixes a line `k v` with character `χ`, a change of basis in `GL₂(O)` (a shear `(1 0; y 1)` or the flip `(0 1; 1 0)`) makes it upper triangular with `χ` in the corner, and with `K[ρ(G)] = M₂(K)` there are lattices with non-split reduction having `χ` as sub and having `χ` as quotient.",
+   "lean": [
+    "TauTrack.LatticeWalks.RibetWalk.exists_smul_mem_span_of_span_eq_top",
+    "TauTrack.LatticeWalks.RibetWalk.fullRank_conj",
+    "TauTrack.LatticeWalks.RibetWalk.ribet_lemma_of_span_eq_top",
+    "TauTrack.LatticeWalks.RibetWalk.exists_triangular",
+    "TauTrack.LatticeWalks.RibetWalk.ribet_lemma_of_stable_line"
+   ],
+   "file": "LatticeWalks/RibetWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "The Iwahori monoid `{M : ϖ ∣ M₁₀}` and the principal congruence monoid `{M : M ≡ 1 mod ϖ}` satisfy every hypothesis of the two-order lemma with `b = ϖ`. For the second both residual characters are trivial, and some lattice has reduction a non-split extension of `1` by `1`, a case excluded by the hypothesis `ā ≠ d̄` of Ribet's form.",
+   "lean": [
+    "TauTrack.LatticeWalks.RibetWalk.iwahori",
+    "TauTrack.LatticeWalks.RibetWalk.iwahori_hyps",
+    "TauTrack.LatticeWalks.RibetWalk.principal",
+    "TauTrack.LatticeWalks.RibetWalk.principal_hyps",
+    "TauTrack.LatticeWalks.RibetWalk.principal_ribet"
+   ],
+   "file": "LatticeWalks/RibetWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "For `M = (A B; C D)` over `n ⊕ m` and `Y ∈ M_{n×m}(O)`, the Riccati defect `R_M(Y) = B + AY − YD − YCY` is `O`-linear in `M`, vanishes exactly when the graph of `Y` (the column span of `(Y; 1)`) is `M`-stable, and is `E_{ij}` at `M = (0 E_{ij}; 0 0)`. If `ϖᵉ` divides every `R_{ρ(g)}(Y)`, `ρ` acts on the lattice of `(ϖᵉ·1 Y; 0 1)`, of determinant `ϖ^{e·#n}`.",
+   "lean": [
+    "TauTrack.LatticeWalks.SiegelWalk.riccati",
+    "TauTrack.LatticeWalks.SiegelWalk.riccati_eq_zero_iff",
+    "TauTrack.LatticeWalks.SiegelWalk.riccati_single",
+    "TauTrack.LatticeWalks.SiegelWalk.Good",
+    "TauTrack.LatticeWalks.SiegelWalk.latMat",
+    "TauTrack.LatticeWalks.SiegelWalk.det_latMat",
+    "TauTrack.LatticeWalks.SiegelWalk.walkFun",
+    "TauTrack.LatticeWalks.SiegelWalk.conj_walkFun",
+    "TauTrack.LatticeWalks.SiegelWalk.walkRep"
+   ],
+   "file": "LatticeWalks/SiegelWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**Ribet's lemma, block form.** Let `ρ : G → M_{n⊕m}(O)` have block upper-triangular reduction (`C̄ = 0`) and let `b·(0 E_{ij}; 0 0)` lie in the `O`-span of `ρ(G)` with `b ≠ 0`. A stable complement `graph X̄` of the reduction (a solution of the Sylvester equation `β̄ + ĀX̄ − X̄D̄ = 0`) moves the walk to `Y + ϖᵉX`, the depth is bounded by `ϖᵉ ∣ b`, and the walk ends at a lattice whose reduction keeps the diagonal blocks and has no stable complement to the sub. The span hypothesis follows from `K[ρ(G)] = M(K)`.",
+   "lean": [
+    "TauTrack.LatticeWalks.SiegelWalk.ResSplit",
+    "TauTrack.LatticeWalks.SiegelWalk.good_succ_of",
+    "TauTrack.LatticeWalks.SiegelWalk.good_succ",
+    "TauTrack.LatticeWalks.SiegelWalk.pow_dvd_of_good",
+    "TauTrack.LatticeWalks.SiegelWalk.exists_good_not_split",
+    "TauTrack.LatticeWalks.SiegelWalk.walkFun_blocks",
+    "TauTrack.LatticeWalks.SiegelWalk.block_ribet",
+    "TauTrack.LatticeWalks.SiegelWalk.exists_smul_mem_span_of_span_eq_top",
+    "TauTrack.LatticeWalks.SiegelWalk.block_ribet_of_span_eq_top"
+   ],
+   "file": "LatticeWalks/SiegelWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "For the standard symplectic form `J` on `O^{2l}`: the lattice `P = (ϖᵉ·1 Y; 0 1)` satisfies `PᵀJP = ϖᵉJ` exactly when `Yᵀ = Y`, and conjugation by such `P` keeps similitudes and their multiplier; at symmetric `Y` the reduced walk satisfies `ĀᵀD̄ = D̄ᵀĀ = ν̄` and `D̄ᵀβ̄ = β̄ᵀD̄`. Over a field the splitting equation of such a reduction is transpose invariant (`graph X̄ᵀ` is the symplectic orthogonal of `graph X̄`), so for `2 ≠ 0` the average `(X̄ + X̄ᵀ)/2` is a symmetric solution and the walk through symmetric `Y` continues while any stable complement exists.",
+   "lean": [
+    "TauTrack.LatticeWalks.SiegelWalk.symplectic_blocks",
+    "TauTrack.LatticeWalks.SiegelWalk.latMat_symplectic",
+    "TauTrack.LatticeWalks.SiegelWalk.latMat_symplectic_iff",
+    "TauTrack.LatticeWalks.SiegelWalk.symplectic_of_conj",
+    "TauTrack.LatticeWalks.SiegelWalk.walkFun_reduced",
+    "TauTrack.LatticeWalks.SiegelWalk.transpose_solves",
+    "TauTrack.LatticeWalks.SiegelWalk.average_solves",
+    "TauTrack.LatticeWalks.SiegelWalk.lift_transpose",
+    "TauTrack.LatticeWalks.SiegelWalk.symplectic_step"
+   ],
+   "file": "LatticeWalks/SiegelWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**Ribet's lemma for the Siegel parabolic.** Let `ρ : G → GSp₂ₗ(O)` (`ρᵀJρ = νJ`, `ν` unit valued) have reduction in the Siegel parabolic, let `b·(0 E_{ij}; 0 0)` lie in the `O`-span of `ρ(G)` with `b ≠ 0`, and let `2 ≠ 0` in `k`. Then for some symmetric `Y` the lattice `P = (ϖᵉ·1 Y; 0 1)` has `PᵀJP = ϖᵉJ`, `ρ` acts on it in `GSp₂ₗ(O)` with the same `ν`, the reduction lies in the Siegel parabolic with the same diagonal blocks, and it has no stable complement to the Lagrangian sub; the same holds from `K[ρ(G)] = M₂ₗ(K)`. The Siegel congruence monoid `{M ∈ Sp₂ₗ(O) : C̄ = 0}` satisfies every hypothesis with `ν = 1`, `b = 1`.",
+   "lean": [
+    "TauTrack.LatticeWalks.SiegelWalk.siegel_ribet",
+    "TauTrack.LatticeWalks.SiegelWalk.siegel_ribet_of_span_eq_top",
+    "TauTrack.LatticeWalks.SiegelWalk.siegelMonoid",
+    "TauTrack.LatticeWalks.SiegelWalk.siegelMonoid_hyps",
+    "TauTrack.LatticeWalks.SiegelWalk.siegel_ribet_witness"
+   ],
+   "file": "LatticeWalks/SiegelWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "For a form `(0 E; −Eᵀ J₁)` the lattice of `(ϖᵉ Y; 0 1)` has Gram matrix `(0 ϖᵉE; −ϖᵉEᵀ J₁ + YᵀE − EᵀY)`. For the Klingen form `kForm J₀ t = (0 tE; −tEᵀ J₁)` on `e₀ ⊕ W ⊕ e_∞`, `E = (0 ⋯ 0 1)`, `J₁ = (J₀ 0; 0 0)`, `J₀` alternating and unimodular, the unipotent `(1 v; 0 1)` with `v = −J₀⁻¹xᵀ`, `Y = (x, z)`, removes the change (as `vᵀJ₀v = 0`): for **every** `Y` the walk lattice has, in an adapted basis, Gram matrix `kForm J₀ ϖᵉ` and determinant `ϖᵉ`, i.e. it is paramodular of level `ϖᵉ`.",
+   "lean": [
+    "TauTrack.LatticeWalks.KlingenWalk.latMat_gram",
+    "TauTrack.LatticeWalks.KlingenWalk.kForm",
+    "TauTrack.LatticeWalks.KlingenWalk.alt_quad",
+    "TauTrack.LatticeWalks.KlingenWalk.corr_gram",
+    "TauTrack.LatticeWalks.KlingenWalk.paraLat",
+    "TauTrack.LatticeWalks.KlingenWalk.paraLat_gram",
+    "TauTrack.LatticeWalks.KlingenWalk.det_paraLat"
+   ],
+   "file": "LatticeWalks/KlingenWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "A similitude of `kForm J₀ ϖᵉ` with multiplier `ν` and lower-left block `ϖᵉC′`, `C̄′ = 0`, has reduction with `d̄ = 0` (the dual line is stable modulo the line) and `ᾱδ̄ = ν̄`, and for `e ≥ 1` also `c̄ = 0`. When the reduced quotient block is block diagonal, the splitting equation decouples: a stable complement exists iff each column block splits separately.",
+   "lean": [
+    "TauTrack.LatticeWalks.KlingenWalk.similitude_of_conj",
+    "TauTrack.LatticeWalks.KlingenWalk.kE_row",
+    "TauTrack.LatticeWalks.KlingenWalk.kJ₁_rel",
+    "TauTrack.LatticeWalks.KlingenWalk.para_shape",
+    "TauTrack.LatticeWalks.KlingenWalk.resSplit_of_bdiag_conj",
+    "TauTrack.LatticeWalks.KlingenWalk.resSplit_iff_decouple"
+   ],
+   "file": "LatticeWalks/KlingenWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**Ribet's lemma for the Klingen parabolic.** Let `ρ : G → GSp(kForm J₀ 1)(O)` with multiplier `ν`, reduction stabilising the isotropic line `k e₀`, and `b·(0 E_{0j}; 0 0)` in the `O`-span of `ρ(G)` with `b ≠ 0`. Then for some `e` and `P` with `det P = ϖᵉ` and `PᵀJP = kForm J₀ ϖᵉ`, `ρ` acts on the paramodular lattice by similitudes with the same `ν`; the reduction keeps the line and its character, has `d̄ = 0`, `ᾱδ̄ = ν̄` and no stable complement to the line; and for `e ≥ 1`, `c̄ = 0` and the extension of the middle by the line or that of the dual line by the line is non-split. No condition on `2` is needed. The same holds from `K[ρ(G)] = M(K)`.",
+   "lean": [
+    "TauTrack.LatticeWalks.KlingenWalk.KlingenRibet",
+    "TauTrack.LatticeWalks.KlingenWalk.klingen_ribet",
+    "TauTrack.LatticeWalks.KlingenWalk.klingen_ribet_of_span_eq_top"
+   ],
+   "file": "LatticeWalks/KlingenWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "The Klingen congruence monoid `{M ∈ Sp(J)(O) : C̄ = 0}` contains the transvection `e_∞ ↦ e_∞ + e₀` (symplectic for every `J₀`) and satisfies every hypothesis of the Klingen lemma with `ν = 1`, `b = 1`; in genus two (`J₀ = (0 1; −1 0)`, `GSp₄`) it acts on a paramodular lattice of some level `ϖᵉ` with non-split reduction.",
+   "lean": [
+    "TauTrack.LatticeWalks.KlingenWalk.klingenMonoid",
+    "TauTrack.LatticeWalks.KlingenWalk.transvection_symplectic",
+    "TauTrack.LatticeWalks.KlingenWalk.klingenMonoid_hyps",
+    "TauTrack.LatticeWalks.KlingenWalk.klingen_ribet_witness",
+    "TauTrack.LatticeWalks.KlingenWalk.genusTwo_J₀",
+    "TauTrack.LatticeWalks.KlingenWalk.klingen_ribet_witness_genusTwo"
+   ],
+   "file": "LatticeWalks/KlingenWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "For an isotropic `r`-plane `L`, with the form `iForm J₀ t = (0 tE; −tEᵀ J₁)` on `L ⊕ W ⊕ L′`, `E = (0 1)`: after the unipotent correction, the walk lattice at `Y = (x z)` has Gram matrix `iForm J₀ ϖᵉ` (polarisation type `(1, …, 1, ϖᵉ, …, ϖᵉ)` with `r` entries `ϖᵉ`, determinant `ϖ^{re}`) **iff** the coisotropy defect `z − zᵀ − xJ₀⁻¹xᵀ` vanishes; a step `Y ↦ Y + ϖᵉ(ξ ζ)·corr⁻¹` changes the defect by `ϖᵉ(ζ − ζᵀ − ϖᵉξJ₀⁻¹ξᵀ)`.",
+   "lean": [
+    "TauTrack.LatticeWalks.IsotropicWalk.iForm",
+    "TauTrack.LatticeWalks.IsotropicWalk.coiso",
+    "TauTrack.LatticeWalks.IsotropicWalk.corr_gram",
+    "TauTrack.LatticeWalks.IsotropicWalk.paraLat",
+    "TauTrack.LatticeWalks.IsotropicWalk.paraLat_gram'",
+    "TauTrack.LatticeWalks.IsotropicWalk.paraLat_gram_iff",
+    "TauTrack.LatticeWalks.IsotropicWalk.det_paraLat",
+    "TauTrack.LatticeWalks.IsotropicWalk.coiso_step"
+   ],
+   "file": "LatticeWalks/IsotropicWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "On a lattice of that type, a similitude with multiplier `ν` and lower-left block `ϖᵉC′`, `C̄′ = 0`, written `(α (a b); · (D₀ c; d δ))`, has reduction with `d̄ = 0`, `ᾱᵀδ̄ = ν̄`, `D̄₀ ∈ GSp(J̄₀)` with multiplier `ν̄`, and `c = ϖᵉc₁` with `D̄₀ᵀJ̄₀c̄₁ = −āᵀδ̄` and `b̄ᵀδ̄ − δ̄ᵀb̄ + ϖ̄ᵉc̄₁ᵀJ̄₀c̄₁ = 0`. If `(ξ ζ)` is a residual stable complement to the plane, so is `(ξ ζᵀ + ϖ̄ᵉξJ̄₀⁻¹ξᵀ)`: the plane form of the transpose invariance in the Siegel case.",
+   "lean": [
+    "TauTrack.LatticeWalks.IsotropicWalk.para_rel",
+    "TauTrack.LatticeWalks.IsotropicWalk.c₁_eq",
+    "TauTrack.LatticeWalks.IsotropicWalk.corner_identity",
+    "TauTrack.LatticeWalks.IsotropicWalk.corner_solves",
+    "TauTrack.LatticeWalks.IsotropicWalk.corner_step"
+   ],
+   "file": "LatticeWalks/IsotropicWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**Ribet's lemma for the parabolic of an isotropic `r`-plane.** Let `ρ : G → GSp(iForm J₀ 1)(O)` with multiplier `ν`, reduction stabilising `L`, `b·(0 E_{ij}; 0 0)` in the `O`-span of `ρ(G)` with `b ≠ 0`, and `2 ≠ 0` in `k`. Averaging the two complements above keeps the coisotropy defect at `0`, and some lattice with `det P = ϖ^{re}` and `PᵀJP = iForm J₀ ϖᵉ` carries `ρ` by similitudes with the same `ν`; its reduction keeps `L` and the action on it, satisfies the relations above, and has no stable complement to `L`; for `e ≥ 1` the corner extension is of Siegel type (`b̄ᵀδ̄ = δ̄ᵀb̄`) and the middle or the corner extension is non-split. The same holds from `K[ρ(G)] = M(K)`.",
+   "lean": [
+    "TauTrack.LatticeWalks.IsotropicWalk.iso_step",
+    "TauTrack.LatticeWalks.IsotropicWalk.IsotropicRibetAt",
+    "TauTrack.LatticeWalks.IsotropicWalk.IsotropicRibet",
+    "TauTrack.LatticeWalks.IsotropicWalk.isotropic_ribet",
+    "TauTrack.LatticeWalks.IsotropicWalk.isotropic_ribet_of_span_eq_top"
+   ],
+   "file": "LatticeWalks/IsotropicWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "The lattice of the isotropic lemma also keeps the reductions of the middle block and of the dual plane (conjugating by `(1 v; 0 1)` keeps the lower-left block and moves the diagonal blocks only by `v·D₂₁` and `D₂₁·v`): every diagonal block of the reduction is that of the starting lattice, and only the links that cross the plane change.",
+   "lean": [
+    "TauTrack.LatticeWalks.IsotropicWalk.unip_conj_blocks",
+    "TauTrack.LatticeWalks.IsotropicWalk.isotropic_ribet_keeps"
+   ],
+   "file": "LatticeWalks/IsotropicWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "The congruence monoid `{M ∈ Sp(J)(O) : C̄ = 0}` of an isotropic plane contains the transvection `e′ᵢ ↦ e′ᵢ + eᵢ` and satisfies every hypothesis with `ν = 1`, `b = 1`; for `2 ≠ 0` it has a lattice of type `(1, …, 1, ϖᵉ, …, ϖᵉ)` with non-split reduction, in particular for `r = 2` in `GSp₆`, the parabolic that is neither Siegel nor Klingen.",
+   "lean": [
+    "TauTrack.LatticeWalks.IsotropicWalk.isoMonoid",
+    "TauTrack.LatticeWalks.IsotropicWalk.transvection_symplectic",
+    "TauTrack.LatticeWalks.IsotropicWalk.isoMonoid_hyps",
+    "TauTrack.LatticeWalks.IsotropicWalk.isotropic_ribet_witness",
+    "TauTrack.LatticeWalks.IsotropicWalk.isotropic_ribet_witness_genusThree"
+   ],
+   "file": "LatticeWalks/IsotropicWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "In every characteristic: an alternating matrix (`Aᵀ = −A`, zero diagonal) is `U − Uᵀ` for its strictly upper part `U`, for any linear order on the index; `vᵀKv = 0` for alternating `K`, so `ξKξᵀ` has zero diagonal; and the inverse of an alternating unimodular matrix is alternating.",
+   "lean": [
+    "TauTrack.LatticeWalks.CoisoWalk.upperPart",
+    "TauTrack.LatticeWalks.CoisoWalk.upperPart_sub_transpose",
+    "TauTrack.LatticeWalks.CoisoWalk.quad_alt",
+    "TauTrack.LatticeWalks.CoisoWalk.diag_quad_alt",
+    "TauTrack.LatticeWalks.CoisoWalk.inv_diag_of_alt"
+   ],
+   "file": "LatticeWalks/CoisoWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "A coisotropic stable complement (`ζ̄ − ζ̄ᵀ = ϖ̄ᵉξ̄J̄₀⁻¹ξ̄ᵀ`) is a stable complement, and it lifts without dividing by `2` to a step of the walk that keeps the coisotropy defect at `0`: lift `ζ̄` to `N` and subtract the transpose of the strictly upper part of the alternating defect `ϖᵉξJ₀⁻¹ξᵀ − (N − Nᵀ)`. The walk stops for any continuation predicate.",
+   "lean": [
+    "TauTrack.LatticeWalks.CoisoWalk.ResSplitCo",
+    "TauTrack.LatticeWalks.CoisoWalk.resSplit_of_resSplitCo",
+    "TauTrack.LatticeWalks.CoisoWalk.co_step",
+    "TauTrack.LatticeWalks.CoisoWalk.exists_good_not"
+   ],
+   "file": "LatticeWalks/CoisoWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**Ribet's lemma for an isotropic plane in every residue characteristic.** Under the hypotheses of the isotropic lemma without `2 ≠ 0` (`J₀` alternating, the plane's index linearly ordered), some lattice of type `(1, …, 1, ϖᵉ, …, ϖᵉ)` carries `ρ` by similitudes with the same multiplier, its reduction keeps the plane and the action on it, and it has no coisotropic stable complement to the plane; for `e ≥ 1` the middle link is non-split or the corner link has no symmetric splitting. The congruence monoid of any isotropic plane satisfies every hypothesis, also for `r = 2` in `GSp₆`, with no condition on `2`.",
+   "lean": [
+    "TauTrack.LatticeWalks.CoisoWalk.resSplitCo_of_decouple",
+    "TauTrack.LatticeWalks.CoisoWalk.IsotropicRibetCoAt",
+    "TauTrack.LatticeWalks.CoisoWalk.IsotropicRibetCo",
+    "TauTrack.LatticeWalks.CoisoWalk.isotropic_ribet_co",
+    "TauTrack.LatticeWalks.CoisoWalk.isotropic_ribet_co_witness",
+    "TauTrack.LatticeWalks.CoisoWalk.isotropic_ribet_co_witness_genusThree"
+   ],
+   "file": "LatticeWalks/CoisoWalk.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "For every `A ∈ M₂(R)`, `σ(A) = (A, E₁₂·adj(A)ᵀ − A·E₁₂; 0, adj(A)ᵀ)` (the conjugate of `diag(A, adj(A)ᵀ)` by `(1 E₁₂; 0 1)`) is multiplicative and satisfies `σ(A)ᵀJσ(A) = det(A)·J`, from `A·S = S·adj(A)ᵀ` for `S = (0 1; −1 0)`; so `σ` is a representation of `GL₂(O)` in `GSp₄(O)` with multiplier `det`, stabilising the Lagrangian `O² ⊕ 0`.",
+   "lean": [
+    "TauTrack.LatticeWalks.SiegelCharTwo.mul_sS",
+    "TauTrack.LatticeWalks.SiegelCharTwo.exFun",
+    "TauTrack.LatticeWalks.SiegelCharTwo.exFun_one",
+    "TauTrack.LatticeWalks.SiegelCharTwo.exFun_mul",
+    "TauTrack.LatticeWalks.SiegelCharTwo.exFun_symplectic",
+    "TauTrack.LatticeWalks.SiegelCharTwo.exRep",
+    "TauTrack.LatticeWalks.SiegelCharTwo.exRep_symplectic"
+   ],
+   "file": "LatticeWalks/SiegelCharTwo.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**In characteristic 2 a Siegel residual can split with no symmetric splitting.** `X = E₁₂` is a stable complement of the reduction of `σ` in every characteristic; if `2 = 0` in `k` there is no symmetric stable complement (at `s = (0 1; −1 0)` the `(0,0)` entry of the splitting equation is `−1 + 2z₀₁`), and if `2 ≠ 0` then `½(E₁₂ + E₂₁)` is one. Over `ℤ₂`, `σ` splits modulo 2 with no symmetric splitting, so the conclusion of the lemma in every residue characteristic cannot be strengthened to \"non-split\" by the walk argument.",
+   "lean": [
+    "TauTrack.LatticeWalks.SiegelCharTwo.SymSplit",
+    "TauTrack.LatticeWalks.SiegelCharTwo.exRep_resSplit",
+    "TauTrack.LatticeWalks.SiegelCharTwo.exRep_not_symSplit",
+    "TauTrack.LatticeWalks.SiegelCharTwo.exRep_symSplit",
+    "TauTrack.LatticeWalks.SiegelCharTwo.siegel_charTwo_padic"
+   ],
+   "file": "LatticeWalks/SiegelCharTwo.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**Averaging with a multiplier.** For a finite group `Γ` whose order is invertible in a field `k`, a homomorphism `α : Γ → M_l(k)` and a character `μ`, every alternating `Δ` with `α(γ)Δα(γ)ᵀ = μ(γ)Δ` is `Y − Yᵀ` for some `Y` with `α(γ)Yα(γ)ᵀ = μ(γ)Y`: average `μ(γ)⁻¹α(γ)Uα(γ)ᵀ` over `Γ`, `U` the strictly upper part of `Δ`, with no `½`. Hence, on a lattice of the right type, if the residual action on the plane and the multiplier factor through such a `Γ`, every stable complement to the plane gives a coisotropic one.",
+   "lean": [
+    "TauTrack.LatticeWalks.OddOrder.exists_equivariant_sub_transpose",
+    "TauTrack.LatticeWalks.OddOrder.sylvester_cols",
+    "TauTrack.LatticeWalks.OddOrder.exists_co_of_two",
+    "TauTrack.LatticeWalks.OddOrder.resSplitCo_of_resSplit"
+   ],
+   "file": "LatticeWalks/OddOrder.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**The odd-order criterion.** Under the hypotheses of the lemma in every residue characteristic, if the residual action on the plane and the residual multiplier factor through a finite group of order invertible in `k` (odd order when `2 = 0`), the lattice it produces has non-split reduction; it suffices that the image of a homomorphism to a finite group has invertible order. Witness: the congruence monoid with trivial reduction on the plane (`Γ` trivial), in every residue characteristic, also for `r = 2` in `GSp₆`.",
+   "lean": [
+    "TauTrack.LatticeWalks.OddOrder.isotropic_ribet_of_card",
+    "TauTrack.LatticeWalks.OddOrder.isotropic_ribet_of_odd",
+    "TauTrack.LatticeWalks.OddOrder.natCast_card_range_ne_zero",
+    "TauTrack.LatticeWalks.OddOrder.isotropic_ribet_of_hom",
+    "TauTrack.LatticeWalks.OddOrder.isoMonoidOne",
+    "TauTrack.LatticeWalks.OddOrder.isotropic_ribet_of_card_witness",
+    "TauTrack.LatticeWalks.OddOrder.isotropic_ribet_of_card_witness_genusThree"
+   ],
+   "file": "LatticeWalks/OddOrder.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**Galois form.** For a group `H`, `ρ : H → GSp(iForm J₀ 1)(O)` with `K[ρ(H)] = M(K)`, a multiplier character `ν : H → Oˣ`, a finite residue field and reduction stabilising an isotropic plane: if the residue characteristic does not divide the order of the residual image `g ↦ (ρ̄₁₁(g), ν̄(g))` in `GL_I(k) × kˣ`, some lattice of type `(1, …, 1, ϖᵉ, …, ϖᵉ)` with the same multiplier has non-split reduction, residue characteristic 2 included.",
+   "lean": [
+    "TauTrack.LatticeWalks.OddOrder.planeRes",
+    "TauTrack.LatticeWalks.OddOrder.planeImage",
+    "TauTrack.LatticeWalks.OddOrder.isotropic_ribet_galois"
+   ],
+   "file": "LatticeWalks/OddOrder.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "No condition on the image is needed when the residual action on the plane is diagonal (the order `(q − 1)^{r+1}` is `±1` in `k`); when the plane is a line over a finite field `k′` acting through `ι : k′ → M_r(k)` and the residual action is `ι ∘ χ` for a character `χ : H → k′ˣ` (the shape of complex multiplication at an inert prime); or when the plane is a line, where every stable complement is coisotropic, over any residue field.",
+   "lean": [
+    "TauTrack.LatticeWalks.OddOrder.natCast_card_diag_ne_zero",
+    "TauTrack.LatticeWalks.OddOrder.diagUnits",
+    "TauTrack.LatticeWalks.OddOrder.diagMat",
+    "TauTrack.LatticeWalks.OddOrder.isotropic_ribet_diagonal",
+    "TauTrack.LatticeWalks.OddOrder.isotropic_ribet_field",
+    "TauTrack.LatticeWalks.OddOrder.resSplitCo_of_resSplit_subsingleton",
+    "TauTrack.LatticeWalks.OddOrder.isotropic_ribet_subsingleton"
+   ],
+   "file": "LatticeWalks/OddOrder.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "On `E_ρ : y² + y = x³` (27a3) over any field, `4x³ + 1 = (2y + 1)²` and `−(x, y) = (x, −y − 1)`; a point `(x, y)` has order two iff `4x³ + 1 = 0`, and then `2y + 1 = 0`.",
+   "lean": [
+    "TauTrack.LatticeWalks.RhoTwoTorsion.four_cube_add_one",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.negY_eq",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.neg_some_eq_self_iff",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.two_y_add_one"
+   ],
+   "file": "LatticeWalks/RhoTwoTorsion.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**Over `ℚ` the Galois group of the 2-torsion is `S₃`.** `−1/4` is not a rational cube (its 2-adic valuation `−2` is prime to `3`), so `X³ + 1/4` is irreducible over `ℚ`; its Galois group acts on the three complex roots as all of `S₃` and has order 6 (Mathlib's `galActionHom_bijective_of_prime_degree'`).",
+   "lean": [
+    "TauTrack.LatticeWalks.RhoTwoTorsion.rat_pow_three_ne",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.not_cube_rat",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.twoCubic",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.irreducible_twoCubic",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.galActionHom_twoCubic_bijective",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.card_gal_twoCubic"
+   ],
+   "file": "LatticeWalks/RhoTwoTorsion.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**Over `ℚ(ζ₃) = ℚ(√−3)` it is `C₃`, acting by complex multiplication.** `−1/4` is not a cube in `ℚ(ζ₃)` (the norm of a cube root would be a rational cube root of `1/16`), so the Galois group of `X³ + 1/4` is cyclic of order 3 (Mathlib's Kummer theory), and every automorphism multiplies all three roots by one cube root of unity `η ∈ ℚ(ζ₃)`. The map `(x, y) ↦ (ηx, y)` preserves the curve when `η³ = 1`, and on the points of order two `(x, y) + (ηx, y) = (η²x, y)`; so in the basis `(P, [η]P)` of `E_ρ[2]`, `[η]` has matrix `c = (0 1; 1 1)`, with `c² = c + 1`, `c³ = 1` in characteristic 2, and commutant `{a + bc}`.",
+   "lean": [
+    "TauTrack.LatticeWalks.RhoTwoTorsion.finrank_K3",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.not_cube_rat_sixteenth",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.not_cube_K3",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.irreducible_twoCubic_K3",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.galK3Equiv",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.card_gal_twoCubic_K3",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.gal_K3_root",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.equation_cm",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.add_cm",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.cMat",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.cMat_mul_self",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.cMat_pow_three",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.mul_cMat_comm_iff"
+   ],
+   "file": "LatticeWalks/RhoTwoTorsion.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "LatticeWalks",
+   "result": "**Ribet's lemma at 2 for a plane with complex multiplication by `ℤ[ρ]`.** In characteristic 2 neither the commutant of `c` nor `kˣ` contains an involution, so a finite group acting through them has odd order (Cauchy). Hence, for a two-dimensional isotropic plane, a finite residue field of characteristic 2, `K[ρ(H)] = M(K)` and a residual action on the plane commuting with `c`, the lattice of the lemma in every residue characteristic has non-split reduction (by the Galois form).",
+   "lean": [
+    "TauTrack.LatticeWalks.RhoTwoTorsion.eq_one_of_comm_cMat",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.units_eq_one_of_mul_self",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.not_two_dvd_card",
+    "TauTrack.LatticeWalks.RhoTwoTorsion.isotropic_ribet_cm_two"
+   ],
+   "file": "LatticeWalks/RhoTwoTorsion.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "For `σ : G → M₂(O)` multiplicative with upper-triangular reduction `(ā b̄; 0 d̄)`, the function `c(g) = b̄(g)/d̄(g)` is a 1-cocycle of `k(ā/d̄)`, and its class in `H¹(G, k(ā/d̄))` vanishes if and only if the reduction splits.",
+   "lean": [
+    "TauTrack.GaloisSelmer.extFun_mem_cocycles₁",
+    "TauTrack.GaloisSelmer.extFun_mem_coboundaries₁_iff",
+    "TauTrack.GaloisSelmer.H1π_extCocycle_eq_zero_iff"
+   ],
+   "file": "GaloisSelmer/RibetClass.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Ribet's lemma read in `H¹`: if `ϖ` divides the lower-left entry of `ρ` and `b·E₀₁` (`b ≠ 0`) lies in the `O`-span of `ρ(G)`, some lattice `P O²` gives a cocycle `c = b̄/d̄` with nonzero class in `H¹(G, k(ā/d̄))`, the characters being those of `ρ`; with `b·E₁₀` in the span the other order gives a nonzero class in `H¹(G, k(d̄/ā))`, and both exist when `K[ρ(G)] = M₂(K)`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.ribet_class",
+    "TauTrack.GaloisSelmer.ribet_class_swap",
+    "TauTrack.GaloisSelmer.ribet_class_both"
+   ],
+   "file": "GaloisSelmer/RibetClass.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "The cocycle of the lattice `P O²` depends on `ρ` only modulo `ϖ·det P`: it is constant on cosets of the congruence subgroup `{ρ ≡ 1 mod ϖ det P}`, vanishes where `ρ = 1`, and is locally constant when that subgroup is open.",
+   "lean": [
+    "TauTrack.GaloisSelmer.extFun_eq_of_dvd",
+    "TauTrack.GaloisSelmer.extFun_mul_of_eq_one",
+    "TauTrack.GaloisSelmer.extFun_eq_zero_of_eq_one",
+    "TauTrack.GaloisSelmer.congrSubgroup",
+    "TauTrack.GaloisSelmer.extFun_mul_of_mem_congrSubgroup",
+    "TauTrack.GaloisSelmer.isLocallyConstant_extFun"
+   ],
+   "file": "GaloisSelmer/RibetClass.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "A representation `ρ : G_K → GL₂(O)` of a number field `K` that is trivial on the inertia outside `S` descends to `ρ_S` on `G_{K,S}`, and the lattice of Ribet's lemma gives a nonzero class in `H¹(G_{K,S}, k(ā/d̄))` whose inflation is the extension function of the same lattice; `ρ` is trivial on the inertia outside `S` when it has closed kernel and kills the local inertia groups at every `v ∉ S`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.galRepS",
+    "TauTrack.GaloisSelmer.galRepS_resS",
+    "TauTrack.GaloisSelmer.ribet_class_unramifiedOutside",
+    "TauTrack.GaloisSelmer.trivial_on_inertiaOutside_of_local"
+   ],
+   "file": "GaloisSelmer/RibetUnramified.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "The Frobenius criterion: for `c(gh) = ψ(g)c(h) + c(g)`, `ψ(t) = 1`, `c(F t F⁻¹) = c(t^q)` and `ψ(F) ≠ q`, one has `c(t) = 0`. A matrix with `(M − 1)² = 0` and upper-triangular reduction has trivial residual diagonal. Hence the nonzero Ribet class vanishes on a set `I` on which `ρ` is unipotent and `F` acts by `ρ(F t F⁻¹) = ρ(t)^q`, when `(ā/d̄)(F) ≠ q` (and likewise for `d̄/ā`).",
+   "lean": [
+    "TauTrack.GaloisSelmer.law_conj",
+    "TauTrack.GaloisSelmer.law_eq_zero_of_frob",
+    "TauTrack.GaloisSelmer.res_diag_eq_one_of_unipotent",
+    "TauTrack.GaloisSelmer.ribet_class_unramified_at",
+    "TauTrack.GaloisSelmer.ribet_class_swap_unramified_at"
+   ],
+   "file": "GaloisSelmer/RibetLocal.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "The Steinberg shape is consistent: on the units of the Iwahori monoid `{M : ϖ ∣ M₁₀}` acting on `O²`, with `t = (1 0; ϖ 1)`, `I = ⟨t⟩` and `F = (1 0; 0 q)` for `q` a unit of `O` with `q̄² ≠ 1`, every hypothesis of `ribet_class_unramified_at` holds and `ρ(t) ≠ 1` (nonzero monodromy), so that theorem gives a nonzero class vanishing on `I`; the arithmetic hypotheses hold for `O = ℤ₅`, `q = 2`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.steinberg_shape_witness",
+    "TauTrack.GaloisSelmer.steinberg_shape_ribet",
+    "TauTrack.GaloisSelmer.steinberg_shape_witness_padic"
+   ],
+   "file": "GaloisSelmer/SteinbergWitness.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "On `G_{K_v}`, a representation trivial on wild inertia satisfies `ρ(σ τ σ⁻¹) = ρ(τ)^q` for an arithmetic Frobenius lift `σ`, inertia `τ` and `q` the order of the residue field (TauCeti's tame relation). So along a decomposition map `ι`, with `ρ ∘ ι` tame and unipotent on inertia and `(ā/d̄)(ι σ_F) ≠ q`, the nonzero Ribet class vanishes on `ι(I_v)`; on `G_K` one lattice gives a class vanishing on the inertia outside `S` and at `v`. For the examples `13 ∤ 5³ − 5`, `61 ∤ 11³ − 11`, while `13 ∣ 5⁴ − 1`, `61 ∣ 11⁴ − 1`, and `(x³)⁻¹ = x ⟺ x⁴ = 1`: the criterion applies to the `ω³` twist and is silent for `ω⁻³` exactly at the congruence condition `q⁴ ≡ 1 (mod ℓ)`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.map_frob_conj_eq_pow",
+    "TauTrack.GaloisSelmer.ribet_class_unramified_at_place",
+    "TauTrack.GaloisSelmer.ribet_class_swap_unramified_at_place",
+    "TauTrack.GaloisSelmer.ribet_class_unramified_outside_and_at",
+    "TauTrack.GaloisSelmer.examples_at_level",
+    "TauTrack.GaloisSelmer.inv_pow_three_eq_self_iff"
+   ],
+   "file": "GaloisSelmer/RibetLocalGalois.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Unramified classes vanish when `ψ(Frob) ≠ 1`: the zero set of a cocycle is a subgroup; a cocycle vanishing on a subgroup `J` with `ψ = 1` there agrees on `⟨F⟩ ⊔ J` with the coboundary of `c(F)/(ψ(F) − 1)`; for locally constant `c`, `ψ` and dense `⟨F⟩ ⊔ J` it vanishes on `J` if and only if it is a coboundary. On `G_{K_v}` with `ψ` unramified and `ψ(σ_F) ≠ 1`: vanishing on inertia is equivalent to being a coboundary. Along a decomposition map `ι` with `ρ ∘ ι` continuous and unipotent on inertia and `(ā/d̄)(ι σ_F) ≠ 1`, the nonzero Ribet class restricts to zero in `H¹(G_{K_v}, k(ψ))` if and only if it vanishes on `ι(I_v)`, and it restricts to zero when moreover `ρ ∘ ι` is tame and `(ā/d̄)(ι σ_F) ≠ q`. For the examples `13 ∤ 5³ − 1` and `61 ∤ 11³ − 1`; and no prime divides the numerator of `B₄`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.lawKernel",
+    "TauTrack.GaloisSelmer.law_eq_coboundary_of_mem_sup",
+    "TauTrack.GaloisSelmer.law_vanish_iff_coboundary",
+    "TauTrack.GaloisSelmer.law_vanish_inertia_iff_coboundary",
+    "TauTrack.GaloisSelmer.resCocycle",
+    "TauTrack.GaloisSelmer.H1π_resCocycle_eq_zero_iff",
+    "TauTrack.GaloisSelmer.isLocallyConstant_extChar",
+    "TauTrack.GaloisSelmer.ribet_class_res_eq_zero_iff_unramified",
+    "TauTrack.GaloisSelmer.ribet_class_res_eq_zero_at_place",
+    "TauTrack.GaloisSelmer.examples_frob_ne_one",
+    "TauTrack.GaloisSelmer.not_dvd_bernoulli_four_num"
+   ],
+   "file": "GaloisSelmer/RibetLocalTrivial.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "A second eigenline splits the reduction: if `σ` has upper-triangular reduction and a primitive eigenvector with character `ε`, and `ε̄(t) ≠ ā(t)` for some `t`, then `b̄ = x(d̄ − ā)`. Eigenvectors move between lattices by `adj P`. Hence along `ι : H → G`, an eigenvector of `ρ ∘ ι` whose residual character differs from `ā` somewhere makes the nonzero Ribet class restrict to zero in `H¹(H, k(ψ ∘ ι))`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.exists_eq_pow_smul_primitive",
+    "TauTrack.GaloisSelmer.adjugate_mulVec_eigen",
+    "TauTrack.GaloisSelmer.resSplit_of_eigenvector",
+    "TauTrack.GaloisSelmer.ribet_class_res_eq_zero_of_eigenline"
+   ],
+   "file": "GaloisSelmer/RibetOrdinary.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "`σ₃(p) = 1 + p³` for primes `p`; from the Eisenstein congruences at `n = ℓ`, `a₁₃(5.4.a.a) ≡ 1 (mod 13)` and `a₆₁(11.4.a.a) ≡ 1` modulo `(61, √3 − 8)`, so both forms are ordinary at `ℓ`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.sigma_three_prime",
+    "TauTrack.GaloisSelmer.five_four_ordinary",
+    "TauTrack.GaloisSelmer.eleven_four_ordinary"
+   ],
+   "file": "GaloisSelmer/OrdinaryExamples.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Fontaine–Laffaille splitting on TauCeti's filtered Frobenius modules: over `(W, id, ϖ)`, a morphism from `E` killed by `ϖ` onto a rank-one object of jump `b` (`φ^b = ψ` bijective), surjective in degree `b` and with kernel in `Fil^{b+1} E`, has a section. In the other orientation it fails: on `W²` over `(W, id, 0)` with `Fil¹ = W e₂`, `φ⁰(x, z) = (x, 0)`, `φ¹(z e₂) = z(y e₁ + e₂)`, the projection onto the jump-1 quotient has no section for `y ≠ 0`, and its kernel is not in `Fil²`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.exists_comp_eq_id_of_ker_le_fil",
+    "TauTrack.GaloisSelmer.peuModule",
+    "TauTrack.GaloisSelmer.peuProj",
+    "TauTrack.GaloisSelmer.not_exists_comp_eq_id_peu",
+    "TauTrack.GaloisSelmer.peuProj_ker_not_le"
+   ],
+   "file": "GaloisSelmer/FLSplit.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "A period object: for an `𝔽_p`-algebra `R` and `π ∈ R` with `π^{p−1} = 0`, `Fil^i = π^{max(i,0)} R` and `φ_i(π^i y) = (−1)^i π^i y^p` define a filtered Frobenius module over `(𝔽_p, id, 0)`, and a ring endomorphism with `gπ = cπ`, `c ∈ 𝔽_p`, is an endomorphism of it. Morphisms from the rank-one object `M_j(u)` of jump `j` with `φ^j = u` into any `E` are the `x ∈ Fil^j E` with `φ_j x = u x`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.flPeriod",
+    "TauTrack.GaloisSelmer.flPeriodHom",
+    "TauTrack.GaloisSelmer.homRankOneEquiv"
+   ],
+   "file": "GaloisSelmer/FLRankOne.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "On a tame period (`R` spanned over a field `k` by `1` and `πR`, `π^{p−1} = 0`, `π^{p−2}` killed by no nonzero scalar), for `u ∈ 𝔽_p^×` and `0 ≤ j ≤ p − 2`: `Hom(M_j(u), A)` consists of the `cπ^j` with `c^p = (−1)^j u c`, has `𝔽_p`-dimension at most one and is nonzero when `k` is algebraically closed; an automorphism fixing `k` with `π ↦ ζπ` acts by `ζ^j`, and one fixing `π` and acting on `k` by `a ↦ a^p` acts by `(−1)^j u`. The model `k[π]/(π^{p−1})` is a tame period; for `k` algebraically closed of characteristic `p`, the rank-one object of jump `j` with `φ^j = u` goes to a line on which tame inertia acts by `ω^j` and Frobenius by `(−1)^j u`; over `𝔽_p` with `u = (−1)^j` the vector `π^j` spans it.",
+   "lean": [
+    "TauTrack.GaloisSelmer.IsTamePeriod",
+    "TauTrack.GaloisSelmer.IsTamePeriod.mem_rankOne_iff",
+    "TauTrack.GaloisSelmer.IsTamePeriod.hom_rankOne_iff",
+    "TauTrack.GaloisSelmer.IsTamePeriod.hom_rankOne_eq_smul",
+    "TauTrack.GaloisSelmer.IsTamePeriod.exists_hom_rankOne_ne_zero_of_isAlgClosed",
+    "TauTrack.GaloisSelmer.IsTamePeriod.hom_rankOne_inertia",
+    "TauTrack.GaloisSelmer.IsTamePeriod.hom_rankOne_frob",
+    "TauTrack.GaloisSelmer.isTamePeriod_adjoinRoot",
+    "TauTrack.GaloisSelmer.tamePeriodInertia",
+    "TauTrack.GaloisSelmer.tamePeriodFrob",
+    "TauTrack.GaloisSelmer.flRankOne_adjoinRoot",
+    "TauTrack.GaloisSelmer.exists_hom_rankOne_zmod"
+   ],
+   "file": "GaloisSelmer/FLRankOne.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Ribet's class in continuous cohomology: `κ(ψ)` with the discrete topology is a continuous module when `ker ψ` is open, and its cocycles and coboundaries are Mathlib's. If `ρ : G_K → GL₂(O)` is unramified outside `S` and continuous (every congruence subgroup open), then `k(ā/d̄)` of `ρ_S` is a continuous `G_{K,S}`-module and some lattice gives a continuous cocycle whose class is nonzero in the explicit `H¹` and in `continuousCohomology 1`; its inflation to `G_K` is nonzero; for `S` and `k` finite, `H¹(G_{K,S}, k(ā/d̄))` is finite and nonzero.",
+   "lean": [
+    "TauTrack.GaloisSelmer.CharMod",
+    "TauTrack.GaloisSelmer.continuousSMul_charMod",
+    "TauTrack.GaloisSelmer.extFun_mem_Z1",
+    "TauTrack.GaloisSelmer.H1pi_contExtCocycle_eq_zero_iff",
+    "TauTrack.GaloisSelmer.isOpen_congrSubgroup_galRepS",
+    "TauTrack.GaloisSelmer.ribet_class_continuous",
+    "TauTrack.GaloisSelmer.ribet_class_continuous_inflation",
+    "TauTrack.GaloisSelmer.ribet_class_continuous_finite"
+   ],
+   "file": "GaloisSelmer/RibetContinuous.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "The Selmer group `selmerH1 ψ ι L` of local conditions `L_v` along local maps `ι_v` is the set of classes whose restrictions lie in every `L_v`; it is monotone in `L`, everything for relaxed conditions, and finite for `S` and `k` finite. For `ψ` nontrivial on `G_{K_v}` and `κ` finite, `H¹_ur(K_v, κ(ψ)) = 0`, so unramified and locally trivial agree; every class of `G_{K,S}` is unramified at `v ∉ S`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.charLocalRes",
+    "TauTrack.GaloisSelmer.charLocalRes_mk_eq_zero_iff",
+    "TauTrack.GaloisSelmer.selmerH1",
+    "TauTrack.GaloisSelmer.selmerH1_mono",
+    "TauTrack.GaloisSelmer.selmerH1_top",
+    "TauTrack.GaloisSelmer.finite_selmerH1_galoisGroupS",
+    "TauTrack.GaloisSelmer.unramifiedH1_charMod_eq_bot",
+    "TauTrack.GaloisSelmer.mem_unramifiedH1_charMod_iff",
+    "TauTrack.GaloisSelmer.charLocalRes_mem_unramifiedH1_of_not_mem"
+   ],
+   "file": "GaloisSelmer/Selmer.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Local criteria on a fixed lattice: for every `σ = P⁻¹ρP` with the diagonal reduction of `ρ`, an ordinary line of `ρ ∘ ι` (`HasOrdinaryLine`), or the Frobenius criterion (`FrobCriterion`: tame, unipotent on inertia, `ψ(Frob) ∉ {1, q}`) with `ρ ∘ ι` continuous, splits the reduction of `σ ∘ ι`. Witnesses: a lower-triangular local shape with distinct residual diagonal characters, and an unramified shape with `ψ(Frob) ∉ {1, q}`. One lattice for every place: Ribet's lemma for `ρ_S` gives a nonzero continuous class of `G_{K,S}` whose restriction along any local map `ι` vanishes if and only if the reduction of `σ ∘ ι` splits. If at each finite place the condition is relaxed, or `v ∉ S` and `L_v ⊇ H¹_ur`, or `ρ_S` has an ordinary line, or the Frobenius criterion holds, the class lies in the Selmer group `H¹_L(G_{K,S}, k(ψ))`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.HasOrdinaryLine",
+    "TauTrack.GaloisSelmer.FrobCriterion",
+    "TauTrack.GaloisSelmer.resSplit_comp_of_hasOrdinaryLine",
+    "TauTrack.GaloisSelmer.resSplit_comp_of_frobCriterion",
+    "TauTrack.GaloisSelmer.hasOrdinaryLine_of_lower",
+    "TauTrack.GaloisSelmer.frobCriterion_of_unramified",
+    "TauTrack.GaloisSelmer.ribet_class_selmer",
+    "TauTrack.GaloisSelmer.ribet_class_mem_selmerH1"
+   ],
+   "file": "GaloisSelmer/Selmer.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Local orders for a `p`-adic field `K_v` and `κ` of characteristic `ℓ`: `Hom(κ(ψ), μ_ℓ)` has `#κ` elements, with invariants everything if `ψ = ω` and zero otherwise, and `#H¹(K_v, κ(ψ)) = #κ^{[ψ = 1] + [ψ = ω] + [p = ℓ]·[K_v : ℚ_p]}` (Tate's local Euler characteristic and local duality, from TauCeti). At `v ∤ ℓ` the cyclotomic character is unramified with `ω(Frob) = q`, and `ω^j` is trivial on `G_{K_v}` if and only if `q^j ≡ 1 (mod ℓ)`; hence `#H¹(K_v, κ(ω^{a+1})) = #κ^{[q^{a+1} ≡ 1] + [q^a ≡ 1]}`. When `ω` is onto, as at `v = ℓ` over `ℚ` (`Φ_ℓ` irreducible over `ℚ_ℓ`), the exponent is `[ℓ − 1 ∣ a + 1] + [ℓ − 1 ∣ a] + [K_v : ℚ_ℓ]`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.natCard_internalHom_charMod",
+    "TauTrack.GaloisSelmer.H0_tateDual_charMod_eq_top",
+    "TauTrack.GaloisSelmer.H0_tateDual_charMod_eq_bot",
+    "TauTrack.GaloisSelmer.natCard_H1_charMod",
+    "TauTrack.GaloisSelmer.natCard_H1_charMod_eq_pow",
+    "TauTrack.GaloisSelmer.cycloCharMod_frob",
+    "TauTrack.GaloisSelmer.cycloCharMod_inertia",
+    "TauTrack.GaloisSelmer.cycloCharMod_pow_eq_one_iff",
+    "TauTrack.GaloisSelmer.natCard_H1_cycloPow",
+    "TauTrack.GaloisSelmer.natCard_H1_cycloPow_of_surjective",
+    "TauTrack.GaloisSelmer.irreducible_cyclotomic_adicCompletion_rat"
+   ],
+   "file": "GaloisSelmer/LocalOrder.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "The examples: `H¹(ℚ₅, κ(ω³)) = 0` and `H¹(ℚ₁₁, κ(ω³)) = 0`; `H¹(ℚ₅, κ(ω⁹))` and `H¹(ℚ₁₁, κ(ω⁵⁷))` have `#κ` elements and no nonzero unramified class; at `ℓ = 13` and `ℓ = 61` both twists have local `H¹` of order `#κ`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.natCard_H1_q5_cycloPow_three",
+    "TauTrack.GaloisSelmer.natCard_H1_q5_cycloPow_nine",
+    "TauTrack.GaloisSelmer.natCard_H1_q11_cycloPow_three",
+    "TauTrack.GaloisSelmer.natCard_H1_q11_cycloPow_fiftySeven",
+    "TauTrack.GaloisSelmer.natCard_H1_ell13_cycloPow",
+    "TauTrack.GaloisSelmer.natCard_H1_ell61_cycloPow"
+   ],
+   "file": "GaloisSelmer/LocalOrder.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "The index bound: if `L′_v ≤ L_v` at every `v ≠ v₀`, then `#Sel(L′) ≤ #Sel(L)·#H¹(D_{v₀})`; where the local `H¹` is trivial, the condition there does not change the Selmer group.",
+   "lean": [
+    "TauTrack.GaloisSelmer.natCard_selmerH1_le",
+    "TauTrack.GaloisSelmer.selmerH1_eq_of_subsingleton"
+   ],
+   "file": "GaloisSelmer/LocalOrder.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Stickelberger's annihilation for eigenvectors: if `f : Cl(ℚ(μ_m)) → κ` is additive and `χ`-equivariant and the Stickelberger scalar `∑_σ ⌊b c(σ)/m⌋ χ(σ)⁻¹` (`b` prime to `m`) is nonzero, then `f = 0` (from TauCeti's Stickelberger relation). At `b = 2` the scalar is nonzero for `ω³`, `ω⁹` modulo 13 and `ω³`, `ω⁵⁷` modulo 61, so these eigenparts of `Cl(ℚ(μ₁₃))` and `Cl(ℚ(μ₆₁))` vanish, as Herbrand's theorem gives from `13 ∤ B₁₀, B₄` and `61 ∤ B₅₈, B₄`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.stickelbergerScalar",
+    "TauTrack.GaloisSelmer.eq_zero_of_stickelbergerScalar_ne_zero",
+    "TauTrack.GaloisSelmer.stickelbergerScalar_thirteen_three",
+    "TauTrack.GaloisSelmer.stickelbergerScalar_thirteen_nine",
+    "TauTrack.GaloisSelmer.stickelbergerScalar_sixtyOne_three",
+    "TauTrack.GaloisSelmer.stickelbergerScalar_sixtyOne_fiftySeven",
+    "TauTrack.GaloisSelmer.cyclotomic13_eigen_eq_zero",
+    "TauTrack.GaloisSelmer.cyclotomic61_eigen_eq_zero"
+   ],
+   "file": "GaloisSelmer/Herbrand.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "For `L/F` abelian admitting the trivial modulus and `F/ℚ` Galois, TauCeti's ray-class Artin map at modulus `1` gives a surjection `Cl(F) → Gal(L/F)` sending prime classes to Frobenius elements and satisfying `Art([σ𝔞]) = τ Art([𝔞]) τ⁻¹`; so a cocycle of `Gal(L/ℚ)` in `κ(χ)` vanishes on `Gal(L/F)` when every `χ`-equivariant additive map `Cl(F) → κ` is zero.",
+   "lean": [
+    "TauTrack.GaloisSelmer.classArtin",
+    "TauTrack.GaloisSelmer.classArtin_surjective",
+    "TauTrack.GaloisSelmer.classArtin_mk0_isArithFrobAt",
+    "TauTrack.GaloisSelmer.classArtin_mk0_smul",
+    "TauTrack.GaloisSelmer.cocycle_eq_zero_of_classGroup_eigen"
+   ],
+   "file": "GaloisSelmer/ClassArtin.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Locally trivial classes vanish: let `F₀ ⊆ ℚ_S` be abelian and totally complex over `ℚ`, `ψ` on `G_{ℚ,S}` inflated from a character `χ` of `Gal(F₀/ℚ)` with `χ(δ) ≠ 1` for some `δ`. If the `χ`-part of `Cl(F₀)` vanishes, every class of `H¹(G_{ℚ,S}, κ(ψ))` that is locally trivial at all places of `S` is zero (the cocycle cuts out an unramified abelian extension of `F₀`, and the Artin map kills it). The index bound with Herbrand: under the same hypotheses a Selmer group strict at every place of `S` but `v₀` has at most `#H¹(ℚ_{v₀}, κ(ψ))` elements. In the cyclotomic case `ψ = ω^j`, `j` odd, `ℓ > 2`, `ℓ ∈ S`, it suffices that the Stickelberger scalar of `ω^j` at `b = 2` be nonzero; `ψ = ω^j` on `G_{ℚ,S}` restricts to `ω^j` on every decomposition group, and a Selmer group of order at most `ℓ` with a nonzero class has exactly `ℓ` elements.",
+   "lean": [
+    "TauTrack.GaloisSelmer.cocycleField",
+    "TauTrack.GaloisSelmer.isGalois_cocycleField",
+    "TauTrack.GaloisSelmer.isMulCommutative_cocycleField",
+    "TauTrack.GaloisSelmer.descendCocycle",
+    "TauTrack.GaloisSelmer.exists_eq_coboundary_of_eq_zero",
+    "TauTrack.GaloisSelmer.H1_eq_zero_of_locallyTrivial",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_le_of_herbrand",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_le_cycloPow",
+    "TauTrack.GaloisSelmer.comp_localToGaloisGroupS_eq_cycloPow",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_eq_of_mem"
+   ],
+   "file": "GaloisSelmer/HerbrandSelmer.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "For `S` the places over `5, 13` and `κ` with 13 elements: every Selmer group of `κ(ω³)` has at most 13 elements, and the Selmer groups of `κ(ω⁹)` strict at 13 have at most 13; in each case exactly 13 once there is a nonzero class. The same holds for `S` over `11, 61` with `κ(ω³)` and `κ(ω⁵⁷)` and the bound 61.",
+   "lean": [
+    "TauTrack.GaloisSelmer.natCard_selmerH1_five_four_three",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_five_four_nine",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_eleven_four_three",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_eleven_four_fiftySeven"
+   ],
+   "file": "GaloisSelmer/HerbrandSelmer.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "If `a`, `d` are multiplicative with `a + d = 1 + χ` and `ad = χ`, then `a ≡ 1` or `d ≡ 1`, since a group is not the union of two proper subgroups; so the residual diagonal is `(χ, 1)` or `(1, χ)`. In general, for `ρ : G_ℚ → GL₂(O)` continuous and unramified outside finite `S`, with `b·E₀₁` in the span of `ρ(G_ℚ)`: if `ā = ω^j`, `d̄ = 1` and `#H¹(G_{ℚ,S}, k(ω^j)) ≤ ℓ`, the Ribet class is nonzero and `#H¹ = ℓ`; if `ā = 1`, `d̄ = ω^j`, `ρ` has an ordinary line at `ℓ` and the Selmer group of `k(ω^{j′})`, `j + j′ = ℓ − 1`, strict at `ℓ` has at most `ℓ` elements, the Ribet class lies in it and it has exactly `ℓ`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.eq_one_or_eq_one_of_trace_det",
+    "TauTrack.GaloisSelmer.diag_eq_or_eq_of_trace_det",
+    "TauTrack.GaloisSelmer.cycloPow_mul_cycloPow_eq_one",
+    "TauTrack.GaloisSelmer.extChar_galRepS_restrictionS",
+    "TauTrack.GaloisSelmer.ribet_natCard_H1_eq",
+    "TauTrack.GaloisSelmer.ribet_natCard_selmerH1_eq"
+   ],
+   "file": "GaloisSelmer/RibetSelmerOrder.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "`#H¹(G_{ℚ,S}, κ(ω³)) ≤ 13` for `S` over `5, 13` and `≤ 61` for `S` over `11, 61`; `#H¹(G_{ℚ,S}, κ(ω⁻³)) ≤ 13²`, resp. `≤ 61²`. For `ρ` as above with `ā = ω³`, `d̄ = 1`, the Ribet class is nonzero and `#H¹(G_{ℚ,S}, k(ω³)) = 13`, resp. `61`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.natCard_H1_five_four_three_le",
+    "TauTrack.GaloisSelmer.natCard_H1_eleven_four_three_le",
+    "TauTrack.GaloisSelmer.natCard_H1_five_four_nine_le",
+    "TauTrack.GaloisSelmer.natCard_H1_eleven_four_fiftySeven_le",
+    "TauTrack.GaloisSelmer.ribet_natCard_H1_five_four_three",
+    "TauTrack.GaloisSelmer.ribet_natCard_H1_eleven_four_three"
+   ],
+   "file": "GaloisSelmer/RibetSelmerOrder.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "For `ρ` as above with `ā = 1`, `d̄ = ω³` and an ordinary line at `ℓ`, the Ribet class is a nonzero class of the Selmer group of `k(ω⁻³)` strict at `ℓ`, which has exactly `ℓ` elements (`ℓ = 13`, `S` over `5, 13`; `ℓ = 61`, `S` over `11, 61`). From trace `1 + ω³` and determinant `ω³` alone, one of the two conclusions (whole `H¹(k(ω³))` of order `ℓ`, or this one) holds, according to the order of the diagonal.",
+   "lean": [
+    "TauTrack.GaloisSelmer.ribet_natCard_selmerH1_five_four_nine",
+    "TauTrack.GaloisSelmer.ribet_natCard_selmerH1_eleven_four_fiftySeven",
+    "TauTrack.GaloisSelmer.ribet_five_four",
+    "TauTrack.GaloisSelmer.ribet_eleven_four"
+   ],
+   "file": "GaloisSelmer/RibetSelmerOrder.lean",
+   "grade": "Lean, given inputs",
+   "grade_text": "Lean, given `HasOrdinaryLine`",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Kummer cocycles: an `ℓ`-torsion `ψ`-equivariant homomorphism on `N = ker ω` extends to a cocycle of `G_ℚ`; for `X^ℓ = W ∈ ℚ(μ_ℓ)` with `W` an `ω^a`-eigenvector modulo `ℓ`-th powers, the Kummer map `K_X` is `ω^j`-equivariant, `a + j = ℓ`, and extends to a locally constant cocycle; radicals of `S`-units lie in `ℚ_S`, so the cocycle descends to `G_{ℚ,S}`. Two cocycles independent on a set where `ψ = 1` give at least `ℓ²` classes; a reduction at a test prime `p ≡ 1 (mod ℓ)` detects independence modulo `ℓ`-th powers.",
+   "lean": [
+    "TauTrack.GaloisSelmer.extendCocycle_mul",
+    "TauTrack.GaloisSelmer.kummerLog_mul",
+    "TauTrack.GaloisSelmer.kummerLog_conj_of_eigen",
+    "TauTrack.GaloisSelmer.exists_kummerCocycle",
+    "TauTrack.GaloisSelmer.mem_maxUnramifiedOutside_of_pow_eq_tower",
+    "TauTrack.GaloisSelmer.exists_Z1_of_cocycle",
+    "TauTrack.GaloisSelmer.kummerW_eigen",
+    "TauTrack.GaloisSelmer.exists_kummerClass",
+    "TauTrack.GaloisSelmer.le_natCard_H1_of_independent",
+    "TauTrack.GaloisSelmer.le_natCard_H1_of_kummerPlane",
+    "TauTrack.GaloisSelmer.pow_mul_pow_eq_one_of_testPrime"
+   ],
+   "file": "GaloisSelmer/KummerPlane.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "The `ω⁻³` plane: the `ω⁴`-projections of `1 + ζ` and `π = 2 + ζ² + ζ³ + ζ¹⁰ + ζ¹¹` are independent modulo 13-th powers in `ℚ(μ₁₃)` (test primes 131 and 859), those of `1 + ζ` and `ζ + ζ¹¹ + ζ⁵⁰ + ζ⁶⁰ − 1` modulo 61-st powers in `ℚ(μ₆₁)` (test primes 8053 and 6833); hence `#H¹(G_{ℚ,S}, κ(ω⁹)) = 13²` for `S` over `5, 13`, and `#H¹(G_{ℚ,S}, κ(ω⁵⁷)) = 61²` for `S` over `11, 61`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.thirteen_indep",
+    "TauTrack.GaloisSelmer.sixtyOne_indep",
+    "TauTrack.GaloisSelmer.natCard_H1_five_four_nine",
+    "TauTrack.GaloisSelmer.natCard_H1_eleven_four_fiftySeven"
+   ],
+   "file": "GaloisSelmer/KummerPlane.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Local `ℓ`-th powers without Hensel's lemma: in an ultrametric field with a primitive `ℓ`-th root `ζ`, a norm-preserving automorphism fixing `ζ` and `V^ℓ`, with `‖V^ℓ − 1‖ < ‖1 − ζ‖^ℓ`, fixes `V`; `‖ℓ‖ = ‖1 − ζ‖^{ℓ−1}`. A cocycle vanishing on the kernel of a character of finite exponent `e`, `e ≠ 0` in `κ`, is a coboundary. Hence a Kummer class whose radicand is `1 + ℓ(1 − ζ)²β(ζ) + ℓ²r(ζ)` with `β`, `r` integral restricts to zero at `ℓ`. The Selmer line: for Kummer cocycles `c₁`, `c₂` of `W₁`, `W₂` independent modulo `ℓ`-th powers, with `W₂W₁ˣgˡ = 1 + ℓ(1 − ζ)²β(ζ) + ℓ²r(ζ)` (a list identity modulo `ℓ²` and `ζˡ − 1`, read in any ring), if the Selmer group strict at `ℓ` has at most `ℓ` elements it is the line spanned by `[x c₁ + c₂]` and has exactly `ℓ` elements.",
+   "lean": [
+    "TauTrack.GaloisSelmer.eq_of_norm_pow_sub_one_lt",
+    "TauTrack.GaloisSelmer.norm_natCast_eq_norm_one_sub_pow",
+    "TauTrack.GaloisSelmer.exists_eq_coboundary_of_ker",
+    "TauTrack.GaloisSelmer.charLocalRes_eq_zero_of_congr",
+    "TauTrack.GaloisSelmer.kummerW_mul_pow_eq_of_lists",
+    "TauTrack.GaloisSelmer.exists_kummerW_mul_pow_eq",
+    "TauTrack.GaloisSelmer.selmerH1_strictAtCond_eq_zmultiples"
+   ],
+   "file": "GaloisSelmer/KummerLine.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "For `S` over `5, 13`, `κ` with 13 elements and Kummer cocycles `c₁`, `c₂` of the `ω⁴`-projections of `1 + ζ` and `π`, the Selmer group of `κ(ω⁹)` strict at 13 is `⟨[3c₁ + c₂]⟩` and has 13 elements; for `S` over `11, 61` it is `⟨[31c₁ + c₂]⟩` with 61 elements. The orders hold with no hypothesis on a nonzero class.",
+   "lean": [
+    "TauTrack.GaloisSelmer.selmerH1_strict_five_four_nine",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_strict_five_four_nine",
+    "TauTrack.GaloisSelmer.selmerH1_strict_eleven_four_fiftySeven",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_strict_eleven_four_fiftySeven"
+   ],
+   "file": "GaloisSelmer/KummerLineData.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "A nonzero element of a subgroup `⟨g⟩` of prime order `ℓ` spans it and equals `n·g`, `0 < n < ℓ`. Hence, for `ρ` as in the rows above with an ordinary line at `ℓ`, if the Selmer group strict at `ℓ` is a line `⟨γ⟩` of order `ℓ`, the Ribet class spans it and equals `n·γ`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.zmultiples_eq_and_exists_nsmul_of_mem",
+    "TauTrack.GaloisSelmer.ribet_class_mem_selmerLine"
+   ],
+   "file": "GaloisSelmer/RibetKummerLine.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "For `ρ` with `ā = 1`, `d̄ = ω³` and an ordinary line at `ℓ`: the Ribet class spans the Selmer group strict at `ℓ` and equals `n·[3c₁ + c₂]`, `0 < n < 13`, for `5.4.a.a` modulo 13, and `n·[31c₁ + c₂]`, `0 < n < 61`, for `11.4.a.a` modulo 61.",
+   "lean": [
+    "TauTrack.GaloisSelmer.ribet_class_kummerLine_five_four_nine",
+    "TauTrack.GaloisSelmer.ribet_class_kummerLine_eleven_four_fiftySeven"
+   ],
+   "file": "GaloisSelmer/RibetKummerLine.lean",
+   "grade": "Lean, given inputs",
+   "grade_text": "Lean, given `HasOrdinaryLine`",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Eichler–Shimura modulo `ϖ` (`ResidualFrob`) and the residual Eisenstein shape: for `ρ` continuous modulo `ϖ` and `ā_q = 1 + q^{w−1}` outside `S`, `ResidualFrob` holds if and only if `ρ mod ϖ` has characteristic polynomial `(X − 1)(X − ω^{w−1}(g))` at every `g ∈ G_ℚ` (TauCeti's Chebotarev, with `ω(Frob_q) = q`); the trivial representation is a witness.",
+   "lean": [
+    "TauTrack.GaloisSelmer.ResidualFrob",
+    "TauTrack.GaloisSelmer.cycloCharMod_eq_absNorm_of_isArithFrobAt",
+    "TauTrack.GaloisSelmer.charpoly_residue_eq_of_residualFrob",
+    "TauTrack.GaloisSelmer.residualFrob_of_charpoly",
+    "TauTrack.GaloisSelmer.residualFrob_iff",
+    "TauTrack.GaloisSelmer.residualFrob_one"
+   ],
+   "file": "GaloisSelmer/DeligneBridge.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "A two-dimensional representation with the characteristic polynomials of `1 ⊕ χ` has a stable line (Brauer–Nesbitt, TauCeti); if moreover `b·M` lies in the `O`-span of `ρ(G)` for every `M`, some lattice has reduction `(1 *; 0 χ)`, and some lattice has reduction `(χ *; 0 1)`. Congruence subgroups, unramifiedness, the span and eigenvectors move with the lattice, and a character `ψ` of `G_{ℚ,S}` equal to `ω^{j′}` on `G_ℚ` is `ā/d̄` of a lattice with `ā = 1`, `d̄ = ω^j`, `j + j′ = ℓ − 1`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.exists_stable_line",
+    "TauTrack.GaloisSelmer.diag_add_mul_of_charpoly",
+    "TauTrack.GaloisSelmer.congrSubgroup_le_of_conj",
+    "TauTrack.GaloisSelmer.exists_lattice",
+    "TauTrack.GaloisSelmer.exists_lattice_swap",
+    "TauTrack.GaloisSelmer.eq_extChar_of_cycloPow"
+   ],
+   "file": "GaloisSelmer/DeligneBridge.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "The Eisenstein lattice of `ρ_f`: for `R : NewformRep` and the congruence `ā_q = 1 + q^{w−1}` outside `Sf`, a lattice of `ρ_f` has reduction `(1 *; 0 ω^{w−1})`, is unramified outside `S` and continuous, has `b·M` in the span of its image, and has at `ℓ` an ordinary line whose character differs from `ā = 1`; another lattice has reduction `(ω^{w−1} *; 0 1)`. For `ψ = ω^{j′}`, `(w − 1) + j′ = ℓ − 1`, `κ(ψ)` is a continuous `G_{ℚ,S}`-module.",
+   "lean": [
+    "TauTrack.GaloisSelmer.NewformRep",
+    "TauTrack.GaloisSelmer.NewformRep.exists_eisensteinLattice",
+    "TauTrack.GaloisSelmer.NewformRep.exists_eisensteinLattice_swap",
+    "TauTrack.GaloisSelmer.NewformRep.continuousSMul_charMod_of_cycloPow"
+   ],
+   "file": "GaloisSelmer/DeligneBridge.lean",
+   "grade": "Lean, given inputs",
+   "grade_text": "Lean, given `NewformRep`",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "For `R : NewformRep` of `5.4.a.a` modulo 13 (resp. `11.4.a.a` modulo `(61, √3 − 8)`): for `ψ = ω⁹` (resp. `ω⁵⁷`) some lattice of `ρ_f` gives a cocycle whose class spans the Selmer group strict at `ℓ` and equals `n·[3c₁ + c₂]`, `0 < n < 13` (resp. `n·[31c₁ + c₂]`, `0 < n < 61`); for `ψ = ω³` the other lattice gives a class spanning all of `H¹(G_{ℚ,S}, k(ω³))`, which has 13 (resp. 61) elements, with no ordinary line used.",
+   "lean": [
+    "TauTrack.GaloisSelmer.NewformRep.ribet_class_kummerLine_five_four_nine",
+    "TauTrack.GaloisSelmer.NewformRep.ribet_class_kummerLine_eleven_four_fiftySeven",
+    "TauTrack.GaloisSelmer.NewformRep.ribet_H1_line_five_four_three",
+    "TauTrack.GaloisSelmer.NewformRep.ribet_H1_line_eleven_four_three"
+   ],
+   "file": "GaloisSelmer/DeligneBridge.lean",
+   "grade": "Lean, given inputs",
+   "grade_text": "Lean, given `NewformRep`",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "A rational equal to `ζ(−3)` is `1/120`, so `v₁₃(ζ(−3)) = v₆₁(ζ(−3)) = 0`; `H¹(ℚ₂, κ(ω⁹)) = 0` modulo 13 and `H¹(ℚ₂, κ(ω⁵⁷)) = 0` modulo 61. The primitive Selmer group: for any local conditions zero at the places of `S`, the Selmer group of `κ(ω⁻³)` has `ℓ^{v_ℓ(ζ(−3))} = 1` element, for `(q, ℓ) = (5, 13)` and `(11, 61)` (Stickelberger bound relaxed at a place over 2).",
+   "lean": [
+    "TauTrack.GaloisSelmer.eq_inv_of_cast_eq_riemannZeta_neg_three",
+    "TauTrack.GaloisSelmer.padicValRat_thirteen_inv_oneHundredTwenty",
+    "TauTrack.GaloisSelmer.padicValRat_sixtyOne_inv_oneHundredTwenty",
+    "TauTrack.GaloisSelmer.natCard_H1_q2_cycloPow_nine",
+    "TauTrack.GaloisSelmer.natCard_H1_q2_cycloPow_fiftySeven",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_bot_five_four_nine_eq_zeta",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_bot_eleven_four_fiftySeven_eq_zeta"
+   ],
+   "file": "GaloisSelmer/ZetaLoop.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Strict at `ℓ`, free at `q`: the Selmer group of `κ(ω⁻³)` has `ℓ^{v_ℓ((q⁴ − 1)ζ(−3))} = ℓ` elements, with `v₁₃((5⁴ − 1)/120) = v₆₁((11⁴ − 1)/120) = 1`; both halves of the loop are stated together. Every nonzero class of the Selmer group of `κ(ω⁻³)` strict at `ℓ` restricts to a nonzero class at `q`, for `(q, ℓ) = (5, 13)` and `(11, 61)`; since `H¹_ur(ℚ_q, κ(ω⁻³)) = 0`, the restriction is ramified.",
+   "lean": [
+    "TauTrack.GaloisSelmer.padicValRat_thirteen_five_zeta",
+    "TauTrack.GaloisSelmer.padicValRat_sixtyOne_eleven_zeta",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_strict_five_four_nine_eq_zeta",
+    "TauTrack.GaloisSelmer.natCard_selmerH1_strict_eleven_four_fiftySeven_eq_zeta",
+    "TauTrack.GaloisSelmer.zetaLoop_five_four_nine",
+    "TauTrack.GaloisSelmer.zetaLoop_eleven_four_fiftySeven",
+    "TauTrack.GaloisSelmer.charLocalRes_ne_zero_of_mem_strict_five_four_nine",
+    "TauTrack.GaloisSelmer.charLocalRes_ne_zero_of_mem_strict_eleven_four_fiftySeven"
+   ],
+   "file": "GaloisSelmer/ZetaLoop.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "The `ω⁻³` Ribet class of `ρ_f` is ramified at the level: for `R : NewformRep` of `5.4.a.a` modulo 13 (resp. `11.4.a.a` modulo 61), the class of a lattice of `ρ_f` spans the Selmer group strict at `ℓ` and restricts to a nonzero class at every place over 5 (resp. 11).",
+   "lean": [
+    "TauTrack.GaloisSelmer.NewformRep.ribet_class_ramified_five_four_nine",
+    "TauTrack.GaloisSelmer.NewformRep.ribet_class_ramified_eleven_four_fiftySeven"
+   ],
+   "file": "GaloisSelmer/ZetaLoop.lean",
+   "grade": "Lean, given inputs",
+   "grade_text": "Lean, given `NewformRep`",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "A rational equal to `ζ(−11)` is `691/32760`, with `v₆₉₁ = 1`; Ramanujan's congruence gives `τ(q) = 1 + q¹¹` in any ring of characteristic 691, and `τ(691) ≡ 1 (mod 691)`, so `Δ` is ordinary at 691.",
+   "lean": [
+    "TauTrack.GaloisSelmer.eq_of_cast_eq_riemannZeta_neg_eleven",
+    "TauTrack.GaloisSelmer.padicValRat_six_nine_one_zeta",
+    "TauTrack.GaloisSelmer.ramanujanTau_prime_residue",
+    "TauTrack.GaloisSelmer.ramanujanTau_six_nine_one_modEq"
+   ],
+   "file": "GaloisSelmer/RibetDelta.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Herbrand's step read backwards: for `ℓ > 2`, `j` odd and `S` containing the places over `ℓ`, a nonzero class of `H¹(G_{ℚ,S}, κ(ω^j))` that is zero at every place of `S` gives a nonzero additive map `Cl(ℚ(μ_ℓ)) → κ` on which `Gal(ℚ(μ_ℓ)/ℚ)` acts by `ω^j`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.exists_classGroup_hom_ne_zero_of_locallyTrivial"
+   ],
+   "file": "GaloisSelmer/RibetDelta.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "`Δ` modulo 691, Ribet's class: for `R : NewformRep` of `Δ` (weight 12, level 1, `a_q = τ(q)`) with residue characteristic 691 and `ψ = ω⁶⁷⁹ = ω⁻¹¹`, some lattice of `ρ_Δ` gives a cocycle of `k(ψ)` whose class is nonzero and lies in the Selmer group strict at 691.",
+   "lean": [
+    "TauTrack.GaloisSelmer.NewformRep.ribet_class_delta"
+   ],
+   "file": "GaloisSelmer/RibetDelta.lean",
+   "grade": "Lean, given inputs",
+   "grade_text": "Lean, given `NewformRep`",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "`Δ` modulo 691, the lower bound: for `S` the places over 691, the Selmer group of `k(ω⁻¹¹)` zero on `S` has at least `691^{v₆₉₁(ζ(−11))} = 691` elements.",
+   "lean": [
+    "TauTrack.GaloisSelmer.NewformRep.le_natCard_selmerH1_delta"
+   ],
+   "file": "GaloisSelmer/RibetDelta.lean",
+   "grade": "Lean, given inputs",
+   "grade_text": "Lean, given `NewformRep`",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "Ribet's theorem at 691: for `S` the places over 691 and `F₀ = ℚ(μ₆₉₁)`, there is a nonzero additive map `Cl(F₀) → k` on which `Gal(F₀/ℚ)` acts by `ω⁶⁷⁹ = ω⁻¹¹`, so the `ω⁻¹¹`-part of `Hom(Cl(ℚ(μ₆₉₁)), k)` is nonzero.",
+   "lean": [
+    "TauTrack.GaloisSelmer.NewformRep.ribet_delta_classGroup"
+   ],
+   "file": "GaloisSelmer/RibetDelta.lean",
+   "grade": "Lean, given inputs",
+   "grade_text": "Lean, given `NewformRep`",
+   "batch": "S74"
+  },
+  {
+   "theme": "galois",
+   "folder": "GaloisSelmer",
+   "result": "The Stickelberger scalar of `ω⁶⁷⁹ = ω⁻¹¹` at `b = 2` vanishes modulo 691, `∑_a ⌊2a/691⌋ a⁻⁶⁷⁹ ≡ 0`, as `691 ∣ B₁₂` requires; the bound by Stickelberger's theorem does not apply to `Δ`.",
+   "lean": [
+    "TauTrack.GaloisSelmer.stickelbergerScalar_sixNineOne_sixSevenNine"
+   ],
+   "file": "GaloisSelmer/StickelbergerSixNineOne.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S74"
   }
  ],
  "counts": {
@@ -22045,6 +23615,10 @@
   "l-functions": {
    "Lean": 268,
    "script": 21
+  },
+  "galois": {
+   "Lean": 90,
+   "Lean, given inputs": 8
   }
  }
 }
