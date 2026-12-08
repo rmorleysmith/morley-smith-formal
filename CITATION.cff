@@ -6,6 +6,7 @@ authors:
     given-names: Richard
 version: 1.0.0
 date-released: 2026-12-08
+doi: 10.5281/zenodo.24966373
 repository-code: https://github.com/rmorleysmith/morley-smith-formal
 license: Apache-2.0
 keywords:

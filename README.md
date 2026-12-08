@@ -1,5 +1,7 @@
 # morley-smith-formal
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24966373.svg)](https://doi.org/10.5281/zenodo.24966373)
+
 Lean-verified results by Richard Morley-Smith. Each result is stated in a short `Challenge.lean`
 that imports only Mathlib (any auxiliary definition is written out in the file), proved in
 `Solution.lean`, and checked by Lean's [Comparator](https://github.com/leanprover/comparator), the
@@ -151,6 +153,8 @@ runner has and is checked locally (see above). A check of statement fidelity (do
 statement say what its description says) was made in November 2026; its findings are in the commit
 history.
 
-## Licence
+## Cite and licence
 
-Apache-2.0. See [`LICENSE`](LICENSE).
+Cite with the metadata in [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button). Every
+release is archived on Zenodo: [10.5281/zenodo.24966373](https://doi.org/10.5281/zenodo.24966373) (all versions;
+`v1.0.0` is [10.5281/zenodo.24966374](https://doi.org/10.5281/zenodo.24966374)). Apache-2.0: see [`LICENSE`](LICENSE).
