@@ -100,6 +100,84 @@ theorem L_ofReal_pos_of_imagAxis {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmet
   push_cast
   ring
 
+/-! ### The Tate pole, parameterised
+
+One theorem for every surface of the shape `ζ(s − 1)^a · L(χ, s − 1)^b · L(f, s)^c`: a pole of
+order exactly `a` at `s = 2` whenever `χ ≠ 1` and the cusp form `f` is positive on the imaginary
+axis. The poles of `E_i × E_i` (below) and `E_ρ × E_ρ` (`Zeta12/TatePoleRho.lean`) are instances. -/
+
+open TauTrack.TatePoles Filter Topology in
+/-- **`ζ(s − w)^a` gives a pole of order `a` at `s = w + 1`** against any factor `G` that is
+continuous and nonzero there. -/
+theorem hasPoleOfOrder_zeta_sub_pow_mul {G : ℂ → ℂ} {w : ℂ} (hG : ContinuousAt G (w + 1))
+    (hG0 : G (w + 1) ≠ 0) (a : ℕ) :
+    HasPoleOfOrder (fun s ↦ riemannZeta (s - w) ^ a * G s) (w + 1) a := by
+  have e : (1 : ℂ) + w = w + 1 := add_comm _ _
+  have h1 : HasPoleOfOrder (fun s ↦ riemannZeta s ^ a * G (s + w)) 1 a := by
+    refine ⟨G (1 + w), by rwa [e], ?_⟩
+    have hc : ContinuousAt (fun s ↦ G (s + w)) 1 :=
+      ContinuousAt.comp (g := G) (by rwa [e]) (continuous_id.add continuous_const).continuousAt
+    have := (riemannZeta_residue_one.pow a).mul (hc.tendsto.mono_left nhdsWithin_le_nhds)
+    rw [one_pow, one_mul] at this
+    refine this.congr' (Eventually.of_forall fun s ↦ ?_)
+    simp only [mul_pow, mul_assoc]
+  have h2 := h1.comp_sub w
+  rw [e] at h2
+  simpa only [sub_add_cancel] using h2
+
+open TauTrack.TatePoles in
+/-- **The algebraic part**: for a nontrivial Dirichlet character `χ`,
+`ζ(s − w)^a L(χ, s − w)^b G(s)` has a pole of order exactly `a` at `s = w + 1`, since
+`L(χ, 1) ≠ 0` (Dirichlet). -/
+theorem hasPoleOfOrder_zeta_sub_pow_mul_LFunction {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}
+    (hχ : χ ≠ 1) {G : ℂ → ℂ} {w : ℂ} (hG : ContinuousAt G (w + 1)) (hG0 : G (w + 1) ≠ 0)
+    (a b : ℕ) :
+    HasPoleOfOrder (fun s ↦ riemannZeta (s - w) ^ a * χ.LFunction (s - w) ^ b * G s) (w + 1)
+      a := by
+  have hχc : ContinuousAt (fun s ↦ χ.LFunction (s - w) ^ b) (w + 1) :=
+    (((DirichletCharacter.differentiable_LFunction hχ).continuous.comp
+      (continuous_sub_right w)).pow b).continuousAt
+  have hχ0 : χ.LFunction (w + 1 - w) ^ b ≠ 0 := by
+    rw [add_sub_cancel_left]
+    exact pow_ne_zero _ (DirichletCharacter.LFunction_apply_one_ne_zero hχ)
+  have h := hasPoleOfOrder_zeta_sub_pow_mul (hχc.mul hG) (mul_ne_zero hχ0 hG0) a
+  simpa only [mul_assoc, Pi.mul_apply, Pi.pow_apply] using h
+
+open TauTrack.TatePoles in
+/-- **The Tate pole, parameterised over the weight**: if `χ ≠ 1` and the cusp form `f` is positive
+on the imaginary axis, then `ζ(s − w)^a L(χ, s − w)^b L(f, s)^c` has a pole of order exactly `a`
+at `s = w + 1`, for every real `w > −1`. The transcendental factor is nonzero there by positivity
+(`L_ofReal_pos_of_imagAxis`). -/
+theorem hasPoleOfOrder_tateShape {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N} (hχ : χ ≠ 1)
+    {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic] {k : ℤ} (hk : 0 < k) (f : CuspForm Γ k)
+    (g : ℝ → ℝ) (hfg : ∀ t : ℝ, 0 < t → f (ofComplex (I * t)) = (g t : ℂ))
+    (hg : ∀ t : ℝ, 0 < t → 0 < g t) {w : ℝ} (hw : 0 < w + 1) (a b c : ℕ) :
+    HasPoleOfOrder (fun s ↦ riemannZeta (s - w) ^ a * χ.LFunction (s - w) ^ b *
+      ModularForm.L hk f s ^ c) ((w : ℂ) + 1) a := by
+  obtain ⟨r, hr, hL⟩ := L_ofReal_pos_of_imagAxis hk f g hfg hg hw
+  have hL0 : ModularForm.L hk f ((w : ℂ) + 1) ^ c ≠ 0 := by
+    have e : ((w + 1 : ℝ) : ℂ) = (w : ℂ) + 1 := by push_cast; ring
+    rw [← e, hL]
+    exact pow_ne_zero _ (by exact_mod_cast hr.ne')
+  have h := hasPoleOfOrder_zeta_sub_pow_mul_LFunction hχ
+    ((CuspForm.differentiable_L hk f).continuous.pow c).continuousAt hL0 a b
+  simpa only [mul_assoc, Pi.mul_apply, Pi.pow_apply] using h
+
+open TauTrack.TatePoles in
+/-- **The Tate pole of a CM surface** (`H²`, weight `w = 1`): `ζ(s − 1)^a L(χ, s − 1)^b L(f, s)^c`
+has a pole of order exactly `a` at `s = 2` when `χ ≠ 1` and `f(it) > 0`. For `E × E` with `E` of
+CM by `𝓞_K`, `a = 3` (the curves `E × 0`, `0 × E`, `Δ`), `b = 1` (the graph of the CM unit, defined
+over `K`), `χ = χ_K`, and `f` the weight-3 CM form; over `K`, `a = b = 4` and `c = 2`. -/
+theorem hasPoleOfOrder_cmH2 {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N} (hχ : χ ≠ 1)
+    {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic] {k : ℤ} (hk : 0 < k) (f : CuspForm Γ k)
+    (g : ℝ → ℝ) (hfg : ∀ t : ℝ, 0 < t → f (ofComplex (I * t)) = (g t : ℂ))
+    (hg : ∀ t : ℝ, 0 < t → 0 < g t) (a b c : ℕ) :
+    HasPoleOfOrder (fun s ↦ riemannZeta (s - 1) ^ a * χ.LFunction (s - 1) ^ b *
+      ModularForm.L hk f s ^ c) 2 a := by
+  have h := hasPoleOfOrder_tateShape hχ hk f g hfg hg (w := 1) (by norm_num) a b c
+  rw [Complex.ofReal_one, one_add_one_eq_two] at h
+  exact h
+
 /-- `η(4z)⁶` on the imaginary axis: `η(4it)⁶ = (Re η(4it))⁶ > 0`. -/
 theorem eta16Form_imagAxis {t : ℝ} (ht : 0 < t) :
     TauTrack.LatticeLadder.eta16Form (ofComplex (I * t)) =
@@ -199,15 +277,11 @@ exactly `3` at `s = 2`. The three curves `E × 0`, `0 × E`, `Δ` give `ζ(s −
 gives `L(χ₋₄, s − 1)`, finite and nonzero at `s = 2`; and the transcendental part gives
 `L(η(4z)⁶, 2) > 0`, because `η(4it)⁶ > 0` (`L_eta16Form_ofReal_pos`). -/
 theorem hasPoleOfOrder_LH2 : HasPoleOfOrder LH2 2 3 := by
-  obtain ⟨c, hc, ht⟩ := hasPoleOfOrder_h2_algebraic
-  refine ⟨c * ModularForm.L (by norm_num : (0 : ℤ) < 3) TauTrack.LatticeLadder.eta16Form 2,
-    mul_ne_zero hc L_eta16Form_two_ne_zero, ?_⟩
-  have hL : Tendsto (ModularForm.L (by norm_num : (0 : ℤ) < 3) TauTrack.LatticeLadder.eta16Form) (𝓝[≠] 2)
-      (𝓝 (ModularForm.L (by norm_num : (0 : ℤ) < 3) TauTrack.LatticeLadder.eta16Form 2)) :=
-    (TauTrack.LatticeLadder.differentiable_L_rungI_two.continuous.tendsto 2).mono_left nhdsWithin_le_nhds
-  refine (ht.mul hL).congr' (Eventually.of_forall fun s ↦ ?_)
-  simp only [LH2]
-  ring
+  have h := hasPoleOfOrder_cmH2 chiFour_ne_one (by norm_num : (0 : ℤ) < 3) TauTrack.LatticeLadder.eta16Form _
+    (fun _ ht ↦ eta16Form_imagAxis ht) (fun _ ht ↦ eta16_re_pow_pos ht) 3 1 1
+  convert h using 1
+  funext s
+  rw [LH2, pow_one, pow_one]
 
 open TauTrack.TatePoles Filter Topology in
 /-- **Over `ℚ(i)`: order `4`, the number of curves.** After base change to `ℚ(i)` all four curves are
@@ -220,14 +294,10 @@ theorem tate_shape_gauss :
         ModularForm.L (by norm_num : (0 : ℤ) < 3) TauTrack.LatticeLadder.eta16Form s ^ 2) 2 4 ∧
       Module.finrank ℚ (TauTrack.ExteriorBridge.rationalHodge (TauTrack.ExteriorBridge.complexJ 2) 1) = 4 := by
   refine ⟨?_, TauTrack.ExteriorBridge.finrank_rationalHodge_Ei_two_one⟩
-  obtain ⟨c, hc, ht⟩ := hasPoleOfOrder_h2_algebraic_gauss
-  refine ⟨c * ModularForm.L (by norm_num : (0 : ℤ) < 3) TauTrack.LatticeLadder.eta16Form 2 ^ 2,
-    mul_ne_zero hc (pow_ne_zero _ L_eta16Form_two_ne_zero), ?_⟩
-  have hL : Tendsto (fun s ↦ ModularForm.L (by norm_num : (0 : ℤ) < 3) TauTrack.LatticeLadder.eta16Form s ^ 2)
-      (𝓝[≠] 2) (𝓝 (ModularForm.L (by norm_num : (0 : ℤ) < 3) TauTrack.LatticeLadder.eta16Form 2 ^ 2)) :=
-    ((TauTrack.LatticeLadder.differentiable_L_rungI_two.continuous.tendsto 2).pow 2).mono_left nhdsWithin_le_nhds
-  refine (ht.mul hL).congr' (Eventually.of_forall fun s ↦ ?_)
-  simp only
+  have h := hasPoleOfOrder_cmH2 chiFour_ne_one (by norm_num : (0 : ℤ) < 3) TauTrack.LatticeLadder.eta16Form _
+    (fun _ ht ↦ eta16Form_imagAxis ht) (fun _ ht ↦ eta16_re_pow_pos ht) 4 4 2
+  convert h using 1
+  funext s
   ring
 
 end TauTrack.GaussianSurface

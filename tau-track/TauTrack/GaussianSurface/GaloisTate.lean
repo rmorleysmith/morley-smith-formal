@@ -35,7 +35,7 @@ fixes the graph of `[i]` when `p ≡ 1 (mod 4)` and sends it to the graph of `[�
   `fixedHodge`, spanned by `E × 0`, `0 × E`, `Δ`; rank `3` (`finrank_galoisInv_oddPrimes`).
 * `galoisInv_splitPrimes`: at the primes that split in `ℚ(i)` every class is fixed; rank `4`.
 * `tate_EiEi_rat`: **`L(H², s)` has a pole at `s = 2` of order the rank of the Galois-invariant
-  classes**, both `3`.
+  classes**, both `3` (modelled action; a batch not yet published derives the sign from a genuine Frobenius element).
 
 ## Base change to `ℚ(i)`
 
@@ -268,8 +268,12 @@ theorem finrank_galoisInv_splitPrimes : Module.finrank ℤ (galoisInv splitPrime
   rw [galoisInv_splitPrimes, finrank_NS]
 
 open TauTrack.TatePoles in
-/-- **The shape of Tate's conjecture for `E_i × E_i` over `ℚ`, Galois form**: the order of the pole
-of `L(H², s)` at `s = 2` is the rank of the classes in `NS` fixed by every Frobenius. -/
+/-- **The shape of Tate's conjecture for `E_i × E_i` over `ℚ`, Galois form (modelled action)**:
+the order of the pole of `L(H², s)` at `s = 2` is the rank of the classes in `NS` fixed by
+`frobClass p` at every odd prime. `frobClass p` is the modelled Frobenius on classes, defined from
+`χ₋₄(p)`; a batch not yet published derives the sign
+from a genuine arithmetic Frobenius of `Gal(K/ℚ)`, `K ∋ √−1`. The cycle class map from the curves to
+the classes is not formalised. -/
 theorem tate_EiEi_rat : HasPoleOfOrder LH2 2 (Module.finrank ℤ (galoisInv oddPrimes)) := by
   rw [finrank_galoisInv_oddPrimes]
   exact hasPoleOfOrder_LH2
@@ -408,7 +412,7 @@ theorem LH2_mul_LH2tw {s : ℂ} (hs : s ≠ 2) :
 
 open TauTrack.TatePoles Filter Topology in
 /-- **Over `ℚ(i)` the pole has order `4`**, the rank of `NS(E_i × E_i)`, all of which is fixed by
-Frobenius at the primes that split in `ℚ(i)`. -/
+the modelled Frobenius `frobClass p` at the primes that split in `ℚ(i)` (modelled action). -/
 theorem tate_EiEi_gauss :
     HasPoleOfOrder (fun s ↦ LH2 s * LH2tw s) 2 (Module.finrank ℤ (galoisInv splitPrimes)) := by
   rw [finrank_galoisInv_splitPrimes]

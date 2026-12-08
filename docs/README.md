@@ -28,7 +28,7 @@ part was reached.
 ## The map
 
 The Lean files are in `tau-track/TauTrack/`, in folders named by subject. The overview page groups the folders
-into eight themes:
+into nine themes:
 
 1. **The two CM tori and their lattice points.** `y² + y = x³` and `y² = x³ − x`, with complex multiplication by
    `ℤ[ρ]` and `ℤ[i]`: point counts, eta quotients, modularity, Kronecker's limit formula, the zeros of `E₄` and `E₆`.
@@ -47,6 +47,9 @@ into eight themes:
    together are the leading-coefficient clause: `INPUTS.md`).
 8. **The L-functions.** Epstein zeta functions, Hecke `L`-functions of `ℚ(i)`, Rankin–Selberg, period polynomials
    and the critical values of Ramanujan's `L`-function.
+9. **The Galois strand.** The newforms 5.4.a.a and 11.4.a.a congruent to `E₄` modulo 13 and modulo a prime
+   above 61; Ribet's lemma by walks through stable lattices; the Ribet class in Galois cohomology and exact Selmer
+   orders (`LATTICE-WALKS.md`, `S74-GALOIS-SELMER.md`).
 
 The work was done in batches, numbered `S1`, `S2`, … in the roadmap. For the batches `S41` to `S56` the
 documents that were kept (a progress log for each, and for most a plan, a package or a list of sources; none for

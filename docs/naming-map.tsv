@@ -347,3 +347,17 @@ S69/TwistTheta	PsiRankinSelberg/TwistTheta
 S69/UnfoldGamma0	PsiRankinSelberg/UnfoldGamma0
 S71/SquareSplit	HeckeCharacters/SquareSplit
 S73/DiagonalOrderTwo	SiegelDiagonal/OrderTwo
+S73/RibetWalk	LatticeWalks/RibetWalk
+S73/SiegelWalk	LatticeWalks/SiegelWalk
+S73/KlingenWalk	LatticeWalks/KlingenWalk
+S73/IsotropicWalk	LatticeWalks/IsotropicWalk
+S73/CoisoWalk	LatticeWalks/CoisoWalk
+S73/OddOrder	LatticeWalks/OddOrder
+S73/SiegelCharTwo	LatticeWalks/SiegelCharTwo
+S73/RhoTwoTorsion	LatticeWalks/RhoTwoTorsion
+S73/ElevenFourCongruence	EisensteinCongruences/ElevenFourCongruence
+S73/ElevenFourEigen	EisensteinCongruences/ElevenFourEigen
+S73/ElevenFourFricke	EisensteinCongruences/ElevenFourFricke
+S73/FiveFourCongruence	EisensteinCongruences/FiveFourCongruence
+S73/FiveFourFricke	EisensteinCongruences/FiveFourFricke
+S73/EisensteinGalois	EisensteinCongruences/EisensteinGalois

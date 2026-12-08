@@ -50,7 +50,7 @@ BATCHNS = re.compile(r"^TauTrack\.S\d\d(?=\.|$)")
 # Batch folders whose work is still in progress: their files stay where they are until the batch is done
 # (they are not promoted; scripts/build_promote.py holds them). A finished file of such a folder that a
 # promoted file needs is mapped like any other.
-UNFINISHED = ("S73/",)
+UNFINISHED = ("S73/", "S75/", "S56/EulerCoeffBad", "S56/Modularity32All", "S62/GaloisFrobenius")
 
 
 def read(p):

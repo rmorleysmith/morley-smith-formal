@@ -25,6 +25,8 @@ factor at `3`,
 ## The poles
 
 * `hasPoleOfOrder_zeta_pow_mul_chiThree`: `ζ(s)^a L(χ₋₃, s)^b` has a pole of order `a` at `s = 1`.
+* Both poles below are instances of S62's parameterised `hasPoleOfOrder_cmH2`: `χ = χ₋₃`
+  and `f = η(3z)²η(9z)²Θ_{A₂}(3z)`, positive on the imaginary axis.
 * `hasPoleOfOrder_LH2Rho`: **`ζ(s − 1)³ L(χ₋₃, s − 1) L(f, s)` has a pole of order exactly `3` at
   `s = 2`**, the rank of the Galois-invariant classes over `ℚ` (`finrank_galoisInvRho_primesNotThree`).
 * `tate_shape_eisenstein`: **over `ℚ(√−3)`, `ζ_{ℚ(√−3)}(s − 1)⁴ L(f, s)²` has a pole of order
@@ -188,20 +190,11 @@ the two agree. -/
 theorem hasPoleOfOrder_LH2Rho :
     HasPoleOfOrder LH2Rho 2 3 ∧ Module.finrank ℤ (galoisInvRho primesNotThree) = 3 := by
   refine ⟨?_, finrank_galoisInvRho_primesNotThree⟩
-  have halg : HasPoleOfOrder (fun s ↦ riemannZeta (s - 1) ^ 3 * chiThree.LFunction (s - 1)) 2 3 := by
-    have h := (hasPoleOfOrder_zeta_pow_mul_chiThree 3 1).comp_sub 1
-    simp only [pow_one] at h
-    convert h using 2
-    norm_num
-  obtain ⟨c, hc, ht⟩ := halg
-  refine ⟨c * ModularForm.L (by norm_num : (0 : ℤ) < 3) eta27HexForm 2,
-    mul_ne_zero hc L_eta27HexForm_two_ne_zero, ?_⟩
-  have hL : Tendsto (ModularForm.L (by norm_num : (0 : ℤ) < 3) eta27HexForm) (𝓝[≠] 2)
-      (𝓝 (ModularForm.L (by norm_num : (0 : ℤ) < 3) eta27HexForm 2)) :=
-    ((CuspForm.differentiable_L _ _).continuous.tendsto 2).mono_left nhdsWithin_le_nhds
-  refine (ht.mul hL).congr' (Eventually.of_forall fun s ↦ ?_)
-  simp only [LH2Rho]
-  ring
+  have h := hasPoleOfOrder_cmH2 chiThree_ne_one (by norm_num : (0 : ℤ) < 3) eta27HexForm _
+    (fun _ ht ↦ eta27HexForm_imagAxis ht) (fun _ ht ↦ eta27HexReal_pos ht) 3 1 1
+  convert h using 1
+  funext s
+  rw [LH2Rho, pow_one, pow_one]
 
 open TauTrack.TatePoles Filter Topology in
 /-- **Over `ℚ(√−3)`: order `4`, the rank of `NS`.** After base change all four curves are defined
@@ -214,19 +207,10 @@ theorem tate_shape_eisenstein :
         ModularForm.L (by norm_num : (0 : ℤ) < 3) eta27HexForm s ^ 2) 2 4 ∧
       Module.finrank ℤ (galoisInvRho splitRho) = 4 := by
   refine ⟨?_, finrank_galoisInvRho_splitRho⟩
-  have halg : HasPoleOfOrder
-      (fun s ↦ riemannZeta (s - 1) ^ 4 * chiThree.LFunction (s - 1) ^ 4) 2 4 := by
-    have h := (hasPoleOfOrder_zeta_pow_mul_chiThree 4 4).comp_sub 1
-    convert h using 2
-    norm_num
-  obtain ⟨c, hc, ht⟩ := halg
-  refine ⟨c * ModularForm.L (by norm_num : (0 : ℤ) < 3) eta27HexForm 2 ^ 2,
-    mul_ne_zero hc (pow_ne_zero _ L_eta27HexForm_two_ne_zero), ?_⟩
-  have hL : Tendsto (fun s ↦ ModularForm.L (by norm_num : (0 : ℤ) < 3) eta27HexForm s ^ 2)
-      (𝓝[≠] 2) (𝓝 (ModularForm.L (by norm_num : (0 : ℤ) < 3) eta27HexForm 2 ^ 2)) :=
-    (((CuspForm.differentiable_L _ _).continuous.tendsto 2).pow 2).mono_left nhdsWithin_le_nhds
-  refine (ht.mul hL).congr' (Eventually.of_forall fun s ↦ ?_)
-  simp only [mul_pow]
+  have h := hasPoleOfOrder_cmH2 chiThree_ne_one (by norm_num : (0 : ℤ) < 3) eta27HexForm _
+    (fun _ ht ↦ eta27HexForm_imagAxis ht) (fun _ ht ↦ eta27HexReal_pos ht) 4 4 2
+  convert h using 1
+  funext s
   ring
 
 end TauTrack.Zeta12
