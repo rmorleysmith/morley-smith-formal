@@ -1,0 +1,10 @@
+{
+  "title": "morley-smith-formal: Lean-verified results on modular forms, L-functions and lattices",
+  "description": "Lean-verified results, each stated in a short Challenge.lean, proved in Solution.lean and checked by Lean's Comparator, with a formalization.yaml recording its sources, scope and use of AI. Among them: Ramanujan's congruences for the six weights 12 to 26, the hypercharges of a Standard Model generation, the least displacement in SL(2, Z), and Eisenstein congruences carried to Selmer classes. The tau-track holds the library behind them, on Mathlib and Tau Ceti. Only Lean's three standard axioms are used.",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Morley-Smith, Richard"}
+  ],
+  "license": "Apache-2.0",
+  "keywords": ["Lean 4", "Mathlib", "formal verification", "modular forms", "L-functions", "Galois representations", "lattices"]
+}

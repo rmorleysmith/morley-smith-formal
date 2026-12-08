@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these results, cite them as below."
+title: "morley-smith-formal: Lean-verified results on modular forms, L-functions and lattices"
+authors:
+  - family-names: Morley-Smith
+    given-names: Richard
+version: 1.0.0
+date-released: 2026-12-08
+repository-code: https://github.com/rmorleysmith/morley-smith-formal
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - modular forms
+  - L-functions
+  - Galois representations
+  - lattices
