@@ -1,0 +1,6 @@
+{
+  "challenge_module": "TauTrack.LerchFormula.Challenge",
+  "solution_module": "TauTrack.LerchFormula.Solution",
+  "theorem_names": ["LerchFormula.deriv_hurwitzZeta_zero"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

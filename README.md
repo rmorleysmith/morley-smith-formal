@@ -69,8 +69,10 @@ needs. The supporting files of the results added in December 2026 are not module
 | [A Hecke `L`-function of `ℚ(ζ₁₂)`: functional equation, sign `−1`, central zero](tau-track/TauTrack/HeckeZeta12) | Let `ψ` be the function on the ideals of `ℤ[ζ₁₂]` given on a generator `π` by `ψ(π) = Φ₁(N₁π)Φ₂(N₂π)`, with `N₁`, `N₂` the relative norms to `ℚ(i)` and `ℚ(ρ)`, `Φ₁(a + bi) = (−1)^b ω₁(a + bi)(a − bi)`, `Φ₂(β) = ω₂(β)β²` for explicit characters `ω₁` of `(ℤ[i]/3)ˣ` and `ω₂` of `(ℤ[ρ]/2)ˣ`, and `ψ = 0` on ideals of norm not prime to 6. Then `ψ` is completely multiplicative on ideals, `Σ ψ(𝔞) N𝔞^{−t}` converges absolutely for `Re t > 5/2`, and there is an entire function `Λ`, not identically zero, equal to `2 · 144^{t−1} π^{1−t} (4π)^{−t} Γ(t − 1) Γ(t) Σ ψ(𝔞) N𝔞^{−t}` for `Re t > 7/2`, with `Λ(4 − t) = −Λ(t)`; so `Λ(2) = 0`. The proof identifies the ideal sum, prime by prime, with the Rankin–Selberg convolution of `f₁ = ¼ Σ_{α ∈ ℤ[i]} Φ₁(α) q^{N(α)}` in `S₂(Γ₀(144), χ₁₂)` and `f₂ = η(2z)³η(6z)³`, unfolds the Rankin–Selberg integral at `Γ₀(144)`, and computes the sign cusp by cusp. | [`Challenge.lean`](tau-track/TauTrack/HeckeZeta12/Challenge.lean) |
 | [The local factors of the genus-two Siegel series](tau-track/TauTrack/SiegelSingularSeries) | For `T = (n, r, m)` and `a ≥ 1`, `S_T(a)` is the exponential sum of the singular series of the Siegel Eisenstein series of degree two, written as a sum over the Plücker coordinates of the bottom rows of `Sp₄(ℤ)` with `det C = a`. It is multiplicative in `a`; `S_T(p) = χ_p(r² − 4nm)p − 1` for an odd prime `p` and `T ≢ 0` mod `p`; for `T = p^α T₀` with `r² − 4nm = p^{2β}Δ₁`, `p² ∤ Δ₁`, `χ = (Δ₁/p)`, the local series satisfies `(1 − χpX) Σ_j S_T(p^j)X^j = (1 − X)(1 − p²X²)F_{α, β+α}(X)` with Kaufhold's polynomials `F`, `G`; `G_b` has a closed form; and at `X = p^{−k}` they give the `p`-parts of Cohen's divisor sum and of Maass's sum over the content of `T`. | [`Challenge.lean`](tau-track/TauTrack/SiegelSingularSeries/Challenge.lean) |
 | [Rank over a quadratic extension; rank 0 over `ℚ(ζ₁₂)` for `32a` and `27a`](tau-track/TauTrack/QuadraticTwistRank) | For a separable quadratic extension `L = K(z)`, `z² = d ∈ K`, `2 ≠ 0` in `K`, and `E : y² = x³ + ax + b` over `K` with twist `E_d : y² = x³ + d²ax + d³b`: `rank E(L) = rank E(K) + rank E_d(K)`. The curves `y² = x³ − x` and `y² + y = x³` have rank 0 over `ℚ(ζ₁₂) = ℚ(i)(√−3)`: the formula, applied twice, reduces this to rank 0 over `ℚ` of six curves, each proved by a complete 2-descent. | [`Challenge.lean`](tau-track/TauTrack/QuadraticTwistRank/Challenge.lean) |
+| [The hexagonal lattice is the minimum of theta and Epstein](tau-track/TauTrack/HexagonalMinimum) | For `τ ∈ ℍ` and `Q_τ(c, d) = \|cτ + d\|²/Im τ`, the norm form of a lattice of covolume one, and `ρ = −1/2 + i√3/2`: the theta function `Θ_τ(t) = Σ exp(−πt Q_τ(c, d))` over `ℤ²` satisfies `Θ_ρ(t) ≤ Θ_τ(t)` for every `t > 0` (Montgomery 1988); the Epstein zeta function `Σ Q_τ(c, d)^{−s}` is smallest at `ρ` for every real `s > 1` (Rankin, Cassels, Ennola, Diananda); and `(Im τ)⁶\|Δ(τ)\| ≤ (Im ρ)⁶\|Δ(ρ)\|`. The proof keeps Montgomery's reduction to the fundamental domain and replaces his two monotonicity lemmas by a lattice inequality at `ρ`, in which the six units of `ℤ[ρ]` cancel the linear terms, Conway's topograph relation near `ρ + 1`, and a cover of the rest by 85 boxes, each one rational inequality. The last statement follows by TauCeti's form of Kronecker's limit formula. | [`Challenge.lean`](tau-track/TauTrack/HexagonalMinimum/Challenge.lean) |
+| [Lerch's formula](tau-track/TauTrack/LerchFormula) | For `a ∈ (0, 1]`, Mathlib's Hurwitz zeta function satisfies `∂ₛζ(0, a) = log Γ(a) − ½ log 2π`. The proof writes `ζ(s, a) = a^{1−s}/(s − 1) + a^{−s}/2 + s(s + 1)∫₀^∞ P(t)(t + a)^{−s−2} dt` for `Re s > −1`, with `P(t) = (fract t − fract t²)/2`, by the fundamental theorem of calculus on each `[n, n + 1]`; at `s = 0` the integral is Stieltjes's form of Stirling's remainder for `log Γ(a)` (TauCeti). | [`Challenge.lean`](tau-track/TauTrack/LerchFormula/Challenge.lean) |
 
-All twelve are known mathematics. The source each proof follows, and whether it was consulted or
+All fourteen are known mathematics. The source each proof follows, and whether it was consulted or
 cited from memory, is recorded in its `formalization.yaml`. For the three results added in December
 2026: the analytic continuation and functional equation of the `L`-functions of Hecke characters
 are Hecke's (1918, 1920), and the root number is given by Tate's thesis (1950); the proof here
@@ -85,7 +87,14 @@ to an index-`p` sublattice) proved by Hensel lifting. The rank formula over a qu
 extension is the classical decomposition through the quadratic twist (as in Silverman, *The
 Arithmetic of Elliptic Curves*, Ch. X); rank 0 of `y² = x³ − x` over `ℚ` is Fermat's theorem that
 1 is not a congruent number, and rank 0 of `y² = x³ − 432` over `ℚ` is Euler's case `n = 3` of
-Fermat's last theorem, both proved here by 2-descents written for this work.
+Fermat's last theorem, both proved here by 2-descents written for this work. For the two results added on 8
+December 2026: Montgomery's theorem (1988) gives the minimum of the Epstein zeta function (Rankin
+1953, Cassels 1959, Ennola and Diananda 1964) through the Mellin transform, and Montgomery proves it
+with two monotonicity lemmas from Jacobi's triple product; the proof here keeps his reduction and
+replaces the two lemmas as the table says. Lerch's formula (1894) is usually proved through
+Hurwitz's or Hermite's integral formula with Binet's second formula, or through the functional
+equation of Hurwitz's zeta function; the proof here uses the periodic kernel of Stirling's
+remainder, which `ζ(s, a)` and `log Γ(a)` share.
 
 Check them with `cd tau-track && lake exe cache get && ./check.sh`.
 `check.sh` skips the comparator for a result that carries a `CI-SKIP` file, because its kernel
@@ -94,8 +103,8 @@ is such a result: check it locally with `lake comparator --config=TauTrack/Raman
 
 ## The library behind them
 
-`tau-track/TauTrack/` holds 744 modules in 60 folders named by subject
-(194,080 lines). The twelve results above are the entries that carry a
+`tau-track/TauTrack/` holds 753 modules in 63 folders named by subject
+(197,241 lines). The fourteen results above are the entries that carry a
 `Challenge.lean`; the rest is stated and proved in the same package without that packaging. Each module's
 docstring says what it proves, its sources and the batch of work it came from.
 

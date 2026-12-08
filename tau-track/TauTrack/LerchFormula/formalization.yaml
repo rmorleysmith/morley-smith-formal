@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lerch's formula for the derivative of Hurwitz's zeta function at s = 0"
+  description: >-
+    For a ∈ (0, 1], Hurwitz's zeta function ζ(s, a) = ∑_{n ≥ 0} (n + a)^{−s} (Mathlib's
+    HurwitzZeta.hurwitzZeta) satisfies ∂ₛζ(0, a) = log Γ(a) − ½ log 2π (Lerch 1894). Method: the
+    periodic quadratic P(t) = (fract t − fract t²)/2 is the kernel of both sides. On each interval
+    [n, n + 1], with g(t) = (t + a)^{−s}, the function q g′ − q′ g (q(u) = (u − u²)/2) has derivative
+    q g″ + g, so the fundamental theorem of calculus gives
+    ζ(s, a) = a^{1−s}/(s − 1) + a^{−s}/2 + s(s + 1) ∫₀^∞ P(t)(t + a)^{−s−2} dt for Re s > 1; the
+    integral is holomorphic for Re s > −1, so the identity extends there by the identity theorem on
+    a star-shaped cut half-plane; at s = 0 the integral is Stieltjes's form of Stirling's remainder
+    log Γ(a) − ((a − ½) log a − a + ½ log 2π) (TauCeti), and the derivatives of the three terms
+    add up to log Γ(a) − ½ log 2π.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT", "math.CA"]
+  msc2020: ["11M35", "33B15"]
+
+sources:
+  - title: "Další studie v oboru Malmsténovských řad"
+    authors:
+      - "Mathias Lerch"
+    id: "Rozpravy České Akademie 3 (1894)"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      The formula ∂ₛζ(0, a) = log Γ(a) − ½ log 2π is attributed to Lerch (1894). The usual proofs
+      go through Hurwitz's or Hermite's integral formula with Binet's second formula, or through
+      the functional equation of Hurwitz's zeta function; the Lean proof uses neither, only the
+      shared Stirling kernel. Cited from memory; the paper was not consulted for this file, and
+      the title and volume were not checked.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Stieltjes's integral form of the remainder in Stirling's formula"
+    authors:
+      - "Thomas Joannes Stieltjes"
+    id: "classical"
+    type: "folklore"
+    relationship: "background"
+    note: >-
+      log Γ(a) = (a − ½) log a − a + ½ log 2π + ∫₀^∞ P(t)/(t + a)² dt with P(t) = (fract t − fract t²)/2;
+      used in TauCeti's form (TauCeti.stirlingRemainder_eq_integral). Cited from memory.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571"
+    relationship: "builds-on"
+    note: >-
+      Imported as a dependency (tag main-2026-12-01). Used: Stirling's remainder in Stieltjes's
+      integral form, holomorphy of parametric integrals under a dominating bound, and the
+      derivative of fract. A search of Mathlib and of this TauCeti commit on 8 December 2026
+      (octo, then exact-term grep for "Lerch" and for derivatives of hurwitzZeta) found Mathlib's
+      deriv_riemannZeta_zero (the case a = 1, ζ′(0) = −½ log 2π), TauCeti's value
+      ζ(0, x) = 1/2 − x (HurwitzZeta.hurwitzZeta_apply_zero_of_mem_Ioc) and TauCeti's Lerch
+      transcendent (NumberTheory/LSeries/Lerch), and no formula for ∂ₛζ(0, a) for general a.
+
+status:
+  scope: >-
+    Fully proved. Not included: a = 0 (where Mathlib's hurwitzZeta, a function on ℝ/ℤ, takes the
+    value at a = 1); the zeta-regularised product ∏ (n + a) = √(2π)/Γ(a), which is a reading of
+    the formula and is not stated; higher derivatives.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The author's work on the Chowla–Selberg formula needed Lerch's formula. Claude, through
+        Claude Code, noticed that ζ(s, a) and log Γ(a) share Stirling's periodic kernel, wrote
+        the statement and the Lean proof; the Lean kernel and Comparator verified the result.
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "The Challenge imports only Mathlib; the proof depends on TauCeti (AI-written, Apache-2.0)."
+
+fidelity:
+  divergences: >-
+    Mathlib's hurwitzZeta takes its first argument in UnitAddCircle = ℝ/ℤ; the statement casts
+    a ∈ (0, 1] into it, and the derivative is in s at s = 0. The right side is a real number cast
+    to ℂ.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Not independently reviewed."
+
+alignment:
+  namespace: "LerchFormula"
+  statements:
+    - source: "∂ₛζ(0, a) = log Γ(a) − ½ log 2π for a ∈ (0, 1] (Lerch)"
+      lean: "LerchFormula.deriv_hurwitzZeta_zero"
+      module: "TauTrack.LerchFormula.Challenge"
+      status: "proved"
