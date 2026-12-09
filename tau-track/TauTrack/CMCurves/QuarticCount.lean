@@ -1,5 +1,7 @@
-import TauTrack.CMCurves.CubicCount
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+module
+
+public import TauTrack.CMCurves.CubicCount
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
 /-!
 # The points of `y² = x³ − x` over a finite field, counted by quartic characters
@@ -19,6 +21,8 @@ For `q ≡ 3 (mod 4)` TauCeti has `a_q = 0` (`frobeniusTrace_eq_zero_of_b₂_eq_
 
 S54 strand C, stage 3 at level 32 (the unpublished plan of S54).
 -/
+
+@[expose] public section
 
 open Finset
 

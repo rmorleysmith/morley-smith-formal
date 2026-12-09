@@ -1,5 +1,10 @@
-import TauTrack.Siegel.PlusSpaceLevelSqfree
-import TauTrack.Siegel.PlusSpaceLevelCusps
+module
+
+public import TauTrack.Siegel.PlusSpaceLevelSqfree
+public import TauTrack.Siegel.PlusSpaceLevelCusps
+import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
+import TauCeti.NumberTheory.ModularForms.JacobiTheta.Product
+import TauCeti.Analysis.Complex.Sqrt
 
 /-!
 # The image at squarefree index: `S⁺_{k−½}(Γ₀(4N)) → J^cusp_{k,N}`
@@ -45,6 +50,8 @@ The classical statement is Eichler–Zagier (1985), Theorem 5.6, proved there by
 the `Γ₀(4N)` argument is C. H. Kim (Bull. LMS 2006) and Cho–Choie (arXiv:1002.1528, §3). Using `θ` to
 supply the Gauss sum is the route taken here.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology
 open scoped Real MatrixGroups UpperHalfPlane

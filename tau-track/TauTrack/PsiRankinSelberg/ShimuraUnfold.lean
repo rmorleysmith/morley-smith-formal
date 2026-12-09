@@ -1,6 +1,8 @@
-import TauTrack.PsiRankinSelberg.PrimitiveSplit
-import TauTrack.PsiRankinSelberg.PairingWeight
-import TauTrack.PsiRankinSelberg.StripPair
+module
+
+public import TauTrack.PsiRankinSelberg.PrimitiveSplit
+public import TauTrack.PsiRankinSelberg.PairingWeight
+public import TauTrack.PsiRankinSelberg.StripPair
 
 /-!
 # Shimura's unfolding at `Γ₀(N)`
@@ -25,6 +27,8 @@ assuming `∫_{strip} |H| y^{Re s − 1} dμ < ∞` and the summability of the r
 (pairs to cosets), `UnfoldGamma0.integral_strip_eq_Gamma0_tsum` (unfold), and
 `StripPair.integral_strip_mul_conj` (Parseval and the Mellin transform).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory UpperHalfPlane ModularGroup CongruenceSubgroup TauCeti
 open TauCeti.ModularForm

@@ -1,5 +1,7 @@
-import TauTrack.SingularSeries.GenusHyperbolic
-import Mathlib.FieldTheory.ChevalleyWarning
+module
+
+public import TauTrack.SingularSeries.GenusHyperbolic
+public import Mathlib.FieldTheory.ChevalleyWarning
 
 /-!
 # S65: every good form climbs — the normal form for the rank sums
@@ -16,6 +18,8 @@ with `2w + a = n` and `P_A(X) = Π_{i<w} (1 − p^i X)(1 + p^{i+1} X) · B_a(p^w
 `B_0 = 1`, `B_1(Y) = 1 − Y`, `B_2(Y) = (1 − Y)(1 − pY)`; at a good prime this is the local Siegel
 series of every `A` (`siegel_poly_normal`).
 -/
+
+@[expose] public section
 
 open Matrix Finset
 

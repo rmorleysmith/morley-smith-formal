@@ -1,7 +1,9 @@
-import TauTrack.PsiRankinSelberg.ShimuraUnfold
-import TauTrack.PsiRankinSelberg.EtaFricke
-import TauCeti.NumberTheory.ModularForms.Fricke.Conjugation
-import TauCeti.NumberTheory.ModularForms.Fricke.Operator
+module
+
+public import TauTrack.PsiRankinSelberg.ShimuraUnfold
+public import TauTrack.PsiRankinSelberg.EtaFricke
+public import TauCeti.NumberTheory.ModularForms.Fricke.Conjugation
+public import TauCeti.NumberTheory.ModularForms.Fricke.Operator
 
 /-!
 # Substitution by an element normalising `Γ₀(N)`
@@ -31,6 +33,8 @@ The three normalising maps of the dual integral at level `144`:
 
 All three are the statement that `Γ₀(144)` is normal in `M⁻¹ SL(2, ℤ) M`, `M = diag(12, 1)`.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory UpperHalfPlane ModularGroup CongruenceSubgroup TauCeti
 open Matrix.SpecialLinearGroup Matrix.GeneralLinearGroup

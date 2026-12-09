@@ -1,7 +1,9 @@
-import Mathlib.RingTheory.DiscreteValuationRing.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Data.Matrix.Basis
+module
+
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.Data.Matrix.Basis
 
 /-!
 # Ribet's lemma by the lattice walk
@@ -44,6 +46,8 @@ quadratic per group element:
   trivial, which Ribet's form excludes; `principal_ribet` is the resulting non-split extension of
   `1` by `1`.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix
 

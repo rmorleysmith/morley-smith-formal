@@ -1,4 +1,6 @@
-import TauTrack.ExteriorBridge.MaskWedge
+module
+
+public import TauTrack.ExteriorBridge.MaskWedge
 
 /-!
 # The relation among the three pairings on `E⁴`: the first Bianchi identity
@@ -15,6 +17,8 @@ Step 4's count `20 = n²(n² − 1)/12` is the number of components of a
 Riemann tensor in four dimensions, and this relation has the form of its first Bianchi identity
 (the unpublished notes on physical parallels, A23). S52 queue row 10 (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open TauCeti
 

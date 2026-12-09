@@ -1,4 +1,6 @@
-import TauTrack.CMCurves.KunnethTrace27
+module
+
+public import TauTrack.CMCurves.KunnethTrace27
 
 /-!
 # The ladder at `ρ`: `Σ_{α ≡ 1 (mod 3)} αᵏ·q^{N(α)}` for every `k`
@@ -25,6 +27,8 @@ stable under conjugation, `rung k N = 2·Σ_α αᵏ`: twice the `N`-th coeffici
 
 S56 stage 1(a), (b) (the unpublished plan of S56).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

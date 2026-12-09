@@ -1,5 +1,7 @@
-import TauTrack.Hub.CheckerboardRoots
-import TauTrack.Hub.D4Certs
+module
+
+public import TauTrack.Hub.CheckerboardRoots
+public import TauTrack.Hub.D4Certs
 
 /-!
 # The `D₄` representation numbers of `D₁₆⁺` and `E₈`
@@ -16,6 +18,8 @@ nested count of pairwise orthogonal neighbour triples. The certificate's order, 
 identities, its coverage of all roots, and the fibre counts `4368` and `15120` are checked by
 `decide +kernel`, in the kernel; no compiled code is trusted.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

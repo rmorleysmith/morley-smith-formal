@@ -1,6 +1,8 @@
-import TauTrack.Hub.RootConfig
-import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Plus
-import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.D8Plus.Isometry
+module
+
+public import TauTrack.Hub.RootConfig
+public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeD.Plus
+public import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.D8Plus.Isometry
 
 /-!
 # The roots of `D₁₆⁺` and `D₈⁺ = E₈`
@@ -18,6 +20,8 @@ in doubled coordinates `ρ₂ = 2x`, so that inner products become integer sums:
 
 `form_half` computes the form: `⟨u/2, v/2⟩ = (Σ uᵢ vᵢ)/4`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

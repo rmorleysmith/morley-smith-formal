@@ -1,5 +1,7 @@
-import TauTrack.Hub.RHPencil
-import TauTrack.SingularSeries.KaufholdCohen
+module
+
+public import TauTrack.Hub.RHPencil
+public import TauTrack.SingularSeries.KaufholdCohen
 
 /-!
 # Hub: every genus is genus one over `K⁺`
@@ -29,6 +31,8 @@ Weil polynomials (Honda–Tate, and Howe for its use in counting). Cohen (1975) 
 real fields. Deuring (1941), Shimura–Taniyama (1961), Deligne (1969), Howe (1995), Gekeler (2003) and
 Achter–Williams (2015) did the counting.
 -/
+
+@[expose] public section
 
 open Polynomial Complex
 

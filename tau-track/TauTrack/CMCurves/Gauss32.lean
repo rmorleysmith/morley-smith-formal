@@ -1,7 +1,9 @@
-import TauTrack.CMCurves.QuarticCount
-import TauCeti.NumberTheory.JacobiSum.Quartic
-import TauCeti.AlgebraicGeometry.EllipticCurve.CharacterSum
-import Mathlib.RingTheory.RootsOfUnity.Complex
+module
+
+public import TauTrack.CMCurves.QuarticCount
+public import TauCeti.NumberTheory.JacobiSum.Quartic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.CharacterSum
+public import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-!
 # Gauss's theorem for `y² = x³ − x`, and the Frobenius form of the fourth Hodge class
@@ -30,6 +32,8 @@ Hodge class enters through the Dedekind zeta function of `ℚ(i)`.
 
 S54 strand C, stages 3(b) and 6 at level 32 (the unpublished plan of S54).
 -/
+
+@[expose] public section
 
 open Finset
 

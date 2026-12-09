@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.DualUnfold
+module
+
+public import TauTrack.PsiRankinSelberg.DualUnfold
 
 /-!
 # The constants of the dual side: `W = −1`
@@ -28,6 +30,8 @@ This is the sign found cusp by cusp in `scripts/numerics/s69_dual_cusps.py` and 
 `lfuncheckfeq` at stage 0; it is the `W` of stage 5. Turning `Σ aₙ b̄ₙ n^{−s−1}` into `L(ψ, s + 1)`
 (the Euler factors at 2 and 3) is stage 5(d).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 open UpperHalfPlane hiding I

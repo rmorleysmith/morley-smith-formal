@@ -1,5 +1,7 @@
-import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
-import Mathlib.RingTheory.PowerSeries.Expand
+module
+
+public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
+public import Mathlib.RingTheory.PowerSeries.Expand
 
 /-!
 # The norm of Euler's product over a cube root of unity
@@ -22,6 +24,8 @@ Used for the cubic identity `a³ = b³ + c³` (`LatticeLadder/CubicSystem.lean`)
 
 Batch S56 (`docs/batches/S56-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

@@ -1,5 +1,7 @@
-import TauTrack.Hub.LiouvilleTwelve
-import TauTrack.LatticeLadder.CubicSystem
+module
+
+public import TauTrack.Hub.LiouvilleTwelve
+public import TauTrack.LatticeLadder.CubicSystem
 
 /-!
 # Liouville's formula for `x² + y² + 3z² + 3w²` with divisor sums
@@ -12,6 +14,8 @@ import TauTrack.LatticeLadder.CubicSystem
 
 (Liouville), where `σ(n/d) = 0` unless `d ∣ n` (`liouville_twelve`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.LiouvilleTwelve
 

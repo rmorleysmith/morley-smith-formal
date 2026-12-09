@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.DualDropH
+module
+
+public import TauTrack.PsiRankinSelberg.DualDropH
 
 /-!
 # The dual series by cusp orbit
@@ -30,6 +32,8 @@ for `Re s > 3/2`, with `A₀f₂ = Σ_{k<12} e(k/12) f₂(z − k/12)` (twelve t
 `n ≡ 1 (12)`) and `A₁f₂ = Σ_{j<4} e(j/4) f₂(z − j/4)` (four times the part on `n ≡ 1 (4)`)
 (`shiftAvg`). The series is linear in bounded weights (`wSeries_add`, `wSeries_finsetSum`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 open UpperHalfPlane hiding I

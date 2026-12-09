@@ -1,4 +1,6 @@
-import TauTrack.RankinSelberg.StripLIntegral
+module
+
+public import TauTrack.RankinSelberg.StripLIntegral
 
 /-!
 # Strip Parseval: the strip integral of a product of two `q`-series
@@ -25,6 +27,8 @@ series; it is the strip half of Zagier's computation of the Hecke kernel's Peter
 
 Done.
 -/
+
+@[expose] public section
 
 open MeasureTheory Set Complex Filter Asymptotics
 open scoped Real MatrixGroups

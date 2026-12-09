@@ -1,6 +1,8 @@
-import TauTrack.Hub.ConductorTower
-import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.ClassNumber
-import TauCeti.NumberTheory.BinaryQuadraticForm.PrimitiveReduced
+module
+
+public import TauTrack.Hub.ConductorTower
+public import TauCeti.NumberTheory.BinaryQuadraticForm.Ideal.ClassNumber
+public import TauCeti.NumberTheory.BinaryQuadraticForm.PrimitiveReduced
 
 /-!
 # Hub: the Hurwitz class number is `h_K` times Cohen's tower
@@ -23,6 +25,8 @@ an `L`-value times a Bell coefficient of `ζ(s)ζ(s − 1)/L(s, χ)`.
 Credits: Hurwitz and Kronecker for `H`; Dedekind and Weber for orders; Cox, Theorem 7.24; Cohen
 (1975). The forms-to-Picard bridge and the class number of orders are TauCeti's.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.BinaryQuadraticForm TauCeti.GlobalNumberFields
   TauCeti.GlobalNumberFields.NumberFieldOrder TauCeti.Multiquadratic

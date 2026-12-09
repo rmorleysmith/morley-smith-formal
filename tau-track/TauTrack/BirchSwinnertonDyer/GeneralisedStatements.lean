@@ -1,9 +1,11 @@
-import TauTrack.BirchSwinnertonDyer.AnalyticRank37
-import TauTrack.HodgeOnPowers.CodimTwo
-import TauTrack.TatePoles.PoleCount
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.ToClass
-import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
-import Mathlib.Tactic
+module
+
+public import TauTrack.BirchSwinnertonDyer.AnalyticRank37
+public import TauTrack.HodgeOnPowers.CodimTwo
+public import TauTrack.TatePoles.PoleCount
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.ToClass
+public import TauCeti.AlgebraicGeometry.EllipticCurve.BirchSwinnertonDyer.Statement
+public import Mathlib.Tactic
 
 /-!
 # S51: statements of the generalised Birch–Swinnerton-Dyer conjecture that the two ladders reach
@@ -37,6 +39,8 @@ group of the affine coordinate ring.
 
 S51, `docs/batches/S51-progress.md`, stage 11 addendum (b).
 -/
+
+@[expose] public section
 
 namespace TauTrack.BirchSwinnertonDyer
 

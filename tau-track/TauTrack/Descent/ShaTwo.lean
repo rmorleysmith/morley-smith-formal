@@ -1,12 +1,15 @@
-import TauTrack.Descent.Rank389
-import TauTrack.Descent.Rank5077
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.EtaleTwoDescent
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Finite
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Tower
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
-import TauCeti.GroupTheory.Index.NSmul
-import Mathlib.Tactic
+module
+
+public import TauTrack.Descent.Rank389
+public import TauTrack.Descent.Rank5077
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.EtaleTwoDescent
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.NumberField
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Finite
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Tower
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
+public import TauCeti.GroupTheory.Index.NSmul
+public import Mathlib.Tactic
+import TauCeti.FieldTheory.SquareClassGroup.Real
 
 /-!
 # S51 stage 9(e)(i): `Ш[2]` from an explicit Selmer count
@@ -47,6 +50,8 @@ The explicit counts of stage 9(d) hold for every auxiliary family `Loc`, so they
 
 S51 stages 9(e)(i), 9(e)(ii) (`docs/batches/S51-progress.md`).
 -/
+
+@[expose] public section
 
 open NumberField IsDedekindDomain TauCeti TauCeti.GlobalNumberFields Module
 open scoped NumberField

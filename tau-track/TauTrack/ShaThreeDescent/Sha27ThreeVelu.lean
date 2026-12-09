@@ -1,5 +1,7 @@
-import TauTrack.BirchSwinnertonDyerCM.ShaTransfer
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
+module
+
+public import TauTrack.BirchSwinnertonDyerCM.ShaTransfer
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
 
 /-!
 # Vélu's 3-isogeny out of `27a3`, explicitly
@@ -22,6 +24,8 @@ and they satisfy `Y² + Y = X³ - 7`: the quotient curve is **`E' : y² + y = x�
 * `veluCurve_curve27`: `veluCurve E Φ = E'`.
 * `phi27`, `degree_phi27`, `pullbackDifferential_phi27`: `φ : E → E'` of degree 3 with `φ^*ω' = ω`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti
 
@@ -169,7 +173,8 @@ theorem translation_pointNegT_genericY :
 
 /-- **Vélu's `x`-coordinate** for `Φ = {O, T, -T}`: `X = x + 1 / x²`. -/
 theorem veluX_curve27 : veluX WE kerΦ = genericX WE + (genericX WE ^ 2)⁻¹ := by
-  rw [veluX, sum_kerΦ (fun Q => translation WE Q (genericX WE) -
+  rw [Affine.veluX_def, map_sum, ← Finset.sum_sub_distrib,
+    sum_kerΦ (fun Q => translation WE Q (genericX WE) -
     algebraMap ℚ WE.FunctionField (Point.xCoord Q))]
   rw [translation_pointT_genericX, translation_pointNegT_genericX]
   have hx := genericX_ne_zero
@@ -182,7 +187,8 @@ theorem veluX_curve27 : veluX WE kerΦ = genericX WE + (genericX WE ^ 2)⁻¹ :=
 /-- **Vélu's `y`-coordinate** for `Φ = {O, T, -T}`: `Y = y - (2y + 1) / x³`. -/
 theorem veluY_curve27 :
     veluY WE kerΦ = genericY WE - (2 * genericY WE + 1) / genericX WE ^ 3 := by
-  rw [veluY, sum_kerΦ (fun Q => translation WE Q (genericY WE) -
+  rw [Affine.veluY_def, map_sum, ← Finset.sum_sub_distrib,
+    sum_kerΦ (fun Q => translation WE Q (genericY WE) -
     algebraMap ℚ WE.FunctionField (Point.yCoord Q))]
   rw [translation_pointT_genericY, translation_pointNegT_genericY]
   have hx := genericX_ne_zero

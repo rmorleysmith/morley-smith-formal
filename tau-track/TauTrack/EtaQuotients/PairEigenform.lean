@@ -1,7 +1,9 @@
-import TauTrack.EtaQuotients.PairForm
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.LevelSupported
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Basic
+module
+
+public import TauTrack.EtaQuotients.PairForm
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.LevelSupported
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Basic
 
 /-!
 # The cusp forms of weight `a` on `Γ₁(p)` form a line when `a(p + 1) = 24`
@@ -42,6 +44,8 @@ from that paper.
 
 S52 step 7(d), continued 27 Nov 2026 (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup
@@ -146,7 +150,7 @@ theorem isBoundedAtImInfty_div_slash (p a : ℕ) [hp : Fact p.Prime] (h : a * (p
   have hΦne : (Φ : ℍ → ℂ) ≠ 0 := fun h0 ↦ hΦτ UpperHalfPlane.I (congrFun h0 _)
   have hord : orderAtInfty (Φ : ℍ → ℂ) =
       (((etaQuotientOrder p (fun _ ↦ (a : ℤ)) (σ 1 0) : ℚ) : ℝ) : EReal) := by
-    rw [hΦcoe]
+    rw [hΦcoe, etaPairCuspForm, coe_etaQuotientCuspForm]
     exact orderAtInfty_etaQuotient_slash p (fun _ ↦ (a : ℤ)) hk σ
   have hΦ := UpperHalfPlane.isTheta_orderAtInfty hw
     (SlashInvariantFormClass.periodic_comp_ofComplex Φ hper) (ModularFormClass.holo Φ)
@@ -275,11 +279,12 @@ noncomputable def etaPairChar (p a : ℕ) [hp : Fact p.Prime] (h : a * (p + 1) =
 theorem etaPairCuspForm_mem_cuspFormCharSpace (p a : ℕ) [hp : Fact p.Prime]
     (h : a * (p + 1) = 24) :
     haveI : NeZero p := ⟨hp.out.ne_zero⟩
-    etaPairCuspForm p a h ∈ cuspFormCharSpace (a : ℤ) (etaPairChar p a h) :=
+    etaPairCuspForm p a h ∈ cuspFormCharSpace (a : ℤ) (etaPairChar p a h) := by
   haveI : NeZero p := ⟨hp.out.ne_zero⟩
-  (coe_mem_functionCharSpace_iff_mem_cuspFormCharSpace _ _ _).mp
-    (etaQuotient_mem_functionCharSpace (etaPair_sum p a) (etaPair_dvd p a h)
-      (etaPair_dvd' p a h))
+  rw [← coe_mem_functionCharSpace_iff_mem_cuspFormCharSpace, etaPairCuspForm,
+    coe_etaQuotientCuspForm]
+  exact etaQuotient_mem_functionCharSpace (etaPair_sum p a) (etaPair_dvd p a h)
+    (etaPair_dvd' p a h)
 
 /-- The value of the character: `χ(d) = (−1/d)ᵃ(1/d)ᵃ(p/d)ᵃ`, Kronecker symbols. -/
 theorem etaPairChar_apply (p a : ℕ) [hp : Fact p.Prime] (h : a * (p + 1) = 24)
@@ -296,7 +301,7 @@ open PowerSeries in
 theorem etaPairSeries_coeff_one (p a : ℕ) (hp : p ≠ 0) : (etaPairSeries p a hp).coeff 1 = 1 := by
   have hP : PowerSeries.constantCoeff (pentagonalSeries ℤ) = 1 := by
     have h0 := coeff_pentagonalSeries_pentagonal (R := ℤ) 0
-    have hz : pentagonal 0 = 0 := by simp [pentagonal]
+    have hz : pentagonal 0 = 0 := by simp [pentagonal_def]
     rw [hz, PowerSeries.coeff_zero_eq_constantCoeff_apply] at h0
     simpa using h0
   rw [etaPairSeries, mul_assoc, show (1 : ℕ) = 0 + 1 from rfl, PowerSeries.coeff_succ_X_mul,

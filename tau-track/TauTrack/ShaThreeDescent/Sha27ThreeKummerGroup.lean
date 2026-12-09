@@ -1,7 +1,9 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeAdic
-import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Basic
-import TauCeti.NumberTheory.NumberField.SUnits.Rat.Structure
-import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeAdic
+public import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Basic
+public import TauCeti.NumberTheory.NumberField.SUnits.Rat.Structure
+public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
 /-!
 # The Kummer group `ℚ({3}, 3) = {[1], [3], [9]}`
@@ -23,6 +25,8 @@ Worked example: `a = −24 = 3·(−2)³` has class `[3]`.
 * `exists_eq_three_pow_mul_cube_of_mem_selmerGroup`: `[a] ∈ ℚ({3}, 3)` ⇒ `a = 3^k·d³` with `k < 3`.
 * `mk_three_pow_mem_selmerGroup`: conversely `[3^k] ∈ ℚ({3}, 3)`.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField
 
@@ -102,6 +106,7 @@ theorem mk_three_pow_mem_selmerGroup (k : ℕ) :
       (by simp [Nat.prime_three])).2 ⟨1, fun _ ↦ k, ?_⟩
     rw [Fintype.prod_subsingleton _ ⟨3, Finset.mem_singleton_self 3⟩]
     simp
+  rw [← selmerGroup.coe_fromSUnit (K := ℚ) (S := {placeThree}) (n := 3) ⟨_, hu⟩]
   exact (selmerGroup.fromSUnit ℚ {placeThree} 3 ⟨_, hu⟩).property
 
 end TauTrack.ShaThreeDescent.Sha27Three

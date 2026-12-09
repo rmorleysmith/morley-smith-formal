@@ -1,4 +1,6 @@
-import TauTrack.Siegel.PlusSpaceLevelRank
+module
+
+public import TauTrack.Siegel.PlusSpaceLevelRank
 
 /-!
 # The rank lemma at squarefree index
@@ -33,6 +35,8 @@ At `N` prime this is `eq_zero_of_sum_phase4N` (`PlusSpaceLevelRank.lean`), which
 For composite `N` evenness is not enough: the relations see only the sums of `X` over the classes
 `μ² mod 4N`, which hold up to `2^ω(N)` residues.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

@@ -1,4 +1,6 @@
-import TauTrack.GaloisSelmer.RibetClass
+module
+
+public import TauTrack.GaloisSelmer.RibetClass
 
 /-!
 # The Ribet class at a prime of the level: the Frobenius criterion
@@ -24,6 +26,8 @@ Classical: the equivariance of the restriction to inertia, `H¹(I_q, k(ψ))^{Fro
 Hom(I_q^{tame}, k)(ψ)^{Frob}`, which vanishes when `ψ(Frob_q) ≠ q`, is standard (e.g. the local
 Euler characteristic computation at `q ≠ ℓ`) `[memory]`. Here only the cocycle identity is used.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix groupCohomology
 

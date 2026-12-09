@@ -1,5 +1,7 @@
-import TauTrack.Siegel.JacobiVForm
-import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
+module
+
+public import TauTrack.Siegel.JacobiVForm
+public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 
 /-!
 # The modular law of a Jacobi form from `S` and `T`
@@ -19,6 +21,8 @@ For `g = (a b; c d) ∈ SL(2, ℤ)` write `g·τ = (aτ + b)/(cτ + d)` (`jmob`)
   `f(τ + 1, z) = f(τ, z)` give the law at every `g`; `modular_of_S_T` states it in the form of the
   field `JacobiForm.modular`.
 -/
+
+@[expose] public section
 
 open Complex Matrix
 open scoped Real MatrixGroups

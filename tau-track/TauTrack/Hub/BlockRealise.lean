@@ -1,4 +1,6 @@
-import TauTrack.Hub.EnergyCount
+module
+
+public import TauTrack.Hub.EnergyCount
 
 /-!
 # Realised frames of block energies, and `N(E_a ⊕ E_b) = C(a + b, a)·N(E_a)·N(E_b)`
@@ -23,6 +25,8 @@ stabiliser) `M` is a block sum of `M_a ∈ Sp(2a, ℤ)` and `M_b ∈ Sp(2b, ℤ)
 * `ncard_energyFibre_fromBlocks`: **`N(E_a ⊕ E_b) = C(a + b, a)·N(E_a)·N(E_b)`** for every split
   `g = a + b` and energies with no common eigenvalue.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

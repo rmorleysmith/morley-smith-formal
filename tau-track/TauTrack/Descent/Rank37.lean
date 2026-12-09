@@ -1,14 +1,20 @@
-import TauTrack.Descent.ParityAtTwo
-import TauTrack.Descent.RankLower5077
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RankBound
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RealPlace
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
-import TauCeti.NumberTheory.NumberField.IntegralClosure
-import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
-import TauCeti.RingTheory.Polynomial.Monic.Irreducible
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.Tactic
+module
+
+public import TauTrack.Descent.ParityAtTwo
+public import TauTrack.Descent.RankLower5077
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RankBound
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RealPlace
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
+public import TauCeti.NumberTheory.NumberField.IntegralClosure
+public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+public import TauCeti.RingTheory.Polynomial.Monic.Irreducible
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+import TauCeti.RingTheory.IntegralClosure.Transfer
+import TauCeti.Algebra.Group.PowMonoidHom
+import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+public import Mathlib.Tactic
 
 /-!
 # The curve 37a1 has rank exactly 1, and `E(ℚ) ≅ ℤ`
@@ -39,6 +45,8 @@ removes 2, because `(θ)` is the only prime above 2, principal, of norm 2.
 
 Batch S51 (`docs/batches/S51-progress.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open TauCeti.WorkedExamples (curve37a1 finrank_point_curve37a1_pos)
@@ -223,7 +231,8 @@ theorem two_dvd_of_mem_primesAbove_curve37Model (p : curve37Model.toAffine.f.Fac
   let e := factorEquivCurve37Model p
   have he := algebraMap_factorEquiv p
   have h2w : (2 : curve37Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) ∈ w.asIdeal := by
-    have h : (2 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal := hw
+    have h : (2 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal := by
+      simpa only [HeightOneSpectrum.mem_primesAbove_iff, placesAboveTwo, Set.mem_setOf_eq] using hw
     rw [HeightOneSpectrum.under_asIdeal, Ideal.under_def, Ideal.mem_comap, map_ofNat] at h
     exact h
   have hθw : w.asIdeal = Ideal.span {e.symm θ} := by

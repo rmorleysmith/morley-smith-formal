@@ -1,5 +1,7 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeInertiaLocal
-import Mathlib.NumberTheory.RamificationInertia.Galois
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeInertiaLocal
+public import Mathlib.NumberTheory.RamificationInertia.Galois
 
 /-!
 # Local inertia fixing a Galois number field: the place is unramified
@@ -26,6 +28,8 @@ This is the converse of TauCeti's
 * `notMem_ramifiedSupport_of_inertia_le`.
 * `isUnramifiedAt_of_inertia_le`: every prime of `E` above `v` is unramified over `K`.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField TauCeti
 open scoped NumberField

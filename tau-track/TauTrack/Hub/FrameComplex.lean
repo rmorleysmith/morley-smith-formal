@@ -1,4 +1,6 @@
-import TauTrack.Hub.GaussianE8
+module
+
+public import TauTrack.Hub.GaussianE8
 
 /-!
 # The complex structure of a frame
@@ -20,6 +22,8 @@ lattices*, arXiv:1112.2843, §1). For a frame, `S = frameGram E 𝒱` and `K = f
   Cartan matrix of `E₈`. Its `i`-eigenspace is the tangent space `ℂ⁴` of Varley's abelian fourfold
   (Varley 1986; Beauville §4.1).
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

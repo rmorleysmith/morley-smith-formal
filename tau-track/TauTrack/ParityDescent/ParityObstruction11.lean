@@ -1,6 +1,8 @@
-import Mathlib.Tactic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.RingTheory.Valuation.ValuationSubring
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 /-!
 # The parity obstruction for the 2-descent of 11a3
@@ -25,6 +27,8 @@ image at 2 of the construction sheet CS-R1 is replaced by these two lemmas.
 
 S52 step 1 (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.ParityDescent
 

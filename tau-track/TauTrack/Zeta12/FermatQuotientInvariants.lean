@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # C2d: the invariant pieces of `∧³H¹` for the cyclic quotients of the Fermat curve `F₁₂`
@@ -31,6 +33,8 @@ The forced zero `M = f_{ψ_i} ⊗ f_{ψ_ρ²}` of `H³(E_i × E_ρ²)` has infin
 below 700, that the `(1, 2)` piece is **not** `M` itself but a relative with the same infinity type.
 PARI identifies its Hecke character (conductor of norm 144) and finds root number `−1`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12.FermatQuotientInvariants
 

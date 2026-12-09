@@ -1,8 +1,11 @@
-import TauTrack.CMCurves.Modularity27
-import TauTrack.CMCurves.Modularity32
-import TauTrack.EisensteinLine.Table
-import TauTrack.EisensteinLine.Supersingular
-import TauCeti.NumberTheory.ModularForms.EllipticPoints
+module
+
+public import TauTrack.CMCurves.Modularity27
+public import TauTrack.CMCurves.Modularity32
+public import TauTrack.EisensteinLine.Table
+public import TauTrack.EisensteinLine.Supersingular
+public import TauCeti.NumberTheory.ModularForms.EllipticPoints
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # The CM points are zeros of `E_{p−1}` at the inert primes, where the trace of Frobenius vanishes
@@ -52,6 +55,8 @@ reduces modulo `p` to the Hasse invariant (Serre, *Congruences et formes modulai
 
 S56, bridge 5 of the entry of 28 Nov 2026 (`docs/batches/S56-progress.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane ModularForm EisensteinSeries PowerSeries ModularGroup
 open scoped MatrixGroups

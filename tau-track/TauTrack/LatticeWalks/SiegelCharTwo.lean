@@ -1,6 +1,8 @@
-import TauTrack.LatticeWalks.SiegelWalk
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+module
+
+public import TauTrack.LatticeWalks.SiegelWalk
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
 /-!
 # In characteristic 2 a Siegel residual can split with no symmetric splitting
@@ -25,6 +27,8 @@ unipotent `(1 E₁₂; 0 1)`.
 * `exRep_symSplit`: if `2 ≠ 0`, `z = ½(E₁₂ + E₂₁)` is a symmetric stable complement for every `A`.
 * `siegel_charTwo_padic`: the case `O = ℤ₂`.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix
 

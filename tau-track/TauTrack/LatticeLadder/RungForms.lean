@@ -1,10 +1,12 @@
-import Mathlib.NumberTheory.ModularForms.LFunction
-import TauCeti.NumberTheory.ModularForms.LFunction.Basic
-import TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
-import TauTrack.CMCurves.KunnethTrace27Form
-import TauTrack.CMCurves.Eta32Form
-import TauTrack.LatticeLadder.AtRhoRungFour
-import TauTrack.LatticeLadder.AtIEtaForm
+module
+
+public import Mathlib.NumberTheory.ModularForms.LFunction
+public import TauCeti.NumberTheory.ModularForms.LFunction.Basic
+public import TauCeti.NumberTheory.ModularForms.LFunction.FunctionalEquation
+public import TauTrack.CMCurves.KunnethTrace27Form
+public import TauTrack.CMCurves.Eta32Form
+public import TauTrack.LatticeLadder.AtRhoRungFour
+public import TauTrack.LatticeLadder.AtIEtaForm
 
 /-!
 # The rungs as cusp forms, and their `L`-functions from the libraries
@@ -56,6 +58,8 @@ eigenform (or, from the lattice, multiplicativity of `rung k` on coprime norms).
 
 S56 plan stage 4(c)–(e) (the unpublished plan of S56).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup
@@ -128,7 +132,7 @@ noncomputable def eta9Form : CuspForm ((Gamma1 9).map (mapGL ℝ)) (4 : ℤ) :=
         norm_num [r9, Finset.sum_insert])
 
 theorem eta9Form_apply (τ : ℍ) : eta9Form τ = η (3 * (τ : ℂ)) ^ 8 := by
-  change etaQuotient 9 r9 (τ : ℂ) = _
+  simp only [eta9Form, coe_etaQuotientCuspForm]
   rw [etaQuotient_apply, divisors_9]
   norm_num [r9, Finset.prod_insert]
 
@@ -231,7 +235,7 @@ noncomputable def eta16Form : CuspForm ((Gamma1 16).map (mapGL ℝ)) (3 : ℤ) :
         norm_num [r16, Finset.sum_insert])
 
 theorem eta16Form_apply (τ : ℍ) : eta16Form τ = η (4 * (τ : ℂ)) ^ 6 := by
-  change etaQuotient 16 r16 (τ : ℂ) = _
+  simp only [eta16Form, coe_etaQuotientCuspForm]
   rw [etaQuotient_apply, divisors_16]
   norm_num [r16, Finset.prod_insert]
 
@@ -318,7 +322,7 @@ noncomputable def eta32FourForm : CuspForm ((Gamma1 32).map (mapGL ℝ)) (5 : �
 
 theorem eta32FourForm_apply (τ : ℍ) :
     eta32FourForm τ = η (4 * (τ : ℂ)) ^ 14 * (η (8 * (τ : ℂ)) ^ 4)⁻¹ := by
-  change etaQuotient 32 r32four (τ : ℂ) = _
+  simp only [eta32FourForm, coe_etaQuotientCuspForm]
   rw [etaQuotient_apply, divisors_32]
   norm_num [r32four, Finset.prod_insert]
 

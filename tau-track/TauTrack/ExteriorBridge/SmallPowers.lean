@@ -1,4 +1,6 @@
-import TauTrack.ExteriorBridge.TypePP
+module
+
+public import TauTrack.ExteriorBridge.TypePP
 
 /-!
 # `E²`, `E³`, `E_i²`, `E_i³` through the bridge
@@ -16,6 +18,8 @@ same statements hold in Mathlib's exterior powers.
 
 S52 queue row 10 (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open TauTrack.HodgeOnPowers.CodimTwo Module
 

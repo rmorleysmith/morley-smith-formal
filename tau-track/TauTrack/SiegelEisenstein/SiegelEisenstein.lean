@@ -1,9 +1,11 @@
-import TauTrack.SiegelEisenstein.GarrettPullback
-import TauTrack.Siegel.FundamentalDomain
-import TauTrack.Siegel.Theta
-import TauCeti.Analysis.Complex.UniformLimit
-import TauTrack.Siegel.SiegelPhiHom
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+module
+
+public import TauTrack.SiegelEisenstein.GarrettPullback
+public import TauTrack.Siegel.FundamentalDomain
+public import TauTrack.Siegel.Theta
+public import TauCeti.Analysis.Complex.UniformLimit
+public import TauTrack.Siegel.SiegelPhiHom
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 
 /-!
 # The genus-two Siegel Eisenstein series as a Siegel modular form
@@ -46,6 +48,8 @@ becomes a statement about the restriction map `M_k(Sp₄(ℤ)) → M_k ⊗ M_k`.
   and that `E⁽²⁾_k` spans the orthogonal complement of the cusp forms with the Klingen
   Eisenstein series. Both substantial.
 -/
+
+@[expose] public section
 
 open Matrix Metric Filter
 

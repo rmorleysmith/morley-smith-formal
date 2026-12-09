@@ -1,4 +1,6 @@
-import TauTrack.Zeta12.OddRows
+module
+
+public import TauTrack.Zeta12.OddRows
 
 /-!
 # Forced central zeros of `E_i^a × E_ρ^b`: the Beilinson–Bloch count in every genus
@@ -54,6 +56,8 @@ counts root numbers `−1` is the input above, and that the zeros come from cycl
   `blocks_split` (odd `n`): **`C(2a+2b, n) = 4·#mixed + 2·#E_i-single + 2·#E_ρ-single`**, so the
   three kinds of piece exhaust odd cohomology.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12
 

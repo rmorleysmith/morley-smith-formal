@@ -1,14 +1,19 @@
-import TauTrack.Descent.Cubic20308
-import TauTrack.Descent.Rank389
-import TauTrack.Descent.RankLower5077
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RankBound
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
-import TauCeti.NumberTheory.NumberField.IntegralClosure
-import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
-import TauCeti.RingTheory.Polynomial.Monic.Irreducible
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.Algebra.Polynomial.SpecificDegree
-import Mathlib.Tactic
+module
+
+public import TauTrack.Descent.Cubic20308
+public import TauTrack.Descent.Rank389
+public import TauTrack.Descent.RankLower5077
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.RankBound
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
+public import TauCeti.NumberTheory.NumberField.IntegralClosure
+public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+public import TauCeti.RingTheory.Polynomial.Monic.Irreducible
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.Algebra.Polynomial.SpecificDegree
+public import Mathlib.Tactic
+import TauCeti.RingTheory.IntegralClosure.Transfer
+import TauCeti.Algebra.Group.PowMonoidHom
+import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 
 /-!
 # The curve 5077a1 has rank exactly 3, and `E(ℚ) ≅ ℤ³`
@@ -38,6 +43,8 @@ prime; not formalised). `Cubic20308`: at most two ideal classes, unit rank 2, an
 
 S51 stage 9(d)(iii) (`docs/batches/S51-progress.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open scoped NumberField
@@ -226,7 +233,8 @@ theorem two_dvd_of_mem_primesAbove_curve5077Model (p : curve5077Model.toAffine.f
   let e := factorEquivCurve5077Model p
   have he := algebraMap_factorEquivCurve5077Model p
   have h2w : (2 : curve5077Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) ∈ w.asIdeal := by
-    have h : (2 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal := hw
+    have h : (2 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal := by
+      simpa only [HeightOneSpectrum.mem_primesAbove_iff, placesAboveTwo, Set.mem_setOf_eq] using hw
     rw [HeightOneSpectrum.under_asIdeal, Ideal.under_def, Ideal.mem_comap, map_ofNat] at h
     exact h
   have hθw : w.asIdeal = Ideal.span {e.symm (θ - 2)} := by

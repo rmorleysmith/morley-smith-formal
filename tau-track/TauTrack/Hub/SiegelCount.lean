@@ -1,4 +1,6 @@
-import TauTrack.Hub.SiegelStabiliser
+module
+
+public import TauTrack.Hub.SiegelStabiliser
 
 /-!
 # Counting the frames of a given energy: the symmetric square root `𝒱 = P̃Q̃ᵀ`
@@ -31,6 +33,8 @@ Hence `#{M ∈ Sp(4, ℤ) : E(M) = E} = 32 · #{𝒱(M) : E(M) = E}`, and every 
 `{𝒱 ∈ Sym₂(ℤ[i]) : 𝒱𝒱ᴴ = E(E + 4), E𝒱 = 𝒱Ē, 𝒱 ≡ Ē (2)}`. In genus one `𝒱 = v` is a Gaussian integer with
 `|v|² = n(n + 4)` and `v ≡ n (mod 2)`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

@@ -1,9 +1,11 @@
-import TauTrack.CMCurves.JacobiTripleSpecial
-import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
-import Mathlib.RingTheory.PowerSeries.Expand
-import Mathlib.RingTheory.PowerSeries.Order
-import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
-import Mathlib.RingTheory.Ideal.Quotient.Operations
+module
+
+public import TauTrack.CMCurves.JacobiTripleSpecial
+public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
+public import Mathlib.RingTheory.PowerSeries.Expand
+public import Mathlib.RingTheory.PowerSeries.Order
+public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 /-!
 # The coefficients of `η(4z)²η(8z)²`
@@ -25,6 +27,8 @@ a sum over the points of the lattice `ℤ[i]` of norm `n`: Hecke's theta series.
 
 S54 strand C, stage 4 at level 32 (CS-C4-32 in `docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

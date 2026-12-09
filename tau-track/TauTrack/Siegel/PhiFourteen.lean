@@ -1,4 +1,6 @@
-import TauTrack.Siegel.JacobiDimBound
+module
+
+public import TauTrack.Siegel.JacobiDimBound
 
 /-!
 # `φ_{14,1} = φ_{10,1} E₄` and the Hecke eigenform `χ₁₄`
@@ -23,6 +25,8 @@ lift `χ₁₄` is a Hecke eigenform at every prime, by the line argument of `Ja
 (asserted in `scripts/numerics/chi14_eigen_check.py`, not in Lean). Credits: Maass (1979), Andrianov (1979), Eichler–Zagier (1985) §6 and
 Theorem 9.3, Kohnen (1980).
 -/
+
+@[expose] public section
 
 open Complex ModularForm EisensteinSeries
 open UpperHalfPlane hiding I

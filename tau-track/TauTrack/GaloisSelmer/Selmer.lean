@@ -1,6 +1,8 @@
-import TauTrack.GaloisSelmer.RibetContinuous
-import TauTrack.GaloisSelmer.RibetOrdinary
-import TauCeti.NumberTheory.LocalField.Unramified.Cohomology
+module
+
+public import TauTrack.GaloisSelmer.RibetContinuous
+public import TauTrack.GaloisSelmer.RibetOrdinary
+public import TauCeti.NumberTheory.LocalField.Unramified.Cohomology
 
 /-!
 # Selmer subgroups of `H¹(G_{K,S}, k(ψ))`, and the Ribet class in them
@@ -42,6 +44,8 @@ Classical: Selmer structures and `H¹_f` (Bloch–Kato 1990; Mazur–Rubin, *Kol
 2004, Def. 2.1.1 `[memory]`); `#H¹_ur = #H⁰` for finite modules (Serre, *Galois cohomology*,
 II.5.5; Milne, ADT I.2.6 `[memory]`).
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix groupCohomology IsDedekindDomain NumberField
 open TauCeti TauCeti.RestrictedRamification TauCeti.ContCohomology ValuativeRel
@@ -92,7 +96,15 @@ theorem charLocalRes_mk_eq_zero_iff (ι : D →ₜ* G) (z : Z1 G (CharMod ψ)) :
     charLocalRes ψ ι (z : H1 G (CharMod ψ)) = 0 ↔
       ∃ x : κ, ∀ d, z.1 (ι d) = (ψ (ι d) * x - x : κ) := by
   rw [charLocalRes_mk, H1pi_eq_zero_iff, mem_B1_iff]
-  exact ⟨fun ⟨x, hx⟩ ↦ ⟨x, fun d ↦ (hx d).symm⟩, fun ⟨x, hx⟩ ↦ ⟨x, fun d ↦ (hx d).symm⟩⟩
+  have hval : ∀ d : D,
+      (cocyclesMap1 G (CharMod ψ) D (CharMod (ψ.comp (ι : D →* G))) ι (AddMonoidHom.id κ)
+        continuous_of_discreteTopology (fun _ _ ↦ rfl) z : D → CharMod (ψ.comp (ι : D →* G))) d =
+      z.1 (ι d) := fun d ↦
+    (congrFun (coe_cocyclesMap1 G (CharMod ψ) D (CharMod (ψ.comp (ι : D →* G))) ι
+      (AddMonoidHom.id κ) continuous_of_discreteTopology (fun _ _ ↦ rfl) z) d).trans
+      (cochainsMap1_apply _ _ _ _)
+  exact ⟨fun ⟨x, hx⟩ ↦ ⟨x, fun d ↦ (hval d ▸ hx d).symm⟩,
+    fun ⟨x, hx⟩ ↦ ⟨x, fun d ↦ (hval d).trans (hx d) |>.symm⟩⟩
 
 variable {V : Type*} {Dv : V → Type u} [∀ v, Group (Dv v)] [∀ v, TopologicalSpace (Dv v)]
 
@@ -291,7 +303,27 @@ theorem charLocalRes_mem_unramifiedH1_of_not_mem {κ : Type u} [Field κ] {ψ : 
   rw [mem_unramifiedH1_iff, charLocalRes_mk, explicitRes1_mk, H1pi_eq_zero_iff, mem_B1_iff]
   refine ⟨0, fun t ↦ ?_⟩
   rw [smul_zero, sub_zero]
-  show (0 : CharMod ψ) = z.1 (localToGaloisGroupS K S v τ t.1)
+  have h1 := congrFun (coe_cocyclesMap1 (AbsoluteGaloisGroup (v.adicCompletion K))
+    (CharMod (ψ.comp (localToGaloisGroupS K S v τ : AbsoluteGaloisGroup (v.adicCompletion K) →* G_KS)))
+    (separableClosureInertiaSubgroup (v.adicCompletion K))
+    (CharMod (ψ.comp (localToGaloisGroupS K S v τ : AbsoluteGaloisGroup (v.adicCompletion K) →* G_KS)))
+    (ContinuousMonoidHom.subgroupSubtype _) (AddMonoidHom.id _)
+    continuous_of_discreteTopology (fun _ _ ↦ rfl)
+    (cocyclesMap1 G_KS (CharMod ψ) (AbsoluteGaloisGroup (v.adicCompletion K))
+      (CharMod (ψ.comp (localToGaloisGroupS K S v τ : AbsoluteGaloisGroup (v.adicCompletion K) →* G_KS)))
+      (localToGaloisGroupS K S v τ) (AddMonoidHom.id κ)
+      continuous_of_discreteTopology (fun _ _ ↦ rfl) z)) t
+  have h2 := (congrFun (coe_cocyclesMap1 G_KS (CharMod ψ) (AbsoluteGaloisGroup (v.adicCompletion K))
+    (CharMod (ψ.comp (localToGaloisGroupS K S v τ : AbsoluteGaloisGroup (v.adicCompletion K) →* G_KS)))
+    (localToGaloisGroupS K S v τ) (AddMonoidHom.id κ)
+    continuous_of_discreteTopology (fun _ _ ↦ rfl) z) t.1).trans
+    (cochainsMap1_apply _ _ _ _)
+  rw [h1, cochainsMap1_apply, AddMonoidHom.id_apply]
+  change (0 : CharMod _) = _
+  rw [show (ContinuousMonoidHom.subgroupSubtype
+      (separableClosureInertiaSubgroup (v.adicCompletion K)) :
+      _ →* AbsoluteGaloisGroup (v.adicCompletion K)) t = t.1 from rfl, h2]
+  change (0 : CharMod ψ) = z.1 (localToGaloisGroupS K S v τ t.1)
   rw [localToGaloisGroupS_eq_one_of_mem_inertia K hv τ t.2, map_one_of_mem_Z1 z.2]
 
 variable {O : Type u} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] {ϖ : O}

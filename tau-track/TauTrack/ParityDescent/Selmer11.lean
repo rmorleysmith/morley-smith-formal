@@ -1,7 +1,10 @@
-import TauTrack.ParityDescent.Rank11
-import TauTrack.Descent.ShaTwo
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import Mathlib.NumberTheory.Padics.RingHoms
+module
+
+public import TauTrack.ParityDescent.Rank11
+public import TauTrack.Descent.ShaTwo
+public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+public import Mathlib.NumberTheory.Padics.RingHoms
+import TauCeti.Algebra.Group.PowMonoidHom
 
 /-!
 # The 2-Selmer group of 11a3 is trivial, and `Ш(11a3)[2] = 0`
@@ -21,6 +24,8 @@ asks for more: `[η]` must fail to be the class of a point over some completion.
 
 S52 step 1(c) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open scoped NumberField
@@ -189,7 +194,7 @@ theorem unitEta_notMem_localCondition :
     rw [← μ_apply]
     exact hP
   rcases hPt : Multiplicative.toAdd P with _ | ⟨x, y, hxy⟩
-  · rw [hPt] at hP'
+  · rw [hPt, ← Point.zero_def, μ₀_zero] at hP'
     have h1 : ((uL : 𝐀ˣ) : (curve11a3Model.baseChange L).toAffine.M) = 1 := hP'.symm
     rw [TauCeti.powMonoidHom_range_mk_eq_one_iff_exists_pow] at h1
     obtain ⟨z, hz⟩ := h1

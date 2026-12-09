@@ -1,6 +1,8 @@
-import TauCeti.NumberTheory.Cyclotomic.DistributionRelation
-import TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import TauCeti.NumberTheory.Cyclotomic.DistributionRelation
+public import TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
+public import Mathlib.Algebra.Ring.GeomSum
 
 /-!
 # Euler-system pieces (a) and (b): found in TauCeti, instantiated
@@ -24,6 +26,8 @@ a character.
 
 S52 step 7(a), 7(b) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.BirchSwinnertonDyer
 

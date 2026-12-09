@@ -1,4 +1,6 @@
-import TauTrack.Siegel.Dickson
+module
+
+public import TauTrack.Siegel.Dickson
 
 
 /-!
@@ -30,6 +32,8 @@ cohomology class is algebraic (a Schubert cell), the `2j`-th Betti number counts
   densities are in `Siegel/Tamagawa.lean`; the bridge `#Sp(2N, 𝔽_p) = #LG · #P(𝔽_p)` would
   connect them. Easy to moderate.
 -/
+
+@[expose] public section
 
 open Matrix Submodule
 

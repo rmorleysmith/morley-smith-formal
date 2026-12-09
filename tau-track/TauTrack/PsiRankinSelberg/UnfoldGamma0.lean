@@ -1,5 +1,7 @@
-import TauTrack.RankinSelberg.Unfolding
-import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+module
+
+public import TauTrack.RankinSelberg.Unfolding
+public import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
 
 /-!
 # Unfolding against any subgroup containing `Γ∞`
@@ -19,6 +21,8 @@ over two fundamental domains agree; and each translate moves back to `s`.
 At `H = PSL(2, ℤ)` this is `RankinSelberg/Unfolding.lean`. At `H = Γ̄₀(N)` it is the unfolding step
 of Shimura's integral, with `Γ∞ \ Γ₀(N)` in place of `Γ∞ \ SL(2, ℤ)`.
 -/
+
+@[expose] public section
 
 open MeasureTheory UpperHalfPlane ModularGroup Matrix.SpecialLinearGroup
 open TauTrack.RankinSelberg CongruenceSubgroup

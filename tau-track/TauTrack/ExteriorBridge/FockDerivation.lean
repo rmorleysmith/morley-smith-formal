@@ -1,8 +1,10 @@
-import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
-import TauCeti.LinearAlgebra.ExteriorAlgebra.Derivation.OfEnd
-import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
-import TauCeti.Algebra.Lie.ExteriorPower
-import Mathlib.Tactic
+module
+
+public import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
+public import TauCeti.LinearAlgebra.ExteriorAlgebra.Derivation.OfEnd
+public import TauCeti.LinearAlgebra.CliffordAlgebra.Contraction
+public import TauCeti.Algebra.Lie.ExteriorPower
+public import Mathlib.Tactic
 
 /-!
 # A derivation of the exterior algebra as a sum of creations after contractions
@@ -28,6 +30,8 @@ operators in coordinates: creation `x ↦ b i ∧ x` and contraction by the coor
 S52 queue row 8, first part (`docs/batches/S52-progress.md`). The second part compares this formula with
 `derMat` on bitmasks.
 -/
+
+@[expose] public section
 
 open CliffordAlgebra TauCeti TauCeti.ExteriorAlgebra
 

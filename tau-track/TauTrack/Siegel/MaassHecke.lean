@@ -1,6 +1,8 @@
-import TauTrack.Siegel.HeckeFourier
-import TauTrack.SingularSeries.PluckerRootCount
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+module
+
+public import TauTrack.Siegel.HeckeFourier
+public import TauTrack.SingularSeries.PluckerRootCount
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
 
 /-!
 # The Hecke eigenvalue of a Maass form, from its coefficients (S66, stage D′)
@@ -33,6 +35,8 @@ Spezialschar (Eichler–Zagier, Theorem 6.3; Andrianov), proved here on coeffici
 Script check: `scripts/numerics/siegel_spinor_pencil.py` and the D′ test in
 `docs/SIEGEL-EIGEN-ROUTE.md` (random `c` satisfying the relation at `p`, `p = 2, 3, 5`).
 -/
+
+@[expose] public section
 
 open Complex
 

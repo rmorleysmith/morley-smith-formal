@@ -1,4 +1,6 @@
-import TauTrack.Hub.SiegelCount
+module
+
+public import TauTrack.Hub.SiegelCount
 
 /-!
 # Frames of block energies, in every genus
@@ -28,6 +30,8 @@ one sits in genus two, and genus two in genus three, through block energies `E_a
 With `UnitaryCount` (`#U_g(ℤ[i]) = 4^g·g!`, `ncard_unitary_sum`) this gives `N_{a+b}(E_a ⊕ E_b) =
 C(a + b, a)·N_a(E_a)·N_b(E_b)` whenever every frame of each block is realised; in genus three, `N₃ = 3N₂N₁`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

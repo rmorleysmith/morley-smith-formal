@@ -1,4 +1,6 @@
-import TauTrack.Hub.HexFrameCount
+module
+
+public import TauTrack.Hub.HexFrameCount
 
 /-!
 # `ℤ[√−3]` inside `ℤ[ρ]`: `3·#{x² + 3y² = N} = r(N) + 2·r(N/4)`
@@ -21,6 +23,8 @@ This is the weight-one half of Liouville's formula for `x² + y² + 3z² + 3w²`
 Liouville's formula is equivalent to this identity together with
 `a(q)² − 2a(q)a(q⁴) − 3a(q²)² + 4a(q⁴)² = 0`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.HexSublattice
 

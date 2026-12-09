@@ -1,6 +1,8 @@
-import TauTrack.SiegelEisenstein.PeterssonHecke
-import TauTrack.SiegelEisenstein.LagrangianSymSq
-import TauTrack.RankinSelberg.TwoForms
+module
+
+public import TauTrack.SiegelEisenstein.PeterssonHecke
+public import TauTrack.SiegelEisenstein.LagrangianSymSq
+public import TauTrack.RankinSelberg.TwoForms
 
 /-!
 # S5b at every weight: the spectral expansion of the Hecke kernel and of the Plücker coefficient
@@ -30,6 +32,8 @@ Done at every weight, no inputs. The `τ⁰` part (Garrett's formula itself, wit
 points and `L(Sym² F, 2k − 2)`) is `garrett_pullback` (`SiegelEisenstein/GarrettPullback.lean`). Open: the Siegel-modular reading (the pullback of the degree-two Eisenstein
 series to `ℍ × ℍ`), which needs Siegel Eisenstein series of degree two as objects.
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane
 open scoped MatrixGroups Nat ModularForm
@@ -119,7 +123,7 @@ theorem heckeKernel_spectral {κ : ℕ} (hκ : 6 < κ) {x : ℤ} (hx : x ≠ 0)
   have hpair : ∀ F, CuspForm.peterssonInnerFd (b F) G = C * primAF F x.natAbs * b F w := by
     intro F
     rw [← petersson_heckeKernel_newform hκ hx F w, CuspForm.peterssonInnerFd_def,
-      UpperHalfPlane.peterssonInner, MeasureTheory.setIntegral_congr_set ModularGroup.fd_ae_eq_fdo]
+      UpperHalfPlane.peterssonInner_def, MeasureTheory.setIntegral_congr_set ModularGroup.fd_ae_eq_fdo]
     refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun z ↦ ?_)
     simp only [UpperHalfPlane.petersson, G, heckeCuspForm_apply]
     push_cast

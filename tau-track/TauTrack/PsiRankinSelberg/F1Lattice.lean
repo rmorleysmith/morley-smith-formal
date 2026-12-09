@@ -1,5 +1,7 @@
-import TauTrack.PsiRankinSelberg.ThetaCoeffs
-import TauTrack.CMCurves.Level27Series
+module
+
+public import TauTrack.PsiRankinSelberg.ThetaCoeffs
+public import TauTrack.CMCurves.Level27Series
 
 /-!
 # `f₁` as four products of one-variable theta series
@@ -29,6 +31,8 @@ the tables of the two sides agree at every residue pair (`decide` over `144` pai
 The products `F_i` are lattice series over `ℤ²` in other coordinates (`(m, t) ↦ (3m + 1, 6t)` for
 `F₁`, …); `ser_embed` moves them to `a² + b²`.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

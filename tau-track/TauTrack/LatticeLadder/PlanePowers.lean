@@ -1,5 +1,7 @@
-import TauTrack.LatticeLadder.AtI
-import TauTrack.ExteriorBridge.TypePP
+module
+
+public import TauTrack.LatticeLadder.AtI
+public import TauTrack.ExteriorBridge.TypePP
 
 /-!
 # The traces on `Λᵏ(H¹(E)^{⊕n})` in the rungs, against the Hodge counts
@@ -44,6 +46,8 @@ classes of `H⁴` it is `+p²` on 21 and `−p²` on 15, and the 20 classes kill
 
 S56 stage 3 (the unpublished plan of S56).
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

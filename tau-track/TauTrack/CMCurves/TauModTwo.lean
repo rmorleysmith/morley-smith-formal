@@ -1,5 +1,7 @@
-import TauTrack.CMCurves.Eta16Series
-import TauTrack.EtaQuotients.TauCongruence
+module
+
+public import TauTrack.CMCurves.Eta16Series
+public import TauTrack.EtaQuotients.TauCongruence
 
 /-!
 # `Δ`, `η(4z)²η(8z)²` and `η(4z)⁶` are the same series modulo 2
@@ -16,6 +18,8 @@ Modulo 2, `P(x)² = P(x²)` (Frobenius), so `P(q)²⁴ = P(q⁸)³`, `P(q⁴)²�
 S54, the `τ` side of the CM triangle at level 32 (the pattern of `EtaQuotients/TauCongruence.lean`, where
 `Δ ≡ η(z)ᵃη(pz)ᵃ (mod p)` for `p + 1 ∣ 24`).
 -/
+
+@[expose] public section
 
 open PowerSeries
 

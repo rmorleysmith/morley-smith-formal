@@ -1,4 +1,6 @@
-import TauTrack.ManinSymbols.HeckeTwo
+module
+
+public import TauTrack.ManinSymbols.HeckeTwo
 
 /-!
 # The linear system of Manin symbols at a prime level
@@ -24,6 +26,8 @@ with the reference there).
 
 S52 step 2(c) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

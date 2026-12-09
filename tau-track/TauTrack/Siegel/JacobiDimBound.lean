@@ -1,5 +1,7 @@
-import TauTrack.Siegel.KohnenTwelve
-import TauTrack.Siegel.JacobiDimTwelve
+module
+
+public import TauTrack.Siegel.KohnenTwelve
+public import TauTrack.Siegel.JacobiDimTwelve
 
 /-!
 # `dim J^cusp_{k,1} ≤ dim S_k + dim S_{k+2}` in every weight
@@ -36,6 +38,8 @@ Theorem 9.3 (equality); Maass (1979), Kohnen (1980) for the Hecke relation. Here
 inequality, by our own coefficient argument; the equality `= dim S_k + dim S_{k+2} = dim S_{2k−2}` is
 `JacobiDimEq.lean`. The lift of every newform of weight `2k − 2` is not formalised.
 -/
+
+@[expose] public section
 
 open Complex ModularForm Filter Topology
 open UpperHalfPlane hiding I

@@ -1,10 +1,12 @@
-import TauTrack.Hub.HexFrames
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.Functoriality
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
-import TauCeti.Analysis.Normed.Ring.InfiniteSum
-import TauTrack.Hub.CodeTheta
-import Mathlib.Analysis.Complex.Isometry
+module
+
+public import TauTrack.Hub.HexFrames
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Functoriality
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
+public import TauCeti.Analysis.Normed.Ring.InfiniteSum
+public import TauTrack.Hub.CodeTheta
+public import Mathlib.Analysis.Complex.Isometry
 
 /-!
 # Theta constants at the Coxeter–Todd point: `1 : 1/3 : 1/9`
@@ -46,6 +48,8 @@ Classical: the hexacode model of `K₁₂` is Construction A over the Eisenstein
 function under `τ ↦ −1/(3τ)` is due to J. M. and P. B. Borwein (1991). The Coxeter–Todd
 abelian sixfold is Grushevsky's (arXiv:2611.02013). Account in `docs/CS-FRAMES.md` §11.19.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

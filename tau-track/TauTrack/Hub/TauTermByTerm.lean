@@ -1,7 +1,9 @@
-import TauTrack.Hub.HurwitzGeneral
-import TauTrack.Hub.TauFromCurves
-import TauCeti.NumberTheory.QuadraticOrder.Field
-import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
+module
+
+public import TauTrack.Hub.HurwitzGeneral
+public import TauTrack.Hub.TauFromCurves
+public import TauCeti.NumberTheory.QuadraticOrder.Field
+public import TauCeti.NumberTheory.NumberField.Quadratic.InfinitePlace
 
 /-!
 # Hub: `τ(p)` term by term
@@ -26,6 +28,8 @@ of the conductor tower, times a Chebyshev weight.
 Credits: Eichler and Selberg for the trace formula, in TauCeti's Popa–Zagier form; Hurwitz and
 Kronecker; Cox 7.24 in TauCeti; Cohen (1975); Dirichlet for `h = (w/2)·L(0, χ)`.
 -/
+
+@[expose] public section
 
 open ArithmeticFunction TauCeti TauCeti.Multiquadratic
 

@@ -1,5 +1,7 @@
-import TauTrack.LatticeLadder.PlanePowers
-import TauCeti.AlgebraicGeometry.EllipticCurve.CharacterSum
+module
+
+public import TauTrack.LatticeLadder.PlanePowers
+public import TauCeti.AlgebraicGeometry.EllipticCurve.CharacterSum
 
 /-!
 # The twists of `E_i` and `E_ρ` by the four characters of `ℚ(ζ₁₂)`
@@ -39,6 +41,8 @@ Ranks: `Rank432.lean` (`y² = x³ − 16` has rank 0); `y² = x³ − 9x` in `Ra
 Credits: quadratic twists (Hecke; Shimura); the vanishing at inert primes is Deuring's. ZETA12 BSD
 lead.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve Polynomial
 

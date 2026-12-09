@@ -1,4 +1,6 @@
-import TauTrack.SiegelDiagonal.Vanishing
+module
+
+public import TauTrack.SiegelDiagonal.Vanishing
 
 /-!
 # On the diagonal, a Siegel cusp form of degree 2 and weight 12 is `Δ(τ)` times a function of `τ′`
@@ -18,6 +20,8 @@ Step 7(e) proved that a Siegel cusp form of degree 2 and weight `k < 12` vanishe
 
 S52 queue row 10(b) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Matrix Complex UpperHalfPlane ModularForm
 open scoped Real MatrixGroups

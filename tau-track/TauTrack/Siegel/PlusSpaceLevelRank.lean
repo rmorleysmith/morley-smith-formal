@@ -1,4 +1,6 @@
-import TauTrack.Siegel.PlusSpaceLevelConverse
+module
+
+public import TauTrack.Siegel.PlusSpaceLevelConverse
 
 /-!
 # Phases mod `4N`, Gauss sums, and the rank lemma
@@ -22,6 +24,8 @@ The same counting is in Cho–Choie (arXiv:1002.1528, Lemma 4, after C. H. Kim 2
 with Ramanujan sums over `(ℤ/4N)ˣ`. For `N = 2` the lemma is false: `e(−4a/8) = −1` for every odd
 `a`, so `μ = 0` and `μ = 2` are not separated.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

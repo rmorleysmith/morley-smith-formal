@@ -1,5 +1,7 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeSelmerKummer
-import TauTrack.ShaThreeDescent.Sha27ThreeKummerGroup
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeSelmerKummer
+public import TauTrack.ShaThreeDescent.Sha27ThreeKummerGroup
 
 /-!
 # `Sel_φ̂(27a1) = 0`
@@ -28,6 +30,8 @@ nontrivial because `v(3) = −1` is not divisible by 3, against the trivial loca
 * `selmerGroup_dual_phi27_eq_bot`: **`Sel_φ̂ = 0`**.
 * `shafarevichTateGroupKer_dual_phi27_eq_bot`: **`Ш(E')[φ̂] = 0`**.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField

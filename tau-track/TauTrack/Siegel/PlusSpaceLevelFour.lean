@@ -1,4 +1,6 @@
-import TauTrack.Siegel.PlusSpaceFricke
+module
+
+public import TauTrack.Siegel.PlusSpaceFricke
 
 /-!
 # The image at index four: `J^cusp_{k,4} ≅ S⁺_{k−½}(Γ₀(16))`
@@ -23,6 +25,8 @@ and `φ ↦ h` is injective on all of `J^cusp_{k,4}` (`toFun_eq_of_cStar_eq_four
 this is the full isomorphism `J^cusp_{k,4} ≅ S⁺_{k−½}(Γ₀(16))` for even `k ≥ 4`; the calibration is
 `scripts/numerics/s72_plus_space_composite.py` (dimension `2 = 2` at `k = 10`).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology
 open scoped Real MatrixGroups UpperHalfPlane

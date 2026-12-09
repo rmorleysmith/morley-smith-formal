@@ -1,5 +1,7 @@
-import TauTrack.SiegelEisenstein.SiegelEisenstein
-import TauTrack.Siegel.FourierDegreeTwo
+module
+
+public import TauTrack.SiegelEisenstein.SiegelEisenstein
+public import TauTrack.Siegel.FourierDegreeTwo
 
 /-!
 # Garrett's pullback on Fourier coefficients (S65, stage F4)
@@ -22,6 +24,8 @@ finite sum `Σ_r A(n, r, m)`. When the restriction is a finite sum of products `
 Done (30 Nov 2026): both results, for every Siegel modular form of degree two. Applied to
 `E⁽²⁾_k` in `SiegelEisenstein/SiegelEisensteinCoeff.lean`.
 -/
+
+@[expose] public section
 
 open Matrix Complex
 open scoped Real

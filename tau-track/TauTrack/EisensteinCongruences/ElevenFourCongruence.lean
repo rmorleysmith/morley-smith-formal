@@ -1,6 +1,8 @@
-import TauTrack.ElevenFive.Congruence
-import TauTrack.LevelEleven.Dimension
-import TauTrack.RankinSelberg.SymSquare11
+module
+
+public import TauTrack.ElevenFive.Congruence
+public import TauTrack.LevelEleven.Dimension
+public import TauTrack.RankinSelberg.SymSquare11
 
 /-!
 # `11.4.a.a ≡ E₄` modulo the prime `(61, √3 − 8)`
@@ -23,6 +25,8 @@ Level 11 (`docs/LATTICE-WALKS.md` §1). On `Γ₀(11)` take `g = η(z)²η(11z)�
 The prime `61 = (11⁴ − 1)/240` is the case `(p, k) = (11, 4)` of Dummigan–Fretwell, JNT 143 (2014),
 Theorem 1.1; at weight 2 the same expression `(11² − 1)/24 = 5` is Mazur's prime for 11a.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane ModularForm TauCeti.EisensteinSeries
 open scoped MatrixGroups ArithmeticFunction.sigma

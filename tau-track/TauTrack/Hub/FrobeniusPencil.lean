@@ -1,6 +1,8 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Trace
-import TauTrack.SingularSeries.PluckerPrimePowers
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Trace
+public import TauTrack.SingularSeries.PluckerPrimePowers
 
 /-!
 # Hub: the Frobenius pencil is a Siegel index
@@ -31,6 +33,8 @@ Credits: Hasse (1933), Weil's proof through the degree form (Silverman, *AEC* V.
 and the Hasse bound in Lean are TauCeti's (with provenance noted there). Ours: the reading of the
 degree form as a Siegel index on the Veronese null cone.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti.Isogeny TauCeti.Isogeny.Hom TauTrack.Siegel
 

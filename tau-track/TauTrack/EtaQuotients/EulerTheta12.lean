@@ -1,5 +1,7 @@
-import TauTrack.Dedekind.Twelve
-import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
+module
+
+public import TauTrack.Dedekind.Twelve
+public import Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries
 
 /-!
 # Euler's product `∏(1 − qⁿ)` is a theta series for the character modulo 12
@@ -22,6 +24,8 @@ modulo 12.
 S52, after the batch, 27 Nov 2026 (`docs/batches/S52-progress.md`). The twelve tones are the residues
 modulo 12; the four units `1, 5, 7, 11` are where `χ₁₂` is `1, −1, −1, 1`.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

@@ -1,4 +1,6 @@
-import TauTrack.LatticeWalks.KlingenWalk
+module
+
+public import TauTrack.LatticeWalks.KlingenWalk
 
 /-!
 # Ribet's lemma for the parabolic of an isotropic `r`-plane
@@ -33,6 +35,8 @@ Lattice walks (`docs/LATTICE-WALKS.md` §7, `docs/PROOF-OUTLINES.md`), after `La
   the congruence monoid `{M ∈ Sp(J)(O) : C̄ = 0}` satisfies every hypothesis; in genus three with
   `r = 2` this is the parabolic of `GSp₆` that is neither Siegel nor Klingen.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix
 

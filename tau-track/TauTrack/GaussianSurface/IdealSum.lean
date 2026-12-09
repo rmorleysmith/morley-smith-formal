@@ -1,6 +1,8 @@
-import TauTrack.GaussianSurface.GaloisTate
-import TauTrack.GaussianSurface.HeckeBridge
-import TauTrack.Zeros.IdealCount
+module
+
+public import TauTrack.GaussianSurface.GaloisTate
+public import TauTrack.GaussianSurface.HeckeBridge
+public import TauTrack.Zeros.IdealCount
 
 /-!
 # `L(H²(E_i × E_i)/ℚ(i), s)` as sums over the ideals of `ℤ[i]`
@@ -39,6 +41,8 @@ its `dedekindZeta`, not as a series over pairs `(a, b)`.
   Künneth and an abstract `CycleClassMap` on v4.36.0 (ours: v4.37.0-rc1). The nearest route is
   `End(T_ℓ E_i)` through TauCeti, giving `H¹ ⊗ H¹` and so the `Hom` part of `H²` by Künneth by hand.
 -/
+
+@[expose] public section
 
 open NumberField Ideal Complex
 

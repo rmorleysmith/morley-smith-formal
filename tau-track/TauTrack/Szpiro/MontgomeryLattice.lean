@@ -1,4 +1,7 @@
-import TauTrack.Szpiro.Montgomery
+module
+
+public import TauTrack.Szpiro.Montgomery
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # Montgomery's theorem near the hexagonal lattice
@@ -36,6 +39,8 @@ proves it
 (`sixTermFar`, a cover by 85 boxes), so that Montgomery's theorem and these consequences hold with
 no named input. Numerical witness: `scripts/numerics/szpiro_montgomery_lattice.py`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology UpperHalfPlane MeasureTheory Set
 open scoped Real MatrixGroups

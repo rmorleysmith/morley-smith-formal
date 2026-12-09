@@ -1,4 +1,6 @@
-import TauTrack.Siegel.PhiTenOne
+module
+
+public import TauTrack.Siegel.PhiTenOne
 
 /-!
 # The Jacobi form `φ_{12,1} = η¹⁸ Σ ϑ_j(0)² ϑ_k(0)² ϑ_i(z)²`
@@ -34,6 +36,8 @@ themselves. `T` multiplies it by `i` and `S` by `(−iτ)³ e^{2πiz²/τ}`; aga
 Credits: Jacobi (1829); Eichler–Zagier, *The Theory of Jacobi Forms* (1985), §9 for `φ_{12,1}` and
 `φ_{0,1}`; the theta-quotient form `φ_{0,1} = 4 Σ ϑ_i(z)²/ϑ_i(0)²` is classical.
 -/
+
+@[expose] public section
 
 open Complex ModularForm
 open scoped Real

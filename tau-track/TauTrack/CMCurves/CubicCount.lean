@@ -1,10 +1,12 @@
-import TauCeti.NumberTheory.MulChar.Orthogonality
-import TauCeti.NumberTheory.MulChar.Cyclic
-import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
-import Mathlib.NumberTheory.JacobiSum.Basic
-import Mathlib.NumberTheory.MulChar.Lemmas
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+module
+
+public import TauCeti.NumberTheory.MulChar.Orthogonality
+public import TauCeti.NumberTheory.MulChar.Cyclic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
+public import Mathlib.NumberTheory.JacobiSum.Basic
+public import Mathlib.NumberTheory.MulChar.Lemmas
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
 /-!
 # The points of `y² + y = x³` over a finite field, counted by cubic characters
@@ -26,6 +28,8 @@ non-trivial characters with `χ³ = 1` (TauCeti's `card_pow_eq_eq_one_add_sum_fi
 No modular form enters. This is the curve–Hecke-character edge of the CM triangle at level 27
 (S54 strand C, stage 3; the unpublished plan of S54).
 -/
+
+@[expose] public section
 
 open Finset
 

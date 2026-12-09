@@ -1,5 +1,7 @@
-import TauTrack.ManinSymbols.HeckeRelation
-import TauTrack.Manin.Level11Order
+module
+
+public import TauTrack.ManinSymbols.HeckeRelation
+public import TauTrack.Manin.Level11Order
 
 /-!
 # `T₂` on Manin symbols
@@ -26,6 +28,8 @@ here derives it from `hecke_cuspIntegral` (`HeckeRelation.lean`).
 
 S52 step 2(b) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

@@ -1,4 +1,6 @@
-import TauCeti.AlgebraicGeometry.Chow.Pushforward
+module
+
+public import TauCeti.AlgebraicGeometry.Chow.Pushforward
 
 /-!
 # The Gross–Kudla–Schoen cycle on `C × C × C`, at the level of cycles
@@ -30,6 +32,8 @@ map, which no library has; its computation in a Künneth model is `Zeta12/GKSKun
 forced zero of `H³(E_i × E_ρ²)` the curve is `X₀(864)` mapped to `E_i × E_ρ × E_ρ`, and the cycle
 is the pushforward of `gks` along that map: modular parametrisations are not in the libraries.
 -/
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory Limits TauCeti.AlgebraicGeometry Chow
 

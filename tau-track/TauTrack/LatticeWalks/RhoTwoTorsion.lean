@@ -1,10 +1,12 @@
-import TauTrack.LatticeWalks.OddOrder
-import TauTrack.ParityDescent.FermatCubes
-import Mathlib.FieldTheory.KummerExtension
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
+module
+
+public import TauTrack.LatticeWalks.OddOrder
+public import TauTrack.ParityDescent.FermatCubes
+public import Mathlib.FieldTheory.KummerExtension
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 
 /-!
 # The `2`-torsion of `E_ρ : y² + y = x³` and Ribet's lemma at `2`
@@ -35,6 +37,8 @@ curve `27a3` (`curve27a3` of S52), which has complex multiplication by `ℤ[ρ]`
   `ℤ[ρ]`**: if the residual plane action commutes with `c`, the lattice of `isotropic_ribet_co`
   has non-split reduction (through `isotropic_ribet_galois` of `OddOrder`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine TauTrack.ParityDescent
 

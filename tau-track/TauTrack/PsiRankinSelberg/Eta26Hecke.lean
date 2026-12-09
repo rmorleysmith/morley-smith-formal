@@ -1,5 +1,7 @@
-import TauTrack.PsiRankinSelberg.ThetaCoeffs
-import TauTrack.PsiRankinSelberg.EtaLattice
+module
+
+public import TauTrack.PsiRankinSelberg.ThetaCoeffs
+public import TauTrack.PsiRankinSelberg.EtaLattice
 
 /-!
 # `f₂ = η(2z)³η(6z)³` is the theta series of `g₂` at `n` prime to `6`
@@ -34,6 +36,8 @@ So the Hecke theta series `f₂` of `ThetaCoeffs` agrees with the eta quotient `
 `n` prime to `6`; both vanish at even `n` (`eta26Series` is odd in `q`), and at `3 ∣ n` the sum
 `coeffB` is `0` by its definition (primary elements have norm prime to `3`).
 -/
+
+@[expose] public section
 
 open Finset PowerSeries
 

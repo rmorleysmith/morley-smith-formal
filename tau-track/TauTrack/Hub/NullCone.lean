@@ -1,7 +1,9 @@
-import TauTrack.HodgeOnPowers.ProductIntersection
-import TauTrack.SiegelEisenstein.LagrangianEpstein
-import TauTrack.HodgeStructures.SymplecticOrthogonal
-import TauTrack.SingularSeries.PluckerRootCount
+module
+
+public import TauTrack.HodgeOnPowers.ProductIntersection
+public import TauTrack.SiegelEisenstein.LagrangianEpstein
+public import TauTrack.HodgeStructures.SymplecticOrthogonal
+public import TauTrack.SingularSeries.PluckerRootCount
 
 /-!
 # Hub: one quadratic lattice, its null cone, and a linear form that looks at it
@@ -55,6 +57,8 @@ and the conic is the rank-one forms `bc = x²`. For odd `p ∤ n` they meet in `
 S65 climbs this count to every `p^K` (`plSum_rootCount`), and Kaufhold's `β` is the depth of the
 tangency.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub
 

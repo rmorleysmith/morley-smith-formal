@@ -1,5 +1,7 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeMu
-import TauCeti.NumberTheory.Padics.HeightOneSpectrum
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeMu
+public import TauCeti.NumberTheory.Padics.HeightOneSpectrum
 
 /-!
 # The 3-adic place, for any Dedekind domain with fraction field `ℚ`
@@ -20,6 +22,8 @@ with fraction field `ℚ` at which `v(3) = exp (−1)`, and specialised to `plac
 * `placeThree`, `valued_three_placeThree`, `natCard_quotient_placeThree`: the prime 3 of `𝓞 ℚ`, with
   `v(3) = exp (−1)` and residue field of order 3.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain TauCeti TauCeti.ContCohomology ValuativeRel NumberField
 open scoped NumberField

@@ -1,4 +1,6 @@
-import TauTrack.CMCurves.Eta16Series
+module
+
+public import TauTrack.CMCurves.Eta16Series
 
 /-!
 # The coefficients of `η(2z)³η(6z)³`
@@ -16,6 +18,8 @@ coefficients are a sum over the lattice points `(x + y√−3)/2` of `ℤ[ω]` o
 `y` odd. This is the same route as S54's `Eta16Series` (`η(4z)⁶`), with Jacobi's identity at two
 different scales.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

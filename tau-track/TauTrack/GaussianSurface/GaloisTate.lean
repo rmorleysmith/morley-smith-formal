@@ -1,5 +1,7 @@
-import TauTrack.GaussianSurface.TatePole
-import TauTrack.HodgeOnPowers.ProductEndomorphisms
+module
+
+public import TauTrack.GaussianSurface.TatePole
+public import TauTrack.HodgeOnPowers.ProductEndomorphisms
 
 
 /-!
@@ -65,6 +67,8 @@ fixes the graph of `[i]` when `p ≡ 1 (mod 4)` and sends it to the graph of `[�
 
 S62 stage (e″) (the unpublished plan of S62).
 -/
+
+@[expose] public section
 
 open Polynomial
 

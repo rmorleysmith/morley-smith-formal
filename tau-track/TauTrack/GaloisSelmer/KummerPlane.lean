@@ -1,4 +1,7 @@
-import TauTrack.GaloisSelmer.RibetSelmerOrder
+module
+
+public import TauTrack.GaloisSelmer.RibetSelmerOrder
+import TauCeti.RingTheory.Unramified.AlgEquiv
 
 /-!
 # The `ω⁻³` plane by Kummer classes (S74 §3i)
@@ -43,6 +46,8 @@ classes, so
 In both cases the second unit sits above the prime `q ∈ S` other than `ℓ`, which splits in the
 subfield cut out by `{±1, ±q}`; this is where the second dimension of the plane comes from.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.RestrictedRamification TauCeti.ContCohomology IsDedekindDomain
   IsCyclotomicExtension.Rat

@@ -1,5 +1,7 @@
-import TauTrack.Siegel.JacobiDimTwelve
-import TauTrack.Siegel.KohnenTen
+module
+
+public import TauTrack.Siegel.JacobiDimTwelve
+public import TauTrack.Siegel.KohnenTen
 
 /-!
 # `χ₁₂` is a Hecke eigenform
@@ -19,6 +21,8 @@ Shimura–Kohnen correspondence: `a_2 = c₀(12) − 2¹⁰ = 736 − 1024 = −
 `λ_2 = −288 + 1024 + 2048 = 2784` (numerics, not in Lean). Credits: Maass (1979), Andrianov (1979),
 Eichler–Zagier (1985) §6, Kohnen (1980).
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

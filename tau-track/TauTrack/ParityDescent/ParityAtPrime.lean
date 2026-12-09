@@ -1,4 +1,6 @@
-import TauTrack.Descent.ParityAtTwo
+module
+
+public import TauTrack.Descent.ParityAtTwo
 
 /-!
 # The parity of a valuation from the norm, at any prime `p`
@@ -19,6 +21,8 @@ the prime `(1 − β)` above 3 in `ℚ(∛2)`).
 
 S52 queue row 6b (`docs/batches/S52-progress.md`, sheet CS-Cubes).
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField
 open scoped NumberField nonZeroDivisors

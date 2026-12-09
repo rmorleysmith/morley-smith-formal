@@ -1,8 +1,10 @@
-import TauTrack.LatticeLadder.SigmaThree
-import Mathlib.NumberTheory.ModularForms.RamanujanFormula
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import TauTrack.LatticeLadder.SigmaThree
+public import Mathlib.NumberTheory.ModularForms.RamanujanFormula
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-!
 # Ramanujan's identity for `Σ σ(n)xⁿ`
@@ -26,6 +28,8 @@ q-expansions `E₂ = 1 − 24·Σσ(n)qⁿ` (`EisensteinSeries.hasSum_qExpansion
 
 Batch S56 (`docs/batches/S56-progress.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I σ
 open Complex Finset Filter EisensteinSeries ModularForm

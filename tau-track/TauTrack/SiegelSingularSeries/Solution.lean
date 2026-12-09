@@ -1,4 +1,6 @@
-import TauTrack.SingularSeries.KaufholdCohen
+module
+
+public import TauTrack.SingularSeries.KaufholdCohen
 
 /-!
 # Solution: the local factors of the singular series of the genus-two Siegel Eisenstein series
@@ -10,6 +12,8 @@ chain and the root count of the binary form of `T`). Those files and the four th
 (`PluckerRankTwo`, `PluckerPrimePowers`, `PluckerSublattice`, `PluckerContent`, `PluckerRootCount`)
 use Mathlib only.
 -/
+
+@[expose] public section
 
 open Complex PowerSeries
 open scoped Real

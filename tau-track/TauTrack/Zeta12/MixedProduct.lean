@@ -1,6 +1,8 @@
-import TauTrack.Zeta12.GaloisRho
-import TauTrack.CMCurves.Gauss32
-import TauTrack.CMCurves.Gauss27
+module
+
+public import TauTrack.Zeta12.GaloisRho
+public import TauTrack.CMCurves.Gauss32
+public import TauTrack.CMCurves.Gauss27
 
 /-!
 # `E_i × E_ρ`: two classes, and the `χ₁₂` row
@@ -43,6 +45,8 @@ isogenous, both supersingular, and `H¹ ⊗ H¹` gains two Frobenius-fixed class
 traces cancel (`p + p − p − p = 0`), and at the primes `p ≡ 1` that also split in `ℚ(√3)` there is
 no eigenvalue `±p` at all. No class on the `χ₁₂` row lifts: the invariant rank over `ℚ(√3)` stays `2`.
 -/
+
+@[expose] public section
 
 open Polynomial
 

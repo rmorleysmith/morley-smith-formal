@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.PsiIdeal
+module
+
+public import TauTrack.PsiRankinSelberg.PsiIdeal
 
 /-!
 # The primes of `ℤ[ζ₁₂]` above `p ≥ 5`
@@ -15,6 +17,8 @@ For a prime `p ≥ 5` and a prime ideal `𝔓 = (π)` above it, `π = c₀ + c�
   `isPrime_span_coord`): `𝔓'` contains `p^f = π·σ₅π·σ₇π·σ₁₁π`, hence a factor, and ideals
   `I ≤ J` of equal norm are equal (`eq_of_le_of_absNorm_eq`).
 -/
+
+@[expose] public section
 
 open NumberField Ideal
 open scoped nonZeroDivisors

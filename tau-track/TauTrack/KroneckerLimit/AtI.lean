@@ -1,6 +1,8 @@
-import TauTrack.KroneckerLimit.Formula
-import TauTrack.Zeros.TwoSquares
-import TauTrack.Zeros.CatalanDerivative
+module
+
+public import TauTrack.KroneckerLimit.Formula
+public import TauTrack.Zeros.TwoSquares
+public import TauTrack.Zeros.CatalanDerivative
 
 /-!
 # Kronecker's limit formula at the CM point `i`: the class number formula and the value of eta
@@ -25,6 +27,8 @@ S54 strand K, K3 at `i` in Lean (the Chowla–Selberg/Lerch value of eta at a CM
 (not the commit pinned here) has the Chowla–Selberg class mean `TauCeti.NumberField.chowlaSelberg_classMean` for every
 imaginary quadratic field; `kronecker_at_I` is its case `D = 4`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology ModularForm
 open UpperHalfPlane hiding I

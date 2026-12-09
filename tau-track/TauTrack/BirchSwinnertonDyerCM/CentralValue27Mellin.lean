@@ -1,7 +1,9 @@
-import TauTrack.BirchSwinnertonDyerCM.Curve27
-import TauTrack.BirchSwinnertonDyerCM.CentralValue27Defs
-import Mathlib.MeasureTheory.Function.Jacobian
-import Mathlib.Analysis.MellinTransform
+module
+
+public import TauTrack.BirchSwinnertonDyerCM.Curve27
+public import TauTrack.BirchSwinnertonDyerCM.CentralValue27Defs
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Analysis.MellinTransform
 
 /-!
 # The central value of `27a3`: the Mellin side
@@ -27,6 +29,8 @@ With `f = η(3z)²η(9z)²` (`eta27Form`), `Lf27 = L(f, ·)` (Mathlib's `Modular
 The other half of route F, `FermatSide` (`BirchSwinnertonDyerCM/CentralValue27Defs.lean`), turns this integral into
 `∫₀¹ ds/(1 − s³)^{2/3}`.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 open UpperHalfPlane hiding I

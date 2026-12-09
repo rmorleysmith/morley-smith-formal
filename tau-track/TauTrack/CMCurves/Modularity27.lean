@@ -1,5 +1,7 @@
-import TauTrack.CMCurves.Gauss27
-import TauTrack.CMCurves.Level27Series
+module
+
+public import TauTrack.CMCurves.Gauss27
+public import TauTrack.CMCurves.Level27Series
 
 /-!
 # The closing edge at level 27: `a_p(y² + y = x³) = c_p(η(3z)²η(9z)²)`
@@ -30,6 +32,8 @@ import TauTrack.CMCurves.Level27Series
 
 S54 strand C, stage 4 at level 27 (CS-C4-27 in `docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

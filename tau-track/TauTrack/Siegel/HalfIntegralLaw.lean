@@ -1,5 +1,7 @@
-import TauTrack.Siegel.PlusSpaceLevel
-import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+module
+
+public import TauTrack.Siegel.PlusSpaceLevel
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
 
 /-!
 # Laws of half-integral weight with a character, and Tunnell's forms
@@ -29,6 +31,8 @@ multiply (`HalfIntegralLaw.mul`), as for eta quotients (`PsiRankinSelberg/EtaCha
 `η(8z)η(16z)θ(2z)`, `η(8z)η(16z)θ(4z)` have weight `3/2` on `Γ₀(128)` with characters `1` and
 `(2/·)`. The last two follow from the eta monoid and the theta monoid together.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real UpperHalfPlane MatrixGroups ModularForm

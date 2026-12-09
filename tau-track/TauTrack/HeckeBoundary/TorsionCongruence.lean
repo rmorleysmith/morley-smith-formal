@@ -1,8 +1,10 @@
-import TauTrack.ElevenFive.Torsion
-import TauTrack.ElevenFive.Congruence
-import TauTrack.CMCurves.Eta32Form
-import TauTrack.CMCurves.KunnethTrace16
-import TauTrack.CMCurves.Gauss27
+module
+
+public import TauTrack.ElevenFive.Torsion
+public import TauTrack.ElevenFive.Congruence
+public import TauTrack.CMCurves.Eta32Form
+public import TauTrack.CMCurves.KunnethTrace16
+public import TauTrack.CMCurves.Gauss27
 
 /-!
 # Hecke on the boundary: `a_p ≡ 1 + p` modulo the torsion
@@ -37,6 +39,8 @@ from memory).
 
 S55 steps 1, 2 and 5 (the unpublished plan of S55).
 -/
+
+@[expose] public section
 
 open PowerSeries
 

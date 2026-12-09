@@ -1,7 +1,9 @@
-import TauTrack.LatticeWalks.RibetWalk
-import Mathlib.Data.Matrix.Block
-import Mathlib.LinearAlgebra.SymplecticGroup
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import TauTrack.LatticeWalks.RibetWalk
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.LinearAlgebra.SymplecticGroup
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # Ribet's lemma for the Siegel parabolic: the walk in genus two
@@ -40,6 +42,8 @@ reduction is a **non-split** extension of the quotient (block `D̄`) by the sub 
 symplectic case the sub is Lagrangian and the quotient is its dual twisted by `ν̄`
 (`D̄ᵀĀ = ν̄`, `walkFun_reduced`).
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix
 

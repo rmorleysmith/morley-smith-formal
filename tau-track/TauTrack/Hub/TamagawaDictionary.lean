@@ -1,7 +1,9 @@
-import TauTrack.CauchyDirichlet.EigenSeries
-import TauCeti.NumberTheory.LSeries.Totient
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
-import Mathlib.Analysis.Complex.Periodic
+module
+
+public import TauTrack.CauchyDirichlet.EigenSeries
+public import TauCeti.NumberTheory.LSeries.Totient
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+public import Mathlib.Analysis.Complex.Periodic
 
 /-!
 # Entries of the Tamagawa dictionary (`docs/TAMAGAWA-DICTIONARY.md` §8)
@@ -17,6 +19,8 @@ import Mathlib.Analysis.Complex.Periodic
   (**kernel `hℤ`**), `exists_qParam_eq` (**onto `ℂ^×`**), `qParam_image_halfPlane` (**`{Im z > A}` maps
   onto the punctured disc `0 < |q| < e^{−2πA/h}`**).
 -/
+
+@[expose] public section
 
 open Complex UpperHalfPlane ModularForm PowerSeries
 open scoped Real MatrixGroups

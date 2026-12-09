@@ -1,7 +1,11 @@
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.D4
-import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
-import TauCeti.LinearAlgebra.IntegralLattice.Signature
-import TauCeti.LinearAlgebra.IntegralLattice.Level
+module
+
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.D4
+public import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
+public import TauCeti.LinearAlgebra.IntegralLattice.Signature
+public import TauCeti.LinearAlgebra.IntegralLattice.Level
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel
+import Mathlib.LinearAlgebra.Matrix.Integer
 
 /-!
 # Four lattices of rank 4 and level 37, and their theta series on `Γ₀(37)`
@@ -29,6 +33,8 @@ are its neighbours at 2 (Kneser), found by `scripts/numerics/genus37.py`. Each h
 
 S52 step 3(a) (`docs/batches/S52-progress.md`, CS-L37).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open scoped MatrixGroups

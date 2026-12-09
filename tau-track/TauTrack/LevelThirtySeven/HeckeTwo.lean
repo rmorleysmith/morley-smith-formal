@@ -1,10 +1,12 @@
-import TauTrack.LevelThirtySeven.Cusp
-import TauTrack.ManinSymbols.Level37
-import TauCeti.NumberTheory.ModularForms.SturmBound
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
-import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Basic
-import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
-import TauCeti.NumberTheory.ModularForms.LFunction.Period
+module
+
+public import TauTrack.LevelThirtySeven.Cusp
+public import TauTrack.ManinSymbols.Level37
+public import TauCeti.NumberTheory.ModularForms.SturmBound
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Recurrence
+public import TauCeti.NumberTheory.ModularForms.HeckeSlash.Nebentypus.Prime.Basic
+public import TauCeti.NumberTheory.ModularForms.TrivialNebentypus
+public import TauCeti.NumberTheory.ModularForms.LFunction.Period
 
 /-!
 # `T₂ cusp37a = −2·cusp37a`, and the central value of `cusp37a` is 0
@@ -23,6 +25,8 @@ import TauCeti.NumberTheory.ModularForms.LFunction.Period
 
 S52 steps 3(d), 3(e) (`docs/batches/S52-progress.md`, CS-L37).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

@@ -1,11 +1,13 @@
-import Mathlib.NumberTheory.LSeries.HurwitzZeta
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-import Mathlib.Analysis.Convex.PathConnected
-import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Basic
-import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
-import TauCeti.Analysis.SpecialFunctions.Pow.ParametricIntegral
-import TauCeti.Analysis.Calculus.Deriv.Fract
+module
+
+public import Mathlib.NumberTheory.LSeries.HurwitzZeta
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.Convex.PathConnected
+public import TauCeti.Analysis.SpecialFunctions.Gamma.Stirling.Basic
+public import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
+public import TauCeti.Analysis.SpecialFunctions.Pow.ParametricIntegral
+public import TauCeti.Analysis.Calculus.Deriv.Fract
 
 /-!
 # Lerch's formula from Stirling's remainder
@@ -39,6 +41,8 @@ Stirling's remainder [memory]; the second-order Euler–Maclaurin continuation o
 function to `Re s > −1` [memory]. Stirling's remainder in Stieltjes form and the holomorphy of
 parametric integrals are Tau Ceti's; Hurwitz's zeta function is Mathlib's.
 -/
+
+@[expose] public section
 
 open Complex Filter Set MeasureTheory Topology HurwitzZeta
 open scoped Real

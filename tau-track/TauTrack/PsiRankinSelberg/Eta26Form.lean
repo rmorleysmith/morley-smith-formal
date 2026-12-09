@@ -1,6 +1,8 @@
-import TauTrack.LatticeLadder.RungForms
-import TauTrack.PsiRankinSelberg.Eta26Hecke
-import Mathlib.Tactic.NormNum.LegendreSymbol
+module
+
+public import TauTrack.LatticeLadder.RungForms
+public import TauTrack.PsiRankinSelberg.Eta26Hecke
+public import Mathlib.Tactic.NormNum.LegendreSymbol
 
 /-!
 # `f₂ = η(2z)³η(6z)³` as a cusp form of weight 3 on `Γ₁(12)` with nebentypus `χ₋₃`
@@ -27,6 +29,8 @@ From the libraries: `L(f₂, s)` (Mathlib `ModularForm.L`) is entire, `Σ c_n n^
 `Re s > 5/2`, and Hecke's two-form functional equation at level 12 holds (TauCeti
 `frickeCompletedL_functional_equation_gamma1`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup
@@ -69,7 +73,7 @@ noncomputable def eta26Form : CuspForm ((Gamma1 12).map (mapGL ℝ)) (3 : ℤ) :
 
 theorem eta26Form_apply (τ : ℍ) :
     eta26Form τ = η (2 * (τ : ℂ)) ^ 3 * η (6 * (τ : ℂ)) ^ 3 := by
-  change etaQuotient 12 r12 (τ : ℂ) = _
+  simp only [eta26Form, coe_etaQuotientCuspForm]
   rw [etaQuotient_apply, divisors_12]
   norm_num [r12, Finset.prod_insert]
 

@@ -1,5 +1,8 @@
-import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
-import TauTrack.EtaQuotients.TauCongruence
+module
+
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+public import TauTrack.EtaQuotients.TauCongruence
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # `η(z)ᵃη(pz)ᵃ` is a cusp form of weight `a` and level `p` when `a(p + 1) = 24`
@@ -27,6 +30,8 @@ makes the product modular.
 
 S52 step 7(d), completed 27 Nov 2026 (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup
@@ -73,14 +78,15 @@ noncomputable def etaPairCuspForm (p a : ℕ) [hp : Fact p.Prime] (h : a * (p + 
 theorem etaPairCuspForm_apply (p a : ℕ) [hp : Fact p.Prime] (h : a * (p + 1) = 24) (τ : ℍ) :
     etaPairCuspForm p a h τ = η (τ : ℂ) ^ a * η (p * (τ : ℂ)) ^ a := by
   have h1p : (1 : ℕ) ≠ p := hp.out.one_lt.ne
-  change etaQuotient p (fun _ ↦ (a : ℤ)) (τ : ℂ) = _
+  simp only [etaPairCuspForm, coe_etaQuotientCuspForm]
   rw [etaQuotient_apply, hp.out.divisors, Finset.prod_pair h1p]
   simp [zpow_natCast]
 
 /-- The cusp form has no zero in the upper half-plane. -/
 theorem etaPairCuspForm_ne_zero (p a : ℕ) [Fact p.Prime] (h : a * (p + 1) = 24) (τ : ℍ) :
-    etaPairCuspForm p a h τ ≠ 0 :=
-  etaQuotient_ne_zero p (fun _ ↦ (a : ℤ)) τ.im_pos
+    etaPairCuspForm p a h τ ≠ 0 := by
+  rw [etaPairCuspForm, coe_etaQuotientCuspForm]
+  exact etaQuotient_ne_zero p (fun _ ↦ (a : ℤ)) τ.im_pos
 
 /-- Substitution `q ↦ qᵖ` on represented series, for any `p ≠ 0` (S48 had `p = 11`). -/
 theorem rep_expand {A : ℤ⟦X⟧} {F : ℂ → ℂ} (hA : Rep A F) (p : ℕ) (hp : p ≠ 0) :

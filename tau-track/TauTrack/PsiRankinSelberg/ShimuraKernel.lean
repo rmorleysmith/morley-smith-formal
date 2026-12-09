@@ -1,5 +1,7 @@
-import TauTrack.PsiRankinSelberg.EisensteinDual
-import TauTrack.RankinSelberg.Kernel
+module
+
+public import TauTrack.PsiRankinSelberg.EisensteinDual
+public import TauTrack.RankinSelberg.Kernel
 
 /-!
 # A level-one kernel that dominates the level-144 Shimura integrand
@@ -19,6 +21,8 @@ integral `∫_{D₁₄₄} H(z) y^{−1} Λ_η(144z, s) dμ` runs through the in
   Each `Q_Z(c, d)` is `Q_w(u)/N` with `u = (Nc, d)γ` (the level and `SL(2, ℤ)` moves), the map
   `(c, d) ↦ u` is injective, and `√q e^{−aq} ≤ a^{−1/2} e^{−aq/2}`.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Filter Asymptotics UpperHalfPlane Set
 open CongruenceSubgroup ModularGroup Matrix.SpecialLinearGroup

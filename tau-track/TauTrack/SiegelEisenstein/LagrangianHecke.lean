@@ -1,5 +1,7 @@
-import TauTrack.SiegelEisenstein.LagrangianNonSplitSum
-import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.ElementaryDivisors
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianNonSplitSum
+public import TauCeti.NumberTheory.HeckeRing.GL2.Gamma0.ElementaryDivisors
 
 /-!
 # The non-split Lagrangians grouped by Hecke double coset
@@ -45,6 +47,8 @@ one variable gives `f | T` in the other (to be matched with the literature).
   eigenbasis (`Petersson/`, `LevelOne/Hecke.lean`, `LevelOne/Eigenbasis.lean`); the corpus has
   Rankin–Selberg and the symmetric square (`RankinSelberg/`). Hard but now within reach.
 -/
+
+@[expose] public section
 
 open Matrix CongruenceSubgroup
 open scoped MatrixGroups

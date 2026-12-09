@@ -1,6 +1,8 @@
-import TauTrack.LatticeLadder.AtIEulerFactors
-import Mathlib.NumberTheory.EulerProduct.Basic
-import Mathlib.NumberTheory.LSeries.Basic
+module
+
+public import TauTrack.LatticeLadder.AtIEulerFactors
+public import Mathlib.NumberTheory.EulerProduct.Basic
+public import Mathlib.NumberTheory.LSeries.Basic
 
 /-!
 # The Euler product of the rungs at `i`
@@ -24,6 +26,8 @@ points; the true half-plane is `Re s > j/2 + 1`), giving `rungI_eulerProduct_of_
 alone. The closed form of the local factor, `1/(1 − c_j(p)p^{−s} + p^{j−2s})`, is
 not derived here from the recurrences. S56 stage 4(d).
 -/
+
+@[expose] public section
 
 open Complex
 

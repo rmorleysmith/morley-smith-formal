@@ -1,5 +1,7 @@
-import TauTrack.Siegel.JacobiUnique
-import TauTrack.Siegel.MaassLift
+module
+
+public import TauTrack.Siegel.JacobiUnique
+public import TauTrack.Siegel.MaassLift
 
 /-!
 # The coefficients of a Jacobi form of index one depend only on `4n − r²`
@@ -13,6 +15,8 @@ the classes of `4n − r²`: every `(n, r)` moves to `r ∈ {0, 1}`.
 * `indexOneC c N`: `c(N/4, 0)` if `N ≡ 0 (mod 4)`, `c((N + 1)/4, 1)` if `N ≡ 3 (mod 4)`, `0` otherwise.
 * **`jc_indexOneC`**: `c(n, r) = indexOneC c (4n − r²)` for every `(n, r)`.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

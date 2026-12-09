@@ -1,4 +1,6 @@
-import TauTrack.SiegelEisenstein.LagrangianHeckeSum
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianHeckeSum
 
 /-!
 # The Hecke kernels of the non-split sum: modularity and convergence
@@ -42,6 +44,8 @@ Open (the route is in the unpublished plan of S62, item (g⁗)):
 * the Möbius step `K_{κ,n} = Σ_{d² ∣ n} μ(d) d^{−κ} ω_{n/d²}` and the Dirichlet series
   `Σ_y a_f(y²) y^{−s} = L(Sym² f, s) / ζ(2s − 2κ + 2)`, against `RankinSelberg/SymSquare`.
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane
 open scoped MatrixGroups

@@ -1,4 +1,6 @@
-import TauTrack.Hub.SiegelCount
+module
+
+public import TauTrack.Hub.SiegelCount
 
 /-!
 # Unitary Gaussian matrices in every genus: `#U_g(ℤ[i]) = 4^g · g!`
@@ -18,6 +20,8 @@ the count is proved for every finite index type `g`:
 So `#{M ∈ Sp(2g, ℤ) : E(M) = E} = 4^g · g! · #{𝒱(M) : E(M) = E}` in every genus, and for a split energy
 `E_a ⊕ E_b` the ratio of fibre sizes is `4^{a+b}(a+b)!/(4^a a! · 4^b b!) = C(a + b, a)`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

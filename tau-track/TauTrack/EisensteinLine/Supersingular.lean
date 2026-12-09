@@ -1,5 +1,7 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Fintype.Prod
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Fintype.Prod
 
 /-!
 # The zeros of `E_{p−1}` modulo `p` for `p = 13, 17, 19, 23`: curves with `p + 1` points
@@ -28,6 +30,8 @@ are all the supersingular `j`-invariants for those `p`.
 
 S55 step 7, continued (`docs/batches/S55-progress.md`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.EisensteinLine
 

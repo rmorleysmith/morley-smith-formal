@@ -1,8 +1,10 @@
-import TauTrack.ManinSymbols.Level389
-import TauTrack.BirchSwinnertonDyer.AnalyticRank37
-import TauTrack.Descent.Rank389
-import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
-import TauCeti.NumberTheory.ModularForms.LFunction.Period
+module
+
+public import TauTrack.ManinSymbols.Level389
+public import TauTrack.BirchSwinnertonDyer.AnalyticRank37
+public import TauTrack.Descent.Rank389
+public import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
+public import TauCeti.NumberTheory.ModularForms.LFunction.Period
 
 /-!
 # The analytic half for 389a1: order of vanishing at least 2, with modularity as the input
@@ -24,6 +26,8 @@ The reverse inequality (order at most 2) needs `L″(E, 1) ≠ 0` and is not pro
 S52 step 2(e) (`docs/batches/S52-progress.md`).
 -/
 
+@[expose] public section
+
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I
 open HeckeRing.GL2 HeckeRing.GLn TauCeti TauCeti.ModularSymbols
@@ -43,8 +47,9 @@ theorem L_one_eq_zero_of_coeff_two (f : Newform 389 2) (hχ : f.χ = 1)
     rwa [hχ] at h
   let g : CuspForm ((Gamma0 389).map (mapGL ℝ)) 2 :=
     cuspFormCharSpaceOneEquiv 389 2 ⟨f.toCuspForm, mem⟩
-  have hres : res g = f.toCuspForm :=
-    congrArg Subtype.val ((cuspFormCharSpaceOneEquiv 389 2).symm_apply_apply ⟨f.toCuspForm, mem⟩)
+  have hres : res g = f.toCuspForm := by
+    rw [res, ← coe_cuspFormCharSpaceOneEquiv_symm_apply]
+    exact congrArg Subtype.val ((cuspFormCharSpaceOneEquiv 389 2).symm_apply_apply ⟨f.toCuspForm, mem⟩)
   have hT : heckeTCuspNat (N := 389) 2 2 (_hn := ⟨Nat.prime_two.ne_zero⟩) (res g) =
       ((-2 : ℤ) : ℂ) • res g := by
     rw [hres, f.heckeTCuspNat_eq_qExpansion_coeff_smul Nat.prime_two, ha2]

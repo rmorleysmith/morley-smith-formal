@@ -1,8 +1,10 @@
-import TauTrack.GaussianSurface.TatePole
-import TauTrack.BirchSwinnertonDyerCM.CentralValue27Fermat
-import TauTrack.Zeros.OddDerivative
-import TauTrack.ExteriorBridge.SmallPowers
-import TauTrack.Zeta12.GaloisRho
+module
+
+public import TauTrack.GaussianSurface.TatePole
+public import TauTrack.BirchSwinnertonDyerCM.CentralValue27Fermat
+public import TauTrack.Zeros.OddDerivative
+public import TauTrack.ExteriorBridge.SmallPowers
+public import TauTrack.Zeta12.GaloisRho
 
 /-!
 # The pole for `E_ρ × E_ρ`: order 3 over `ℚ`, order 4 over `ℚ(√−3)`
@@ -40,6 +42,8 @@ rank are proved separately and are logically independent; neither is used to pro
 
 Credits: Hecke (the CM form), Deuring, Tate (1965). ZETA12 task 1.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set PowerSeries
 open UpperHalfPlane hiding I

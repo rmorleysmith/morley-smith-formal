@@ -1,6 +1,8 @@
-import TauCeti.NumberTheory.ModularForms.SiegelFunction.Basic
-import Mathlib.FieldTheory.KummerExtension
-import Mathlib.RingTheory.RootsOfUnity.Complex
+module
+
+public import TauCeti.NumberTheory.ModularForms.SiegelFunction.Basic
+public import Mathlib.FieldTheory.KummerExtension
+public import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-!
 # The distribution relation of Siegel functions
@@ -35,6 +37,8 @@ Together:
 
 S52 step 7(c) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Complex Polynomial
 open scoped Real

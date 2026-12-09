@@ -1,6 +1,8 @@
-import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
-import TauTrack.EtaQuotients.PairForm
-import TauTrack.CMCurves.Modularity32
+module
+
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+public import TauTrack.EtaQuotients.PairForm
+public import TauTrack.CMCurves.Modularity32
 
 /-!
 # `y² = x³ − x` and the cusp form `η(4z)²η(8z)²` of level 32: the same coefficients at every prime
@@ -18,6 +20,8 @@ side is Jacobi's triple product (`CMCurves/Eta32Series.lean`), and they meet at 
 
 S54 strand C, stages 2(a) and 4 at level 32 (the unpublished plan of S54).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup
@@ -50,7 +54,7 @@ noncomputable def eta32Form : CuspForm ((Gamma1 32).map (mapGL ℝ)) (2 : ℤ) :
 /-- The value of the cusp form: `η(4τ)²·η(8τ)²`. -/
 theorem eta32Form_apply (τ : ℍ) :
     eta32Form τ = η (4 * (τ : ℂ)) ^ 2 * η (8 * (τ : ℂ)) ^ 2 := by
-  change etaQuotient 32 r32 (τ : ℂ) = _
+  simp only [eta32Form, coe_etaQuotientCuspForm]
   rw [etaQuotient_apply, divisors_32]
   norm_num [r32, Finset.prod_insert]
 

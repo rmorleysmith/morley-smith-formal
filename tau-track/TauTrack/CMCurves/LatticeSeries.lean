@@ -1,5 +1,7 @@
-import TauTrack.CMCurves.GaussIdentity
-import Mathlib.Data.Int.Interval
+module
+
+public import TauTrack.CMCurves.GaussIdentity
+public import Mathlib.Data.Int.Interval
 
 /-!
 # Power series of lattice sums
@@ -23,6 +25,8 @@ involutions between sets of lattice points (`CMCurves/Level27Series.lean`).
 
 S54 strand C, stage 4 at level 27 (CS-C4-27 in `docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 
@@ -241,7 +245,7 @@ theorem pentagonalSeries_eq_ser : pentagonalSeries ℤ = ser pen sg := by
       ext c
       simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
       have hk : (pentagonal k : ℤ) = pen k := by
-        show ((pen k).toNat : ℤ) = pen k
+        rw [pentagonal_def]
         exact Int.toNat_of_nonneg (pen_nonneg k)
       rw [hk]
       constructor

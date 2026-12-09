@@ -1,5 +1,7 @@
-import TauTrack.SiegelEisenstein.SpectralPositivity
-import TauTrack.RankinSelberg.SymSquare
+module
+
+public import TauTrack.SiegelEisenstein.SpectralPositivity
+public import TauTrack.RankinSelberg.SymSquare
 
 /-!
 # Positivity of `L(Sym² F, σ)` and of the `τ²` kernel of the Plücker series
@@ -26,6 +28,8 @@ being the positive numbers `L(Sym² F, 2k)/(ζ(k)ζ(2k − 2))` up to a positive
 
 Done, no inputs. The `τ⁰` analogue is `garrettCusp_posSemidef` (`SiegelEisenstein/GarrettPullback.lean`).
 -/
+
+@[expose] public section
 
 open Matrix
 open UpperHalfPlane hiding I

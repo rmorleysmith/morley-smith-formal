@@ -52,8 +52,7 @@ TauCeti's Hecke operators, Sturm bound, lattices, one-variable theta series, per
 Eichler–Shimura isomorphism, Fricke operator with its functional equation, newforms, sums over
 the ideals of a number field, quadratic twists of elliptic curves, Galois descent of points, and
 the Mordell–Weil theorem. Each `Challenge.lean` imports only the Mathlib modules its statement
-needs. The supporting files of the results added in December 2026 are not module-system files
-(the package sets `allowNonModules`); their `Challenge.lean` files are. Their comments refer to documents in `docs/` and numerical scripts in `scripts/numerics/`.
+needs. Every file in `tau-track/` uses the Lean module system. Their comments refer to documents in `docs/` and numerical scripts in `scripts/numerics/`.
 
 | Result | Statement | Read first |
 |---|---|---|

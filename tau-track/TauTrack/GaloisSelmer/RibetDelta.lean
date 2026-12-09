@@ -1,6 +1,8 @@
-import TauTrack.GaloisSelmer.ZetaLoop
-import TauTrack.RamanujanTau.Basic
-import TauCeti.NumberTheory.Bernoulli.Basic
+module
+
+public import TauTrack.GaloisSelmer.ZetaLoop
+public import TauTrack.RamanujanTau.Basic
+public import TauCeti.NumberTheory.Bernoulli.Basic
 
 /-!
 # `Δ` modulo 691: Ribet's construction (S74 §3m)
@@ -35,6 +37,8 @@ upper bound `#Sel ≤ 691` is Mazur–Wiles and is not proved here.
 * `NewformRep.ribet_class_delta`, `NewformRep.le_natCard_selmerH1_delta`,
   `NewformRep.ribet_delta_classGroup`.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.ClassFieldTheory TauCeti.RestrictedRamification
   TauCeti.ContCohomology IsDedekindDomain IsCyclotomicExtension.Rat

@@ -1,5 +1,7 @@
-import TauTrack.GaloisSelmer.DeligneBridge
-import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+module
+
+public import TauTrack.GaloisSelmer.DeligneBridge
+public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 
 /-!
 # The ζ(−3) loop (S74 §3l)
@@ -36,6 +38,8 @@ The ζ-value enters as a hypothesis `(r : ℂ) = riemannZeta (-3)` on a rational
   `NewformRep.ribet_class_ramified_eleven_four_fiftySeven`: the `χ̄⁻³` Ribet class of `ρ_f` is
   locally nonzero at `q`, from the fields of `NewformRep` alone.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.RestrictedRamification TauCeti.ContCohomology IsDedekindDomain
 

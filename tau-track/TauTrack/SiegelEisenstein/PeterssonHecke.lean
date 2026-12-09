@@ -1,5 +1,7 @@
-import TauTrack.SiegelEisenstein.LagrangianPetersson
-import TauCeti.NumberTheory.ModularForms.LevelOne.Hecke
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianPetersson
+public import TauCeti.NumberTheory.ModularForms.LevelOne.Hecke
 
 /-!
 # S5b: the Petersson product of the Hecke kernel is a Hecke operator
@@ -39,6 +41,8 @@ expansion `K_{κ,x²} = C_κ Σ_F primAF F |x| · F ⊗ F/⟨F, F⟩` follows fr
 `exists_peterssonOrthonormalBasis_eigenformAwayFromLevel`. At weight twelve `S₁₂ = ℂΔ`, and that is
 done (`SiegelEisenstein/HeckeKernelTwelve.lean`).
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane
 open scoped MatrixGroups Nat ModularForm

@@ -1,5 +1,7 @@
-import TauTrack.GaloisSelmer.RibetKummerLine
-import TauTrack.EisensteinCongruences.EisensteinGalois
+module
+
+public import TauTrack.GaloisSelmer.RibetKummerLine
+public import TauTrack.EisensteinCongruences.EisensteinGalois
 
 /-!
 # The bridge to `ρ_f` (S74 §3k)
@@ -45,6 +47,8 @@ congruences of `EisensteinCongruences/` alone. In the other order (`exists_latti
 twist spans the whole `H¹(G_{ℚ,S}, k(ω³))`, of order `ℓ`
 (`NewformRep.ribet_H1_line_five_four_three`, `NewformRep.ribet_H1_line_eleven_four_three`).
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.RestrictedRamification TauCeti.ContCohomology IsDedekindDomain
   IsLocalRing Polynomial
@@ -509,8 +513,10 @@ theorem galRepS_localToGaloisGroupS {ρ : AbsoluteGaloisGroup ℚ →* M₂}
     (hS : ∀ g ∈ inertiaOutsideSubgroup ℚ S, ρ g = 1) {v : HeightOneSpectrum (𝓞 ℚ)}
     (τ : SepClosureEmb ℚ v) (d : AbsoluteGaloisGroup (v.adicCompletion ℚ)) :
     galRepS ℚ S ρ hS ((localToGaloisGroupS ℚ S v τ :
-      AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S) d) = ρ (sepClosureEmbMap τ d) :=
-  galRepS_resS ℚ S ρ hS _
+      AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S) d) = ρ (sepClosureEmbMap τ d) := by
+  change galRepS ℚ S ρ hS (localToGaloisGroupS ℚ S v τ d) = _
+  rw [localToGaloisGroupS_eq_restrictionS]
+  exact galRepS_resS ℚ S ρ hS _
 
 /-- An ordinary line of `ρ` on `G_{ℚ_v}` along `τ` is one of `ρ_S` along the local map. -/
 theorem hasOrdinaryLine_galRepS {ρ : AbsoluteGaloisGroup ℚ →* M₂}

@@ -1,5 +1,7 @@
-import Mathlib.NumberTheory.ModularForms.JacobiTheta.Bounds
-import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
+module
+
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 
 /-!
 # Theta constants at `τ = i`: Landen's identities and `θ₃(i)⁴ = 2 θ₄(i)⁴`
@@ -24,6 +26,8 @@ These are the genus-one inputs for the theta constants of the Gaussian Leech fra
 (*Fundamenta Nova*, 1829); `θ₃(i)⁴ = 2θ₄(i)⁴` is the statement that the lemniscatic modulus is
 `k = 1/√2`. Account in `docs/CS-FRAMES.md` §11.21.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.ThetaLanden
 

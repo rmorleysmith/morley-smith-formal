@@ -1,4 +1,6 @@
-import TauTrack.LatticeLadder.EulerSigma
+module
+
+public import TauTrack.LatticeLadder.EulerSigma
 
 /-!
 # `Σ σ₃(n)xⁿ` and the statement of Ramanujan's identity for `Σ σ(n)xⁿ`
@@ -13,6 +15,8 @@ rungs that use it do not depend on how it is proved.
 
 Batch S56 (`docs/batches/S56-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

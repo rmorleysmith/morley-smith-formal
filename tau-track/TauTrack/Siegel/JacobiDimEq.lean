@@ -1,4 +1,6 @@
-import TauTrack.Siegel.JacobiDimBound
+module
+
+public import TauTrack.Siegel.JacobiDimBound
 
 /-!
 # `dim J^cusp_{k,1} = dim S_{2k−2}` in every even weight
@@ -25,6 +27,8 @@ for cusp forms `φ_{10,1}`, `φ_{12,1}` as generators) `[memory]`. The equality
 `dim J^cusp_{k,1} = dim S_{2k−2}` is the count behind Kohnen's `S⁺_{k−½}(Γ₀(4)) ≅ S_{2k−2}` and the
 Saito–Kurokawa lift.
 -/
+
+@[expose] public section
 
 open Complex ModularForm Filter Topology
 open UpperHalfPlane hiding I

@@ -1,4 +1,6 @@
-import TauTrack.Hub.LeechFrame
+module
+
+public import TauTrack.Hub.LeechFrame
 
 /-!
 # The Golay enumeration for the Gaussian Leech theta constants
@@ -16,6 +18,8 @@ over `ε ∈ {0, 1}`, and counts the words with `c_j k_j = 0` for all `j` but `4
 The sum over the code is `(128, 64, 32, 0; 0)` (`golayOut_sum`), checked by `decide +kernel` in sixteen
 chunks of `256` messages, as in Tau Ceti's weight table for the Golay code.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.LeechGolay
 
@@ -90,82 +94,82 @@ def golayChunk : Fin 16 → ℤ × ℤ × ℤ × ℤ × ℕ :=
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_0 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (0, j) ᵥ* generator) = golayChunk 0 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_1 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (1, j) ᵥ* generator) = golayChunk 1 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_2 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (2, j) ᵥ* generator) = golayChunk 2 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_3 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (3, j) ᵥ* generator) = golayChunk 3 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_4 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (4, j) ᵥ* generator) = golayChunk 4 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_5 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (5, j) ᵥ* generator) = golayChunk 5 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_6 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (6, j) ᵥ* generator) = golayChunk 6 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_7 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (7, j) ᵥ* generator) = golayChunk 7 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_8 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (8, j) ᵥ* generator) = golayChunk 8 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_9 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (9, j) ᵥ* generator) = golayChunk 9 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_10 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (10, j) ᵥ* generator) = golayChunk 10 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_11 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (11, j) ᵥ* generator) = golayChunk 11 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_12 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (12, j) ᵥ* generator) = golayChunk 12 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_13 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (13, j) ᵥ* generator) = golayChunk 13 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_14 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (14, j) ᵥ* generator) = golayChunk 14 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem golayOut_chunk_15 :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (15, j) ᵥ* generator) = golayChunk 15 := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 theorem golayOut_chunk (i : Fin 16) :
     ∑ j : Fin 256, golayOut (leechMsgEquiv (i, j) ᵥ* generator) = golayChunk i := by

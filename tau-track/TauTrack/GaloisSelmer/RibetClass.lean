@@ -1,7 +1,9 @@
-import TauTrack.LatticeWalks.RibetWalk
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
-import Mathlib.Topology.Algebra.Group.Basic
-import Mathlib.Topology.LocallyConstant.Basic
+module
+
+public import TauTrack.LatticeWalks.RibetWalk
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree
+public import Mathlib.Topology.Algebra.Group.Basic
+public import Mathlib.Topology.LocallyConstant.Basic
 
 /-!
 # From a non-split lattice to a class in `H¹(G, k(ā/d̄))`
@@ -34,6 +36,8 @@ Classical: the passage from a non-split extension of characters to a class in `H
 Mathlib's `groupCohomology.H1`, abstract (not continuous) group cohomology; continuity is the
 statement `isLocallyConstant_extFun`.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix groupCohomology
 open scoped Pointwise

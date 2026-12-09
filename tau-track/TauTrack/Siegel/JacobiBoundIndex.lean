@@ -1,4 +1,6 @@
-import TauTrack.Siegel.JacobiBound
+module
+
+public import TauTrack.Siegel.JacobiBound
 
 /-!
 # Hecke's bound for Jacobi cusp forms of index `N`
@@ -19,6 +21,8 @@ condition `c(n, r) = 0` when `4Nn − r² ≤ 0`.
 
 Credits: Hecke (1927); for Jacobi forms of any index, Eichler–Zagier (1985), §1–2 `[memory]`.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

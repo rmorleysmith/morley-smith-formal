@@ -1,5 +1,7 @@
-import TauTrack.LatticeCounts.LambertChi3
-import TauTrack.CMCurves.KunnethTrace27Form
+module
+
+public import TauTrack.LatticeCounts.LambertChi3
+public import TauTrack.CMCurves.KunnethTrace27Form
 
 /-!
 # `chi3` is the Kronecker symbol `(−3/·)`
@@ -11,6 +13,8 @@ statement, `card_hex_kronecker`.
 
 Batch S54 (`docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open TauCeti
 

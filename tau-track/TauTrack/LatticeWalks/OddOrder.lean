@@ -1,4 +1,6 @@
-import TauTrack.LatticeWalks.CoisoWalk
+module
+
+public import TauTrack.LatticeWalks.CoisoWalk
 
 /-!
 # Ribet's lemma for an isotropic plane: the odd-order criterion
@@ -47,6 +49,8 @@ Without the multiplier, the averaging is TauCeti's
 `finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible`; the
 argument is Maschke's.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix
 

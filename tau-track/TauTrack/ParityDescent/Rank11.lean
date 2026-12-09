@@ -1,7 +1,14 @@
-import TauTrack.ParityDescent.Cubic44
-import TauTrack.ParityDescent.ParityObstruction11
-import TauTrack.Descent.Rank389
-import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.WorkedExamples
+module
+
+public import TauTrack.ParityDescent.Cubic44
+public import TauTrack.ParityDescent.ParityObstruction11
+public import TauTrack.Descent.Rank389
+public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.WorkedExamples
+import TauCeti.RingTheory.IntegralClosure.Transfer
+import TauCeti.Algebra.Group.PowMonoidHom
+import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import TauCeti.RingTheory.DedekindDomain.PrimesAbove
+import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 
 /-!
 # The curve 11a3 has rank 0: the descent image is trivial
@@ -27,6 +34,8 @@ The construction sheet CS-R1 (`docs/batches/S51-progress.md`) recorded this as n
 `E(ℚ₂)`. It is not needed: the class `[η]` is excluded for rational points by parity in the
 coordinates of `s`. S52 step 1 (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open TauCeti.WorkedExamples (curve11a3)
@@ -219,7 +228,8 @@ theorem two_dvd_of_mem_primesAbove_curve11a3Model (p : curve11a3Model.toAffine.f
   let e := factorEquivCurve11a3Model p
   have he := algebraMap_factorEquivCurve11a3Model p
   have h2w : (2 : curve11a3Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) ∈ w.asIdeal := by
-    have h : (2 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal := hw
+    have h : (2 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal := by
+      simpa only [HeightOneSpectrum.mem_primesAbove_iff, placesAboveTwo, Set.mem_setOf_eq] using hw
     rw [HeightOneSpectrum.under_asIdeal, Ideal.under_def, Ideal.mem_comap, map_ofNat] at h
     exact h
   have hθw : w.asIdeal = Ideal.span {e.symm θ} := by
@@ -513,7 +523,7 @@ theorem unitEta_notMem_range_μ [DecidableEq ℚ] :
     rw [← μ_apply]
     exact hP
   rcases hPt : Multiplicative.toAdd P with _ | ⟨x, y, hxy⟩
-  · rw [hPt] at hP'
+  · rw [hPt, ← Point.zero_def, μ₀_zero] at hP'
     exact unitEta_ne_one hP'.symm
   · rw [hPt, μ₀_some, μX_of_eval_f_ne_zero (eval_f_curve11a3Model_ne_zero x)] at hP'
     obtain ⟨z, hz⟩ := QuotientGroup.eq.mp hP'

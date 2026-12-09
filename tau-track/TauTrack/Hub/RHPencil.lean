@@ -1,6 +1,8 @@
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.Analysis.Complex.Basic
-import TauTrack.Hub.FrobeniusPencil
+module
+
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.Analysis.Complex.Basic
+public import TauTrack.Hub.FrobeniusPencil
 
 /-!
 # Hub: the Riemann hypothesis for a Weil polynomial is the positivity of its Frobenius pencil
@@ -39,6 +41,8 @@ equivalence "RH ⇔ positivity of a quadratic form" is the shape of Weil's expli
 circle inversion `σ` as the symmetry, and the elementary proof of the converse by one interpolating
 polynomial.
 -/
+
+@[expose] public section
 
 open Polynomial Complex
 

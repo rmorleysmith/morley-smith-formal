@@ -1,4 +1,6 @@
-import TauTrack.Hub.FrameBlocks
+module
+
+public import TauTrack.Hub.FrameBlocks
 
 /-!
 # Glued energies: genus one inside every eigenline, and the glue
@@ -23,6 +25,8 @@ proves, in every genus:
   over 2 is a non-trivial class in `(ℤ[i]/c)^×/((ℤ/c)^×μ₄) = Pic(ℤ[ci])`, the class that flips the parity of
   frame orbits (CS-FRAMES §11.13).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.SiegelCayley
 

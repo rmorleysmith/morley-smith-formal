@@ -1,8 +1,10 @@
-import TauTrack.Siegel.FourierSeriesForm
-import TauTrack.Siegel.MaassHecke
-import TauTrack.Siegel.JacobiVForm
-import TauTrack.Siegel.JacobiModular
-import TauTrack.Siegel.Generation
+module
+
+public import TauTrack.Siegel.FourierSeriesForm
+public import TauTrack.Siegel.MaassHecke
+public import TauTrack.Siegel.JacobiVForm
+public import TauTrack.Siegel.JacobiModular
+public import TauTrack.Siegel.Generation
 
 /-!
 # The Maass lift (S66, stage B1)
@@ -38,6 +40,8 @@ as soon as `c₀` is a Kohnen `T(p²)`-eigenvector with eigenvalue `a` (`hecke_m
 Credits: Maass (1979); Eichler–Zagier, *The theory of Jacobi forms* (1985), §6; Andrianov; the
 generation of `Sp₄(ℤ)` used here is Hua–Reiner's (our `Generation.lean`).
 -/
+
+@[expose] public section
 
 open Matrix Complex
 open scoped Real ComplexOrder

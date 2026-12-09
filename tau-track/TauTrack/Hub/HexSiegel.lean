@@ -1,6 +1,8 @@
-import TauTrack.Hub.HexCayley
-import Mathlib.LinearAlgebra.SymplecticGroup
-import TauTrack.Hub.SiegelCayley
+module
+
+public import TauTrack.Hub.HexCayley
+public import Mathlib.LinearAlgebra.SymplecticGroup
+public import TauTrack.Hub.SiegelCayley
 
 /-!
 # The hexagonal Cayley frame of `Sp(2g, ℤ)` at `ρ·I_g`
@@ -17,6 +19,8 @@ genus-one ones, doubled into `ℤ[√−3]`:
 * `hex_injective`, `hex_surjective`: `M ↦ (Ã, B̃)` is a bijection from `Sp(2g, ℤ)` onto the pairs with
   the two relations, entries in `2ℤ[ρ]` and `3 ∣ Re(Ã + B̃)`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

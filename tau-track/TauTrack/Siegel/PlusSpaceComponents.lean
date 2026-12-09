@@ -1,4 +1,7 @@
-import TauTrack.Siegel.PlusSpaceLevelImage
+module
+
+public import TauTrack.Siegel.PlusSpaceLevelImage
+import TauCeti.NumberTheory.ModularForms.JacobiTheta.Product
 
 /-!
 # Theta components and the `S²` argument
@@ -25,6 +28,8 @@ components inside a class must be separated through the `S`-law. This file gives
   and the same class sums are equal. So `φ ↦ h` is injective on all of `J^cusp_{k,N}` whenever
   `SepProperty N` holds.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology
 open scoped Real MatrixGroups UpperHalfPlane

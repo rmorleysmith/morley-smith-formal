@@ -1,5 +1,7 @@
-import TauTrack.LatticeLadder.RungBell
-import TauTrack.CauchyDirichlet.Witt
+module
+
+public import TauTrack.LatticeLadder.RungBell
+public import TauTrack.CauchyDirichlet.Witt
 
 /-!
 # The CM ladder at `i` in Witt coordinates
@@ -32,6 +34,8 @@ odd. The failure at even `j` is the Witt identity `F₂ V₂ = 2`.
 Hecke's characters and the induction formula are classical. S57 item 7 (`docs/ROADMAP.md`,
 `docs/DIRICHLET-ALGEBRA-STRUCTURE.md` §5).
 -/
+
+@[expose] public section
 
 open PowerSeries TauCeti TauCeti.BigWitt TauTrack.LatticeLadder TauTrack.CMCurves TauTrack.LatticeCounts
 

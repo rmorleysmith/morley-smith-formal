@@ -1,5 +1,7 @@
-import TauTrack.Hub.CayleyFrame
-import Mathlib.LinearAlgebra.SymplecticGroup
+module
+
+public import TauTrack.Hub.CayleyFrame
+public import Mathlib.LinearAlgebra.SymplecticGroup
 
 /-!
 # The Cayley transform of `Sp(2g, ℤ)` at `i·I_g`: Gaussian matrix pairs
@@ -28,6 +30,8 @@ The energy matrix `E = Q̃Q̃ᴴ` is a positive semi-definite Hermitian `ℤ[i]`
 the genus-`g` frame count is graded by Hermitian forms over `ℤ[i]`, the index set of Hermitian modular
 forms of degree `g` over `ℚ(i)`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

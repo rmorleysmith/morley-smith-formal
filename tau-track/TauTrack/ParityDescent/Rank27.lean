@@ -1,6 +1,12 @@
-import TauTrack.ParityDescent.Rank11
-import TauTrack.ParityDescent.Cubic108
-import TauTrack.ParityDescent.ParityCube
+module
+
+public import TauTrack.ParityDescent.Rank11
+public import TauTrack.ParityDescent.Cubic108
+public import TauTrack.ParityDescent.ParityCube
+import TauCeti.RingTheory.IntegralClosure.Transfer
+import TauCeti.Algebra.Group.PowMonoidHom
+import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import TauCeti.RingTheory.DedekindDomain.PrimesAbove
 
 /-!
 # The curve `y² + y = x³` has rank 0: the descent image is trivial
@@ -24,6 +30,8 @@ The curve is 3-isogenous to the Fermat cubic `x³ + y³ = 1`; the isogeny is not
 S52 queue row 6b (`docs/batches/S52-progress.md`). The proof is `ParityDescent/Rank11.lean` with one change: two primes
 are removed from `S`, not one.
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open TauTrack.Descent (placesAboveTwo valuation_two_of_notMem NormClass)
@@ -223,7 +231,8 @@ theorem two_dvd_of_mem_primesAboveTwo_curve27a3Model (p : curve27a3Model.toAffin
   let e := factorEquivCurve27a3Model p
   have he := algebraMap_factorEquivCurve27a3Model p
   have h2w : (2 : curve27a3Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) ∈ w.asIdeal := by
-    have h : (2 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal := hw
+    have h : (2 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal := by
+      simpa only [HeightOneSpectrum.mem_primesAbove_iff, placesAboveTwo, Set.mem_setOf_eq] using hw
     rw [HeightOneSpectrum.under_asIdeal, Ideal.under_def, Ideal.mem_comap, map_ofNat] at h
     exact h
   have hθw : w.asIdeal = Ideal.span {e.symm θ} := by
@@ -263,7 +272,8 @@ theorem two_dvd_of_mem_primesAboveThree_curve27a3Model (p : curve27a3Model.toAff
   let e := factorEquivCurve27a3Model p
   have he := algebraMap_factorEquivCurve27a3Model p
   have h3w : (3 : curve27a3Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) ∈ w.asIdeal := by
-    have h : (3 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal := hw
+    have h : (3 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal := by
+      simpa only [HeightOneSpectrum.mem_primesAbove_iff, placesAboveThree, Set.mem_setOf_eq] using hw
     rw [HeightOneSpectrum.under_asIdeal, Ideal.under_def, Ideal.mem_comap, map_ofNat] at h
     exact h
   have hθw : w.asIdeal = Ideal.span {e.symm (1 - θ)} := by
@@ -335,7 +345,8 @@ theorem selmerGroup₂_curve27a3Model_le_selmerGroupA_empty {ι : Type*} (Loc : 
   intro w _
   by_cases hw : w ∈ HeightOneSpectrum.primesAbove (𝓞 ℚ)
       (curve27a3Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) (placesAboveTwo ∪ placesAboveThree)
-  · have hw' : HeightOneSpectrum.under (𝓞 ℚ) w ∈ placesAboveTwo ∪ placesAboveThree := hw
+  · have hw' : HeightOneSpectrum.under (𝓞 ℚ) w ∈ placesAboveTwo ∪ placesAboveThree := by
+      simpa only [HeightOneSpectrum.mem_primesAbove_iff] using hw
     rcases hw' with h | h
     · exact two_dvd_of_mem_primesAboveTwo_curve27a3Model p w h _
         (by simpa using isSquare_norm_projFactor_curve27a3Model u hN p)
@@ -454,7 +465,7 @@ theorem cubeEta_notMem_range_μ [DecidableEq ℚ] :
     rw [← μ_apply]
     exact hP
   rcases hPt : Multiplicative.toAdd P with _ | ⟨x, y, hxy⟩
-  · rw [hPt] at hP'
+  · rw [hPt, ← Point.zero_def, μ₀_zero] at hP'
     exact cubeEta_ne_one hP'.symm
   · rw [hPt, μ₀_some, μX_of_eval_f_ne_zero (eval_f_curve27a3Model_ne_zero x)] at hP'
     obtain ⟨z, hz⟩ := QuotientGroup.eq.mp hP'

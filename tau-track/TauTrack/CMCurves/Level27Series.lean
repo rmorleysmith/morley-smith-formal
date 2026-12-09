@@ -1,4 +1,6 @@
-import TauTrack.CMCurves.LatticeSeries
+module
+
+public import TauTrack.CMCurves.LatticeSeries
 
 /-!
 # Three theta identities behind `η(3z)²η(9z)²`
@@ -30,6 +32,8 @@ with linear weights: those of the lattices with norm forms `(3n + 1)² + 27t²` 
 
 S54 strand C, stage 4 at level 27 (CS-C4-27 in `docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

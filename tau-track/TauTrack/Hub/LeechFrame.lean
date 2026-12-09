@@ -1,5 +1,7 @@
-import Mathlib.Data.Matrix.Block
-import TauCeti.InformationTheory.Coding.Binary.Golay.Basic
+module
+
+public import Mathlib.Data.Matrix.Block
+public import TauCeti.InformationTheory.Coding.Binary.Golay.Basic
 
 /-!
 # The Gaussian Leech frame: data and certificates
@@ -28,6 +30,8 @@ these integer facts, all checked by `decide +kernel`:
 The literals were produced and checked by `scripts/numerics/frames_leech.py`. Account in
 `docs/CS-FRAMES.md` §11.21.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.LeechFrame
 
@@ -493,17 +497,36 @@ theorem leechRow_eq : ∀ b, leechRow b = leechR 0 b := by decide +kernel
 
 theorem leechR_row : ∀ i b, (leechR i b - leechRow b) % 2 = 0 := by decide +kernel
 
-theorem leechGenZ_mul_R : ∀ i b, (leechGenZ * leechR) i b % 4 = 0 := by decide +kernel
+def golayBlock (i j : Fin 12) : ZMod 2 :=
+  if i = 0 then (if j = 0 then 0 else 1) else if j = 0 then 1 else
+    if (i.val + j.val - 2) % 11 ∈ ({0, 1, 3, 4, 5, 9} : Finset ℕ) then 1 else 0
+
+def golayGen : Matrix (Fin 12) (Fin 24) (ZMod 2) :=
+  fun i ↦ Fin.append ((1 : Matrix (Fin 12) (Fin 12) (ZMod 2)) i) (golayBlock i)
+
+theorem golayGen_eq : golayGen = generator := by
+  unfold golayGen
+  rw [generator_def]
+  have hb : golayBlock = block := by ext i j; simp [golayBlock, block_apply]
+  rw [hb]
+
+private def leechGenZ' : Matrix (Fin 12) (Fin 24) ℤ := of fun i j => ((golayGen i j).val : ℤ)
+
+private theorem leechGenZ_eq : leechGenZ = leechGenZ' := by
+  simp only [leechGenZ, leechGenZ', golayGen_eq]
+
+theorem leechGenZ_mul_R : ∀ i b, (leechGenZ * leechR) i b % 4 = 0 := by
+  rw [leechGenZ_eq]; decide +kernel
 
 theorem leechR_colSum : ∀ b, (∑ i, leechR i b - 4 * leechRow b) % 8 = 0 := by decide +kernel
 
 theorem leechM8_eq : leechM8 = (of fun b _ => leechMv b) + (2 : ℤ) • leechX := by decide +kernel
 
 theorem leechX_mod_two : leechX.map (Int.cast : ℤ → ZMod 2) = leechV * generator := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 theorem leechM_mod_two : leechM.map (Int.cast : ℤ → ZMod 2) = leechShift + leechVp * generator := by
-  decide +kernel
+  rw [← golayGen_eq]; decide +kernel
 
 theorem leechD_transpose : leechDᵀ = leechD := by decide +kernel
 

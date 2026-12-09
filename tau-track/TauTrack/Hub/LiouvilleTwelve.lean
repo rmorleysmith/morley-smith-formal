@@ -1,4 +1,6 @@
-import TauTrack.Hub.HexSublattice
+module
+
+public import TauTrack.Hub.HexSublattice
 
 /-!
 # Liouville's formula for `x² + y² + 3z² + 3w²`, by classes modulo `2` in `ℤ[ρ]²`
@@ -25,6 +27,8 @@ and with `#T(m) = 12σ(m) − 36σ(m/3)` (S56 `thetaHex_sq`, `a² = 1 + 12S − 
 
   `#{x² + y² + 3z² + 3w² = n} = 4σ(n) − 8σ(n/2) − 12σ(n/3) + 16σ(n/4) + 24σ(n/6) − 48σ(n/12)`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.LiouvilleTwelve
 

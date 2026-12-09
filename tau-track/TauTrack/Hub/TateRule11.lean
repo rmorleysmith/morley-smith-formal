@@ -1,4 +1,8 @@
-import TauTrack.BirchSwinnertonDyer.Tamagawa11
+module
+
+public import TauTrack.BirchSwinnertonDyer.Tamagawa11
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Tate's rule `c_p = −v_p(j)` for 11a1 at 11
@@ -11,6 +15,8 @@ At a prime of split multiplicative reduction, `E` over `ℚ_p` is Tate's curve `
 * `tate_rule_curve11a2`: **`c₁₁ = 5 = −v₁₁(j)` and `11 ∤ c₄`**. The Tamagawa number is the corpus's
   `tamagawaNumberAt_curve11a2_primeEleven` (`BirchSwinnertonDyer/Tamagawa11.lean`, TauCeti's Tate algorithm, type `I₅`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti.WorkedExamples
 

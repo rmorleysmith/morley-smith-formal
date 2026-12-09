@@ -1,5 +1,7 @@
-import TauTrack.Hub.FrameBlocks
-import TauTrack.Hub.UnitaryCount
+module
+
+public import TauTrack.Hub.FrameBlocks
+public import TauTrack.Hub.UnitaryCount
 
 /-!
 # The count `N(E)` in every genus
@@ -15,6 +17,8 @@ import TauTrack.Hub.UnitaryCount
 * `realFrames_eq_image`: the realised frames are the image of the energy fibre under `M ↦ 𝒱(M)`;
 * `ncard_energyFibre`: **`N(E) = 4^g · g! · #realFrames(E)`** in every genus.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

@@ -1,5 +1,7 @@
-import TauTrack.HodgeOnPowers.CodimTwoFour
-import TauTrack.WeilSeed.LefschetzData
+module
+
+public import TauTrack.HodgeOnPowers.CodimTwoFour
+public import TauTrack.WeilSeed.LefschetzData
 
 /-!
 # The Lefschetz step at the seed, for fourfolds: the classes of degree 2 and 4 killed by ten matrices of `sp₄`, in the bitmask model
@@ -35,6 +37,8 @@ degrees 2 and 4, in the coordinate model of S51's `HodgeOnPowers/CodimTwo.lean`.
 Certificates: `WeilSeed/LefschetzData.lean`, from `scripts/numerics/lefschetz_seed_certs.py`.
 S52 step 6 (`docs/batches/S52-progress.md`; general `k` is the sheet CS-Lef).
 -/
+
+@[expose] public section
 
 namespace TauTrack.WeilSeed.LefschetzSeed
 

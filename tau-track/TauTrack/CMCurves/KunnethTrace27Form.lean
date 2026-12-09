@@ -1,7 +1,9 @@
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.A2
-import TauCeti.NumberTheory.ModularForms.Degeneracy
-import TauTrack.CMCurves.Eta27Form
-import TauTrack.CMCurves.KunnethTrace27
+module
+
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.A2
+public import TauCeti.NumberTheory.ModularForms.Degeneracy
+public import TauTrack.CMCurves.Eta27Form
+public import TauTrack.CMCurves.KunnethTrace27
 
 /-!
 # The weight-3 cusp form `η(3z)²η(9z)²·Θ_{A₂}(3z)` on `Γ₁(27)`
@@ -25,6 +27,8 @@ import TauTrack.CMCurves.KunnethTrace27
 S54 strand C, stage 6 at level 27 (`docs/batches/S54-progress.md`).
 -/
 
+@[expose] public section
+
 open TauCeti TauCeti.IntegralLattice TauTrack.CMCurves.Lattice
 
 namespace TauTrack.CMCurves
@@ -33,21 +37,22 @@ namespace TauTrack.CMCurves
 theorem norm_A2 (w : Fin 2 → ℤ) :
     (typeARootLattice 2).norm (fun j ↦ (w j : ℚ)) =
       ((2 * (w 0 ^ 2 - w 0 * w 1 + w 1 ^ 2) : ℤ) : ℚ) := by
-  unfold typeARootLattice
-  rw [norm_ofGramMatrix_basisFun_intCast]
-  congr 1
-  simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, CartanMatrix.A]
+  rw [IntegralLattice.norm_apply, typeARootLattice_form_apply]
+  simp [Fin.sum_univ_two, CartanMatrix.A]
+  push_cast
   ring
 
 noncomputable abbrev eA2 : (Fin 2 → ℤ) ≃ₗ[ℤ] (typeARootLattice 2) :=
-  ofGramMatrixBasisFunEquiv (CartanMatrix.A 2) (CartanMatrix.A_isSymm 2)
+  (typeASimpleRootBasis 2).equivFun.symm
 
 theorem norm_eA2 (w : Fin 2 → ℤ) :
     (typeARootLattice 2).norm ((eA2 w : typeARootLattice 2) : Fin 2 → ℚ) =
       ((2 * (w 0 ^ 2 - w 0 * w 1 + w 1 ^ 2) : ℤ) : ℚ) := by
   rw [← norm_A2]
   congr 1
-  exact coe_ofGramMatrixBasisFunEquiv_apply _ _ w
+  ext j
+  simp [eA2, Module.Basis.equivFun_symm_apply, Fin.sum_univ_two, typeASimpleRoot_apply]
+  fin_cases j <;> simp
 
 theorem repNumber_A2 (m : ℕ) :
     ((typeARootLattice 2).representationNumber (2 * m) : ℤ) =

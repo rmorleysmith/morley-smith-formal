@@ -1,6 +1,8 @@
-import TauTrack.EisensteinLine.Valence
-import TauCeti.NumberTheory.Bernoulli.Values
-import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
+module
+
+public import TauTrack.EisensteinLine.Valence
+public import TauCeti.NumberTheory.Bernoulli.Values
+public import TauCeti.Analysis.Complex.ModularForms.LevelOne.JInputs
 
 /-!
 # The table of level-one Eisenstein series in `E₄` and `E₆`
@@ -45,6 +47,8 @@ at `λ_k = −250/441, −2000/1617, −5500/38367, −121250/53361, −20500/57
 
 S55 step 7, continued (`docs/batches/S55-progress.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane ModularForm ModularFormClass EisensteinSeries PowerSeries
 open scoped MatrixGroups ArithmeticFunction.sigma

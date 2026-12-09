@@ -1,6 +1,8 @@
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
-import Mathlib.Tactic
+module
+
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.Polynomial.SmallDegreeVieta
+public import Mathlib.Tactic
 
 /-!
 # Coordinates in a cubic algebra, and a counting lemma
@@ -15,6 +17,8 @@ its size.
 
 S52 step 1(d) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Polynomial
 

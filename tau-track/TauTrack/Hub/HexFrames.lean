@@ -1,4 +1,6 @@
-import TauTrack.Hub.FrameComplex
+module
+
+public import TauTrack.Hub.FrameComplex
 
 /-!
 # Frames at `ρ`: the Eisenstein `E₈` and the Coxeter–Todd lattice
@@ -32,6 +34,8 @@ its Eisenstein structure (automorphism group Mitchell's `G₃₄ = 6·PSU₄(3)�
 polarized sixfold is Grushevsky's Coxeter–Todd abelian sixfold (arXiv:2611.02013), which is not a
 Jacobian and has no vanishing even thetanull. Account in `docs/CS-FRAMES.md` §11.18.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

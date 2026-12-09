@@ -1,5 +1,7 @@
-import TauTrack.SingularSeries.PluckerRootCount
-import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
+module
+
+public import TauTrack.SingularSeries.PluckerRootCount
+public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 
 /-!
 # S65 F7: Kaufhold's polynomial and Cohen's local factor
@@ -33,6 +35,8 @@ Everything is read off the whole-cone sums `C_T(K) = Z(p^K, p^K)`, `c_T = Σ_K C
   `c_{T₁}` is the good factor `1 + χpX` or the ramified factor `Q`. The swap `(n, r, m) ↦ (m, r, n)`
   covers `p ∤ m`; if `p` divides both, `p ∤ r` and `p` is good.
 -/
+
+@[expose] public section
 
 open Complex PowerSeries
 open scoped Real

@@ -1,4 +1,6 @@
-import TauTrack.Siegel.PlusSpaceComponents
+module
+
+public import TauTrack.Siegel.PlusSpaceComponents
 
 /-!
 # The Fricke component of a plus cusp form
@@ -15,6 +17,8 @@ of `C`; decay at `i∞` is the cusp condition of `h` at `S`. Mathlib's `q`-expan
 coefficients `a_m`, `a_0 = 0`, absolutely summable, and the family `b(4Nm) = a_m` (`frickeFamily`)
 is the coefficient family of `F₀` in the variable `e(σ/4N)`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology
 open scoped Real MatrixGroups UpperHalfPlane Manifold

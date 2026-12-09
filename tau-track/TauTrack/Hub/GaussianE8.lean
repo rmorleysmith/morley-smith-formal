@@ -1,5 +1,7 @@
-import TauTrack.Hub.BlockRealise
-import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
+module
+
+public import TauTrack.Hub.BlockRealise
+public import Mathlib.LinearAlgebra.Matrix.Cartan.Basic
 
 /-!
 # Not every frame is realised: the Gaussian `E₈` from genus four on
@@ -23,6 +25,8 @@ unimodular positive definite Hermitian lattice over `ℤ[i]` of rank `g`, and th
 exactly when that lattice is the standard `ℤ[i]^g`. `E₈` with the complex structure of `e8Frame`
 is the first lattice that is not (it is Varley's fourfold, `Hub/FrameComplex.lean`).
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

@@ -1,4 +1,6 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeRelaxed
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeRelaxed
 
 /-!
 # The class `ε_*⁻¹ κ(3)` at the primes `v ≠ 3`
@@ -23,6 +25,8 @@ S56, Ш[3] batch (stage B2b). Let `κ(3) ∈ H¹(ℚ, μ₃)` be the Kummer clas
 * `classThree`, `kerRes_classThree_mem_localKummerCondition`.
 -/
 
+@[expose] public section
+
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField
 
@@ -45,7 +49,13 @@ noncomputable def muThreeInv :
     map_smul' := AddEquiv.symm_map_smul_of_map_smul _ fun σ Q ↦ muThree.map_smul σ Q }
 
 theorem h1MuThree_symm_apply (y : H1 (AbsoluteGaloisGroup ℚ) (KummerCoeff ℚ phi27.degree)) :
-    h1MuThree.symm y = explicitCoeff1 _ _ muThreeInv continuous_of_discreteTopology y :=
+    h1MuThree.symm y = explicitCoeff1 _ _ muThreeInv continuous_of_discreteTopology y := by
+  unfold h1MuThree h1WeilDualAt
+  rw [explicitCoeff1Equiv_symm_apply]
+  refine congrArg (fun f : KummerCoeff ℚ phi27.degree →+[AbsoluteGaloisGroup ℚ]
+      (Hom.ofIsogeny phi27.dual).KerCoeff ↦
+    explicitCoeff1 _ _ f continuous_of_discreteTopology y) ?_
+  ext x
   rfl
 
 /-- **`μ_n(Kˢ) → μ_n(Lˢ)` is bijective** when `n` is invertible in both fields. -/

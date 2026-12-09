@@ -1,6 +1,8 @@
-import TauTrack.Descent.Cubic1556
-import Mathlib.RingTheory.ClassGroup.ExtendedHom
-import Mathlib.Tactic
+module
+
+public import TauTrack.Descent.Cubic1556
+public import Mathlib.RingTheory.ClassGroup.ExtendedHom
+public import Mathlib.Tactic
 
 /-!
 # The cubic field of polynomial discriminant 20308: class number at most 2, unit rank 2
@@ -44,6 +46,8 @@ upper bound proved here (`scripts/numerics/descent_389_5077.py` blocks D and F c
 
 S51 stage 9(d)(iii).
 -/
+
+@[expose] public section
 
 open Polynomial NumberField NumberField.InfinitePlace
 open TauCeti.NumberField (IntegralPrimitiveElement)

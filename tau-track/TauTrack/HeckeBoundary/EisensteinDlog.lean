@@ -1,6 +1,8 @@
-import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
-import Mathlib.NumberTheory.ModularForms.DedekindEta
-import TauTrack.ElevenFive.Congruence
+module
+
+public import TauCeti.NumberTheory.ModularForms.EisensteinSeries.WeightTwo.Basic
+public import Mathlib.NumberTheory.ModularForms.DedekindEta
+public import TauTrack.ElevenFive.Congruence
 
 /-!
 # The Eisenstein series of level 11 is the logarithmic derivative of the boundary function
@@ -21,6 +23,8 @@ The proof applies Mathlib's `logDeriv_eta_eq_E2` (`η′/η = (πi/12)·E₂`) a
 
 S55 step 3 (the unpublished plan of S55).
 -/
+
+@[expose] public section
 
 open ModularForm Complex TauCeti TauCeti.EisensteinSeries
 open _root_.UpperHalfPlane hiding I
@@ -61,8 +65,7 @@ theorem logDeriv_u11 (z : ℍ) : logDeriv u11 (z : ℂ) = π * I * correctedE2 1
       (hd1.div hd3 (eta_ne_zero hz')) 12
     exact this
   have hE : correctedE2 11 z = EisensteinSeries.E2 z - 11 * EisensteinSeries.E2 z' := by
-    show (EisensteinSeries.E2 - EisensteinSeries.E2 ∣[(2 : ℤ)] scaleGL 11) z = _
-    rw [Pi.sub_apply, slash_scaleGL_apply]
+    rw [coe_correctedE2, Pi.sub_apply, slash_scaleGL_apply]
     norm_num
     rfl
   have h1 := logDeriv_eta_eq_E2 z

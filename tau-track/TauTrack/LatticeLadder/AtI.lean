@@ -1,6 +1,8 @@
-import TauTrack.LatticeCounts.TwoSquares
-import TauTrack.CMCurves.KunnethTrace16
-import TauTrack.LatticeLadder.AtRho
+module
+
+public import TauTrack.LatticeCounts.TwoSquares
+public import TauTrack.CMCurves.KunnethTrace16
+public import TauTrack.LatticeLadder.AtRho
 
 /-!
 # The ladder at `i`: `Σ αᵏ·q^{N(α)}` over the lattice points of `y² = x³ − x`
@@ -24,6 +26,8 @@ twice the `N`-th coefficient of `F_k = Σ_α αᵏ q^{N(α)}`.
 The sorting of `a_pᵏ` by rung, `pow_eq_rungs`, holds for any trace and norm and applies here
 unchanged. S56 stage 2 (the unpublished plan of S56).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

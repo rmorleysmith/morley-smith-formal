@@ -1,4 +1,6 @@
-import TauTrack.RankinSelberg.SymSquare
+module
+
+public import TauTrack.RankinSelberg.SymSquare
 
 /-!
 # S6: the `x`-sum of the Hecke kernels as a symmetric-square value
@@ -38,6 +40,8 @@ Done: the arithmetic of S6. Not here: the Möbius step at the level of kernels
 (`K = Σ μ(d) d^{−κ} ω`, which needs `ω_m` defined over all matrices of determinant `m`) and the
 spectral input it feeds into (S3–S5).
 -/
+
+@[expose] public section
 
 open PowerSeries ArithmeticFunction Complex
 open TauTrack TauTrack.RankinSelberg HeckeRing.GL2

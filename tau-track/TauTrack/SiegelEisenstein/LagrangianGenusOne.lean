@@ -1,8 +1,10 @@
-import TauTrack.SiegelEisenstein.LagrangianEpstein
-import TauTrack.Siegel.DegreeOne
-import TauTrack.Zeros.CoprimeEisenstein
-import TauTrack.Zeros.IdealCount
-import TauTrack.GaussianSurface.IdealSum
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianEpstein
+public import TauTrack.Siegel.DegreeOne
+public import TauTrack.Zeros.CoprimeEisenstein
+public import TauTrack.Zeros.IdealCount
+public import TauTrack.GaussianSurface.IdealSum
 
 
 /-!
@@ -25,6 +27,8 @@ import TauTrack.GaussianSurface.IdealSum
   clashed with `Siegel/Fourier.lean`'s), so this file and `GaussianSurface/IdealSum.lean` can now be imported
   together.
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane EisensteinSeries
 open scoped MatrixGroups

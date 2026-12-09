@@ -1,6 +1,8 @@
-import TauTrack.EisensteinCongruences.ElevenFourCongruence
-import TauTrack.LevelEleven.Hecke
-import TauTrack.EtaQuotients.PairEigenform
+module
+
+public import TauTrack.EisensteinCongruences.ElevenFourCongruence
+public import TauTrack.LevelEleven.Hecke
+public import TauTrack.EtaQuotients.PairEigenform
 
 /-!
 # `f = h + √3·g²` is a Hecke eigenform: it is 11.4.a.a
@@ -21,6 +23,8 @@ Continued (`EisensteinCongruences/ElevenFourCongruence.lean` has the congruence)
   of `T₂` (commutativity), which is the line `ℂf_s` because `f_s, f_{−s}` span `S₄(Γ₀(11))` and
   `1 + s ≠ 1 − s`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane ModularForm TauCeti.EisensteinSeries TauCeti TauCeti.ModularForm
 open CongruenceSubgroup Matrix.SpecialLinearGroup ConjAct Filter Asymptotics HeckeRing.GL2
@@ -89,7 +93,7 @@ theorem isBoundedAtImInfty_div_slash4 (F : CuspForm ((Gamma1 11).map (mapGL ℝ)
   have hΦne : (Φ : ℍ → ℂ) ≠ 0 := fun h0 ↦ hΦτ UpperHalfPlane.I (congrFun h0 _)
   have hord : orderAtInfty (Φ : ℍ → ℂ) =
       (((etaQuotientOrder 11 (fun _ ↦ ((2 : ℕ) : ℤ)) (σ 1 0) : ℚ) : ℝ) : EReal) := by
-    rw [hΦcoe]
+    rw [hΦcoe, etaPairCuspForm, coe_etaQuotientCuspForm]
     exact orderAtInfty_etaQuotient_slash 11 (fun _ ↦ ((2 : ℕ) : ℤ)) hk σ
   have hΦ := UpperHalfPlane.isTheta_orderAtInfty hw
     (SlashInvariantFormClass.periodic_comp_ofComplex Φ hper) (ModularFormClass.holo Φ)

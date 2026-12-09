@@ -1,5 +1,7 @@
-import Mathlib
-import TauTrack.Zeta12.FermatQuotientInvariants
+module
+
+public import Mathlib
+public import TauTrack.Zeta12.FermatQuotientInvariants
 
 /-!
 # The harmonic volume of `y¹² = x(1 − x)²`: the palindrome and the pairs
@@ -31,6 +33,8 @@ cycle in the piece `P` (`pPairs_one_two`). No unit permutes `(1, 2, 9)` except t
 (`no_moebius_one_two`), so no Möbius map of `0, 1, ∞` lifts and the palindrome is broken. On the
 Picard curve `y¹² = x(1 − x)³` there is no `P` pair (`pPairs_one_three`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12.HarmonicPalindrome
 

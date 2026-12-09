@@ -1,8 +1,11 @@
-import TauTrack.BirchSwinnertonDyerCM.Period27
-import TauTrack.ShaThreeDescent.Sha27ThreeTamagawa
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.Tamagawa
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Cardinality
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Separability
+module
+
+public import TauTrack.BirchSwinnertonDyerCM.Period27
+public import TauTrack.ShaThreeDescent.Sha27ThreeTamagawa
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.Tamagawa
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Cardinality
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Separability
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
 
 /-!
 # The local Kummer ratio of `φ : 27a3 → 27a1` at 3
@@ -25,6 +28,8 @@ Kummer ratio
   `natCard_kerCoeff_eq_degree`).
 * `index_range_phi27_primeThree`, `_le`: `[E'(ℚ₃) : φE(ℚ₃)] = 3·#E(ℚ₃)[φ] ≤ 9`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain TauCeti
 

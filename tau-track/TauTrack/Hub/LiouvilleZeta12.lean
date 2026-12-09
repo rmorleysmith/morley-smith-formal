@@ -1,4 +1,6 @@
-import TauTrack.Hub.LiouvilleTwelve
+module
+
+public import TauTrack.Hub.LiouvilleTwelve
 
 /-!
 # Liouville's step as the prime `1 + i` of `ℤ[ζ₁₂]`
@@ -18,6 +20,8 @@ integers act by `(a + bi)·(u, v) = (au − bv, av + bu)` (`gaussAct`), commutin
 So Liouville's lattice identity reads, with `𝔭` above `2` in `ℤ[ζ₁₂]`:
 `3·#Q(n) = #T(n) − 2·#(𝔭 ∩ T(n)) + 4·#(𝔭² ∩ T(n))`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.LiouvilleTwelve
 

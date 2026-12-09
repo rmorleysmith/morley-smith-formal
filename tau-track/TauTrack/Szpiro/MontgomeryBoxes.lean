@@ -1,4 +1,7 @@
-import TauTrack.Szpiro.MontgomeryLattice
+module
+
+public import TauTrack.Szpiro.MontgomeryLattice
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # Montgomery's theorem: the six-term inequality away from `ρ + 1`
@@ -26,6 +29,8 @@ and `√3` between `1.7320508` and `1.7320509`. The smallest ratio of the two si
 `τ = i`. The cover is produced by bisection with exact rational arithmetic
 (numerical witness: section 7b of `scripts/numerics/szpiro_montgomery_lattice.py`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane
 open scoped Real

@@ -1,4 +1,6 @@
-import TauTrack.Hub.UnitaryCount
+module
+
+public import TauTrack.Hub.UnitaryCount
 
 /-!
 # `#U_g = w^g·g!` over `ℤ`, `ℤ[i]` and `ℤ[ρ]`
@@ -21,6 +23,8 @@ Instances:
 * `ncard_unitary_eisenstein`: **`#U_g(ℤ[ρ]) = 6^g·g!`**, the automorphisms of `E_ρ^g` with its product
   polarisation.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

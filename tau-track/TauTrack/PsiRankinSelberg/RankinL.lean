@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.DualSign
+module
+
+public import TauTrack.PsiRankinSelberg.DualSign
 
 /-!
 # The Rankin–Selberg `L`-function of `f₁ ⊗ f₂` as one Dirichlet series
@@ -21,6 +23,8 @@ Since `2 · 144^{t−1} π^{1−t}(4π)^{−t} Γ(t − 1)Γ(t) = 144^t Γ_ℂ(t
 `Λ(s) = 20736^{s/2} Γ_ℂ(s) Γ_ℂ(s − 1) L(ψ, s)`, `Λ(4 − s) = −Λ(s)` of stage 0, for the Dirichlet
 series `L_RS`. Its Euler product and the comparison with `ψ` are the next layers of 5(d).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 open UpperHalfPlane hiding I

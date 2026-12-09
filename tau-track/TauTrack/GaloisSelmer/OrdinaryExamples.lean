@@ -1,6 +1,9 @@
-import TauTrack.GaloisSelmer.RibetOrdinary
-import TauTrack.EisensteinCongruences.FiveFourCongruence
-import TauTrack.EisensteinCongruences.ElevenFourEigen
+module
+
+public import TauTrack.GaloisSelmer.RibetOrdinary
+public import TauTrack.EisensteinCongruences.FiveFourCongruence
+public import TauTrack.EisensteinCongruences.ElevenFourEigen
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Both examples are ordinary at `ℓ`
@@ -18,6 +21,8 @@ With Wiles's ordinary shape (cited), `ρ_f|_{D_ℓ}` has a stable line with iner
 whose reduction `ω³` is not `1` on inertia. That is the hypothesis of
 `ribet_class_res_eq_zero_of_eigenline` for the `χ̄⁻³` class (sub character `1`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.GaloisSelmer
 

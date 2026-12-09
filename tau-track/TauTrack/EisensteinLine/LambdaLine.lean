@@ -1,5 +1,7 @@
-import TauTrack.RamanujanTau.Basic
-import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
+module
+
+public import TauTrack.RamanujanTau.Basic
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 
 /-!
 # `E₁₂` on the line `E₄³ − λE₆²`
@@ -14,6 +16,8 @@ From this library's `E₄³ = E₁₂ + (720 − 65520/691)·Δ` (`RamanujanTau/
 
 S55 step 7 (the unpublished plan of S55).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane ModularForm EisensteinSeries
 open scoped MatrixGroups CongruenceSubgroup

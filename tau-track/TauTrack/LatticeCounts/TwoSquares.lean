@@ -1,5 +1,7 @@
-import TauTrack.LatticeCounts.LambertChi4
-import Mathlib.NumberTheory.LegendreSymbol.ZModChar
+module
+
+public import TauTrack.LatticeCounts.LambertChi4
+public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
 /-!
 # Sums of two squares: `r₂(N) = 4·Σ_{d ∣ N} χ₋₄(d)`
@@ -24,6 +26,8 @@ S56 direction 4 at `i` (the unpublished plan of S56), 27 Nov 2026.
 
 Batch S54 (`docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 
@@ -179,7 +183,7 @@ theorem thetaS_mul_phi : thetaS * phi = (expand 2 two_ne_zero thetaS) ^ 2 := by
 /-! ### `P(−x)·P(x)·P(x⁴) = P(x²)³` -/
 
 theorem constantCoeff_pent : constantCoeff P = 1 := by
-  rw [← coeff_zero_eq_constantCoeff_apply, show (0 : ℕ) = pentagonal 0 from rfl,
+  rw [← coeff_zero_eq_constantCoeff_apply, show (0 : ℕ) = pentagonal 0 from by simp [pentagonal_def],
     coeff_pentagonalSeries_pentagonal]
   simp
 

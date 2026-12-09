@@ -1,6 +1,9 @@
-import TauTrack.ParityDescent.Rank27
-import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Discriminant
-import Mathlib.NumberTheory.FLT.Basic
+module
+
+public import TauTrack.ParityDescent.Rank27
+public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Torsion.Discriminant
+public import Mathlib.NumberTheory.FLT.Basic
+import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 
 /-!
 # The rational points of `y² + y = x³`, and Fermat's theorem for cubes
@@ -22,6 +25,8 @@ descent in `ℤ[ζ₃]`. The proof here does not use that file: it is a 2-descen
 
 S52 queue row 6b (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve Affine Module
 

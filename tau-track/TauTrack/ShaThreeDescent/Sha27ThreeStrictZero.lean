@@ -1,6 +1,8 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeStrictChar
-import TauTrack.ShaThreeDescent.Sha27ThreeInertiaGalois
-import TauCeti.NumberTheory.NumberField.ExistsRamified
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeStrictChar
+public import TauTrack.ShaThreeDescent.Sha27ThreeInertiaGalois
+public import TauCeti.NumberTheory.NumberField.ExistsRamified
 
 /-!
 # `Sel_φ,{3} = 0`: no cubic character of `G_ℚ` is unramified everywhere
@@ -31,6 +33,8 @@ strict at 3 for the argument to close: the relaxed group `Sel_φ^{3}` can contai
 * `eq_one_of_forall_inertia`: an everywhere unramified character of `G_ℚ` is trivial.
 * `strictSelmer_eq_bot`: **`Sel_φ,{3} = 0`**.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField TauCeti TauCeti.ContCohomology
 open scoped NumberField

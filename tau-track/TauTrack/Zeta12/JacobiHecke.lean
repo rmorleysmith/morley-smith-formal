@@ -1,5 +1,7 @@
-import Mathlib
-import TauTrack.Zeta12.RootNumberLocal
+module
+
+public import Mathlib
+public import TauTrack.Zeta12.RootNumberLocal
 
 /-!
 # The Jacobi sums of `y¹² = x(1 − x)²` are the Hecke character `χ_f · (2, 0, 3, 1)`
@@ -35,6 +37,8 @@ The general statement, at every prime, is Weil's theorem that Jacobi sums are He
 (1952), and it is not formalised here. Each case is proved by sorting the `p − 2` terms of each
 Jacobi sum by exponent (`decide`), followed by one polynomial identity modulo `Φ₂₄`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12.JacobiHecke
 

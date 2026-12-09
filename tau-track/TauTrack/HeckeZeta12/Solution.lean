@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.PsiLSeries
+module
+
+public import TauTrack.PsiRankinSelberg.PsiLSeries
 
 /-!
 # Solution: the functional equation of `L(ψ, s)` for a Hecke character of `ℚ(ζ₁₂)`
@@ -16,6 +18,8 @@ Restates `Challenge.lean` and proves it from `TauTrack.PsiRankinSelberg`:
   (`PsiRankinSelberg/DualSign`); it is not identically zero because the first coefficient is `1`
   (`PsiRankinSelberg/PsiLSeries.exists_completedRS_ne_zero`).
 -/
+
+@[expose] public section
 
 open NumberField Complex
 open scoped nonZeroDivisors
@@ -115,7 +119,7 @@ theorem summable_psi {t : ℂ} (ht : 5 / 2 < t.re) :
     Summable fun 𝔞 : (Ideal (𝓞 (CyclotomicField 12 ℚ)))⁰ ↦
       psi 𝔞 / (Ideal.absNorm (𝔞 : Ideal (𝓞 (CyclotomicField 12 ℚ))) : ℂ) ^ t := by
   refine (TauTrack.PsiRankinSelberg.PsiLSeries.summable_idealTerm_psi ht).congr fun 𝔞 ↦ ?_
-  rw [TauCeti.idealTerm, psi_eq]
+  rw [TauCeti.idealTerm_def, psi_eq]
   rfl
 
 theorem functional_equation :

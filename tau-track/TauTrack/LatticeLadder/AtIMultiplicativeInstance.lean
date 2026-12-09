@@ -1,5 +1,7 @@
-import TauTrack.LatticeLadder.AtIEulerFactors
-import TauTrack.LatticeLadder.Multiplicative
+module
+
+public import TauTrack.LatticeLadder.AtIEulerFactors
+public import TauTrack.LatticeLadder.Multiplicative
 
 /-!
 # The rungs at `i` as an instance of `LadderMul`
@@ -17,6 +19,8 @@ are also instances of the uniform theorem that gives the rungs at `ρ`
 
 The two tori share one proof.
 -/
+
+@[expose] public section
 
 open Finset
 

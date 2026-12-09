@@ -1,5 +1,8 @@
-import TauTrack.RamanujanTau.Basic
-import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.EichlerSelberg
+module
+
+public import TauTrack.RamanujanTau.Basic
+public import TauCeti.NumberTheory.ModularForms.LevelOne.TraceFormula.EichlerSelberg
+import TauCeti.NumberTheory.ModularForms.LevelOne.DimensionFormula
 
 /-!
 # Hub: `τ(n)` from class numbers, the genus-one count weighted by `P₁₂`
@@ -28,6 +31,8 @@ Credits: Eichler (1955) and Selberg (1956) for the formula; Zagier for the norma
 `H(0) = −1/12`; Popa and Zagier (2020) for the proof that TauCeti formalises; Deuring (1941) for the
 count; Birch (1968) for the moments; Ramanujan (1916) for `τ`.
 -/
+
+@[expose] public section
 
 open Polynomial ModularForm
 open scoped MatrixGroups

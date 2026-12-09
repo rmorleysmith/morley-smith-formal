@@ -1,5 +1,7 @@
-import TauTrack.BirchSwinnertonDyerCM.Curve27Local
-import TauCeti.FieldTheory.GaloisCohomology.Coefficients
+module
+
+public import TauTrack.BirchSwinnertonDyerCM.Curve27Local
+public import TauCeti.FieldTheory.GaloisCohomology.Coefficients
 
 /-!
 # No cube roots of unity in `ℚ₃` but 1
@@ -15,6 +17,8 @@ trivial (`mem_H0_kummerCoeff_iff`).
 * `eq_one_of_pow_three_eq_one`: `x³ = 1` in `ℚ₃` forces `x = 1`.
 * `eq_zero_of_mem_H0_kummerCoeff_three`: the invariants of `μ₃(ℚ₃ˢ)` are trivial.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain TauCeti TauCeti.ContCohomology
 

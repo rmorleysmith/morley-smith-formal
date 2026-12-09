@@ -1,6 +1,8 @@
-import TauTrack.Hub.SerrePoint
-import TauTrack.Siegel.ThetaCoeff
-import TauTrack.Hub.D4Count
+module
+
+public import TauTrack.Hub.SerrePoint
+public import TauTrack.Siegel.ThetaCoeff
+public import TauTrack.Hub.D4Count
 
 /-!
 # `J⁽⁴⁾ ≠ 0` by a representation count
@@ -24,6 +26,8 @@ Classical: the genus-4 theta series of `E₈ ⊕ E₈` and `D₁₆⁺` differ (
 (1981) identified their difference with Schottky's (1888) form. Here the difference is seen at the
 `D₄` coefficient, by a kernel count over a reflection certificate.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

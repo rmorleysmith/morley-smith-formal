@@ -1,10 +1,12 @@
-import TauTrack.KroneckerLimit.RowSum
-import TauTrack.KroneckerLimit.RowBound
-import TauTrack.Zeros.RealEisenstein
-import Mathlib.NumberTheory.Harmonic.ZetaAsymp
-import Mathlib.NumberTheory.Harmonic.GammaDeriv
-import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
-import Mathlib.Analysis.Normed.Group.Tannery
+module
+
+public import TauTrack.KroneckerLimit.RowSum
+public import TauTrack.KroneckerLimit.RowBound
+public import TauTrack.Zeros.RealEisenstein
+public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+public import Mathlib.NumberTheory.Harmonic.GammaDeriv
+public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+public import Mathlib.Analysis.Normed.Group.Tannery
 
 /-!
 # Kronecker's first limit formula
@@ -39,6 +41,8 @@ The pieces: `π²y/3 + (2πγ − π log y − 2π log 2) + 2(−2π log|η| −
 
 S54 strand K, K1 (the unpublished plan of S54).
 -/
+
+@[expose] public section
 
 open Complex ModularForm Filter Topology
 open UpperHalfPlane hiding I

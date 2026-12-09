@@ -1,5 +1,7 @@
-import TauTrack.GaloisSelmer.RibetClass
-import TauCeti.NumberTheory.NumberField.RestrictedRamification.Inertia
+module
+
+public import TauTrack.GaloisSelmer.RibetClass
+public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Inertia
 
 /-!
 # The Ribet class is unramified outside `S`
@@ -23,6 +25,8 @@ maximal extension unramified outside `S` (TauCeti: `galoisGroupS`, `restrictionS
 For a modular form `f` of level `N` and `ℓ`, `S = {ℓ, primes of N}`: `ρ_f` is unramified outside
 `ℓN` (Deligne, cited). The conditions at `q ∣ N` and at `ℓ` are not here.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix groupCohomology IsDedekindDomain NumberField
 open TauCeti TauCeti.RestrictedRamification

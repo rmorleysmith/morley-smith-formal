@@ -1,4 +1,7 @@
-import TauTrack.Zeros.LerchStirling
+module
+
+public import TauTrack.Zeros.LerchStirling
+public import Mathlib.Analysis.CStarAlgebra.Classes
 
 /-!
 # Solution: Lerch's formula for the derivative of Hurwitz's zeta function at `s = 0`
@@ -15,6 +18,8 @@ three derivatives add up to `log Γ(a) − ½ log 2π`. No Bohr–Mollerup argum
 Stieltjes constants are used. The usual routes are Hurwitz's or Hermite's integral formula with
 Binet's second formula, or the functional equation of Hurwitz's zeta function.
 -/
+
+@[expose] public section
 
 open scoped Real
 

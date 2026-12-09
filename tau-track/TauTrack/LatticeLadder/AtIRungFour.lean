@@ -1,5 +1,7 @@
-import TauTrack.LatticeLadder.AtIRungsThreeFour
-import TauTrack.LatticeLadder.RamanujanSigma
+module
+
+public import TauTrack.LatticeLadder.AtIRungsThreeFour
+public import TauTrack.LatticeLadder.RamanujanSigma
 
 /-!
 # The fourth rung at `i`, with Ramanujan's identity supplied
@@ -17,6 +19,8 @@ eight-square theorem; it is checked by script (`scripts/numerics/s56_rung_i34.py
 
 Batch S56 (`docs/batches/S56-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries
 

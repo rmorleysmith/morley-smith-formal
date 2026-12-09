@@ -1,4 +1,6 @@
-import TauTrack.CMCurves.Eta32Series
+module
+
+public import TauTrack.CMCurves.Eta32Series
 
 /-!
 # The coefficients of `η(4z)⁶`
@@ -15,6 +17,8 @@ square of Jacobi's identity with `x = q²` (`CMCurves/JacobiTripleSpecial.lean`)
 
 S54 strand C, stage 6 (the Hodge rung on the eta side).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

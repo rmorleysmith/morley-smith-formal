@@ -1,10 +1,13 @@
-import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
-import Mathlib.NumberTheory.Padics.HeightOneSpectrum
-import Mathlib.NumberTheory.Padics.RingHoms
-import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
-import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic
-import TauTrack.BirchSwinnertonDyerCM.EulerCoeffLocal
+module
+
+public import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
+public import Mathlib.NumberTheory.Padics.HeightOneSpectrum
+public import Mathlib.NumberTheory.Padics.RingHoms
+public import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
+public import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic
+public import TauTrack.BirchSwinnertonDyerCM.EulerCoeffLocal
+import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
 
 /-!
 # The coefficients of the `L`-function of a Weierstrass curve over `ℚ` at prime powers
@@ -36,6 +39,8 @@ are TauCeti's (`MinimalModel/Basic.lean`, `LocalPolynomial.lean`, `PointCount.le
 identification of the completions of `ℚ` with `ℚ_p` is Mathlib's. Multiplicative reduction is not
 treated here (not needed for 27a3 or 32a2). Input A of `BirchSwinnertonDyerCM/Curve27.lean`.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField ArithmeticFunction IsLocalRing Polynomial
 open Rat.HeightOneSpectrum

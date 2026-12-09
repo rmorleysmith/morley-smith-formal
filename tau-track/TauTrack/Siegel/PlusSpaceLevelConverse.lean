@@ -1,5 +1,7 @@
-import TauTrack.Siegel.PlusSpaceLevel
-import TauTrack.Siegel.JacobiUnique
+module
+
+public import TauTrack.Siegel.PlusSpaceLevel
+public import TauTrack.Siegel.JacobiUnique
 
 /-!
 # `h` determines `φ` at level `4N`, for `N` prime
@@ -32,6 +34,8 @@ stage 3 (`PlusSpaceConverse.lean`).
 
 P2 stage 4, open item (i) of an unpublished working note.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

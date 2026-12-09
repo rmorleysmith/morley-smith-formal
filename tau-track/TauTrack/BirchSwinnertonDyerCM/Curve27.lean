@@ -1,7 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import TauCeti.NumberTheory.ModularForms.LFunction.Basic
-import TauTrack.CMCurves.Eta27Form
-import TauTrack.BirchSwinnertonDyerCM.Curve27Local
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import TauCeti.NumberTheory.ModularForms.LFunction.Basic
+public import TauTrack.CMCurves.Eta27Form
+public import TauTrack.BirchSwinnertonDyerCM.Curve27Local
 
 /-!
 # The Birch and Swinnerton-Dyer conjecture for 27a3 (`y² + y = x³`), from five named inputs
@@ -58,6 +60,8 @@ the script, (P) and (L).
 
 The shape is that of S48 `BirchSwinnertonDyer/Curve11.lean`. S56 stage 6 (the unpublished plan of S56).
 -/
+
+@[expose] public section
 
 open Complex WeierstrassCurve TauCeti PowerSeries
 open scoped Real ModularForm ArithmeticFunction

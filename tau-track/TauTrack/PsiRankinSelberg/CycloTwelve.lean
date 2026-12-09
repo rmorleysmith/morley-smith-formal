@@ -1,5 +1,7 @@
-import Mathlib
-import TauTrack.PsiRankinSelberg.HeckeSplit
+module
+
+public import Mathlib
+public import TauTrack.PsiRankinSelberg.HeckeSplit
 
 /-!
 # The ring `ℤ[ζ₁₂]` in coordinates
@@ -22,6 +24,8 @@ seen in `𝓞 K`.
 * **Class number one.** `|disc K| = 144 < (4π²/3)²`, so `𝓞 K` is a principal ideal ring by
   Minkowski's bound (`isPrincipalIdealRing`).
 -/
+
+@[expose] public section
 
 open NumberField Ideal Polynomial
 

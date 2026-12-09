@@ -1,4 +1,6 @@
-import TauTrack.LatticeLadder.EulerSigma
+module
+
+public import TauTrack.LatticeLadder.EulerSigma
 
 /-!
 # The square of the Lambert series of `χ₋₃`, and `a² = 1 + 12·θ log(P(x³)/P(x))`
@@ -21,6 +23,8 @@ Used for the fourth rung of the ladder at `ρ` (`LatticeLadder/AtRhoRungFour.lea
 
 Batch S56 (`docs/batches/S56-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

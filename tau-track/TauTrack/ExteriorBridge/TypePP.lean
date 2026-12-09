@@ -1,7 +1,9 @@
-import TauTrack.ExteriorBridge.HodgeExteriorPower
-import TauCeti.LinearAlgebra.ExteriorPower.AlmostComplexType
-import TauCeti.LinearAlgebra.ExteriorPower.BaseChange
-import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+module
+
+public import TauTrack.ExteriorBridge.HodgeExteriorPower
+public import TauCeti.LinearAlgebra.ExteriorPower.AlmostComplexType
+public import TauCeti.LinearAlgebra.ExteriorPower.BaseChange
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 
 /-!
 # The classes killed by `J` are the rational classes of type `(p, p)`
@@ -33,6 +35,8 @@ predicate for a Hodge class; `typeSubmodule` is what it has, and the statements 
 `HodgeStructure`, and no file of TauCeti contains `hodgeClass` or `IsHodgeClass`.)
 S52 queue row 8(d) (`docs/batches/S52-progress.md`, sheet CS-Bridge).
 -/
+
+@[expose] public section
 
 open scoped TensorProduct
 open TauTrack.HodgeOnPowers.CodimTwo Module

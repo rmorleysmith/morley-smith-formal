@@ -1,4 +1,7 @@
-import TauTrack.Siegel.PlusSpace
+module
+
+public import TauTrack.Siegel.PlusSpace
+import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 
 /-!
 # Kohnen's plus space of cusp forms, and the map from Jacobi cusp forms of index one
@@ -21,6 +24,8 @@ The cusp proof:
 * On the strip `|Re z| ≤ 2`, `Im z ≥ 1`, the growth bound gives `normSlashSq ≤ M / Im z`
   (`normSlashSq_le_of_strip`), which needs `m ≥ 2`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology
 open scoped Real MatrixGroups UpperHalfPlane

@@ -1,6 +1,8 @@
-import TauTrack.Siegel.ThetaFourier
-import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
-import TauCeti.Algebra.Module.ZLattice.RealModel
+module
+
+public import TauTrack.Siegel.ThetaFourier
+public import TauCeti.LinearAlgebra.IntegralLattice.Isometry.Basic
+public import TauCeti.Algebra.Module.ZLattice.RealModel
 
 /-!
 # Counting root configurations
@@ -22,6 +24,8 @@ finite count that the kernel can evaluate.
 The method is the classical one for counting root subsystems: transitivity of the Weyl group on
 the roots of a simply laced root system, and the count at one root.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

@@ -1,4 +1,6 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeDualKernel
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeDualKernel
 
 /-!
 # `E'[φ̂] ≅ μ₃` as Galois modules, and on `H¹`
@@ -26,6 +28,8 @@ generates (`exists_zmultiples_eq_top_kerCoeff_phi27_map`).
 * `h1WeilDualAt`: the isomorphism `H¹(K, E₂[φ̂]) ≃+ H¹(K, μ_n)`.
 * `exists_zmultiples_eq_top_kerCoeff_phi27_map`: a generator of `E(Kˢ)[φ]` for `φ = phi27`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.ContCohomology
 
@@ -80,17 +84,18 @@ theorem weilDualAt_bijective (hgen : AddSubgroup.zmultiples P = ⊤) :
 noncomputable def h1WeilDualAt (hgen : AddSubgroup.zmultiples P = ⊤) :
     H1 (AbsoluteGaloisGroup K) (Hom.ofIsogeny φ.dual).KerCoeff ≃+
       H1 (AbsoluteGaloisGroup K) (KummerCoeff K φ.degree) :=
-  explicitCoeff1Equiv _ _ (AddEquiv.ofBijective (weilDualAt φ hn P hP).toAddMonoidHom
+  explicitCoeff1Equiv _ _ (AddEquiv.ofBijective (weilDualAt φ hn P hP)
       (weilDualAt_bijective φ hn P hP hgen))
     continuous_of_discreteTopology continuous_of_discreteTopology
-    fun σ Q ↦ (weilDualAt φ hn P hP).map_smul σ Q
+    (AddEquiv.ofBijective_smul (weilDualAt_bijective φ hn P hP hgen))
 
 /-- The isomorphism on `H¹` is the coefficient map of `ε_P`. -/
 theorem h1WeilDualAt_apply (hgen : AddSubgroup.zmultiples P = ⊤)
     (c : H1 (AbsoluteGaloisGroup K) (Hom.ofIsogeny φ.dual).KerCoeff) :
     h1WeilDualAt φ hn P hP hgen c =
       explicitCoeff1 _ _ (weilDualAt φ hn P hP) continuous_of_discreteTopology c :=
-  rfl
+  explicitCoeff1Equiv_ofBijective_apply _ _ (f := weilDualAt φ hn P hP)
+    (weilDualAt_bijective φ hn P hP hgen) c
 
 end Generic
 

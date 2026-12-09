@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.EtaCharMul
+module
+
+public import TauTrack.PsiRankinSelberg.EtaCharMul
 
 /-!
 # The Dirichlet polynomial of an eta quotient
@@ -30,6 +32,8 @@ factor `ζ(s)ζ(s + 1)` equals `1/24`.
 The other cusps `1/c` use the twisted polynomial `Σ gcd(δ, c)² r_δ δ^{−s}` at `s = 1`
 (`etaQuotientOrder_eq_twist`).
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.ModularForm
 

@@ -1,6 +1,8 @@
-import TauTrack.HeckeCharacters.GaussianPsi
-import TauTrack.LatticeLadder.AtIEulerFactors
-import TauTrack.GaussianSurface.H2Package
+module
+
+public import TauTrack.HeckeCharacters.GaussianPsi
+public import TauTrack.LatticeLadder.AtIEulerFactors
+public import TauTrack.GaussianSurface.H2Package
 
 /-!
 # `ψ` and the lattice: S41's Hecke character is S56's lattice coefficient
@@ -25,6 +27,8 @@ harmonic polynomial `α²`, restricted to `α ≡ 1 (mod 2)` up to sign.
 Complete. The idelic form of `ψ` (TauCeti's `HeckeCharacter`) is still open in
 `docs/batches/S41-progress.md`; it is not needed here. S62 stage (f).
 -/
+
+@[expose] public section
 
 open Finset GaussianInt
 

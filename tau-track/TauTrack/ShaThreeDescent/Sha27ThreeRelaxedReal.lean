@@ -1,5 +1,7 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeRelaxedClass
-import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeRelaxedClass
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 
 /-!
 # `#Sel_φ̂^{3} = 3`
@@ -28,6 +30,8 @@ group must be relaxed at 3 to contain `x₃`.
 * `classThree_mem_relaxedSelmerDual`, `classThree_ne_zero`, `two_nsmul_classThree_ne_zero`.
 * `natCard_relaxedSelmerDual`: **`#Sel_φ̂^{3} = 3`**.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField
@@ -159,7 +163,7 @@ theorem natCard_relaxedSelmerDual : Nat.card (relaxedSelmerDual τ) = 3 := by
     intro i j hij
     have hij' : (i : ℕ) • classThree = (j : ℕ) • classThree := congrArg Subtype.val hij
     fin_cases i <;> fin_cases j <;>
-      simp only [one_smul] at hij'
+      simp only [Fin.isValue, Fin.val_zero, Fin.val_one, Fin.val_two, zero_nsmul, one_nsmul] at hij'
     all_goals first
       | rfl
       | exact absurd hij' h1 | exact absurd hij'.symm h1

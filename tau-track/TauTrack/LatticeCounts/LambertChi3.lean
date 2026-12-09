@@ -1,4 +1,6 @@
-import TauTrack.LatticeCounts.HexagonalCount
+module
+
+public import TauTrack.LatticeCounts.HexagonalCount
 
 /-!
 # The Lambert series of `χ₋₃` and the count of the hexagonal lattice
@@ -23,6 +25,8 @@ S56 direction 4 (the unpublished plan of S56), 27 Nov 2026.
 
 Batch S54 (`docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

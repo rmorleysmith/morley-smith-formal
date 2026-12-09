@@ -1,4 +1,6 @@
-import TauTrack.GaloisSelmer.RibetLocalTrivial
+module
+
+public import TauTrack.GaloisSelmer.RibetLocalTrivial
 
 /-!
 # The Ribet class at `ℓ` for an ordinary form
@@ -26,6 +28,8 @@ Classical: the ordinary filtration and the local splitting of Ribet's extension 
 Ribet (1976) and Wiles (1990) `[memory]`. Here the splitting is read on the walk's lattice: the
 eigenline of `ρ` is carried to the lattice `P O²` by `adj P`.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix groupCohomology
 

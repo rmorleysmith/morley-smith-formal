@@ -1,4 +1,6 @@
-import TauTrack.Zeta12.RankTwistSum
+module
+
+public import TauTrack.Zeta12.RankTwistSum
 
 /-!
 # Solution: rank over a quadratic extension, and rank 0 over `ℚ(ζ₁₂)`
@@ -14,6 +16,8 @@ Restates `Challenge.lean` and proves it from `TauTrack.Zeta12.RankTwistSum`.
   is `X⁴ − X² + 1`), which is injective, and so is the map it induces on points; so the rank over
   `ℚ(ζ₁₂)` is at most the rank over the tower, which is 0.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve Module Polynomial TauTrack.Zeta12
 

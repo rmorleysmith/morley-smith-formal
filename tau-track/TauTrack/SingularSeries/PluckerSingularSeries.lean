@@ -1,9 +1,11 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
-import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.Tactic
 
 /-!
 # The local exponential sums `S_T(a)` of the genus-two singular series, multiplicative (S65, stages F2–F3)
@@ -39,6 +41,8 @@ and the analytic side (the unpublished plan of S65, F5–F6). The global formula
 `A(T) = c_k det T^{k−3/2} Σ_a S_T(a)a^{−k}` linking these sums to the Fourier coefficients of `E⁽²⁾_k`
 is not in Lean; this file and its successors are the local factors only.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

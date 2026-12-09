@@ -1,6 +1,8 @@
-import TauTrack.CMCurves.Modularity27
-import TauTrack.CMCurves.KunnethTrace16
-import Mathlib.NumberTheory.LegendreSymbol.Basic
+module
+
+public import TauTrack.CMCurves.Modularity27
+public import TauTrack.CMCurves.KunnethTrace16
+public import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-!
 # Frobenius on `H²(E_ρ × E_ρ)` and the form `η(3z)²η(9z)²·Θ_hex(3z)`
@@ -32,6 +34,8 @@ The Lean statement is the identity of integers above; the reading on `H²` is K�
 
 S54 strand C, stage 6 at level 27 (`docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

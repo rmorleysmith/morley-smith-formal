@@ -1,5 +1,7 @@
-import TauTrack.EisensteinCongruences.FiveFourCongruence
-import TauTrack.ElevenFunctionalEquation.Fricke
+module
+
+public import TauTrack.EisensteinCongruences.FiveFourCongruence
+public import TauTrack.ElevenFunctionalEquation.Fricke
 
 /-!
 # 5.4.a.a: Fricke eigenvalue `+1` and root number `+1`
@@ -16,6 +18,8 @@ Level 5 (`docs/LATTICE-WALKS.md` §1), the companion of
 
 As at level 11, `a₅ = −5 = −5^{k/2−1}·ε₅` with `ε₅ = +1`.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti TauCeti.ModularForm

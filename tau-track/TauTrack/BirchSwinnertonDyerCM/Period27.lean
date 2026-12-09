@@ -1,7 +1,9 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
-import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.OneRealRoot
-import TauCeti.Analysis.SpecialFunctions.Beta.Basic
-import TauTrack.BirchSwinnertonDyerCM.Curve27Local
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod
+public import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.OneRealRoot
+public import TauCeti.Analysis.SpecialFunctions.Beta.Basic
+public import TauTrack.BirchSwinnertonDyerCM.Curve27Local
 
 /-!
 # The real period of `y² + y = x³` (27a3): `Ω = √3·Γ(1/3)³/(2π)`
@@ -35,6 +37,8 @@ period lattice of the same curve is preserved by the sixth roots of unity.
 Checked numerically by `scripts/numerics/s56_period27.py` (`Ω = 5.29991625085634987…`).
 S56 stage 6 (the unpublished plan of S56).
 -/
+
+@[expose] public section
 
 open Real MeasureTheory Set ProbabilityTheory
 

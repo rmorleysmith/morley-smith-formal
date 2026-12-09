@@ -1,5 +1,7 @@
-import TauTrack.ExteriorBridge.HodgeExteriorPower
-import TauTrack.WeilSeed.Lefschetz
+module
+
+public import TauTrack.ExteriorBridge.HodgeExteriorPower
+public import TauTrack.WeilSeed.Lefschetz
 
 /-!
 # The Lefschetz step at the seed, in Mathlib's exterior powers
@@ -25,6 +27,8 @@ statements hold for Mathlib's `⋀[ℚ]^k (Fin 8 → ℚ)`, TauCeti's `exteriorP
 Not here: that the ten generators span `sp₄`, and that these invariants are the invariants of the
 group `Sp(M)`. S52 queue row 8(d)(ii) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open TauTrack.HodgeOnPowers.CodimTwo TauTrack.HodgeOnPowers.CodimTwoFour TauTrack.WeilSeed.LefschetzSeed Module
 

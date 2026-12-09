@@ -1,5 +1,7 @@
-import TauTrack.ParityDescent.ParityObstruction11
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
+module
+
+public import TauTrack.ParityDescent.ParityObstruction11
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
 
 /-!
 # The parity method on a curve of `j = 0`: `y² + y = x³`
@@ -29,6 +31,8 @@ The count of the unramified classes of `ℚ(∛2)` and the rank 0 of the curve a
 `ParityDescent/Rank27.lean` (`card_selmerGroupA_empty_curve27a3Model`, `finrank_point_curve27a3`).
 S52 queue row 6 (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine
 

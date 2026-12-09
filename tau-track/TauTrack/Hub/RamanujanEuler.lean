@@ -1,7 +1,9 @@
-import TauTrack.Hub.ConductorTower
-import TauTrack.Hub.TauFromCurves
-import TauTrack.Dedekind.Ramanujan
-import TauTrack.CauchyDirichlet.EigenSeries
+module
+
+public import TauTrack.Hub.ConductorTower
+public import TauTrack.Hub.TauFromCurves
+public import TauTrack.Dedekind.Ramanujan
+public import TauTrack.CauchyDirichlet.EigenSeries
 
 /-!
 # Hub: the Euler factors, Cohen's tower as `μχ ⋆ σ₁`, and Ramanujan's conjecture as local RH
@@ -30,6 +32,8 @@ exactly square-root cancellation in the sum of `U₁₀(cos θ_E)` over the `p` 
 the vertical Sato–Tate law (Birch, Katz), and its source is Deligne's theorem. Our identities restate
 the conjecture as this cancellation; they do not prove it.
 -/
+
+@[expose] public section
 
 open ArithmeticFunction PowerSeries
 

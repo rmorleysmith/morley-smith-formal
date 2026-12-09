@@ -1,8 +1,10 @@
-import Mathlib.RingTheory.DedekindDomain.SelmerGroup
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.GroupTheory.Perm.Cycle.Type
-import TauCeti.NumberTheory.NumberField.WorkedExamples.Cubic148
+module
+
+public import Mathlib.RingTheory.DedekindDomain.SelmerGroup
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+public import TauCeti.NumberTheory.NumberField.WorkedExamples.Cubic148
 
 /-!
 # S51 stage 9(b): the parity at 2
@@ -30,6 +32,8 @@ to TauCeti's cubic field of discriminant 148, the field of the 2-descent of 37a1
 * `Cubic148.two_dvd_toAdd_valuationOfNeZero_of_isSquare`: there, a unit of `K` of square norm has
   even valuation at `(θ)`.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField Polynomial
 open scoped NumberField nonZeroDivisors

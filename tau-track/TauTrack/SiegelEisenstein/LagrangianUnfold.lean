@@ -1,5 +1,7 @@
-import TauTrack.SiegelEisenstein.LagrangianCusp
-import TauTrack.RankinSelberg.CosetSum
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianCusp
+public import TauTrack.RankinSelberg.CosetSum
 
 /-!
 # S3: unfolding the Hecke kernel over the cusp
@@ -28,6 +30,8 @@ Done: the unfolding bijection and the unfolded kernel. Next (in order): the Four
 `⟨K(·, w), f⟩ = ∫_{strip} H(z, w) \overline{f(z)} y^κ dμ` (complex-valued unfolding, dominated by the
 corpus's nonnegative one); the resulting Hecke eigenvalue; the eigenbasis expansion.
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane
 open scoped MatrixGroups

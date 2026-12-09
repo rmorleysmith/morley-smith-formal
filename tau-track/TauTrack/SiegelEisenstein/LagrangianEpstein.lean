@@ -1,5 +1,7 @@
-import TauTrack.Siegel.HeightMax
-import Mathlib.Algebra.Module.ZLattice.Summable
+module
+
+public import TauTrack.Siegel.HeightMax
+public import Mathlib.Algebra.Module.ZLattice.Summable
 
 
 /-!
@@ -48,6 +50,8 @@ Franke–Manin–Tschinkel (1989); this file builds it for `LG(m, 2m)` on the co
 * Not shown: meromorphic continuation and the pole (Langlands). The genus-one pole and residue
   `3/π` are in `Siegel/Volume.lean`. Hard.
 -/
+
+@[expose] public section
 
 open Matrix
 

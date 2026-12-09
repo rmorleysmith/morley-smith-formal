@@ -1,13 +1,16 @@
-import TauTrack.GaloisSelmer.Selmer
-import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.Theorem
-import TauCeti.NumberTheory.ClassFieldTheory.Local.Duality.Cardinality
-import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
-import TauCeti.NumberTheory.LocalField.RatCompletion
-import TauCeti.Algebra.Module.ZMod.Dual
-import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
-import Mathlib.Tactic.NormNum.Prime
-import TauCeti.NumberTheory.Cyclotomic.Irreducible
-import TauCeti.NumberTheory.Cyclotomic.Surjectivity
+module
+
+public import TauTrack.GaloisSelmer.Selmer
+public import TauCeti.NumberTheory.ClassFieldTheory.Local.EulerCharacteristic.Theorem
+public import TauCeti.NumberTheory.ClassFieldTheory.Local.Duality.Cardinality
+public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
+public import TauCeti.NumberTheory.LocalField.RatCompletion
+public import TauCeti.Algebra.Module.ZMod.Dual
+public import Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter
+public import Mathlib.Tactic.NormNum.Prime
+public import TauCeti.NumberTheory.Cyclotomic.Irreducible
+public import TauCeti.NumberTheory.Cyclotomic.Surjectivity
+import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
 /-!
 # Local orders of `H¹(K_v, κ(ψ))` for characters (S74 §3f)
@@ -36,6 +39,8 @@ with `H¹(K_v, κ(ψ)) = 0` imposes no condition.
 The global order of `H¹(G_{ℚ,S}, κ(ψ))` needs the global Euler characteristic (Poitou–Tate),
 which TauCeti does not have; see S74 §3f for the expected numbers.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.ContCohomology TauCeti.ClassFieldTheory ValuativeRel
 

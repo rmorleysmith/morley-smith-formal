@@ -1,6 +1,8 @@
-import TauTrack.KroneckerLimit.AtI
-import TauTrack.Zeros.EisensteinLattice
-import TauTrack.Zeros.OddDerivative
+module
+
+public import TauTrack.KroneckerLimit.AtI
+public import TauTrack.Zeros.EisensteinLattice
+public import TauTrack.Zeros.OddDerivative
 
 /-!
 # Kronecker's limit formula at the CM point `ρ`
@@ -17,6 +19,8 @@ formula and `laurent_of_mul_zeta` (`KroneckerLimit/AtI.lean`):
 S54 strand K, K3 at `ρ` in Lean. It is the case `D = 3` of TauCeti's `chowlaSelberg_classMean` (on
 `main`, not at the commit pinned here).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology ModularForm
 open UpperHalfPlane hiding I

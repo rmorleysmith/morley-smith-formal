@@ -1,4 +1,6 @@
-import TauTrack.GaloisSelmer.Herbrand
+module
+
+public import TauTrack.GaloisSelmer.Herbrand
 
 /-!
 # The Stickelberger scalar of `ω⁶⁷⁹` modulo 691 vanishes (S74 §3m)
@@ -13,6 +15,8 @@ term at `0` vanishes, and `ZMod 691` is `Fin 691`. The kernel then checks
 `691 ∣ ∑_{a < 691} ⌊2a/691⌋ a¹¹` in about a second. (The first version evaluated the sum over the
 units directly: three minutes and more than 16 GB.)
 -/
+
+@[expose] public section
 
 namespace TauTrack.GaloisSelmer
 

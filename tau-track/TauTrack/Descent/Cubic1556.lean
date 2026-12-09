@@ -1,13 +1,15 @@
-import TauTrack.Descent.ParityAtTwo
-import TauCeti.NumberTheory.NumberField.Index.Discriminant
-import TauCeti.NumberTheory.NumberField.Minpoly
-import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
-import TauCeti.RingTheory.Norm.Basic
-import Mathlib.NumberTheory.NumberField.ClassNumber
-import Mathlib.NumberTheory.NumberField.Norm
-import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.Tactic
+module
+
+public import TauTrack.Descent.ParityAtTwo
+public import TauCeti.NumberTheory.NumberField.Index.Discriminant
+public import TauCeti.NumberTheory.NumberField.Minpoly
+public import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+public import TauCeti.RingTheory.Norm.Basic
+public import Mathlib.NumberTheory.NumberField.ClassNumber
+public import Mathlib.NumberTheory.NumberField.Norm
+public import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.Tactic
 
 /-!
 # The cubic field of polynomial discriminant 1556: class number 1, unit rank 2
@@ -32,6 +34,8 @@ rank is 2. Template: TauCeti's `Cubic148`.
 
 S51 stage 9(d)(ii); the class groups were found by `scripts/numerics/descent_389_5077.py`.
 -/
+
+@[expose] public section
 
 open Polynomial NumberField NumberField.InfinitePlace
 open TauCeti.NumberField (IntegralPrimitiveElement)
