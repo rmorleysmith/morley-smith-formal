@@ -27,16 +27,16 @@ classification:
 sources:
   - title: "Další studie v oboru Malmsténovských řad"
     authors:
-      - "Mathias Lerch"
-    id: "Rozpravy České Akademie 3 (1894)"
+      - "Matyáš Lerch"
+    id: "Rozpravy České akademie císaře Františka Josefa pro vědy, slovesnost a umění, třída II, 3 (1894), č. 28, 1–63"
     type: "paper"
     relationship: "independently-proves"
     note: >-
       The formula ∂ₛζ(0, a) = log Γ(a) − ½ log 2π is attributed to Lerch (1894). The usual proofs
       go through Hurwitz's or Hermite's integral formula with Binet's second formula, or through
       the functional equation of Hurwitz's zeta function; the Lean proof uses neither, only the
-      shared Stirling kernel. Cited from memory; the paper was not consulted for this file, and
-      the title and volume were not checked.
+      shared Stirling kernel. Bibliographic details (title, volume, issue 28, pages 1–63; pre-DOI)
+      checked against DML-CZ on 9 December 2026; the paper itself was not consulted for this file.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Stieltjes's integral form of the remainder in Stirling's formula"

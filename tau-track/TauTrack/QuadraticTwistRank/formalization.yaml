@@ -32,14 +32,15 @@ sources:
   - title: "The Arithmetic of Elliptic Curves"
     authors:
       - "Joseph H. Silverman"
-    id: "Graduate Texts in Mathematics 106, 2nd ed., Springer, 2009, Chapter X"
+    id: "Graduate Texts in Mathematics 106, 2nd ed., Springer, 2009, Chapter X, doi:10.1007/978-0-387-09494-6"
     type: "book"
     relationship: "independently-proves"
     note: >-
       The decomposition E(L) ⊗ ℚ = E(K) ⊗ ℚ ⊕ E^d(K) ⊗ ℚ for a quadratic extension, through the
       quadratic twist, is classical and appears in this book's treatment of twists and in its
-      exercises; statement (1) is its rank form. Cited from memory; the book was not consulted
-      for this file, and the section and exercise numbers were not checked.
+      exercises; statement (1) is its rank form. Book DOI checked against Crossref on 9 December
+      2026; the book itself was not consulted for this file, and the section and exercise numbers
+      were not checked.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Rational points on y² = x³ − x and the congruent number 1 (Fermat); on the Fermat cubic (Euler)"
