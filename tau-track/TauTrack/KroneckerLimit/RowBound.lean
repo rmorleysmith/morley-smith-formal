@@ -1,8 +1,10 @@
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
-import Mathlib.MeasureTheory.Group.Integral
-import TauCeti.Analysis.SpecialFunctions.Beta.Basic
+module
+
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+public import Mathlib.MeasureTheory.Group.Integral
+public import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 
 /-!
 # Kronecker's limit formula, fourth piece: one row of the torus against its integral
@@ -29,6 +31,8 @@ the main terms add up to `y^{1−2s}·B(½, s − ½)·ζ(2s − 1)`, the pole. 
 
 S54 strand K, step 2 of CS-K (`docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open MeasureTheory Set Filter
 

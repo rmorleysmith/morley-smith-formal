@@ -1,4 +1,6 @@
-import TauTrack.CMCurves.KunnethTrace27
+module
+
+public import TauTrack.CMCurves.KunnethTrace27
 
 /-!
 # The hexagonal lattice and the pentagonal numbers: `P·Θ_hex = Σ (−1)^k (1 − 6k) x^{k(3k−1)/2}`
@@ -22,6 +24,8 @@ S56 direction 4 (the unpublished plan of S56), 27 Nov 2026.
 
 Batch S54 (`docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

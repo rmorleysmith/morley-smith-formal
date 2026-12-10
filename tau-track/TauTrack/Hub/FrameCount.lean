@@ -1,5 +1,7 @@
-import TauTrack.LatticeCounts.TwoSquares
-import Mathlib.Data.Set.Card.Arithmetic
+module
+
+public import TauTrack.LatticeCounts.TwoSquares
+public import Mathlib.Data.Set.Card.Arithmetic
 
 /-!
 # Counting the square frame at energy `n`
@@ -20,6 +22,8 @@ weight-one Eisenstein series of `ℚ(i)`.
 Since `a² + b² + c² + d² = n + 2` and `a² + b² + c² + d² = 2 cosh d(i, γ i)`, this is the
 hyperbolic lattice-point count of `SL₂(ℤ)` around the CM point `i`, sorted by distance.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.FrameCount
 

@@ -1,5 +1,7 @@
-import TauTrack.SiegelEisenstein.LagrangianStrip
-import TauTrack.SiegelEisenstein.StripParseval
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianStrip
+public import TauTrack.SiegelEisenstein.StripParseval
 
 /-!
 # S5: the Petersson product of the Hecke kernel against a cusp form
@@ -32,6 +34,8 @@ Since `|c_m(w)| ≤ C m^{κ−1} e^{−2πm Im(w)/x²}`, the right side converge
 Done: S3–S5 analytically, for every level-one cusp form, and the reproducing property at `n = 1`.
 The arithmetic of `c_m(w)` (S5b) is `SiegelEisenstein/PeterssonHecke.lean`, the spectral expansion `SiegelEisenstein/HeckeSpectral.lean`.
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane
 open scoped MatrixGroups Nat

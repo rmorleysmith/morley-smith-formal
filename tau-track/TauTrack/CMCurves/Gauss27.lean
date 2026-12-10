@@ -1,5 +1,7 @@
-import TauTrack.CMCurves.CubicCount
-import TauCeti.NumberTheory.JacobiSum.Cubic
+module
+
+public import TauTrack.CMCurves.CubicCount
+public import TauCeti.NumberTheory.JacobiSum.Cubic
 
 /-!
 # Gauss's theorem for `y² + y = x³`: `4q = a_q² + 27d²`
@@ -24,6 +26,8 @@ In the language of the ladder: `J` is the value at the prime above `p` of the He
 
 S54 strand C, stage 3(b) at level 27 (the unpublished plan of S54).
 -/
+
+@[expose] public section
 
 open Finset
 

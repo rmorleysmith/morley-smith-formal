@@ -1,6 +1,8 @@
-import TauTrack.Hub.FrameCount
-import Mathlib.NumberTheory.Zsqrtd.GaussianInt
-import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
+module
+
+public import TauTrack.Hub.FrameCount
+public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
 
 /-!
 # The Cayley transform of `SL₂(ℤ)` in Gaussian integers
@@ -28,6 +30,8 @@ and they are the square-frame coordinates: `N(B) = (a − d)² + (b + c)²` is t
 So `SL₂(ℤ)` is the group of matrices `½[[A, B], [B̄, Ā]]` with `A, B ∈ ℤ[i]`, `N(A) − N(B) = 4` and
 `A ≡ B̄ (mod 2)`, and its frame energy is `N(B)`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.CayleyFrame
 

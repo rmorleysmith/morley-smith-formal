@@ -1,7 +1,9 @@
-import TauTrack.LatticeLadder.RungForms
-import TauTrack.ElevenFunctionalEquation.CentralValue
-import TauTrack.GaussianSurface.H2Package
-import TauTrack.ExteriorBridge.SmallPowers
+module
+
+public import TauTrack.LatticeLadder.RungForms
+public import TauTrack.ElevenFunctionalEquation.CentralValue
+public import TauTrack.GaussianSurface.H2Package
+public import TauTrack.ExteriorBridge.SmallPowers
 
 
 /-!
@@ -49,6 +51,8 @@ The same argument works for any cusp form that is positive on the imaginary axis
 
 S62 stage (f) (the unpublished plan of S62).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 open UpperHalfPlane hiding I

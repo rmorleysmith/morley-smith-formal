@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The modified diagonal is homologically trivial: the Künneth computation
@@ -33,6 +35,8 @@ a trace `∫ : A →ₗ[K] K` (integration over `C`). Two properties of curves a
 What is a model here: the identification of cycle classes with these pairings (a cycle class map
 and Künneth formula), which no library has (listing of 1 Dec 2026 in `CS-GKS-TRIPLE.md`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12.GKSKunneth
 

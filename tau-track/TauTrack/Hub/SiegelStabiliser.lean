@@ -1,4 +1,6 @@
-import TauTrack.Hub.SiegelLinks
+module
+
+public import TauTrack.Hub.SiegelLinks
 
 /-!
 # The stabiliser of `iI₂` in `Sp(4, ℤ)` has 32 elements
@@ -12,6 +14,8 @@ matrices `U = X + iY` (`M = (X Y; −Y X)`). For `g = 2`:
 * `ncard_stabiliser_two`: **`#{M ∈ Sp(4, ℤ) : Q̃(M) = 0} = 32`**, the automorphism group of
   `E_i × E_i` with its product polarisation.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

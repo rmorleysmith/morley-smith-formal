@@ -1,5 +1,7 @@
-import TauTrack.PsiRankinSelberg.RankinHecke
-import TauTrack.Zeta12.TateGlobal
+module
+
+public import TauTrack.PsiRankinSelberg.RankinHecke
+public import TauTrack.Zeta12.TateGlobal
 
 /-!
 # Stage 6: the analytic sign is Tate's root number
@@ -23,6 +25,8 @@ So the root number found analytically, by unfolding the dual Rankin–Selberg in
 orbits of `Γ₀(144)` (stage 5(c)), is the root number given by the Gauss sum of the finite part
 `χ_f` of `ψ` and its infinity type (S68).
 -/
+
+@[expose] public section
 
 open Complex
 open UpperHalfPlane hiding I

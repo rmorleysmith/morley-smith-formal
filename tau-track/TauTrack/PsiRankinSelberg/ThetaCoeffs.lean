@@ -1,8 +1,10 @@
-import TauTrack.PsiRankinSelberg.HeckeLadder
-import TauTrack.PsiRankinSelberg.HeckeSplit
-import TauTrack.LatticeLadder.AtIMultiplicativeInstance
-import TauTrack.LatticeLadder.AtRhoMultiplicative
-import Mathlib.NumberTheory.Zsqrtd.QuadraticReciprocity
+module
+
+public import TauTrack.PsiRankinSelberg.HeckeLadder
+public import TauTrack.PsiRankinSelberg.HeckeSplit
+public import TauTrack.LatticeLadder.AtIMultiplicativeInstance
+public import TauTrack.LatticeLadder.AtRhoMultiplicative
+public import Mathlib.NumberTheory.Zsqrtd.QuadraticReciprocity
 
 /-!
 # The coefficients of `f₁` and `f₂` as Hecke sequences
@@ -41,6 +43,8 @@ At `2` and `3`, `a_{pᵉ} = 0` for `e ≥ 1` (the conductor of `Φ₁` is `(2 + 
 Euler factor there. The sums `coeffB` miss `b_3 = −3`, because primary means `≡ 1 mod 3`; this does
 not affect `D(s)`.
 -/
+
+@[expose] public section
 
 open Finset
 

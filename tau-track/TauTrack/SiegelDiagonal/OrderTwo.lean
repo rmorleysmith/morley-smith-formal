@@ -1,9 +1,11 @@
-import TauTrack.SiegelDiagonal.WeightTwelve
-import TauTrack.Siegel.PhiTenForm
-import TauTrack.Siegel.JacobiHolomorphic
-import TauTrack.Siegel.SiegelPhi
-import TauTrack.RamanujanTau.Basic
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import TauTrack.SiegelDiagonal.WeightTwelve
+public import TauTrack.Siegel.PhiTenForm
+public import TauTrack.Siegel.JacobiHolomorphic
+public import TauTrack.Siegel.SiegelPhi
+public import TauTrack.RamanujanTau.Basic
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-!
 # Igusa's `χ₁₀` vanishes to order exactly two on the diagonal
@@ -26,6 +28,8 @@ S73 round 3, target 1 (the unpublished plan of S73). The June genus-2 model ran 
 Classical: the order-two vanishing of `χ₁₀` along the Humbert surface `H₁` with leading term
 `Δ(τ)Δ(τ′)z²` (Igusa 1962; see also Gritsenko–Nikulin 1997); here the index-one slice of it.
 -/
+
+@[expose] public section
 
 open Matrix Complex ModularForm Filter Topology
 open scoped Real MatrixGroups UpperHalfPlane

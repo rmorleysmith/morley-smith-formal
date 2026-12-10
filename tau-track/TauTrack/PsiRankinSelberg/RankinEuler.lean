@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.RankinL
+module
+
+public import TauTrack.PsiRankinSelberg.RankinL
 
 /-!
 # The Euler product of `L(f₁ ⊗ f₂, t)`
@@ -22,6 +24,8 @@ where `S_p(T) = 1 − e₁T + e₂T² − e₃T³ + e₄T⁴ = ∏_{i,j}(1 − �
   polynomial are finite shifts.
 * The factor `(1 − η(p)p^{3−2t})^{−1}` of `L(η, 2t − 3)` cancels the right side.
 -/
+
+@[expose] public section
 
 open Complex Finset
 open UpperHalfPlane hiding I

@@ -1,5 +1,7 @@
-import TauTrack.LatticeLadder.AtIEulerProduct
-import TauTrack.LatticeLadder.RungForms
+module
+
+public import TauTrack.LatticeLadder.AtIEulerProduct
+public import TauTrack.LatticeLadder.RungForms
 
 /-!
 # The `L`-functions of the rungs at `i` as Euler products
@@ -23,6 +25,8 @@ overflow while it replayed the warnings of the imported modules; `allowNonModule
 lakefile removes those warnings (`scripts/build_tau_track.sh` also sets
 `LEAN_MAIN_USE_THREAD=1 LEAN_STACK_SIZE_KB=2097152`). S56 stage 4(d).
 -/
+
+@[expose] public section
 
 open Complex ModularForm CongruenceSubgroup
 

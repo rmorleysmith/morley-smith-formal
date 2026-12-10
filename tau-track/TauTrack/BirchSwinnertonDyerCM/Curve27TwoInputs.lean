@@ -1,6 +1,8 @@
-import TauTrack.BirchSwinnertonDyerCM.EulerCoeff
-import TauTrack.BirchSwinnertonDyerCM.Hecke27
-import TauTrack.BirchSwinnertonDyerCM.Period27
+module
+
+public import TauTrack.BirchSwinnertonDyerCM.EulerCoeff
+public import TauTrack.BirchSwinnertonDyerCM.Hecke27
+public import TauTrack.BirchSwinnertonDyerCM.Period27
 
 /-!
 # BSD for 27a3 (`y² + y = x³`) from two inputs
@@ -21,6 +23,8 @@ Results:
 The two inputs are not proved here. The central value is checked numerically to 30 digits
 (`scripts/numerics/s56_bsd27.py`); for `Ш` the source is Rubin's theorem on CM curves.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

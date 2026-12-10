@@ -1,5 +1,7 @@
-import TauTrack.Siegel.JacobiUnique
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+module
+
+public import TauTrack.Siegel.JacobiUnique
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 
 /-!
 # Level-one `q`-series with an `S`-law are cusp forms
@@ -16,6 +18,8 @@ gives:
 * `coef_eq_of_hasSum_one`: the coefficients of such a series are unique (from the two-variable
   `coef_eq_of_hasSum_two`, with the series put at `r = 0`).
 -/
+
+@[expose] public section
 
 open Complex ModularForm Filter Topology
 open UpperHalfPlane hiding I

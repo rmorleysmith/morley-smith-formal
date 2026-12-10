@@ -1,4 +1,6 @@
-import TauTrack.LatticeWalks.IsotropicWalk
+module
+
+public import TauTrack.LatticeWalks.IsotropicWalk
 
 /-!
 # Ribet's lemma for an isotropic plane in every residue characteristic
@@ -24,6 +26,8 @@ complements and so needs `2 ≠ 0` in `k`. Here nothing is divided by `2`.
 * `isotropic_ribet_co_witness`, `isotropic_ribet_co_witness_genusThree`: the congruence monoid
   satisfies every hypothesis, with no condition on `2`.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix
 

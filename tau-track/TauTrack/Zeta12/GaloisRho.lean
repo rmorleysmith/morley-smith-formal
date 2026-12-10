@@ -1,6 +1,8 @@
-import TauTrack.GaussianSurface.GaloisTate
-import TauTrack.CMCurves.KunnethTrace27Form
-import TauTrack.LatticeLadder.PlanePowers
+module
+
+public import TauTrack.GaussianSurface.GaloisTate
+public import TauTrack.CMCurves.KunnethTrace27Form
+public import TauTrack.LatticeLadder.PlanePowers
 
 /-!
 # The Galois side for `E_ρ × E_ρ`: the `χ₋₃` row of the table
@@ -49,6 +51,8 @@ The reading of `frobClassRho p` as Frobenius on cohomology classes is the same r
 Credits: Deuring (CM reduction); Tate (1965) for the conjecture whose shape this is.
 ZETA12 task 1 (an unpublished working note).
 -/
+
+@[expose] public section
 
 open Polynomial
 

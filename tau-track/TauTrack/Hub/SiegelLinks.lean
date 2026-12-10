@@ -1,4 +1,6 @@
-import TauTrack.Hub.SiegelCayley
+module
+
+public import TauTrack.Hub.SiegelCayley
 
 /-!
 # Link-ups of the genus-`g` Cayley frame
@@ -20,6 +22,8 @@ Continuing `SiegelCayley` (`P̃ = (A + D) + i(B − C)`, `Q̃ = (A − D) − i(
   is a function of the point `M(iI_g)`. `Qt_unitary_mul`, `energy_unitary_mul`: `E(UM) = U E(M) Uᴴ`.
 * `energy_isHermitian`, `Pt_Pt_eq`: `E` is Hermitian and `P̃P̃ᴴ = 4 + E`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

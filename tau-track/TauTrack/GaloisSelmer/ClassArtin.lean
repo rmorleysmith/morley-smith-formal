@@ -1,5 +1,7 @@
-import TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.Reciprocity
-import TauCeti.NumberTheory.NumberField.Global.RayClass.Basic
+module
+
+public import TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.Reciprocity
+public import TauCeti.NumberTheory.NumberField.Global.RayClass.Basic
 
 /-!
 # The Artin map on ideal classes is Galois-equivariant (S74 §3g)
@@ -24,6 +26,8 @@ Consequence (`cocycle_eq_zero_of_classGroup_eigen`): a cocycle `z` of `Gal(L/ℚ
 (Herbrand, `Herbrand.lean`), `z` vanishes on `Gal(L/F)`. This is the class-field-theory step of
 Herbrand's direction of the Herbrand–Ribet theorem, in cohomological form.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.ClassFieldTheory TauCeti.GlobalNumberFields
 open scoped Pointwise nonZeroDivisors
@@ -50,7 +54,9 @@ theorem classArtin_mk0_isArithFrobAt (I : (Ideal (𝓞 F))⁰) (Q : Ideal (𝓞 
   set J := integralIdealsPrimeToOneEquiv.symm I
   have hJ : ClassGroup.mk0 I = oneEquivClassGroup (idealClass (Modulus.one F) J) := by
     rw [oneEquivClassGroup_idealClass, Equiv.apply_symm_apply]
-  have : Q.LiesOver (J : Ideal (𝓞 F)) := ‹Q.LiesOver I.1›
+  have : Q.LiesOver (J : Ideal (𝓞 F)) := by
+    rw [integralIdealsPrimeToOneEquiv_symm_apply_coe]
+    exact ‹Q.LiesOver I.1›
   simp only [classArtin, MonoidHom.coe_comp, Function.comp_apply, hJ]
   convert isArithFrobAt_rayClassArtinMap_idealClass h J Q
   exact oneEquivClassGroup.symm_apply_apply _
@@ -173,7 +179,9 @@ theorem classArtin_mk0_smul_of_isPrime (τ : L ≃ₐ[ℚ] L) (P : Ideal (𝓞 F
   have H2 := isArithFrobAt_conjAut (classArtin_mk0_isArithFrobAt h ⟨P, hP⟩ Q) τ
   have : (τ • Q).LiesOver
       ((integralIdealsPrimeToOneEquiv.symm I' : integralIdealsPrimeTo (Modulus.one F)) :
-        Ideal (𝓞 F)) := hQ
+        Ideal (𝓞 F)) := by
+    rw [integralIdealsPrimeToOneEquiv_symm_apply_coe]
+    exact hQ
   have : Algebra.IsUnramifiedAt (𝓞 F) (τ • Q) :=
     h.isUnramifiedAt_of_integralIdealsPrimeTo (integralIdealsPrimeToOneEquiv.symm I') (τ • Q)
   exact NumberField.isArithFrobAt_eq_of_isUnramifiedAt H1 H2

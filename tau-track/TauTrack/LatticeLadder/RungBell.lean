@@ -1,7 +1,9 @@
-import TauTrack.LatticeLadder.AtIEulerFactors
-import TauTrack.LatticeLadder.AtRhoMultiplicative
-import TauTrack.CauchyDirichlet.Bell
-import Mathlib.NumberTheory.LegendreSymbol.ZModChar
+module
+
+public import TauTrack.LatticeLadder.AtIEulerFactors
+public import TauTrack.LatticeLadder.AtRhoMultiplicative
+public import TauTrack.CauchyDirichlet.Bell
+public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
 /-!
 # The local factors of the rungs, and the rungs as formal Euler products
@@ -26,6 +28,8 @@ At `ρ`, the `j`-th rung `r_j(n)/2` (`rhoFun j`, over `ℚ`; `χ₋₃(p) = (p/3
 
 This supplies the closed form of the local factor that `LatticeLadder/AtIEulerProduct.lean` left underived.
 -/
+
+@[expose] public section
 
 open ArithmeticFunction PowerSeries ZMod
 

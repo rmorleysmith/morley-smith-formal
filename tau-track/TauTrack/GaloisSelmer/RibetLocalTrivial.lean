@@ -1,5 +1,7 @@
-import TauTrack.GaloisSelmer.RibetLocalGalois
-import Mathlib.NumberTheory.Bernoulli
+module
+
+public import TauTrack.GaloisSelmer.RibetLocalGalois
+public import Mathlib.NumberTheory.Bernoulli
 
 /-!
 # Locally trivial at `q` iff unramified at `q`
@@ -36,6 +38,8 @@ argued in `docs/S74-GALOIS-SELMER.md` from Fontaine–Laffaille at `ℓ` and Her
 Classical: `H¹_ur(K_v, M) = M/(Frob − 1)M` for unramified `M` (Serre, *Galois cohomology*,
 II.5.5; Neukirch–Schmidt–Wingberg (7.2.15)) `[memory]`. Here only the cocycle computation is used.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix groupCohomology
 open TauCeti ValuativeRel

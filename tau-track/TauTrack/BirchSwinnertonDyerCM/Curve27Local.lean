@@ -1,7 +1,11 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduction
-import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralReduction
-import TauTrack.BirchSwinnertonDyer.Curve11
-import TauTrack.ParityDescent.Rank27
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TorsionReduction
+public import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralReduction
+public import TauTrack.BirchSwinnertonDyer.Curve11
+public import TauTrack.ParityDescent.Rank27
+import TauCeti.Data.Nat.Prime.IntCast
+import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 
 /-!
 # The local data of `y² + y = x³` (Cremona 27a3, LMFDB 27.a4): Tamagawa product 1, torsion of order 3
@@ -26,6 +30,8 @@ The method is that of S48 stages 12(b)–12(d) for 11a1 (`BirchSwinnertonDyer/To
 Tate's algorithm, the Tamagawa numbers and the reduction of torsion are TauCeti's.
 S56 stage 6 (the unpublished plan of S56).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.WorkedExamples
 open scoped WithZero
@@ -143,7 +149,7 @@ theorem isTateTerminal_curve27_integer :
     (Int.castRingHom 𝒪[primeThree.adicCompletion ℚ]) (s := .II)
     (fun n x => by simpa using hdvd n x)).2
     (by
-      simp only [IsTateTerminal, variableChange_def, b₂]
+      simp only [isTateTerminal_II, variableChange_def, b₂]
       norm_num)
   simpa using h
 
@@ -178,7 +184,7 @@ theorem tamagawaNumberAt_curve27_primeThree : E27Q.tamagawaNumberAt primeThree =
     exact isTateTerminal_curve27_integer
   rw [tamagawaNumber_eq_tateLocalIndex (W₀.baseChange Kv) (valuation (primeThree.adicCompletion ℚ)) hϖ
     (s := .II) hterm]
-  rfl
+  exact tateLocalIndex_II
 
 /-- **The Tamagawa product of `y² + y = x³` is 1.** -/
 theorem tamagawaProduct_curve27 : E27Q.tamagawaProduct (R := ℤ) = 1 := by
@@ -200,6 +206,9 @@ instance isElliptic_curve27_zmod_five : (curve27a3.map (Int.castRingHom (ZMod 5)
 instance isElliptic_curve27_zmod_seven : (curve27a3.map (Int.castRingHom (ZMod 7))).IsElliptic := by
   rw [isElliptic_iff]
   decide
+
+local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
+local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 
 /-- **`y² + y = x³` has 6 points over `𝔽₅`**, with the point at infinity. -/
 theorem card_point_curve27_zmod_five :

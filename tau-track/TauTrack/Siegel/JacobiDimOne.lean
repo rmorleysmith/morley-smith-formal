@@ -1,5 +1,7 @@
-import TauTrack.Siegel.LevelOneSeries
-import TauTrack.Siegel.PhiTenForm
+module
+
+public import TauTrack.Siegel.LevelOneSeries
+public import TauTrack.Siegel.PhiTenForm
 
 /-!
 # `J^cusp_{10,1}` is a line: every cusp form of weight 10 and index 1 is a multiple of `φ_{10,1}`
@@ -26,6 +28,8 @@ The termwise derivative of `Σ aᵢ e^{wᵢ z}` is `hasDerivAt_tsum_exp` (Mathli
 
 Credits: Eichler–Zagier (1985), Theorem 3.4 (`J_{k,1} ↪ M_k ⊕ S_{k+2}`) and Theorem 3.6.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

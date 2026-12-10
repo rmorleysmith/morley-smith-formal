@@ -1,6 +1,8 @@
-import TauTrack.LatticeLadder.AtI
-import TauTrack.LatticeLadder.SigmaThree
-import TauTrack.LatticeCounts.LambertChi4
+module
+
+public import TauTrack.LatticeLadder.AtI
+public import TauTrack.LatticeLadder.SigmaThree
+public import TauTrack.LatticeCounts.LambertChi4
 
 /-!
 # The ladder at `i`: rungs 3 and 4
@@ -22,6 +24,8 @@ The lattice points are `α = −m + 2k·i`, `m ≡ 2k − 1 (mod 4)`, of norm `N
 
 S56 stage 2 at `i` (the unpublished plan of S56).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 
@@ -352,7 +356,7 @@ theorem rescale_gaussT : rescale (-1 : ℤ) gaussT = psiT := by
 
 theorem constantCoeff_pent : constantCoeff (pentagonalSeries ℤ) = 1 := by
   have h := coeff_pentagonalSeries_pentagonal (R := ℤ) 0
-  have h0 : pentagonal 0 = 0 := by decide
+  have h0 : pentagonal 0 = 0 := by simp [pentagonal_def]
   rw [h0, coeff_zero_eq_constantCoeff_apply] at h
   rw [h]; simp
 

@@ -1,4 +1,8 @@
-import TauTrack.GaloisSelmer.KummerPlane
+module
+
+public import TauTrack.GaloisSelmer.KummerPlane
+import Mathlib.RingTheory.RootsOfUnity.Lemmas
+import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
 /-!
 # The Selmer line inside the `ω⁻³` plane (S74 §3j)
@@ -24,6 +28,8 @@ strict at `ℓ` inside it: if `W₂ W₁ˣ gˡ = 1 + ℓ (1 − ζ)² β(ζ) + �
 
 The examples (`ℓ = 13`, `x = 3`; `ℓ = 61`, `x = 31`) are in `KummerLineData.lean`.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.RestrictedRamification TauCeti.ContCohomology IsDedekindDomain
   IsCyclotomicExtension.Rat
@@ -605,6 +611,7 @@ theorem charLocalRes_eq_zero_of_congr (hℓ2 : ℓ ≠ 2) {t : 𝓞 F₀} (ht : 
         (by rw [← map_pow, hVw]; exact hfixF _ (algebraMap_ringOfIntegers_mem w))
         (hu ▸ norm_sub_one_lt_of_eq hℓ.out hℓ2 hζM (norm_natCast_lt_one_sepClosure hℓ.out hv)
           (norm_lEval_le_one hζ1 β) (norm_eval₂_int_le_one hζ1 r) rfl)
+    rw [localToGaloisGroupS_eq_restrictionS]
     show (show κ from c.1 (restrictionS ℚ Ω S n)) = 0
     rw [hc n hn, kummerLog, hfix, div_self hV0, kdlog_one hζ, map_zero]
   · rw [Nat.cast_sub hℓ.out.one_le, CharP.cast_eq_zero, Nat.cast_one, zero_sub]

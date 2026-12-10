@@ -1,5 +1,7 @@
-import TauTrack.GaloisSelmer.KummerLineData
-import TauTrack.GaloisSelmer.RibetSelmerOrder
+module
+
+public import TauTrack.GaloisSelmer.KummerLineData
+public import TauTrack.GaloisSelmer.RibetSelmerOrder
 
 /-!
 # The Ribet class on the Kummer line (S74 §3j, corollary)
@@ -27,6 +29,8 @@ The inputs on `ρ` are those of `RibetSelmerOrder.lean`: `ρ` and its Eisenstein
 condition `hspan` (Ribet 1977), and the ordinary line at `ℓ` (Wiles 1988). The Kummer side has no
 hypotheses beyond the defining properties of `c₁`, `c₂`.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.RestrictedRamification TauCeti.ContCohomology IsDedekindDomain
   IsLocalRing Matrix

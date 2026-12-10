@@ -1,7 +1,9 @@
-import TauTrack.LevelThirtySeven.Shells
-import TauTrack.ManinSymbols.HeckeRelation
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
+module
+
+public import TauTrack.LevelThirtySeven.Shells
+public import TauTrack.ManinSymbols.HeckeRelation
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
 
 /-!
 # `form37a` is a cusp form
@@ -24,6 +26,8 @@ at both.
 
 S52 step 3(c) (`docs/batches/S52-progress.md`, CS-L37).
 -/
+
+@[expose] public section
 
 open Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup TauCeti
 open Filter Topology

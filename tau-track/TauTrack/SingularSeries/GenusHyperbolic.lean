@@ -1,4 +1,6 @@
-import TauTrack.SingularSeries.GenusClimb
+module
+
+public import TauTrack.SingularSeries.GenusClimb
 
 /-!
 # S65: the rank sums climb by hyperbolic planes
@@ -26,6 +28,8 @@ Katsurada's good factor in every degree (`rankPoly_stack_odd`, `rankPoly_stack_s
 `rankPoly_stack_nonsplit`), and `siegel_poly_eq_rankPoly` identifies `P_A` with the local Siegel
 series `1 + Σ c_j X^j` at a good prime.
 -/
+
+@[expose] public section
 
 open Matrix Finset Complex
 open scoped Real

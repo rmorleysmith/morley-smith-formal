@@ -1,4 +1,6 @@
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import Mathlib.Data.Fin.VecNotation
 
 /-!
 # Reflection certificates for the roots of `D₁₆⁺` and `E₈ = D₈⁺`
@@ -9,6 +11,8 @@ read in order from the base root `(0, 1, true, false)` (that is `e₀ − e₁`)
 A raw integral code `(i, j, s, t)` stands for `±eᵢ ± eⱼ` (`true = +`); a raw half code is the sign
 vector of `(±½)⁸`. The checks are in `TauTrack.Hub.D4Count`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.D4Certs
 

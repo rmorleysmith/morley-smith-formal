@@ -1,5 +1,7 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeDualKernel
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Local
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeDualKernel
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Local
 
 /-!
 # The local condition of `φ̂` at 3 is trivial
@@ -21,6 +23,8 @@ locally trivial at 3.
 * `natCard_localCondition_dual_phi27_primeThree`: `#H¹_φ̂(ℚ₃) = 1`.
 * `natCard_localCondition_phi27_primeThree`: `#H¹_φ(ℚ₃) = 9`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain TauCeti TauCeti.ContCohomology ValuativeRel
 

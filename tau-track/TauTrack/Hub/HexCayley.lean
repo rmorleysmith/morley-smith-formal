@@ -1,4 +1,6 @@
-import TauTrack.Hub.CayleyFrame
+module
+
+public import TauTrack.Hub.CayleyFrame
 
 /-!
 # The Cayley transform of `SL₂(ℤ)` at the hexagonal point `ρ`
@@ -27,6 +29,8 @@ This file proves:
 * `cosh_dist_rho_smul`: `cosh d(ρ, γ ρ) = 1 + N(B̃)/6`, so the hexagonal frame energy
   `n = N(B̃)/4 = N_{ℤ[ρ]}(√−3 β)` is `3(cosh d − 1)/2 = 3 sinh²(d/2)`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.HexCayley
 

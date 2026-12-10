@@ -1,5 +1,8 @@
-import TauTrack.PsiRankinSelberg.F1Form
-import TauTrack.PsiRankinSelberg.EisensteinDual
+module
+
+public import TauTrack.PsiRankinSelberg.F1Form
+public import TauTrack.PsiRankinSelberg.EisensteinDual
+import TauCeti.Analysis.Complex.Sqrt
 
 /-!
 # The Fricke involution on the eta quotients of `f₁` and `f₂`
@@ -24,6 +27,8 @@ the other cusps of `Γ₀(144)`; the first symmetry needed to reach them is the 
 
 Standard axioms only.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup
@@ -150,8 +155,7 @@ theorem etaF_fricke (r r' : ℕ → ℤ) (hr hr') (hrr : ∀ δ ∈ Nat.divisors
     (z : ℍ) :
     etaF r hr (negInvPt (ShimuraLink.scalePt 144 z)) =
       -(frickeC 144 r : ℂ) * (z : ℂ) ^ 2 * etaF r' hr' z := by
-  change etaQuotient 144 r ((negInvPt (ShimuraLink.scalePt 144 z) : ℍ) : ℂ) =
-    _ * etaQuotient 144 r' (z : ℂ)
+  simp only [etaF, coe_etaQuotientCuspForm]
   rw [coe_frickePt, etaQuotient_fricke (by norm_num) r 2 (by rw [rF_sum r hr]; norm_num) z.im_pos,
     etaQuotient_apply, etaQuotient_apply, Finset.prod_congr rfl fun δ hδ ↦ by rw [hrr δ hδ]]
   linear_combination (frickeC 144 r : ℂ) * (z : ℂ) ^ 2 *
@@ -181,6 +185,7 @@ theorem formF4_fricke (z : ℍ) :
 theorem eta26Form_fricke (z : ℍ) :
     eta26Form (negInvPt (ShimuraLink.scalePt 144 z)) =
       ((24 * Real.sqrt 3 : ℝ) : ℂ) * (1728 * I * (z : ℂ) ^ 3) * eta26Form (ShimuraLink.scalePt 12 z) := by
+  simp only [eta26Form, coe_etaQuotientCuspForm]
   change etaQuotient 12 r12 ((negInvPt (ShimuraLink.scalePt 144 z) : ℍ) : ℂ) =
     _ * etaQuotient 12 r12 (((12 : ℕ) : ℂ) * z)
   have h12 : (0 : ℝ) < (((12 : ℕ) : ℂ) * z).im := by

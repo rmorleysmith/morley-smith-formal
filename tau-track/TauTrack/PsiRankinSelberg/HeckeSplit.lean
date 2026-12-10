@@ -1,5 +1,7 @@
-import Mathlib
-import TauTrack.Zeta12.JacobiHecke
+module
+
+public import Mathlib
+public import TauTrack.Zeta12.JacobiHecke
 
 /-!
 # The Hecke character of `P` splits over `ℚ(i)` and `ℚ(ρ)`
@@ -36,6 +38,8 @@ corollaries `jacobi_split_*` join this to the Jacobi sums of `JacobiHecke`: for 
 `α₁α₂α₉ = Φ₁(N₁π₁₃) Φ₂(N₂π₁₃)`. The other twist `ω₁⁵ = ω₁ · (χ₋₃ ∘ N)` also works; it gives the same
 L-function because `f₂` has CM by `ℚ(√−3)` (`scripts/numerics/zeta12_rankin_split.py`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.PsiRankinSelberg.HeckeSplit
 

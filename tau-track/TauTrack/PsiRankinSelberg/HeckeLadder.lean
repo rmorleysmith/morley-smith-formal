@@ -1,5 +1,7 @@
-import TauTrack.LatticeLadder.Multiplicative
-import TauTrack.PsiRankinSelberg.LocalRankin
+module
+
+public import TauTrack.LatticeLadder.Multiplicative
+public import TauTrack.PsiRankinSelberg.LocalRankin
 
 /-!
 # Lattice sums of a multiplicative weight: Hecke sequences at every prime
@@ -26,6 +28,8 @@ of `q^N`, and:
 Hecke's theorem that the theta coefficients of a Grössencharakter are multiplicative is classical;
 the statements here are for the lattice sums of the corpus, with the fibre lemmas of `LadderMul`.
 -/
+
+@[expose] public section
 
 open Finset
 

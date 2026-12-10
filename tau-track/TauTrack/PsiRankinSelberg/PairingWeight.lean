@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.EtaCharMul
+module
+
+public import TauTrack.PsiRankinSelberg.EtaCharMul
 
 /-!
 # The Shimura integrand: weights differing by one, characters multiplying
@@ -22,6 +24,8 @@ makes `H(z) y^{−1} E_φ(z, s)` invariant under `Γ₀(N)`.
 TauCeti's `functionCharSpace`.
 -/
 
+@[expose] public section
+
 open TauCeti TauCeti.ModularForm UpperHalfPlane ModularGroup CongruenceSubgroup
 open scoped UpperHalfPlane MatrixGroups ComplexConjugate
 
@@ -38,7 +42,7 @@ omit [NeZero N] in
 theorem charSpace_smul {k : ℤ} {χ : (ZMod N)ˣ →* ℂˣ} {f : ℍ → ℂ}
     (hf : f ∈ functionCharSpace k χ) (γ : Gamma0 N) (z : ℍ) :
     f ((γ : SL(2, ℤ)) • z) = chiAt χ γ * denom (γ : SL(2, ℤ)) z ^ k * f z := by
-  have h := congrFun (hf γ) z
+  have h := congrFun ((mem_functionCharSpace_iff _ _ _).mp hf γ) z
   rw [show Matrix.SpecialLinearGroup.mapGL ℝ (γ : SL(2, ℤ)) = ((γ : SL(2, ℤ)) : GL (Fin 2) ℝ)
     from rfl, ← ModularForm.SL_slash, ModularForm.SL_slash_apply, Pi.smul_apply, smul_eq_mul] at h
   have hD : denom (γ : SL(2, ℤ)) z ≠ 0 := denom_ne_zero _ z

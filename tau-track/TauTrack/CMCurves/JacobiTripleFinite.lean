@@ -1,8 +1,11 @@
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Eval.Coeff
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+import Mathlib.Algebra.Order.Ring.Abs
 
 /-!
 # Jacobi's triple product, the finite form
@@ -27,6 +30,8 @@ identity, `TauCeti.hasSum_qTheta_mul_tprod_one_sub_pow` (`Analysis/SpecialFuncti
 `‖q‖ < 1` in a complete normed field); this file is a finite, formal version over any commutative ring,
 used for coefficient identities in `ℤ⟦X⟧` at level 32 (CS-C4-32 in `docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open Polynomial Finset
 

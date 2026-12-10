@@ -1,5 +1,7 @@
-import TauTrack.ExteriorBridge.MaskBridge
-import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
+module
+
+public import TauTrack.ExteriorBridge.MaskBridge
+public import TauCeti.LinearAlgebra.ExteriorPower.WedgePairing
 
 /-!
 # The wedge of the bitmask model is the product of the exterior algebra
@@ -24,6 +26,8 @@ identifies the model's wedge with TauCeti's `exteriorPower.wedge`.
 
 S52 queue row 8(c) (`docs/batches/S52-progress.md`, sheet CS-Bridge).
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.ExteriorAlgebra TauTrack.HodgeOnPowers.CodimTwo
 

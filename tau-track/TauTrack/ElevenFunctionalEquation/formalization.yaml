@@ -45,14 +45,14 @@ sources:
     authors:
       - "Fred Diamond"
       - "Jerry Shurman"
-    id: "Graduate Texts in Mathematics 228, Springer, 2005, Theorem 5.10.2"
+    id: "Graduate Texts in Mathematics 228, Springer, 2005, Theorem 5.10.2, doi:10.1007/978-0-387-27226-9"
     type: "book"
     relationship: "independently-proves"
     note: >-
       The functional equation of the L-function of an eigenvector of the Fricke involution on
-      Γ₁(N), with sign determined by the eigenvalue. The citation, including the theorem number,
-      is the one given in TauCeti's module on the sign of the functional equation; the book was
-      not consulted for this file.
+      Γ₁(N), with sign determined by the eigenvalue. Book DOI checked against Crossref on
+      9 December 2026; the theorem number is the one given in TauCeti's module on the sign of the
+      functional equation, and the book itself was not consulted for this file.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "LMFDB, newform 11.2.a.a"

@@ -1,9 +1,11 @@
-import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
-import TauCeti.RingTheory.AdjoinRoot.Basic
-import TauTrack.Zeta12.Rank32
-import TauTrack.Zeta12.Rank432b
-import TauTrack.Zeta12.RankFermat
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
+public import TauCeti.RingTheory.AdjoinRoot.Basic
+public import TauTrack.Zeta12.Rank32
+public import TauTrack.Zeta12.Rank432b
+public import TauTrack.Zeta12.RankFermat
 
 /-!
 # Rank over a quadratic extension: `rank E(L) = rank E(K) + rank Eᴸ(K)`
@@ -55,6 +57,8 @@ the rank of `E` (the trivial character) plus that of its `χ_d`-twist. For a qua
 this is the rank as a sum over the two characters of `Gal(L/K)`; for `ℚ(ζ₁₂)` the theorem is applied
 twice (a tower of quadratic extensions), not as a general sum over characters.
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve Module
 open TauTrack.ParityDescent (curve27a3 curve27a3Model variableChange27 variableChange27_smul
@@ -299,7 +303,8 @@ theorem rtsScaleTwo_smul_quadraticTwistOf (h2 : (2 : K) ≠ 0) (a b d : K) :
     rtsScaleTwo h2 • (⟨0, 0, 0, a, b⟩ : WeierstrassCurve K).quadraticTwistOf 0 (-d)
       = ⟨0, 0, 0, d ^ 2 * a, d ^ 3 * b⟩ := by
   ext <;> simp only [rtsScaleTwo, variableChange_a₁, variableChange_a₂, variableChange_a₃,
-    variableChange_a₄, variableChange_a₆, quadraticTwistOf, Units.val_inv_eq_inv_val,
+    variableChange_a₄, variableChange_a₆, a₁_quadraticTwistOf, a₂_quadraticTwistOf,
+    a₃_quadraticTwistOf, a₄_quadraticTwistOf, a₆_quadraticTwistOf, Units.val_inv_eq_inv_val,
     Units.val_mk0] <;> field_simp <;> ring
 
 /-- **Rank zero over `K(√d)` for a short Weierstrass curve** `y² = x³ + ax + b`, from rank zero over
@@ -319,7 +324,7 @@ omit [DecidableEq K] in
 /-- The twist of `y² + y = x³` by `(0, −d)` is `y² = x³ + 16d³`. -/
 theorem quadraticTwistOf_curve27a3 (d : K) :
     (curve27a3.baseChange K).quadraticTwistOf 0 (-d) = ⟨0, 0, 0, 0, 16 * d ^ 3⟩ := by
-  ext <;> simp [quadraticTwistOf, curve27a3]
+  ext <;> simp [curve27a3]
   ring
 
 omit [DecidableEq K] [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] in

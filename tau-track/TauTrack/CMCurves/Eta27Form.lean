@@ -1,6 +1,8 @@
-import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
-import TauTrack.EtaQuotients.PairForm
-import TauTrack.CMCurves.Modularity27
+module
+
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.Nebentypus
+public import TauTrack.EtaQuotients.PairForm
+public import TauTrack.CMCurves.Modularity27
 
 /-!
 # `y² + y = x³` and the cusp form `η(3z)²η(9z)²` of level 27: the same coefficients at every prime
@@ -18,6 +20,8 @@ The proof uses no modularity theorem: the curve side is a cubic Jacobi sum (`CMC
 
 S54 strand C, stages 2(a) and 4 at level 27 (the unpublished plan of S54, CS-C4-27).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup
@@ -50,7 +54,7 @@ noncomputable def eta27Form : CuspForm ((Gamma1 27).map (mapGL ℝ)) (2 : ℤ) :
 /-- The value of the cusp form: `η(3τ)²·η(9τ)²`. -/
 theorem eta27Form_apply (τ : ℍ) :
     eta27Form τ = η (3 * (τ : ℂ)) ^ 2 * η (9 * (τ : ℂ)) ^ 2 := by
-  change etaQuotient 27 r27 (τ : ℂ) = _
+  simp only [eta27Form, coe_etaQuotientCuspForm]
   rw [etaQuotient_apply, divisors_27]
   norm_num [r27, Finset.prod_insert]
 

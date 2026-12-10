@@ -1,4 +1,6 @@
-import TauTrack.LatticeCounts.LambertChi3
+module
+
+public import TauTrack.LatticeCounts.LambertChi3
 
 /-!
 # The Lambert series of `χ₋₄`
@@ -16,6 +18,8 @@ S56 direction 4 at `i` (the unpublished plan of S56).
 
 Batch S54 (`docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

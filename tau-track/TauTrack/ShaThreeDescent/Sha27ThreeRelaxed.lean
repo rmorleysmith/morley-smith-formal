@@ -1,5 +1,7 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeSelmerDual
-import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Comparison
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeSelmerDual
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.SelmerStructure.Comparison
 
 /-!
 # The `φ̂`-Selmer group of 27a1 relaxed at 3 has at most three classes
@@ -20,6 +22,8 @@ infinite group would be `0`).
 * `h1MuThree_mem_range_of_mem_relaxedSelmerDual`: `ε_* c = κ(3^k)` for some `k < 3`.
 * `natCard_relaxedSelmerDual_le`: `#Sel_φ̂^{3} ≤ 3`; `finite_relaxedSelmerDual`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField

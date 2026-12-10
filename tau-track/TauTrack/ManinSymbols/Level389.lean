@@ -1,4 +1,7 @@
-import TauTrack.ManinSymbols.LinearSystem
+module
+
+public import TauTrack.ManinSymbols.LinearSystem
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Level 389: the integral from `0` to `i∞` vanishes for the eigenvalue `−2`
@@ -15,6 +18,8 @@ here by the kernel (`decide +kernel`).
 
 S52 step 2(d) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

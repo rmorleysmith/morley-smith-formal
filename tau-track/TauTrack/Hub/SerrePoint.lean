@@ -1,5 +1,7 @@
-import TauTrack.Hub.ThetaPoisson
-import TauTrack.Schottky.CuspForm
+module
+
+public import TauTrack.Hub.ThetaPoisson
+public import TauTrack.Schottky.CuspForm
 
 /-!
 # The Serre point: `Θ_L(Z) = θ(Z ⊗ G)`
@@ -26,6 +28,8 @@ So `J⁽⁴⁾` compares the thetanulls of the two 64-dimensional abelian variet
 appendix to K. Lauter, Compositio Math. 134 (2002)); the Kronecker period matrix is the standard one
 for `E ⊗ L`. Review the unpublished review of 2026-12-04, steps B3 and B4.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 
@@ -133,14 +137,29 @@ theorem basisGram_gramRealBasis {ι V : Type*} [Fintype ι] [DecidableEq ι] [Ad
   rw [← integralForm_cast, integralForm_ofGramMatrix_apply]
   simp
 
+noncomputable def realModelBasisCast {L₁ L₂ : TauCeti.IntegralLattice (Fin 8 → ℚ)}
+    (h : L₁ = L₂) (hM₁ : L₁.IsPosDef) (hM₂ : L₂.IsPosDef)
+    (b : Module.Basis (Fin 8) ℤ (L₂.realModel hM₂)) :
+    Module.Basis (Fin 8) ℤ (L₁.realModel hM₁) := by
+  subst h; exact b
+
+theorem basisGram_realModelBasisCast {L₁ L₂ : TauCeti.IntegralLattice (Fin 8 → ℚ)}
+    (h : L₁ = L₂) (hM₁ : L₁.IsPosDef) (hM₂ : L₂.IsPosDef)
+    (b : Module.Basis (Fin 8) ℤ (L₂.realModel hM₂)) :
+    basisGram (realModelBasisCast h hM₁ hM₂ b) = basisGram b := by
+  subst h; rfl
+
 /-- The simple-root basis of `E₈` (TauCeti's real model of `CartanMatrix.E 8`), the coordinates of
 `Hub/E8Hurwitz.lean`. -/
 noncomputable def e8RootBasis : Module.Basis (Fin 8) ℤ ΛE₈ :=
-  gramRealBasis (Pi.basisFun ℚ (Fin 8)) C₈ (CartanMatrix.E_isSymm 8) isPosDef_typeE₈RootLattice
+  realModelBasisCast typeE₈RootLattice_def isPosDef_typeE₈RootLattice
+    (typeE₈RootLattice_def ▸ isPosDef_typeE₈RootLattice)
+    (gramRealBasis (Pi.basisFun ℚ (Fin 8)) C₈ (CartanMatrix.E_isSymm 8)
+      (typeE₈RootLattice_def ▸ isPosDef_typeE₈RootLattice))
 
 /-- Its Gram matrix is the Cartan matrix. -/
 theorem basisGram_e8RootBasis : basisGram e8RootBasis = (C₈).map (Int.cast : ℤ → ℝ) :=
-  basisGram_gramRealBasis _ _ _ _
+  (basisGram_realModelBasisCast _ _ _ _).trans (basisGram_gramRealBasis _ _ _ _)
 
 /-- `Θ_{E₈}(Z) = θ(Z ⊗ C₈)`: the theta series of `E₈` is the thetanull of `E_Z ⊗ E₈` (for `n = 1`,
 of `E ⊗ E₈ ≅ E⁸`). -/

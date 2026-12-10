@@ -1,7 +1,10 @@
-import TauTrack.Siegel.PlusSpaceLevel
-import TauTrack.Siegel.PlusSpaceCusps
-import TauTrack.Siegel.JacobiBoundIndex
-import TauTrack.Siegel.CuspForm
+module
+
+public import TauTrack.Siegel.PlusSpaceLevel
+public import TauTrack.Siegel.PlusSpaceCusps
+public import TauTrack.Siegel.JacobiBoundIndex
+public import TauTrack.Siegel.CuspForm
+import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 
 /-!
 # `h` vanishes at every cusp of `Γ₀(4N)`
@@ -23,6 +26,8 @@ primality of `N` is needed.
 
 P2 stage 4, open item (ii) at level `4N` (an unpublished working note).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology
 open scoped Real MatrixGroups UpperHalfPlane

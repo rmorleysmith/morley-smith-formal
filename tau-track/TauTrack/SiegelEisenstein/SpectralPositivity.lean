@@ -1,5 +1,7 @@
-import TauTrack.SiegelEisenstein.HeckeSpectral
-import TauTrack.Haberland.Positivity
+module
+
+public import TauTrack.SiegelEisenstein.HeckeSpectral
+public import TauTrack.Haberland.Positivity
 
 
 /-!
@@ -29,6 +31,8 @@ product at a real point in the region of absolute convergence; Hecke's bound suf
 is not needed for `s = 2k`), which would make the `τ²` kernel `(−1)^{k/2+1}·(heat kernel)(z, −w̄)`
 positive semidefinite as well; at `x > 1` the coefficients `primAF F x` have no sign.
 -/
+
+@[expose] public section
 
 open Matrix
 open UpperHalfPlane hiding I

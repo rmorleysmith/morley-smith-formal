@@ -38,48 +38,51 @@ sources:
   - title: "Dirichletsche Reihe mit Funktionalgleichung in der Theorie der Modulfunktion 2. Grades"
     authors:
       - "Günter Kaufhold"
-    id: "Mathematische Annalen 137 (1959), 454–476"
+    id: "Mathematische Annalen 137 (1959), 454–476, doi:10.1007/BF01360845"
     type: "paper"
     relationship: "independently-proves"
     note: >-
       Kaufhold computed the local factors of the singular series of the genus-two Siegel
       Eisenstein series at every prime, which is statement (3) at odd primes. The Lean proof does
       not follow his computation: it reads the factor off the cone sums through the content and
-      sublattice moves. Cited from memory; the paper was not consulted for this file and the
-      bibliographic data were not checked.
+      sublattice moves. Bibliographic data checked against Crossref on 9 December 2026; the paper
+      itself was not consulted for this file.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Sums involving the values at negative integers of L-functions of quadratic characters"
     authors:
       - "Henri Cohen"
-    id: "Mathematische Annalen 217 (1975), 271–285"
+    id: "Mathematische Annalen 217 (1975), 271–285, doi:10.1007/BF01436180"
     type: "paper"
     relationship: "background"
     note: >-
-      Cohen's function H(k − 1, N), whose divisor sum has the p-parts of statement (5). Cited
-      from memory; not consulted for this file.
+      Cohen's function H(k − 1, N), whose divisor sum has the p-parts of statement (5).
+      Bibliographic data checked against Crossref on 9 December 2026; the paper itself was not
+      consulted for this file.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Siegel's Modular Forms and Dirichlet Series"
     authors:
       - "Hans Maass"
-    id: "Lecture Notes in Mathematics 216, Springer, 1971"
+    id: "Lecture Notes in Mathematics 216, Springer, 1971, doi:10.1007/BFb0058625"
     type: "book"
     relationship: "background"
     note: >-
       The Fourier coefficients of the genus-two Eisenstein series as a sum over the content of T
-      of Cohen's function; statement (5) is its p-part. Cited from memory; not consulted.
+      of Cohen's function; statement (5) is its p-part. Bibliographic data checked against
+      Crossref on 9 December 2026; the book itself was not consulted for this file.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "An explicit formula for Siegel series"
     authors:
       - "Hidenori Katsurada"
-    id: "American Journal of Mathematics 121 (1999), 415–452"
+    id: "American Journal of Mathematics 121 (1999), 415–452, doi:10.1353/ajm.1999.0013"
     type: "paper"
     relationship: "background"
     note: >-
       The local Siegel series in every degree. Not used for the genus-two statements here.
-      Cited from memory; not consulted.
+      Bibliographic data checked against Crossref on 9 December 2026; the paper itself was not
+      consulted for this file.
     license: "unknown"
     author_endorsement: "n/a"
 

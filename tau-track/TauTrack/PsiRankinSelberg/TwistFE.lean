@@ -1,5 +1,7 @@
-import TauTrack.PsiRankinSelberg.TwistTheta
-import TauTrack.Zeros.EisensteinFE
+module
+
+public import TauTrack.PsiRankinSelberg.TwistTheta
+public import TauTrack.Zeros.EisensteinFE
 
 /-!
 # The weight-one Eisenstein series with a periodic weight: continuation and functional equation
@@ -28,6 +30,8 @@ non-holomorphic Eisenstein series of weight one, at `s − 1`.
 The method is Riemann's second proof, as in `Zeros/EisensteinFE`; there are no poles, since
 neither theta function has a constant term.
 -/
+
+@[expose] public section
 
 open Complex Filter Asymptotics Set EisensteinSeries
 open scoped Real Topology UpperHalfPlane

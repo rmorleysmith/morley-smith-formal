@@ -1,4 +1,8 @@
-import TauTrack.Siegel.PlusSpaceConverse
+module
+
+public import TauTrack.Siegel.PlusSpaceConverse
+import TauCeti.NumberTheory.ModularForms.JacobiTheta.Product
+import TauCeti.NumberTheory.ModularForms.CongruenceSubgroups.Basic
 
 /-!
 # Index `N` to level `4N`: the weight `k − ½` law on `Γ₀(4N)`
@@ -13,6 +17,8 @@ is `T_j(τ) = q^{j²} φ(4Nτ, 2jτ)` (`torsionTerm`). It depends only on `j mod
 `P_N(τ) = Σ_{j mod 2N} T_j(τ)` has weight `k` on `Γ₀(4N)` with trivial character (`plusPN_modular`).
 For `N = 1` it is stage 1's `φ(4τ, 0) + q·φ(4τ, 2τ)`.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology
 open scoped Real MatrixGroups UpperHalfPlane

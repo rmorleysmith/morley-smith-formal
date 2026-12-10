@@ -1,5 +1,7 @@
-import TauTrack.HodgeStructures.SymplecticOrthogonal
-import TauTrack.Siegel.ThetaOneDerivative
+module
+
+public import TauTrack.HodgeStructures.SymplecticOrthogonal
+public import TauTrack.Siegel.ThetaOneDerivative
 
 /-!
 # The parity in genus two: a reflection, its mirror, the characteristics, and the ladder
@@ -34,6 +36,8 @@ Classical: Humbert (1899) for `H₁`; Igusa (1962–64) for `χ₅`, `χ₁₀` 
 Gritsenko–Nikulin (1997) for the lattice `2U ⊕ ⟨−2⟩` and `χ₅` as a reflective form (not in Lean here).
 Account: an unpublished working note, STRUCTURES 1.41.
 -/
+
+@[expose] public section
 
 open Matrix
 

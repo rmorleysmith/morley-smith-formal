@@ -1,8 +1,10 @@
-import TauCeti.Analysis.Normed.Ring.InfiniteSum
-import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Even
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.Eisenstein
-import TauCeti.Algebra.Module.ZLattice.RealModel
-import TauCeti.InformationTheory.Coding.Binary.TypeII
+module
+
+public import TauCeti.Analysis.Normed.Ring.InfiniteSum
+public import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.Even
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Eisenstein
+public import TauCeti.Algebra.Module.ZLattice.RealModel
+public import TauCeti.InformationTheory.Coding.Binary.TypeII
 
 /-!
 # Theta series of Construction A lattices as weight enumerators
@@ -35,6 +37,8 @@ Ch. 7, Thm 3), and `E₈` is Construction A of the extended Hamming code (Conway
 link reaching a classical result: `E₄` as the Hamming weight enumerator in Jacobi theta functions,
 here a corollary of the general factorisation used for the Coxeter–Todd frame.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 
@@ -113,7 +117,9 @@ theorem hammingNorm_hamming8 :
 
 /-- **`H₈` is a Type II code**: doubly even and self-dual. -/
 theorem isTypeII_hamming8 : BinaryCode.IsTypeII hamming8 :=
-  ⟨fun x hx => hammingNorm_hamming8 x (mem_hamming8.1 hx), isSelfDual_hamming8⟩
+  BinaryCode.IsDoublyEven.isTypeII
+    (BinaryCode.isDoublyEven_iff.mpr fun x hx => hammingNorm_hamming8 x (mem_hamming8.1 hx))
+    isSelfDual_hamming8
 
 /-! ## Theta series of binary Construction A -/
 
@@ -163,7 +169,7 @@ theorem thetaSeries_constructionA (C : AddSubgroup (ι → ZMod 2))
       ∑ c ∈ S, ∏ i, cosetTheta (c i) τ := by
   set L := LA C hC
   set hM := ConstructionA.isPosDef_integralLattice 2 C hC
-  rw [ZLattice.thetaSeries, ← (L.realModelCarrierEquiv hM).toEquiv.tsum_eq,
+  rw [ZLattice.thetaSeries_apply, ← (L.realModelCarrierEquiv hM).toEquiv.tsum_eq,
     ← (intEquiv C hC).tsum_eq]
   have hterm : ∀ z : {z : ι → ℤ // (fun i => (z i : ZMod 2)) ∈ C},
       cexp (π * I * ((‖(((L.realModelCarrierEquiv hM).toEquiv (intEquiv C hC z)) :

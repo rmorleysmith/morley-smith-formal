@@ -1,6 +1,9 @@
-import TauTrack.BirchSwinnertonDyer.Curve11
-import TauTrack.BirchSwinnertonDyer.ManinLattice11
-import TauTrack.ParityDescent.Isogeny11
+module
+
+public import TauTrack.BirchSwinnertonDyer.Curve11
+public import TauTrack.BirchSwinnertonDyer.ManinLattice11
+public import TauTrack.ParityDescent.Isogeny11
+import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 
 /-!
 # BSD for 11a1 from three named inputs
@@ -26,6 +29,8 @@ The Manin input is the lattice statement `maninLattice`; the equation `(Ω : ℂ
 Given the proved `Lf_one_eq`, the two are equivalent, and the equation is the leading-coefficient clause of the
 conclusion (finding F2 of `docs/batches/S51-inputs.md`). The history of this choice is in `docs/batches/S52-progress.md`.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.WorkedExamples
 

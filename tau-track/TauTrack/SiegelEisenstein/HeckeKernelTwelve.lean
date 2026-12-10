@@ -1,6 +1,8 @@
-import TauTrack.SiegelEisenstein.HeckeSpectral
-import TauTrack.RamanujanTau.Basic
-import TauTrack.RankinSelberg.SymSquarePeriods
+module
+
+public import TauTrack.SiegelEisenstein.HeckeSpectral
+public import TauTrack.RamanujanTau.Basic
+public import TauTrack.RankinSelberg.SymSquarePeriods
 
 /-!
 # S5b at weight twelve: the constants of the kernel and of the weight-ten series
@@ -30,6 +32,8 @@ Open: the `j = 0` case (the weight-twelve series' `τ⁰` non-split part, `L(Sym
 item 4) needs the `τ⁰` analogue of `hasSum_heat_kernel`; higher weights need the general-weight step
 (see `SiegelEisenstein/PeterssonHecke.lean`).
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane
 open scoped MatrixGroups Nat ModularForm ComplexOrder
@@ -109,7 +113,7 @@ theorem integral_fdo_discriminant :
         (starRingEnd ℂ) (ModularForm.discriminant z) * ((z.im : ℂ)) ^ 12 =
       UpperHalfPlane.peterssonInner 12 ModularGroup.fd CuspForm.discriminant
         CuspForm.discriminant := by
-  rw [UpperHalfPlane.peterssonInner,
+  rw [UpperHalfPlane.peterssonInner_def,
     MeasureTheory.setIntegral_congr_set ModularGroup.fd_ae_eq_fdo.symm]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun z ↦ ?_)
   simp only [UpperHalfPlane.petersson, CuspForm.coe_discriminant]

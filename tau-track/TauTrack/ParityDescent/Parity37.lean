@@ -1,6 +1,9 @@
-import TauTrack.ParityDescent.Selmer11
-import TauTrack.ParityDescent.CubicCoords
-import TauTrack.Descent.Rank37
+module
+
+public import TauTrack.ParityDescent.Selmer11
+public import TauTrack.ParityDescent.CubicCoords
+public import TauTrack.Descent.Rank37
+import TauCeti.Algebra.Group.PowMonoidHom
 
 /-!
 # 37a1: the cut at the real place, replaced by parity at 2
@@ -21,6 +24,8 @@ the prime 2, by the method of `Rank11`.
 
 S52 step 1(d) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open TauTrack.Descent
@@ -271,7 +276,7 @@ theorem unitT37_notMem_localCondition :
     rw [← μ_apply]
     exact hP
   rcases hPt : Multiplicative.toAdd P with _ | ⟨x, y, hxy⟩
-  · rw [hPt] at hP'
+  · rw [hPt, ← Point.zero_def, μ₀_zero] at hP'
     have h1 : ((uL : 𝐀ˣ) : (curve37Model.baseChange L).toAffine.M) = 1 := hP'.symm
     rw [TauCeti.powMonoidHom_range_mk_eq_one_iff_exists_pow] at h1
     obtain ⟨z, hz⟩ := h1

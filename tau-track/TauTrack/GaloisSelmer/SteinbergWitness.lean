@@ -1,5 +1,7 @@
-import TauTrack.GaloisSelmer.RibetLocal
-import Mathlib.NumberTheory.Padics.RingHoms
+module
+
+public import TauTrack.GaloisSelmer.RibetLocal
+public import Mathlib.NumberTheory.Padics.RingHoms
 
 /-!
 # A witness for the Steinberg shape
@@ -24,6 +26,8 @@ The matrices are Tate's: `t` is the image of a generator of tame inertia, `F t F
 relation `Frob · σ · Frob⁻¹ = σ^q` of the tame quotient (Iwasawa; Serre, *Local Fields*, IV §2),
 and the lower-left entry is the monodromy `N`.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix groupCohomology
 

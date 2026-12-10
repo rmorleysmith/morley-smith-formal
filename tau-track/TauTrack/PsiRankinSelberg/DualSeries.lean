@@ -1,5 +1,7 @@
-import TauTrack.PsiRankinSelberg.ShimuraContinuation
-import TauTrack.PsiRankinSelberg.NormalizerSubst
+module
+
+public import TauTrack.PsiRankinSelberg.ShimuraContinuation
+public import TauTrack.PsiRankinSelberg.NormalizerSubst
 
 /-!
 # The dual integrand: weighted series, integrability, transformation
@@ -24,6 +26,8 @@ integrand is `H(z) y^{−1} E_Φ(144z, s)` with `H = F Ḡ y³` (`dualIntegrand`
   kernel `|F(γw)|² Im(γw)² + |G(γw)|² Im(γw)³` (`norm_dualIntegrand_smul_le`), and
   `∫_𝒟 K E(·, σ') < ∞` for every kernel (`IsKernel.lintegral_coprimeEisenstein_ne_top`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory UpperHalfPlane Set Filter
 open CongruenceSubgroup ModularGroup

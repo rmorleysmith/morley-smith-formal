@@ -1,5 +1,7 @@
-import TauTrack.Siegel.TunnellSeries
-import TauTrack.Siegel.PlusSpaceCusps
+module
+
+public import TauTrack.Siegel.TunnellSeries
+public import TauTrack.Siegel.PlusSpaceCusps
 
 /-!
 # Tunnell's forms at the cusps
@@ -26,6 +28,8 @@ squares, as eta quotients of weight 3, is the eta monoid of S69 (`docs/ETA-MONOI
 
 P2 stage 4, open item (ii) at level 128 (an unpublished working note).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology UpperHalfPlane
 open scoped Real MatrixGroups ModularForm
@@ -97,7 +101,7 @@ noncomputable def tunnellSqForm₄ : CuspForm ((Gamma1 128).map (mapGL ℝ)) 3 :
 
 theorem tunnellSqForm₂_apply (τ : ℍ) :
     tunnellSqForm₂ τ = ((etaQuotient 128 tunnellEtaExp * thetaScaled 2) τ) ^ 2 := by
-  change etaQuotient 128 tunnellSqExp₂ τ = _
+  simp only [tunnellSqForm₂, coe_etaQuotientCuspForm]
   have hθ := thetaScaled_mul_eta 2 (by norm_num) τ
   have h2 := eta_natCast_mul_ne_zero 2 (by norm_num) τ
   have h4 := eta_natCast_mul_ne_zero 4 (by norm_num) τ
@@ -115,7 +119,7 @@ theorem tunnellSqForm₂_apply (τ : ℍ) :
 
 theorem tunnellSqForm₄_apply (τ : ℍ) :
     tunnellSqForm₄ τ = ((etaQuotient 128 tunnellEtaExp * thetaScaled 4) τ) ^ 2 := by
-  change etaQuotient 128 tunnellSqExp₄ τ = _
+  simp only [tunnellSqForm₄, coe_etaQuotientCuspForm]
   have hθ := thetaScaled_mul_eta 4 (by norm_num) τ
   have h4 := eta_natCast_mul_ne_zero 4 (by norm_num) τ
   have h16 := eta_natCast_mul_ne_zero 16 (by norm_num) τ
@@ -201,7 +205,7 @@ noncomputable def ternarySqForm₃₂ : ModularForm ((Gamma1 128).map (mapGL ℝ
         norm_num [ternarySqExp₃₂, Finset.sum_insert])
 
 theorem ternarySqForm₈_apply (τ : ℍ) : ternarySqForm₈ τ = tunnellTheta₈ τ ^ 2 := by
-  change etaQuotient 32 ternarySqExp₈ τ = _
+  simp only [ternarySqForm₈, coe_etaQuotientModularForm]
   have h1 := thetaScaled_mul_eta 1 (by norm_num) τ
   have h2 := thetaScaled_mul_eta 2 (by norm_num) τ
   have h8 := thetaScaled_mul_eta 8 (by norm_num) τ
@@ -229,7 +233,7 @@ theorem ternarySqForm₈_apply (τ : ℍ) : ternarySqForm₈ τ = tunnellTheta�
   field_simp
 
 theorem ternarySqForm₃₂_apply (τ : ℍ) : ternarySqForm₃₂ τ = tunnellTheta₃₂ τ ^ 2 := by
-  change etaQuotient 128 ternarySqExp₃₂ τ = _
+  simp only [ternarySqForm₃₂, coe_etaQuotientModularForm]
   have h1 := thetaScaled_mul_eta 1 (by norm_num) τ
   have h2 := thetaScaled_mul_eta 2 (by norm_num) τ
   have h32 := thetaScaled_mul_eta 32 (by norm_num) τ

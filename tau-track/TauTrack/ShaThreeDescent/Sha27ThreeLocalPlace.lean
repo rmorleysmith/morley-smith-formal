@@ -1,8 +1,10 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeTamagawaPlace
-import TauTrack.ShaThreeDescent.Sha27ThreeDualKernel
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Annihilator
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Finiteness
-import TauCeti.NumberTheory.LocalField.RatCompletion
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeTamagawaPlace
+public import TauTrack.ShaThreeDescent.Sha27ThreeDualKernel
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Annihilator
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Finiteness
+public import TauCeti.NumberTheory.LocalField.RatCompletion
 
 /-!
 # The local conditions of `φ` and `φ̂` at the place 3 of `𝓞 ℚ`
@@ -28,6 +30,8 @@ completion that TauCeti's global Selmer groups use), with `φ = phi27 : E → E'
 * `natCard_H1_dual_phi27_placeThree`: `#H¹(ℚ₃, E'[φ̂]) = 9`.
 * `index_localKummerCondition_dual_phi27_placeThree`: `[H¹(ℚ₃, E'[φ̂]) : H¹_φ̂(ℚ₃)] = 9`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain TauCeti TauCeti.ContCohomology
 open scoped NumberField

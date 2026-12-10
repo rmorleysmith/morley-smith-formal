@@ -1,5 +1,7 @@
-import TauCeti.Algebra.Category.FilteredFrobeniusModule.Concentrated
-import Mathlib.Algebra.Module.Projective
+module
+
+public import TauCeti.Algebra.Category.FilteredFrobeniusModule.Concentrated
+public import Mathlib.Algebra.Module.Projective
 
 /-!
 # Fontaine–Laffaille extensions with the higher jump below split
@@ -24,6 +26,8 @@ statement says: a `G_{ℚ_ℓ}`-extension with trivial sub and quotient `ω^j`, 
 a crystalline lattice splits. The second gives the non-split extensions with sub `ω` and quotient `1`
 (the peu ramifié line of `H¹(ℚ_ℓ, μ_ℓ)`). The functor is not formalised here.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule
 

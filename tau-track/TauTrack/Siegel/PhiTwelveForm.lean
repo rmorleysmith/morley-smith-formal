@@ -1,5 +1,7 @@
-import TauTrack.Siegel.PhiTwelveOne
-import TauTrack.Siegel.PhiTenForm
+module
+
+public import TauTrack.Siegel.PhiTwelveOne
+public import TauTrack.Siegel.PhiTenForm
 
 /-!
 # `φ_{12,1}` as a Jacobi cusp form
@@ -24,6 +26,8 @@ import TauTrack.Siegel.PhiTenForm
 
 Credits: Eichler–Zagier (1985), §9; Maass (1979).
 -/
+
+@[expose] public section
 
 open Complex ModularForm
 open scoped Real

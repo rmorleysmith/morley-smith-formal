@@ -1,5 +1,7 @@
-import TauTrack.LatticeLadder.AtI
-import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+module
+
+public import TauTrack.LatticeLadder.AtI
+public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
 /-!
 # The rungs at `i` are multiplicative on coprime norms
@@ -28,6 +30,8 @@ proved in `LatticeLadder/AtIEulerFactors.lean`.
 The multiplicativity of the coefficients of a Hecke character is classical (Hecke); the statement
 here is for the lattice sums `rungI` of this library. S56 stage 4(d) (the unpublished plan of S56).
 -/
+
+@[expose] public section
 
 open Finset
 

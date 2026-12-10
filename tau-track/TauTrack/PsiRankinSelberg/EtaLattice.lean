@@ -1,6 +1,8 @@
-import TauTrack.PsiRankinSelberg.Eta26Series
-import Mathlib.Order.Interval.Finset.Defs
-import Mathlib.Data.Int.Interval
+module
+
+public import TauTrack.PsiRankinSelberg.Eta26Series
+public import Mathlib.Order.Interval.Finset.Defs
+public import Mathlib.Data.Int.Interval
 
 /-!
 # `η(2z)³η(6z)³` as a sum over the lattice `ℤ[√−3]`
@@ -28,6 +30,8 @@ The identity `η(2z)³η(6z)³ = ½ Σ_{a,b} (a² − 3b²) q^{a²+3b²}` (odd e
 the CM form of conductor `(2)` in `ℚ(√−3)`. The proof here is the corpus's: Jacobi's identity
 (S54's `TripleSpecial`) and one lattice read in two ways, as for `η(4z)⁶` and `η(4z)²η(8z)²` in S54.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

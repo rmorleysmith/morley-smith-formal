@@ -1,5 +1,7 @@
-import TauTrack.CMCurves.Eta32Series
-import TauTrack.CMCurves.Gauss32
+module
+
+public import TauTrack.CMCurves.Eta32Series
+public import TauTrack.CMCurves.Gauss32
 
 /-!
 # `y² = x³ − x` and `η(4z)²η(8z)²` have the same coefficients at every prime
@@ -22,6 +24,8 @@ four terms, and they add up to `−2m₀`.
 This closes the CM triangle at level 32: curve, Hecke character of `ℚ(i)`, eta quotient
 (S54 strand C, stage 4; CS-C4-32 in `docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

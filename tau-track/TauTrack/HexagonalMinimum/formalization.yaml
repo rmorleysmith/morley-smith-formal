@@ -33,7 +33,7 @@ sources:
   - title: "Minimal theta functions"
     authors:
       - "Hugh L. Montgomery"
-    id: "Glasgow Mathematical Journal 30 (1988)"
+    id: "Glasgow Mathematical Journal 30 (1988), 75–85, doi:10.1017/S0017089500007047"
     type: "paper"
     relationship: "independently-proves"
     note: >-
@@ -41,24 +41,54 @@ sources:
       lemmas from Jacobi's triple product: Θ decreases in 0 ≤ Re τ ≤ 1/2, and increases in Im τ
       on Re τ = 1/2. The Lean proof keeps the reduction and replaces the two lemmas by a lattice
       inequality at ρ, Conway's topograph relation near ρ + 1 and an exact cover by 85 boxes.
-      Cited from memory; the paper was not consulted for this file, and its page numbers were
-      not checked.
+      Bibliographic data checked against Crossref on 9 December 2026; the paper itself was not
+      consulted for this file.
     license: "unknown"
     author_endorsement: "n/a"
-  - title: "A minimum problem for the Epstein zeta-function; On a problem of Rankin about the Epstein zeta-function; A lemma about the Epstein zeta-function; Notes on two lemmas concerning the Epstein zeta-function"
+  - title: "A Minimum Problem for the Epstein Zeta-Function"
     authors:
       - "Robert A. Rankin"
-      - "J. W. S. Cassels"
-      - "V. Ennola"
-      - "P. H. Diananda"
-    id: "Proceedings of the Glasgow Mathematical Association 1 (1953), 4 (1959), 6 (1964), 6 (1964)"
+    id: "Proceedings of the Glasgow Mathematical Association 1 (1953), 149–158, doi:10.1017/S2040618500035668"
     type: "paper"
     relationship: "independently-proves"
     note: >-
-      Statement (2): the Epstein zeta function of a planar lattice of covolume one is smallest at
-      the hexagonal lattice for s > 1. The Lean proof derives it from (1) through the Mellin
-      transform, as Montgomery notes. Cited from memory; the papers were not consulted for this
-      file.
+      Statement (2) (initial range of s). The Lean proof derives (2) from (1) through the Mellin
+      transform, as Montgomery notes. Bibliographic data checked against Crossref on 9 December
+      2026; the paper itself was not consulted for this file.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "On a problem of Rankin about the Epstein zeta-function"
+    authors:
+      - "J. W. S. Cassels"
+    id: "Proceedings of the Glasgow Mathematical Association 4 (1959), 73–80, doi:10.1017/S2040618500033906"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Statement (2) for s > 1 (completed with Ennola 1964 and Diananda 1964). The Lean proof
+      derives (2) from (1) through the Mellin transform. Bibliographic data checked against
+      Crossref on 9 December 2026; the paper itself was not consulted for this file.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "A lemma about the Epstein zeta-function"
+    authors:
+      - "V. Ennola"
+    id: "Proceedings of the Glasgow Mathematical Association 6 (1964), 198–201, doi:10.1017/S2040618500035024"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Closes the remaining case of Cassels's proof of statement (2). Bibliographic data checked
+      against Crossref on 9 December 2026; the paper itself was not consulted for this file.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Notes on two lemmas concerning the Epstein zeta-function"
+    authors:
+      - "P. H. Diananda"
+    id: "Proceedings of the Glasgow Mathematical Association 6 (1964), 202–204, doi:10.1017/S2040618500035036"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Refines the lemmas completing statement (2) for s > 1. Bibliographic data checked against
+      Crossref on 9 December 2026; the paper itself was not consulted for this file.
     license: "unknown"
     author_endorsement: "n/a"
 

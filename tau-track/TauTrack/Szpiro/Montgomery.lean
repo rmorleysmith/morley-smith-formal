@@ -1,5 +1,8 @@
-import TauTrack.Szpiro.ArchimedeanTerm
-import TauTrack.RankinSelberg.Kernel
+module
+
+public import TauTrack.Szpiro.ArchimedeanTerm
+public import TauTrack.RankinSelberg.Kernel
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # Montgomery's minimal theta function and the Epstein minimum at `ρ`
@@ -46,6 +49,8 @@ triple product) and `ThetaHalfLineMinimal` (`Θ_{1/2+iy}(t)` increases in `y ≥
 Witness: `scripts/numerics/szpiro_montgomery_theta.py` (2880 points of the compact region,
 relative margin `0.0015` away from `ρ`; 6720 points for the two steps).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology UpperHalfPlane MeasureTheory Set
 open scoped Real MatrixGroups

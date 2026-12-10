@@ -1,7 +1,9 @@
-import TauTrack.CyclesOnTori.IsogenyCycles
-import TauTrack.LatticeCounts.TwoSquares
-import TauTrack.CauchyDirichlet.Bell
-import Mathlib.NumberTheory.LegendreSymbol.ZModChar
+module
+
+public import TauTrack.CyclesOnTori.IsogenyCycles
+public import TauTrack.LatticeCounts.TwoSquares
+public import TauTrack.CauchyDirichlet.Bell
+public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
 /-!
 # The isogeny cycles of `E_i × E_i` as a pair of Euler products
@@ -32,6 +34,8 @@ So the Bell map separates the isogeny classes by prime: at `p` the class of the 
 Jacobi's two-square theorem and Dedekind's `ζ_{ℚ(i)} = ζ · L(χ₄)` are classical. S57 item 3
 (`docs/ROADMAP.md`, `docs/DIRICHLET-ALGEBRA-STRUCTURE.md` §5).
 -/
+
+@[expose] public section
 
 open ArithmeticFunction PowerSeries Finset
 open scoped ArithmeticFunction.zeta

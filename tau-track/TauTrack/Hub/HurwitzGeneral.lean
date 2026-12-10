@@ -1,7 +1,9 @@
-import TauTrack.Hub.HurwitzTower
-import TauTrack.Hub.RamanujanEuler
-import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
-import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Units
+module
+
+public import TauTrack.Hub.HurwitzTower
+public import TauTrack.Hub.RamanujanEuler
+public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
+public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Units
 
 /-!
 # Hub: `H(n₀f²) = h_K·((μχ) ⋆ σ₁)(f)` for every conductor `f`
@@ -27,6 +29,8 @@ number is `L(0, χ_D)` times the `f`-th coefficient of `ζ(s)ζ(s − 1)/L(s, χ
 Credits: Hurwitz and Kronecker; Dedekind and Weber; Cox, Theorem 7.24 (in TauCeti, with the unit
 index); Cohen (1975).
 -/
+
+@[expose] public section
 
 open ArithmeticFunction TauCeti TauCeti.BinaryQuadraticForm TauCeti.GlobalNumberFields
   TauCeti.GlobalNumberFields.NumberFieldOrder TauCeti.Multiquadratic

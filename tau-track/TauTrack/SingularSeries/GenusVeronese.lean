@@ -1,11 +1,13 @@
-import TauTrack.SingularSeries.PluckerSingularSeries
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
-import Mathlib.Data.ZMod.Units
-import Mathlib.NumberTheory.GaussSum
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+module
+
+public import TauTrack.SingularSeries.PluckerSingularSeries
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.NumberTheory.GaussSum
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
 /-!
 # S65 T1: the genus-`n` prime rule by the Veronese map
@@ -45,6 +47,8 @@ Done (30 Nov 2026): all of the above. Not done: the identification `ν(S/p) = p^
 elementary-divisor side, which makes the rank-one sum the `ν = p` part of Siegel's series in every
 degree; in degree two it is `plSum_eq_rankOne`), and prime powers in degree `n ≥ 3`.
 -/
+
+@[expose] public section
 
 open Matrix Finset
 

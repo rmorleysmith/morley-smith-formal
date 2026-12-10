@@ -1,5 +1,7 @@
-import TauTrack.LatticeWalks.SiegelWalk
-import Mathlib.Data.Matrix.ColumnRowPartitioned
+module
+
+public import TauTrack.LatticeWalks.SiegelWalk
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 /-!
 # Ribet's lemma for the Klingen parabolic: the walk ends at a paramodular lattice
@@ -31,6 +33,8 @@ walk of `block_ribet`, unchanged.
   the Klingen congruence monoid `{M ∈ Sp(J)(O) : C̄ = 0}` satisfies every hypothesis, with
   `J₀ = (0 1; −1 0)` in genus two.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix
 

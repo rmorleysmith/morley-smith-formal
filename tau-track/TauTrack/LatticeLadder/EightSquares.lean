@@ -1,4 +1,6 @@
-import TauTrack.LatticeLadder.AtIEtaForm
+module
+
+public import TauTrack.LatticeLadder.AtIEtaForm
 
 /-!
 # Jacobi's eight-square theorem in its classical form, and `𝓔² = (4E₄(x²) + E₄(x))/5`
@@ -32,6 +34,8 @@ no representation count; a grep of TauCeti and `TauTrack` for `four_squares`, `s
 
 S56 stage 2 at `i` (the unpublished plan of S56); script `scripts/numerics/s56_eight_squares.py`.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

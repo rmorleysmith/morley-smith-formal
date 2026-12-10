@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.DualOrbits
+module
+
+public import TauTrack.PsiRankinSelberg.DualOrbits
 
 /-!
 # The two averages of `f₂` as eta quotients
@@ -36,6 +38,8 @@ Here they become eta quotients, which the Fricke involution and `σ = (1, 0; 36,
 
 Standard axioms only.
 -/
+
+@[expose] public section
 
 open Complex
 open UpperHalfPlane hiding I

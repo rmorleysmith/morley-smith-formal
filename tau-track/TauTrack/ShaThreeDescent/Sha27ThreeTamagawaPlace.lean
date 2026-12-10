@@ -1,5 +1,8 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeLocal
-import TauTrack.ShaThreeDescent.Sha27ThreeAdic
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeLocal
+public import TauTrack.ShaThreeDescent.Sha27ThreeAdic
+import TauCeti.Data.Nat.Prime.IntCast
 
 /-!
 # The Kummer ratio of `φ : 27a3 → 27a1` at the place 3 of `𝓞 ℚ`
@@ -25,6 +28,8 @@ specialised to `placeThree : HeightOneSpectrum (𝓞 ℚ)` (`ShaThreeDescent/Sha
 The Tate algorithm and the Kummer-ratio formula are TauCeti's; the proofs here are those of
 `BirchSwinnertonDyerCM/Curve27Local.lean` and `ShaThreeDescent/Sha27ThreeTamagawa.lean` with the prime made a parameter.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.WorkedExamples
 open scoped WithZero NumberField
@@ -55,7 +60,7 @@ theorem isTateTerminal_curve27_of_irreducible :
     (ϖ := (3 : ℤ)) (Int.castRingHom 𝒪[v.adicCompletion ℚ]) (s := .II)
     (fun n x => by simpa using hdvd n x)).2
     (by
-      simp only [IsTateTerminal, variableChange_def, b₂]
+      simp only [isTateTerminal_II, variableChange_def, b₂]
       norm_num)
   simpa using h
 
@@ -72,7 +77,7 @@ theorem isTateTerminal_curve27a1_of_irreducible :
     (fun n x => by simpa using hdvd n x)).2
     (by
       rw [changeIVStar_smul]
-      simp only [IsTateTerminal, b₆]
+      simp only [isTateTerminal_IVStar, b₆]
       norm_num)
   simpa using h
 
@@ -103,7 +108,7 @@ theorem tamagawaNumberAt_curve27_of_irreducible : E27Q.tamagawaNumberAt v = 1 :=
     exact isTateTerminal_curve27_of_irreducible v h3
   rw [tamagawaNumber_eq_tateLocalIndex (W₀.baseChange Kv) (valuation (v.adicCompletion ℚ)) hϖ
     (s := .II) hterm]
-  rfl
+  exact tateLocalIndex_II
 
 /-- **`c_v(y² + y = x³ − 7) = 3`** at any `v` where 3 is a uniformiser. -/
 theorem tamagawaNumberAt_curve27a1_of_irreducible : E27Q'.tamagawaNumberAt v = 3 := by
@@ -133,11 +138,12 @@ theorem tamagawaNumberAt_curve27a1_of_irreducible : E27Q'.tamagawaNumberAt v = 3
   rw [tamagawaNumber_eq_tateLocalIndex (W₀.baseChange Kv) (valuation (v.adicCompletion ℚ)) hϖ
     (s := .IVStar) hterm]
   have h3' : W₀.tateLocalIndex 3 .IVStar = 3 := by
-    refine tateLocalIndex_IVStar_of_hasTateYRoot ⟨0, dvd_zero _, ?_⟩
     have ha : (changeIVStar • curve27a1).a₃ = 9 ∧ (changeIVStar • curve27a1).a₆ = 0 := by
       rw [changeIVStar_smul]; exact ⟨rfl, rfl⟩
-    simp only [W₀, C₀, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₆, ha.1, ha.2]
-    simp
+    refine tateLocalIndex_IVStar_of_hasTateYRoot ((hasTateYRoot_iff
+      (by exact_mod_cast h3.ne_zero) (m := 2) (b₃ := 1) (b₆ := 0)
+      (by simp only [W₀, C₀, WeierstrassCurve.map_a₃, ha.1]; norm_num)
+      (by simp only [W₀, C₀, WeierstrassCurve.map_a₆, ha.2]; norm_num)).2 ⟨0, by simp⟩)
   have h4 : (integralModel O (W₀.baseChange Kv)).tateLocalIndex 3 .IVStar = 3 := by
     rw [hint]; exact h3'
   exact h4

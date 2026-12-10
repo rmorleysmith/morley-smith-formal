@@ -1,4 +1,6 @@
-import TauTrack.SingularSeries.PluckerSingularSeries
+module
+
+public import TauTrack.SingularSeries.PluckerSingularSeries
 
 /-!
 # S65 F3: the singular series of `E⁽²⁾_k` at prime powers
@@ -42,6 +44,8 @@ The numbers are checked in `scripts/numerics/siegel_prime_powers_tower.py` (P1, 
 Done (30 Nov 2026): all of the above. Open: the bad primes `p ∣ 2Δ` (Kaufhold's `F_p`, where
 `Hens` no longer vanishes and the conductor of `Δ` enters), and the analytic assembly (F5–F6).
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

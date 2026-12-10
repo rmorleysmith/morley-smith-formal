@@ -14,9 +14,7 @@
 # at the end with `lake env lean TauTrack.lean` under ROOTMEM, which succeeds exactly when all the
 # modules can be imported together.
 #
-# Without `allowNonModules = true` in the lakefile, Lake replays the "module system" warnings of every
-# imported module and, on large import closures, runs out of memory or aborts with "Stack overflow
-# detected". As a precaution Lake and Lean are also run with LEAN_MAIN_USE_THREAD=1 and
+# As a precaution on large import closures, Lake and Lean are run with LEAN_MAIN_USE_THREAD=1 and
 # LEAN_STACK_SIZE_KB=2097152 (a main thread with a 2 GB stack).
 #
 # Output is filtered of the "module system" notices. Exit status: 0 when both steps pass.

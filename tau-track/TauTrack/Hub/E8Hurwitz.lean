@@ -1,6 +1,8 @@
-import Mathlib.Algebra.QuaternionBasis
-import TauCeti.NumberTheory.Quaternion.Order.Hurwitz
-import TauTrack.Hub.FrameComplex
+module
+
+public import Mathlib.Algebra.QuaternionBasis
+public import TauCeti.NumberTheory.Quaternion.Order.Hurwitz
+public import TauTrack.Hub.FrameComplex
 
 /-!
 # Hurwitz quaternions on `E₈`
@@ -43,6 +45,8 @@ Classical: the Hurwitz order and `E₈` (Hurwitz 1919; Coxeter; Conway–Sloane,
 Bachoc–Nebe for the Hermitian structure; Albert's classification and type III (Mumford,
 *Abelian varieties*, §21).
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

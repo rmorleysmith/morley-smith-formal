@@ -1,4 +1,6 @@
-import TauTrack.SiegelEisenstein.LagrangianNonSplit
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianNonSplit
 
 /-!
 # The corrected `τ²` coefficient of the weight-`k` Siegel Eisenstein series, summed
@@ -29,6 +31,8 @@ off-diagonal period `τ` of `det(CZ + D)^{−k}`. Here the terms are summed.
 * Not shown: that the corrected coefficient is a cusp form of weight `k + 2` in `z` and in `w`
   (modularity of each side; vanishing at the cusps). Moderate.
 -/
+
+@[expose] public section
 
 open Filter Topology Metric
 

@@ -1,5 +1,7 @@
-import TauTrack.Hub.K12Theta
-import TauTrack.Hub.ThetaPoisson
+module
+
+public import TauTrack.Hub.K12Theta
+public import TauTrack.Hub.ThetaPoisson
 
 /-!
 # The Coxeter–Todd theta constants
@@ -37,6 +39,8 @@ The Coxeter–Todd lattice is due to Coxeter and Todd (1953); with its Eisenstei
 Grushevsky's Coxeter–Todd abelian sixfold (arXiv:2611.02013), whose period point is `Z`. The matrix
 `S_Z` is Siegel's majorant of the symplectic form. Account in `docs/CS-FRAMES.md` §11.19.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

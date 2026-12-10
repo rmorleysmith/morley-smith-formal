@@ -1,11 +1,14 @@
-import TauTrack.EisensteinCongruences.FiveFourCongruence
-import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
-import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
-import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
-import TauCeti.RepresentationTheory.BrauerNesbitt
-import TauCeti.RepresentationTheory.Charpoly
-import TauCeti.RepresentationTheory.LinearCharacter.Basic
-import TauCeti.RepresentationTheory.Semisimple
+module
+
+public import TauTrack.EisensteinCongruences.FiveFourCongruence
+public import TauCeti.NumberTheory.Chebotarev.Density.Chebotarev
+public import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius.Basic
+public import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
+public import TauCeti.RepresentationTheory.BrauerNesbitt
+public import TauCeti.RepresentationTheory.Charpoly
+public import TauCeti.RepresentationTheory.LinearCharacter.Basic
+public import TauCeti.RepresentationTheory.Semisimple
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # The Galois side of the Eisenstein congruences: `ρ̄^{ss} ≅ 1 ⊕ χ̄³`
@@ -46,6 +49,8 @@ Results:
 * `eleven_four_galois`: at `ℓ = 61`, `ā_n = h(n) + 8·G₂(n)` (the reduction of
   `a_n(11.4.a.a) = h(n) + √3·G₂(n)` modulo `(61, √3 − 8)`), `S ∋ 11, 61`.
 -/
+
+@[expose] public section
 
 open NumberField IsDedekindDomain Polynomial Representation
 

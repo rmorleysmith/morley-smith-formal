@@ -1,6 +1,8 @@
-import TauTrack.Siegel.MaassLift
-import TauTrack.Siegel.TorusLift
-import Mathlib.NumberTheory.Modular
+module
+
+public import TauTrack.Siegel.MaassLift
+public import TauTrack.Siegel.TorusLift
+public import Mathlib.NumberTheory.Modular
 
 /-!
 # Hecke's bound for Jacobi cusp forms of index one, and the Maass lift without a growth hypothesis
@@ -26,6 +28,8 @@ and `c₀(N) = 0` for `N ≤ 0` (a cusp form). Then:
 
 Credits: Hecke's bound (Hecke 1927); its form for Jacobi forms, Eichler–Zagier (1985), §1–2.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory
 open scoped Real

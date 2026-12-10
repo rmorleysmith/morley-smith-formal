@@ -1,4 +1,6 @@
-import TauTrack.SiegelEisenstein.LagrangianHecke
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianHecke
 
 /-!
 # The non-split Plücker sum as a sum of Hecke kernels
@@ -23,6 +25,8 @@ we finish the classification and regroup the sum.
 Done: the classification `{x = 0} = split`, `{x ≠ 0} ≅ ⊔ₓ primitive det-`x²` matrices`, and the
 regrouped `τ²` coefficient. The spectral expansion of `K_{κ,n}` is in `LagrangianSpectral`.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped MatrixGroups

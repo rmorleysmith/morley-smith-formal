@@ -1,5 +1,7 @@
-import TauTrack.PsiRankinSelberg.UnfoldGamma0
-import TauTrack.RankinSelberg.CosetSum
+module
+
+public import TauTrack.PsiRankinSelberg.UnfoldGamma0
+public import TauTrack.RankinSelberg.CosetSum
 
 /-!
 # `Γ̄₀(N)/Γ∞` and the primitive pairs `(c, d)` with `N ∣ c`
@@ -15,6 +17,8 @@ work of `RankinSelberg/CosetSum.lean` carries over. Hence, for a `1`-periodic `G
 (`tsum_coset_eq_half_pairs` for `G ≥ 0`, `tsum_coset_eq_half_pairs_complex` for complex `G` with a
 summable pair series). This is the coset sum of the unfolding at `Γ₀(N)` (`UnfoldGamma0`).
 -/
+
+@[expose] public section
 
 open MeasureTheory UpperHalfPlane ModularGroup Matrix.SpecialLinearGroup EisensteinSeries
 open TauTrack.RankinSelberg TauTrack.PsiRankinSelberg.UnfoldGamma0 CongruenceSubgroup

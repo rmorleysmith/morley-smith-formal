@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.ShimuraInputs
+module
+
+public import TauTrack.PsiRankinSelberg.ShimuraInputs
 
 /-!
 # The Eisenstein side of the functional equation: `E_η` through the level-4 series of `χ₋₄`
@@ -26,6 +28,8 @@ and for the level-144 series of the unfolding (`completedTwist_eta_two_sub`), wi
 that is, the dual of `E_η(z, ·)` lives at the points `−1/(36z)` and `−1/(12z)`. The identities
 for every `s` come from `Re s > 3/2` by the identity theorem, since all `Λ` are entire.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped UpperHalfPlane ComplexConjugate Real

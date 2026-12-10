@@ -1,4 +1,6 @@
-import TauTrack.LatticeLadder.AtRho
+module
+
+public import TauTrack.LatticeLadder.AtRho
 
 /-!
 # The third rung at `ρ` is `η(3z)⁸`
@@ -24,6 +26,8 @@ Then `P²ψ = 2A₁`, `P²φ = A₂` and the Leibniz rule reduce the rung to `3P
 
 S56 stage 1(c), `k = 3` (the unpublished plan of S56), 28 Nov 2026.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

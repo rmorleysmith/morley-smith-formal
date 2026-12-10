@@ -1,4 +1,6 @@
-import TauTrack.Manin.LevelN
+module
+
+public import TauTrack.Manin.LevelN
 
 /-!
 # The Hecke relation on a path between cusps, and symbols as functions of the bottom row
@@ -22,6 +24,8 @@ at level `Γ₁(N)`; `hecke_cuspIntegral` is the case with explicit representati
 
 S52 step 2(a) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set OnePoint Matrix.SpecialLinearGroup CongruenceSubgroup
 open UpperHalfPlane hiding I

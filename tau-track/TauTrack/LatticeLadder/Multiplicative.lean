@@ -1,8 +1,10 @@
-import Mathlib.RingTheory.PrincipalIdealDomain
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Algebra.Star.BigOperators
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Algebra.Star.BigOperators
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Tactic
 
 /-!
 # The ladder is multiplicative: one theorem for every rung and both tori
@@ -40,6 +42,8 @@ the instances.
 The multiplicativity of the coefficients of a Hecke character is classical (Hecke); the statement
 here is for the lattice sums of this library, in one form for both tori.
 -/
+
+@[expose] public section
 
 open Finset
 

@@ -1,6 +1,8 @@
-import Mathlib.RingTheory.Valuation.Basic
-import Mathlib.Algebra.Order.GroupWithZero.Canonical
-import Mathlib.Tactic
+module
+
+public import Mathlib.RingTheory.Valuation.Basic
+public import Mathlib.Algebra.Order.GroupWithZero.Canonical
+public import Mathlib.Tactic
 
 /-!
 # The covering of `ε = ∛2 − 1` has no point over a field with a 2-adic valuation
@@ -26,6 +28,8 @@ even power of `π`, while `v 2 = π` is odd (`valuation_Q1_eq`).
 
 S56, the 2-descent of 27a3 (`docs/batches/S56-progress.md`); checked by `scripts/numerics/s56_descent27.py`.
 -/
+
+@[expose] public section
 
 open WithZero
 

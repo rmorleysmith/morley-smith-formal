@@ -1,5 +1,7 @@
-import TauTrack.Hub.RelativePencil
-import TauTrack.Hub.LocalFactors
+module
+
+public import TauTrack.Hub.RelativePencil
+public import TauTrack.Hub.LocalFactors
 
 /-!
 # Hub: the quadratic twist splits a count into an even and an odd part
@@ -25,6 +27,8 @@ Jacobian descends to `𝔽_q` either as itself or as its twist (`scripts/numeric
 Credits: Serre for the obstruction (letters, and Lauter's appendix, 2001). Lachaud–Ritzenthaler–Zykin
 (2010) detect it with Klein's modular form `χ₁₈`.
 -/
+
+@[expose] public section
 
 open Polynomial Complex TauCeti.BigWitt TauTrack.CauchyDirichlet
 

@@ -1,5 +1,7 @@
-import TauTrack.EisensteinCongruences.ElevenFourEigen
-import TauTrack.ElevenFunctionalEquation.Fricke
+module
+
+public import TauTrack.EisensteinCongruences.ElevenFourEigen
+public import TauTrack.ElevenFunctionalEquation.Fricke
 
 /-!
 # 11.4.a.a: Fricke eigenvalue `+1` and root number `+1`
@@ -20,6 +22,8 @@ Math. 604 (2007); as stated in Berger–Klosin, arXiv:2003.11822, §4.2). Here `
 
 So neither holomorphic Saito–Kurokawa lift exists at level 11 (`k = 3` is odd; the sign is `+1`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open ModularForm TauCeti.EisensteinSeries TauCeti TauCeti.ModularForm

@@ -1,5 +1,7 @@
-import TauTrack.BirchSwinnertonDyerCM.Curve27
-import TauTrack.LatticeLadder.AtRhoMultiplicative
+module
+
+public import TauTrack.BirchSwinnertonDyerCM.Curve27
+public import TauTrack.LatticeLadder.AtRhoMultiplicative
 
 /-!
 # `η(3z)²η(9z)²` is a Hecke eigenform, from the lattice: the input `hecke` of BSD for 27a3
@@ -15,6 +17,8 @@ case `j = 1` of `LatticeLadder/AtRhoMultiplicative.lean` (`rung_mul_coprime`, `r
 
 No modular form enters: the proof is unique factorisation of the lattice points.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

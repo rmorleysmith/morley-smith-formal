@@ -1,5 +1,8 @@
-import TauTrack.ParityDescent.Descent27Local
-import TauTrack.Descent.ShaTwo
+module
+
+public import TauTrack.ParityDescent.Descent27Local
+public import TauTrack.Descent.ShaTwo
+import TauCeti.NumberTheory.Padics.HeightOneSpectrum
 
 /-!
 # `Ш(27a3)[2] = 0`
@@ -16,6 +19,8 @@ For the model `W : y² = x³ + 1/4` of 27a3 (`y² + y = x³`):
 
 S56, the 2-descent of 27a3 (`docs/batches/S56-progress.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
 open TauTrack.ParityDescent (curve27a3Model cubeEta)

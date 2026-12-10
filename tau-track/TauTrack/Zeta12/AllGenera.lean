@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # `E_i^a × E_ρ^b` in every codimension: the four rows
@@ -45,6 +47,8 @@ Everything here is about the **permutation model** of Frobenius on the Hodge cla
 above: `fixCount`, `trace_rows` and the `burnside_*` counts are theorems about that model; that it
 is the Galois action on the cohomology is the input (checked by `zeta12_all_genera.py`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12
 

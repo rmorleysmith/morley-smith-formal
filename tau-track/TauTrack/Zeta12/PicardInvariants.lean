@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The Picard test: the symmetry pieces of `H³(Jac C₀)`, `C₀ : y³ = x⁴ + 1`
@@ -29,6 +31,8 @@ criterion is classical input here, not formalised. The two-dimensional `μ₆` p
 checks that Frobenius identification exactly (`p < 110`) and that 36a1 has root number `+1`,
 rank 0, so no zero is forced.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12.PicardInvariants
 

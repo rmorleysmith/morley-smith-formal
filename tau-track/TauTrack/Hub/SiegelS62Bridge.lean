@@ -1,5 +1,7 @@
-import TauTrack.Hub.SiegelLinks
-import TauTrack.SiegelEisenstein.LagrangianNonSplit
+module
+
+public import TauTrack.Hub.SiegelLinks
+public import TauTrack.SiegelEisenstein.LagrangianNonSplit
 
 /-!
 # The Cayley frame at `iI₂` and S62's Plücker coordinates
@@ -21,6 +23,8 @@ is the Gaussian matrix `G = D − iC`, and `P̃ − Q̄̃ = 2G` (`P_sub_conj_Q`)
 * `coupling_independent`: the two couplings are different invariants. There is `γ` with `x = 0` and
   `E₀₁ = 1`, and `γ'` with `x = 1` and `E₀₁ = 0`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

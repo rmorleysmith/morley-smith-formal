@@ -1,6 +1,8 @@
-import TauTrack.Siegel.HalfIntegralLaw
-import TauTrack.PsiRankinSelberg.F1Form
-import TauTrack.BirchSwinnertonDyerCM.CentralValue27FermatSeries
+module
+
+public import TauTrack.Siegel.HalfIntegralLaw
+public import TauTrack.PsiRankinSelberg.F1Form
+public import TauTrack.BirchSwinnertonDyerCM.CentralValue27FermatSeries
 
 /-!
 # Tunnell's forms as theta products
@@ -39,6 +41,8 @@ batteries, …) found nothing.
 
 P2 stage 4, open item (iii) of an unpublished working note; BSD option D of an unpublished working note.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

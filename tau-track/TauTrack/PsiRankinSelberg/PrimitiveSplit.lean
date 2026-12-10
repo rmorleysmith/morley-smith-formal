@@ -1,6 +1,8 @@
-import TauTrack.PsiRankinSelberg.CosetPairs
-import TauTrack.PsiRankinSelberg.TwistFE
-import Mathlib.NumberTheory.LSeries.Dirichlet
+module
+
+public import TauTrack.PsiRankinSelberg.CosetPairs
+public import TauTrack.PsiRankinSelberg.TwistFE
+public import Mathlib.NumberTheory.LSeries.Dirichlet
 
 /-!
 # The weight-one series of level `N` splits as `L(2s − 1, χ)` times a sum over primitive pairs
@@ -22,6 +24,8 @@ The character must be taken modulo the level `M` itself: with `χ₋₄` modulo 
 gcd divisible by 3 would break `M ∣ nc ⟺ M ∣ c`. So `L(2s − 1, χ)` is the `L`-function of `χ₋₄`
 lifted to modulus 144, `L(2s − 1, χ₋₄)(1 + 3^{1−2s})`.
 -/
+
+@[expose] public section
 
 open Complex EisensteinSeries
 open scoped UpperHalfPlane

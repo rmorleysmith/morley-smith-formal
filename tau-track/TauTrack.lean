@@ -1,741 +1,743 @@
-import TauTrack.BirchSwinnertonDyer.AnalyticRank37
-import TauTrack.BirchSwinnertonDyer.AnalyticRank389
-import TauTrack.BirchSwinnertonDyer.Curve11
-import TauTrack.BirchSwinnertonDyer.Curve11ThreeInputs
-import TauTrack.BirchSwinnertonDyer.EulerSystemPieces
-import TauTrack.BirchSwinnertonDyer.GeneralisedStatements
-import TauTrack.BirchSwinnertonDyer.GeodesicFive
-import TauTrack.BirchSwinnertonDyer.HeegnerInfiniteOrder
-import TauTrack.BirchSwinnertonDyer.HeegnerPoints
-import TauTrack.BirchSwinnertonDyer.ManinLattice11
-import TauTrack.BirchSwinnertonDyer.Tamagawa11
-import TauTrack.BirchSwinnertonDyer.Torsion11
-import TauTrack.BirchSwinnertonDyerCM.CentralValue27
-import TauTrack.BirchSwinnertonDyerCM.CentralValue27Defs
-import TauTrack.BirchSwinnertonDyerCM.CentralValue27Fermat
-import TauTrack.BirchSwinnertonDyerCM.CentralValue27FermatSeries
-import TauTrack.BirchSwinnertonDyerCM.CentralValue27Mellin
-import TauTrack.BirchSwinnertonDyerCM.Curve27
-import TauTrack.BirchSwinnertonDyerCM.Curve27Local
-import TauTrack.BirchSwinnertonDyerCM.Curve27OneInput
-import TauTrack.BirchSwinnertonDyerCM.Curve27TwoInputs
-import TauTrack.BirchSwinnertonDyerCM.EulerCoeff
-import TauTrack.BirchSwinnertonDyerCM.EulerCoeffCurve
-import TauTrack.BirchSwinnertonDyerCM.EulerCoeffLocal
-import TauTrack.BirchSwinnertonDyerCM.Hecke27
-import TauTrack.BirchSwinnertonDyerCM.Period27
-import TauTrack.BirchSwinnertonDyerCM.Period27Lattice
-import TauTrack.BirchSwinnertonDyerCM.ShaTransfer
-import TauTrack.CMCurves.CubicCount
-import TauTrack.CMCurves.Eta16Series
-import TauTrack.CMCurves.Eta27Form
-import TauTrack.CMCurves.Eta32Form
-import TauTrack.CMCurves.Eta32Series
-import TauTrack.CMCurves.Gauss27
-import TauTrack.CMCurves.Gauss32
-import TauTrack.CMCurves.GaussIdentity
-import TauTrack.CMCurves.JacobiTripleFinite
-import TauTrack.CMCurves.JacobiTripleSpecial
-import TauTrack.CMCurves.KunnethTrace16
-import TauTrack.CMCurves.KunnethTrace27
-import TauTrack.CMCurves.KunnethTrace27Form
-import TauTrack.CMCurves.LatticeSeries
-import TauTrack.CMCurves.Level27Series
-import TauTrack.CMCurves.Modularity27
-import TauTrack.CMCurves.Modularity32
-import TauTrack.CMCurves.QuarticCount
-import TauTrack.CMCurves.TauModTwo
-import TauTrack.CauchyDirichlet.Basic
-import TauTrack.CauchyDirichlet.Bell
-import TauTrack.CauchyDirichlet.Brandt
-import TauTrack.CauchyDirichlet.CMLadder
-import TauTrack.CauchyDirichlet.Congruence
-import TauTrack.CauchyDirichlet.CuspModule
-import TauTrack.CauchyDirichlet.CuspModuleFree
-import TauTrack.CauchyDirichlet.EigenSeries
-import TauTrack.CauchyDirichlet.Hecke
-import TauTrack.CauchyDirichlet.IsogenyCycles
-import TauTrack.CauchyDirichlet.LogDerivation
-import TauTrack.CauchyDirichlet.Matrices
-import TauTrack.CauchyDirichlet.Noetherian
-import TauTrack.CauchyDirichlet.OperatorBell
-import TauTrack.CauchyDirichlet.RankinCohenSeries
-import TauTrack.CauchyDirichlet.Redheffer
-import TauTrack.CauchyDirichlet.SigmaSeven
-import TauTrack.CauchyDirichlet.Witt
-import TauTrack.Cohomology.BinaryPairing
-import TauTrack.Cohomology.DeltaBasis
-import TauTrack.Cohomology.DeltaEndValues
-import TauTrack.Cohomology.DeltaLValues
-import TauTrack.Cohomology.DeltaLattice
-import TauTrack.Cohomology.DeltaPeriods
-import TauTrack.Cohomology.EichlerShimura
-import TauTrack.Cohomology.EisensteinCoboundary
-import TauTrack.Cohomology.HaberlandAlgebra
-import TauTrack.Cohomology.HeckeTwo
-import TauTrack.Cohomology.HodgeHecke
-import TauTrack.Cohomology.HodgeStructure
-import TauTrack.Cohomology.IntegralHecke
-import TauTrack.Cohomology.IntegralStructure
-import TauTrack.Cohomology.LatticePairing
-import TauTrack.Cohomology.Pairing
-import TauTrack.Cohomology.Parabolic
-import TauTrack.Cohomology.PeriodCocycle
-import TauTrack.Cohomology.PeriodCocycleConverse
-import TauTrack.Cohomology.PeriodCocycleIff
-import TauTrack.Cohomology.PeriodConj
-import TauTrack.Cohomology.PeriodConjPoly
-import TauTrack.Cohomology.Presentation
-import TauTrack.CyclesOnTori.AbelJacobiClass
-import TauTrack.CyclesOnTori.Degenerations
-import TauTrack.CyclesOnTori.DividedPowers
-import TauTrack.CyclesOnTori.Divisors
-import TauTrack.CyclesOnTori.GlueIndex
-import TauTrack.CyclesOnTori.InputWitnesses
-import TauTrack.CyclesOnTori.Intersections
-import TauTrack.CyclesOnTori.Isogenies
-import TauTrack.CyclesOnTori.IsogenyCycles
-import TauTrack.CyclesOnTori.MinimalClass
-import TauTrack.CyclesOnTori.MinimalClassHomology
-import TauTrack.CyclesOnTori.NeronSeveriProduct
-import TauTrack.CyclesOnTori.Subtori
-import TauTrack.CyclesOnTori.Subvarieties
-import TauTrack.CyclesOnTori.WeilClassesOnSurface
-import TauTrack.Dedekind.BellHom
-import TauTrack.Dedekind.CharacterProduct
-import TauTrack.Dedekind.Cyclotomic
-import TauTrack.Dedekind.CyclotomicGeneral
-import TauTrack.Dedekind.LocalFactor
-import TauTrack.Dedekind.Ramanujan
-import TauTrack.Dedekind.ThetaLFunction
-import TauTrack.Dedekind.Twelve
-import TauTrack.Descent.Cubic1556
-import TauTrack.Descent.Cubic20308
-import TauTrack.Descent.ParityAtTwo
-import TauTrack.Descent.Rank37
-import TauTrack.Descent.Rank389
-import TauTrack.Descent.Rank5077
-import TauTrack.Descent.RankLower
-import TauTrack.Descent.RankLower389
-import TauTrack.Descent.RankLower5077
-import TauTrack.Descent.ShaTwo
-import TauTrack.EisensteinCongruences.EisensteinGalois
-import TauTrack.EisensteinCongruences.ElevenFourCongruence
-import TauTrack.EisensteinCongruences.ElevenFourEigen
-import TauTrack.EisensteinCongruences.ElevenFourFricke
-import TauTrack.EisensteinCongruences.FiveFourCongruence
-import TauTrack.EisensteinCongruences.FiveFourFricke
-import TauTrack.EisensteinLine.CMZeros
-import TauTrack.EisensteinLine.LambdaLine
-import TauTrack.EisensteinLine.Supersingular
-import TauTrack.EisensteinLine.Table
-import TauTrack.EisensteinLine.Valence
-import TauTrack.ElevenFive.Congruence
-import TauTrack.ElevenFive.Lattice
-import TauTrack.ElevenFive.Solution
-import TauTrack.ElevenFive.Theta
-import TauTrack.ElevenFive.Torsion
-import TauTrack.ElevenFunctionalEquation.CentralValue
-import TauTrack.ElevenFunctionalEquation.Fricke
-import TauTrack.ElevenFunctionalEquation.Solution
-import TauTrack.EpsteinZeta.ClassZeta
-import TauTrack.EpsteinZeta.FunctionalEquation
-import TauTrack.EpsteinZeta.GaussianIntegers
-import TauTrack.EpsteinZeta.PlanarLattice
-import TauTrack.EtaQuotients.Congruence11
-import TauTrack.EtaQuotients.EulerTheta12
-import TauTrack.EtaQuotients.Level11Function
-import TauTrack.EtaQuotients.LogDerivative
-import TauTrack.EtaQuotients.PairEigenform
-import TauTrack.EtaQuotients.PairForm
-import TauTrack.EtaQuotients.RademacherPhi
-import TauTrack.EtaQuotients.RootFunction
-import TauTrack.EtaQuotients.SiegelDistribution
-import TauTrack.EtaQuotients.TauCongruence
-import TauTrack.ExteriorBridge.Bianchi
-import TauTrack.ExteriorBridge.FockDerivation
-import TauTrack.ExteriorBridge.HodgeExteriorPower
-import TauTrack.ExteriorBridge.MaskBridge
-import TauTrack.ExteriorBridge.MaskWedge
-import TauTrack.ExteriorBridge.SmallPowers
-import TauTrack.ExteriorBridge.TypePP
-import TauTrack.FermatVarieties.Characters
-import TauTrack.FermatVarieties.HodgeConjectureInstances
-import TauTrack.FermatVarieties.KunnethCount
-import TauTrack.FermatVarieties.QuarticFourfold
-import TauTrack.FermatVarieties.QuarticSurface
-import TauTrack.FermatVarieties.SexticSurface
-import TauTrack.FermatVarieties.Sixfold44
-import TauTrack.GaloisSelmer.ClassArtin
-import TauTrack.GaloisSelmer.DeligneBridge
-import TauTrack.GaloisSelmer.FLRankOne
-import TauTrack.GaloisSelmer.FLSplit
-import TauTrack.GaloisSelmer.Herbrand
-import TauTrack.GaloisSelmer.HerbrandSelmer
-import TauTrack.GaloisSelmer.KummerLine
-import TauTrack.GaloisSelmer.KummerLineData
-import TauTrack.GaloisSelmer.KummerPlane
-import TauTrack.GaloisSelmer.LocalOrder
-import TauTrack.GaloisSelmer.OrdinaryExamples
-import TauTrack.GaloisSelmer.RibetClass
-import TauTrack.GaloisSelmer.RibetContinuous
-import TauTrack.GaloisSelmer.RibetDelta
-import TauTrack.GaloisSelmer.RibetKummerLine
-import TauTrack.GaloisSelmer.RibetLocal
-import TauTrack.GaloisSelmer.RibetLocalGalois
-import TauTrack.GaloisSelmer.RibetLocalTrivial
-import TauTrack.GaloisSelmer.RibetOrdinary
-import TauTrack.GaloisSelmer.RibetSelmerOrder
-import TauTrack.GaloisSelmer.RibetUnramified
-import TauTrack.GaloisSelmer.Selmer
-import TauTrack.GaloisSelmer.SteinbergWitness
-import TauTrack.GaloisSelmer.StickelbergerSixNineOne
-import TauTrack.GaloisSelmer.ZetaLoop
-import TauTrack.GaussianSurface.GaloisTate
-import TauTrack.GaussianSurface.H2Package
-import TauTrack.GaussianSurface.HeckeBridge
-import TauTrack.GaussianSurface.IdealSum
-import TauTrack.GaussianSurface.TatePole
-import TauTrack.GaussianSurface.WeilFrobenius
-import TauTrack.Haberland.ArcPairing
-import TauTrack.Haberland.BoundaryForm
-import TauTrack.Haberland.BoundaryGreen
-import TauTrack.Haberland.EigenDecomposition
-import TauTrack.Haberland.Formula
-import TauTrack.Haberland.HeckeSelfAdjoint
-import TauTrack.Haberland.Isotropy
-import TauTrack.Haberland.PeterssonPlane
-import TauTrack.Haberland.Polarization
-import TauTrack.Haberland.Positivity
-import TauTrack.Haberland.ShearGreen
-import TauTrack.Haberland.TopDecay
-import TauTrack.Haberland.VectorEichler
-import TauTrack.HeckeBoundary.EisensteinDlog
-import TauTrack.HeckeBoundary.Recursion
-import TauTrack.HeckeBoundary.TorsionCongruence
-import TauTrack.HeckeCharacters.GaussNonvanishingReal
-import TauTrack.HeckeCharacters.GaussPowerL
-import TauTrack.HeckeCharacters.GaussPsiL
-import TauTrack.HeckeCharacters.GaussPsiSquared
-import TauTrack.HeckeCharacters.GaussTheta
-import TauTrack.HeckeCharacters.GaussianPsi
-import TauTrack.HeckeCharacters.PrincipalIdealDomain
-import TauTrack.HeckeCharacters.SquareSplit
-import TauTrack.HeckeZeta12.Solution
-import TauTrack.HexagonalMinimum.Solution
-import TauTrack.HodgeOnPowers.CodimTwo
-import TauTrack.HodgeOnPowers.CodimTwoFour
-import TauTrack.HodgeOnPowers.CodimTwoFourData
-import TauTrack.HodgeOnPowers.ProductEndomorphisms
-import TauTrack.HodgeOnPowers.ProductIntersection
-import TauTrack.HodgeOnPowers.ProductPicard
-import TauTrack.HodgeStructures.CircleType
-import TauTrack.HodgeStructures.DeligneCircle
-import TauTrack.HodgeStructures.HodgeClasses
-import TauTrack.HodgeStructures.HodgeConjectureFor
-import TauTrack.HodgeStructures.IsotropicLine
-import TauTrack.HodgeStructures.SiegelHOneZero
-import TauTrack.HodgeStructures.SymplecticOrthogonal
-import TauTrack.HodgeStructures.WeightOneNoClasses
-import TauTrack.HodgeStructures.WeightTwoPlucker
-import TauTrack.Hub.BlockRealise
-import TauTrack.Hub.CayleyFrame
-import TauTrack.Hub.CheckerboardRoots
-import TauTrack.Hub.CodeTheta
-import TauTrack.Hub.ConductorTower
-import TauTrack.Hub.D4Certs
-import TauTrack.Hub.D4Count
-import TauTrack.Hub.E8Hurwitz
-import TauTrack.Hub.EnergyCount
-import TauTrack.Hub.EulerPrimes
-import TauTrack.Hub.FrameBlocks
-import TauTrack.Hub.FrameComplex
-import TauTrack.Hub.FrameCount
-import TauTrack.Hub.FrobeniusPencil
-import TauTrack.Hub.GaussianE8
-import TauTrack.Hub.GluedFrames
-import TauTrack.Hub.HexCayley
-import TauTrack.Hub.HexFrameCount
-import TauTrack.Hub.HexFrames
-import TauTrack.Hub.HexSiegel
-import TauTrack.Hub.HexSublattice
-import TauTrack.Hub.HurwitzGeneral
-import TauTrack.Hub.HurwitzTower
-import TauTrack.Hub.K12Theta
-import TauTrack.Hub.K12ThetaConst
-import TauTrack.Hub.LeechFrame
-import TauTrack.Hub.LeechGolay
-import TauTrack.Hub.LiouvilleSigma
-import TauTrack.Hub.LiouvilleTwelve
-import TauTrack.Hub.LiouvilleZeta12
-import TauTrack.Hub.LocalFactors
-import TauTrack.Hub.NullCone
-import TauTrack.Hub.OddMoments
-import TauTrack.Hub.RHPencil
-import TauTrack.Hub.RamanujanEuler
-import TauTrack.Hub.RelativePencil
-import TauTrack.Hub.RootConfig
-import TauTrack.Hub.SchottkyCount
-import TauTrack.Hub.SerrePoint
-import TauTrack.Hub.SiegelCayley
-import TauTrack.Hub.SiegelCount
-import TauTrack.Hub.SiegelLinks
-import TauTrack.Hub.SiegelS62Bridge
-import TauTrack.Hub.SiegelStabiliser
-import TauTrack.Hub.SpinorFactor
-import TauTrack.Hub.TamagawaDictionary
-import TauTrack.Hub.TateRule11
-import TauTrack.Hub.TauFromCurves
-import TauTrack.Hub.TauTermByTerm
-import TauTrack.Hub.TemperedPencil
-import TauTrack.Hub.ThetaLanden
-import TauTrack.Hub.ThetaPoisson
-import TauTrack.Hub.TwistSplit
-import TauTrack.Hub.UnitaryCount
-import TauTrack.Hub.UnitaryMonomial
-import TauTrack.KroneckerLimit.AtI
-import TauTrack.KroneckerLimit.AtRho
-import TauTrack.KroneckerLimit.CotangentRow
-import TauTrack.KroneckerLimit.EtaRows
-import TauTrack.KroneckerLimit.Formula
-import TauTrack.KroneckerLimit.RowBound
-import TauTrack.KroneckerLimit.RowSum
-import TauTrack.Laplace.ThetaHeat
-import TauTrack.LatticeCounts.HexagonalCount
-import TauTrack.LatticeCounts.HexagonalKronecker
-import TauTrack.LatticeCounts.LambertChi3
-import TauTrack.LatticeCounts.LambertChi4
-import TauTrack.LatticeCounts.TwoSquares
-import TauTrack.LatticeLadder.AtI
-import TauTrack.LatticeLadder.AtIEtaForm
-import TauTrack.LatticeLadder.AtIEulerFactors
-import TauTrack.LatticeLadder.AtIEulerProduct
-import TauTrack.LatticeLadder.AtIEulerProductForms
-import TauTrack.LatticeLadder.AtIMultiplicative
-import TauTrack.LatticeLadder.AtIMultiplicativeInstance
-import TauTrack.LatticeLadder.AtIRungFour
-import TauTrack.LatticeLadder.AtIRungsThreeFour
-import TauTrack.LatticeLadder.AtRho
-import TauTrack.LatticeLadder.AtRhoMultiplicative
-import TauTrack.LatticeLadder.AtRhoRungFive
-import TauTrack.LatticeLadder.AtRhoRungFour
-import TauTrack.LatticeLadder.AtRhoRungThree
-import TauTrack.LatticeLadder.CubicSystem
-import TauTrack.LatticeLadder.CubicSystemNorm
-import TauTrack.LatticeLadder.EightSquares
-import TauTrack.LatticeLadder.EulerSigma
-import TauTrack.LatticeLadder.HalfPlaneLifts
-import TauTrack.LatticeLadder.LambertChi3Square
-import TauTrack.LatticeLadder.Multiplicative
-import TauTrack.LatticeLadder.PlanePowers
-import TauTrack.LatticeLadder.RamanujanSigma
-import TauTrack.LatticeLadder.RungBell
-import TauTrack.LatticeLadder.RungForms
-import TauTrack.LatticeLadder.SigmaThree
-import TauTrack.LatticeWalks.CoisoWalk
-import TauTrack.LatticeWalks.IsotropicWalk
-import TauTrack.LatticeWalks.KlingenWalk
-import TauTrack.LatticeWalks.OddOrder
-import TauTrack.LatticeWalks.RhoTwoTorsion
-import TauTrack.LatticeWalks.RibetWalk
-import TauTrack.LatticeWalks.SiegelCharTwo
-import TauTrack.LatticeWalks.SiegelWalk
-import TauTrack.LerchFormula.Solution
-import TauTrack.LevelEleven.Basic
-import TauTrack.LevelEleven.CuspForm
-import TauTrack.LevelEleven.Dimension
-import TauTrack.LevelEleven.EtaSq
-import TauTrack.LevelEleven.Hecke
-import TauTrack.LevelEleven.Integral
-import TauTrack.LevelEleven.Invariance
-import TauTrack.LevelEleven.QExpansion
-import TauTrack.LevelEleven.Solution
-import TauTrack.LevelThirtySeven.Cusp
-import TauTrack.LevelThirtySeven.HeckeTwo
-import TauTrack.LevelThirtySeven.Shells
-import TauTrack.LevelThirtySeven.Theta
-import TauTrack.LevelThirtySeven.ThetaRelation
-import TauTrack.Manin.Level11
-import TauTrack.Manin.Level11Bilinear
-import TauTrack.Manin.Level11EichlerShimura
-import TauTrack.Manin.Level11Integrality
-import TauTrack.Manin.Level11Lattice
-import TauTrack.Manin.Level11Order
-import TauTrack.Manin.Level11Periods
-import TauTrack.Manin.Level11Twist
-import TauTrack.Manin.Level11TwistThree
-import TauTrack.Manin.LevelN
-import TauTrack.Manin.PeterssonSymbols
-import TauTrack.Manin.RiemannBilinear
-import TauTrack.ManinSymbols.HeckeRelation
-import TauTrack.ManinSymbols.HeckeTwo
-import TauTrack.ManinSymbols.Level37
-import TauTrack.ManinSymbols.Level389
-import TauTrack.ManinSymbols.LinearSystem
-import TauTrack.MixedHodge.Extension
-import TauTrack.MixedHodge.PointExtension
-import TauTrack.MixedHodge.TateParameter
-import TauTrack.Orbifold.Triangle
-import TauTrack.Orbifold.WeightedHopf
-import TauTrack.ParityDescent.Cubes
-import TauTrack.ParityDescent.Cubic108
-import TauTrack.ParityDescent.Cubic44
-import TauTrack.ParityDescent.CubicCoords
-import TauTrack.ParityDescent.Descent27Local
-import TauTrack.ParityDescent.Descent27Valuation
-import TauTrack.ParityDescent.FermatCubes
-import TauTrack.ParityDescent.Isogeny11
-import TauTrack.ParityDescent.Parity37
-import TauTrack.ParityDescent.ParityAtPrime
-import TauTrack.ParityDescent.ParityCube
-import TauTrack.ParityDescent.ParityObstruction11
-import TauTrack.ParityDescent.Rank11
-import TauTrack.ParityDescent.Rank27
-import TauTrack.ParityDescent.Selmer11
-import TauTrack.ParityDescent.Sha27Two
-import TauTrack.PsiRankinSelberg.CosetPairs
-import TauTrack.PsiRankinSelberg.CycloTwelve
-import TauTrack.PsiRankinSelberg.DualDropH
-import TauTrack.PsiRankinSelberg.DualEtaIds
-import TauTrack.PsiRankinSelberg.DualOrbits
-import TauTrack.PsiRankinSelberg.DualSeries
-import TauTrack.PsiRankinSelberg.DualSign
-import TauTrack.PsiRankinSelberg.DualUnfold
-import TauTrack.PsiRankinSelberg.DualWeight
-import TauTrack.PsiRankinSelberg.EisensteinDual
-import TauTrack.PsiRankinSelberg.Eta26Form
-import TauTrack.PsiRankinSelberg.Eta26Hecke
-import TauTrack.PsiRankinSelberg.Eta26Series
-import TauTrack.PsiRankinSelberg.EtaCharMul
-import TauTrack.PsiRankinSelberg.EtaDirichlet
-import TauTrack.PsiRankinSelberg.EtaFricke
-import TauTrack.PsiRankinSelberg.EtaLattice
-import TauTrack.PsiRankinSelberg.F1Form
-import TauTrack.PsiRankinSelberg.F1Lattice
-import TauTrack.PsiRankinSelberg.F1Shifts
-import TauTrack.PsiRankinSelberg.HeckeLadder
-import TauTrack.PsiRankinSelberg.HeckeSplit
-import TauTrack.PsiRankinSelberg.LocalRankin
-import TauTrack.PsiRankinSelberg.NormalizerSubst
-import TauTrack.PsiRankinSelberg.PairingWeight
-import TauTrack.PsiRankinSelberg.PrimitiveSplit
-import TauTrack.PsiRankinSelberg.PsiIdeal
-import TauTrack.PsiRankinSelberg.PsiLSeries
-import TauTrack.PsiRankinSelberg.PsiPrimes
-import TauTrack.PsiRankinSelberg.RankinEuler
-import TauTrack.PsiRankinSelberg.RankinHecke
-import TauTrack.PsiRankinSelberg.RankinL
-import TauTrack.PsiRankinSelberg.RankinTate
-import TauTrack.PsiRankinSelberg.ShimuraContinuation
-import TauTrack.PsiRankinSelberg.ShimuraInputs
-import TauTrack.PsiRankinSelberg.ShimuraKernel
-import TauTrack.PsiRankinSelberg.ShimuraLink
-import TauTrack.PsiRankinSelberg.ShimuraUnfold
-import TauTrack.PsiRankinSelberg.StripPair
-import TauTrack.PsiRankinSelberg.ThetaCoeffs
-import TauTrack.PsiRankinSelberg.TwistFE
-import TauTrack.PsiRankinSelberg.TwistTheta
-import TauTrack.PsiRankinSelberg.UnfoldGamma0
-import TauTrack.Puncture.EisensteinMoments
-import TauTrack.QuadraticTwistRank.Solution
-import TauTrack.RamanujanLValues.Solution
-import TauTrack.RamanujanTau.Basic
-import TauTrack.RamanujanTau.Solution
-import TauTrack.RankinSelberg.Continuation
-import TauTrack.RankinSelberg.CosetSum
-import TauTrack.RankinSelberg.EisensteinBound
-import TauTrack.RankinSelberg.Identity
-import TauTrack.RankinSelberg.Kernel
-import TauTrack.RankinSelberg.LFunction
-import TauTrack.RankinSelberg.Level11
-import TauTrack.RankinSelberg.Residue
-import TauTrack.RankinSelberg.StripLIntegral
-import TauTrack.RankinSelberg.SymSquare
-import TauTrack.RankinSelberg.SymSquare11
-import TauTrack.RankinSelberg.SymSquarePeriods
-import TauTrack.RankinSelberg.Trace
-import TauTrack.RankinSelberg.TwoForms
-import TauTrack.RankinSelberg.Unfolding
-import TauTrack.Schottky.BlockSplit
-import TauTrack.Schottky.CuspForm
-import TauTrack.Schottky.DimensionCount
-import TauTrack.Schottky.FourierDictionary
-import TauTrack.Schottky.LatticeCongruence24
-import TauTrack.Schottky.MatroidBlindness
-import TauTrack.Schottky.NoCuspForms
-import TauTrack.Schottky.ProductLocusReflection
-import TauTrack.Schottky.ProductPrinciple
-import TauTrack.Schottky.ReflectionLines
-import TauTrack.SerreDerivative.Basic
-import TauTrack.SerreDerivative.Hessian
-import TauTrack.SerreDerivative.HessianForm
-import TauTrack.SerreDerivative.QExpansion
-import TauTrack.SerreDerivative.RankinCohen
-import TauTrack.SerreDerivative.Sl2
-import TauTrack.SerreDerivative.Solution
-import TauTrack.ShaThreeDescent.Sha27ThreeAdic
-import TauTrack.ShaThreeDescent.Sha27ThreeDualKernel
-import TauTrack.ShaThreeDescent.Sha27ThreeInertiaGalois
-import TauTrack.ShaThreeDescent.Sha27ThreeInertiaLocal
-import TauTrack.ShaThreeDescent.Sha27ThreeKernel
-import TauTrack.ShaThreeDescent.Sha27ThreeKummerGroup
-import TauTrack.ShaThreeDescent.Sha27ThreeLocal
-import TauTrack.ShaThreeDescent.Sha27ThreeLocalDual
-import TauTrack.ShaThreeDescent.Sha27ThreeLocalPlace
-import TauTrack.ShaThreeDescent.Sha27ThreeMu
-import TauTrack.ShaThreeDescent.Sha27ThreeMuEquiv
-import TauTrack.ShaThreeDescent.Sha27ThreeMuLocal
-import TauTrack.ShaThreeDescent.Sha27ThreeRelaxed
-import TauTrack.ShaThreeDescent.Sha27ThreeRelaxedClass
-import TauTrack.ShaThreeDescent.Sha27ThreeRelaxedReal
-import TauTrack.ShaThreeDescent.Sha27ThreeSelmerBound
-import TauTrack.ShaThreeDescent.Sha27ThreeSelmerDual
-import TauTrack.ShaThreeDescent.Sha27ThreeSelmerKummer
-import TauTrack.ShaThreeDescent.Sha27ThreeSha
-import TauTrack.ShaThreeDescent.Sha27ThreeShaPhi
-import TauTrack.ShaThreeDescent.Sha27ThreeStrict
-import TauTrack.ShaThreeDescent.Sha27ThreeStrictChar
-import TauTrack.ShaThreeDescent.Sha27ThreeStrictZero
-import TauTrack.ShaThreeDescent.Sha27ThreeTamagawa
-import TauTrack.ShaThreeDescent.Sha27ThreeTamagawaPlace
-import TauTrack.ShaThreeDescent.Sha27ThreeVelu
-import TauTrack.Siegel.Basic
-import TauTrack.Siegel.BlockDiagonal
-import TauTrack.Siegel.BlockRestriction
-import TauTrack.Siegel.ComplexStructure
-import TauTrack.Siegel.CornerCompletion
-import TauTrack.Siegel.CuspForm
-import TauTrack.Siegel.DegreeOne
-import TauTrack.Siegel.Dickson
-import TauTrack.Siegel.DualPair
-import TauTrack.Siegel.Equivariance
-import TauTrack.Siegel.Examples
-import TauTrack.Siegel.Form
-import TauTrack.Siegel.Fourier
-import TauTrack.Siegel.FourierCoeff
-import TauTrack.Siegel.FourierDegreeTwo
-import TauTrack.Siegel.FourierExpansion
-import TauTrack.Siegel.FourierJacobi
-import TauTrack.Siegel.FourierProduct
-import TauTrack.Siegel.FourierSeriesForm
-import TauTrack.Siegel.FourierUnique
-import TauTrack.Siegel.FundamentalDomain
-import TauTrack.Siegel.Generation
-import TauTrack.Siegel.Generators
-import TauTrack.Siegel.GradedRing
-import TauTrack.Siegel.HalfIntegralLaw
-import TauTrack.Siegel.Hamiltonian
-import TauTrack.Siegel.Hecke
-import TauTrack.Siegel.HeckeCosets
-import TauTrack.Siegel.HeckeDouble
-import TauTrack.Siegel.HeckeFourier
-import TauTrack.Siegel.HeckeLagrangian
-import TauTrack.Siegel.HeckePhi
-import TauTrack.Siegel.HeckeRep
-import TauTrack.Siegel.HeckeTriangular
-import TauTrack.Siegel.HeightMax
-import TauTrack.Siegel.Hodge
-import TauTrack.Siegel.InvariantMeasure
-import TauTrack.Siegel.JacobiBound
-import TauTrack.Siegel.JacobiBoundIndex
-import TauTrack.Siegel.JacobiDimBound
-import TauTrack.Siegel.JacobiDimEq
-import TauTrack.Siegel.JacobiDimOne
-import TauTrack.Siegel.JacobiDimTwelve
-import TauTrack.Siegel.JacobiForm
-import TauTrack.Siegel.JacobiHolomorphic
-import TauTrack.Siegel.JacobiIndexOne
-import TauTrack.Siegel.JacobiModular
-import TauTrack.Siegel.JacobiSL2
-import TauTrack.Siegel.JacobiUnique
-import TauTrack.Siegel.JacobiV
-import TauTrack.Siegel.JacobiVForm
-import TauTrack.Siegel.Kaehler
-import TauTrack.Siegel.KaehlerCalculus
-import TauTrack.Siegel.KohnenPlusDimension
-import TauTrack.Siegel.KohnenTen
-import TauTrack.Siegel.KohnenTwelve
-import TauTrack.Siegel.Lagrangian
-import TauTrack.Siegel.LagrangianCount
-import TauTrack.Siegel.LevelOneSeries
-import TauTrack.Siegel.Maass
-import TauTrack.Siegel.MaassHecke
-import TauTrack.Siegel.MaassLift
-import TauTrack.Siegel.ParametricRect
-import TauTrack.Siegel.ParityGenusTwo
-import TauTrack.Siegel.Petersson
-import TauTrack.Siegel.PhiFourteen
-import TauTrack.Siegel.PhiTenForm
-import TauTrack.Siegel.PhiTenOne
-import TauTrack.Siegel.PhiTwelveForm
-import TauTrack.Siegel.PhiTwelveOne
-import TauTrack.Siegel.PlusSpace
-import TauTrack.Siegel.PlusSpaceComponents
-import TauTrack.Siegel.PlusSpaceConverse
-import TauTrack.Siegel.PlusSpaceCusps
-import TauTrack.Siegel.PlusSpaceFricke
-import TauTrack.Siegel.PlusSpaceLevel
-import TauTrack.Siegel.PlusSpaceLevelConverse
-import TauTrack.Siegel.PlusSpaceLevelCusps
-import TauTrack.Siegel.PlusSpaceLevelFour
-import TauTrack.Siegel.PlusSpaceLevelImage
-import TauTrack.Siegel.PlusSpaceLevelRank
-import TauTrack.Siegel.PlusSpaceLevelSqfree
-import TauTrack.Siegel.Reduction
-import TauTrack.Siegel.SiegelPhi
-import TauTrack.Siegel.SiegelPhiCusp
-import TauTrack.Siegel.SiegelPhiHom
-import TauTrack.Siegel.SiegelPhiN
-import TauTrack.Siegel.SiegelPhiNForm
-import TauTrack.Siegel.SiegelPhiNHom
-import TauTrack.Siegel.SiegelPhiTheta
-import TauTrack.Siegel.SiegelPhiTower
-import TauTrack.Siegel.SlashTriangular
-import TauTrack.Siegel.Solution
-import TauTrack.Siegel.SymCongruence
-import TauTrack.Siegel.Tamagawa
-import TauTrack.Siegel.Theta
-import TauTrack.Siegel.ThetaCoeff
-import TauTrack.Siegel.ThetaCoupled
-import TauTrack.Siegel.ThetaForm
-import TauTrack.Siegel.ThetaFourier
-import TauTrack.Siegel.ThetaHolomorphic
-import TauTrack.Siegel.ThetaInversion
-import TauTrack.Siegel.ThetaInversionGeneral
-import TauTrack.Siegel.ThetaInversionLattice
-import TauTrack.Siegel.ThetaJacobi
-import TauTrack.Siegel.ThetaModular
-import TauTrack.Siegel.ThetaOneDerivative
-import TauTrack.Siegel.ThetaOrthogonal
-import TauTrack.Siegel.TorusLift
-import TauTrack.Siegel.TunnellCusps
-import TauTrack.Siegel.TunnellSeries
-import TauTrack.Siegel.Volume
-import TauTrack.SiegelDiagonal.GaussianTheta
-import TauTrack.SiegelDiagonal.OrderTwo
-import TauTrack.SiegelDiagonal.Vanishing
-import TauTrack.SiegelDiagonal.WeightTwelve
-import TauTrack.SiegelEisenstein.GarrettPullback
-import TauTrack.SiegelEisenstein.GarrettSumRule
-import TauTrack.SiegelEisenstein.HeatPositivity
-import TauTrack.SiegelEisenstein.HeckeKernelTwelve
-import TauTrack.SiegelEisenstein.HeckeSpectral
-import TauTrack.SiegelEisenstein.LagrangianCusp
-import TauTrack.SiegelEisenstein.LagrangianEpstein
-import TauTrack.SiegelEisenstein.LagrangianGenusOne
-import TauTrack.SiegelEisenstein.LagrangianHecke
-import TauTrack.SiegelEisenstein.LagrangianHeckeSum
-import TauTrack.SiegelEisenstein.LagrangianNonSplit
-import TauTrack.SiegelEisenstein.LagrangianNonSplitSum
-import TauTrack.SiegelEisenstein.LagrangianPetersson
-import TauTrack.SiegelEisenstein.LagrangianPoints
-import TauTrack.SiegelEisenstein.LagrangianSeed
-import TauTrack.SiegelEisenstein.LagrangianSpectral
-import TauTrack.SiegelEisenstein.LagrangianSplit
-import TauTrack.SiegelEisenstein.LagrangianStrip
-import TauTrack.SiegelEisenstein.LagrangianSymSq
-import TauTrack.SiegelEisenstein.LagrangianUnfold
-import TauTrack.SiegelEisenstein.PeterssonHecke
-import TauTrack.SiegelEisenstein.SiegelEisenstein
-import TauTrack.SiegelEisenstein.SiegelEisensteinCoeff
-import TauTrack.SiegelEisenstein.SpectralPositivity
-import TauTrack.SiegelEisenstein.StripParseval
-import TauTrack.SiegelSingularSeries.Solution
-import TauTrack.SiegelTheta.Solution
-import TauTrack.SingularSeries.GenusClimb
-import TauTrack.SingularSeries.GenusDiscriminant
-import TauTrack.SingularSeries.GenusHyperbolic
-import TauTrack.SingularSeries.GenusNormalForm
-import TauTrack.SingularSeries.GenusVeronese
-import TauTrack.SingularSeries.KaufholdCohen
-import TauTrack.SingularSeries.PluckerContent
-import TauTrack.SingularSeries.PluckerPrimePowers
-import TauTrack.SingularSeries.PluckerRankTwo
-import TauTrack.SingularSeries.PluckerRootCount
-import TauTrack.SingularSeries.PluckerSingularSeries
-import TauTrack.SingularSeries.PluckerSublattice
-import TauTrack.SymplecticGeneration.Solution
-import TauTrack.Systole.Basic
-import TauTrack.Systole.Convexity
-import TauTrack.Systole.Epstein
-import TauTrack.Systole.Extrema
-import TauTrack.Systole.Maximum
-import TauTrack.Systole.Saddle
-import TauTrack.Systole.Squeeze
-import TauTrack.Szpiro.ArchimedeanTerm
-import TauTrack.Szpiro.Montgomery
-import TauTrack.Szpiro.MontgomeryBoxes
-import TauTrack.Szpiro.MontgomeryLattice
-import TauTrack.TatePoles.FermatQuartic
-import TauTrack.TatePoles.LocalRankinSelberg
-import TauTrack.TatePoles.PoleCount
-import TauTrack.TatePoles.TensorEuler
-import TauTrack.Tones.Comma
-import TauTrack.Tones.EtaCharacter
-import TauTrack.Tones.Pitch
-import TauTrack.Tones.Solution
-import TauTrack.WeilClasses.Discriminant
-import TauTrack.WeilClasses.Family
-import TauTrack.WeilClasses.HodgeOnProduct
-import TauTrack.WeilClasses.IntegralClasses
-import TauTrack.WeilClasses.PureSpinor
-import TauTrack.WeilClasses.SpinorModule
-import TauTrack.WeilSeed.Coordinates
-import TauTrack.WeilSeed.Family
-import TauTrack.WeilSeed.Lefschetz
-import TauTrack.WeilSeed.LefschetzData
-import TauTrack.WeilSeed.LefschetzExteriorPower
-import TauTrack.WeilSeed.MarkmanShape
-import TauTrack.WeilSeed.Member
-import TauTrack.WeilSeed.Transport
-import TauTrack.Zeros.BesselK
-import TauTrack.Zeros.CatalanDerivative
-import TauTrack.Zeros.ClassNumberValues
-import TauTrack.Zeros.CoprimeEisenstein
-import TauTrack.Zeros.Eisenstein
-import TauTrack.Zeros.EisensteinConstantTerm
-import TauTrack.Zeros.EisensteinFE
-import TauTrack.Zeros.EisensteinFourier
-import TauTrack.Zeros.EisensteinFourierSeries
-import TauTrack.Zeros.EisensteinLaplace
-import TauTrack.Zeros.EisensteinLattice
-import TauTrack.Zeros.EisensteinPrimes
-import TauTrack.Zeros.EisensteinTerm
-import TauTrack.Zeros.EisensteinTheta
-import TauTrack.Zeros.EisensteinValues
-import TauTrack.Zeros.IdealCount
-import TauTrack.Zeros.LerchStirling
-import TauTrack.Zeros.OddDerivative
-import TauTrack.Zeros.Potential
-import TauTrack.Zeros.Primes
-import TauTrack.Zeros.RealEisenstein
-import TauTrack.Zeros.TwoSquares
-import TauTrack.Zeta12.AllGenera
-import TauTrack.Zeta12.FermatQuotientInvariants
-import TauTrack.Zeta12.ForcedTotal
-import TauTrack.Zeta12.ForcedZeros
-import TauTrack.Zeta12.GKSCycle
-import TauTrack.Zeta12.GKSKunneth
-import TauTrack.Zeta12.GaloisRho
-import TauTrack.Zeta12.HarmonicPalindrome
-import TauTrack.Zeta12.HarmonicStokes
-import TauTrack.Zeta12.IdealSumRho
-import TauTrack.Zeta12.JacobiHecke
-import TauTrack.Zeta12.MixedProduct
-import TauTrack.Zeta12.MixedSignLocal
-import TauTrack.Zeta12.OddRows
-import TauTrack.Zeta12.PicardInvariants
-import TauTrack.Zeta12.Rank288
-import TauTrack.Zeta12.Rank32
-import TauTrack.Zeta12.Rank432
-import TauTrack.Zeta12.Rank432b
-import TauTrack.Zeta12.RankFermat
-import TauTrack.Zeta12.RankTwistSum
-import TauTrack.Zeta12.RootNumberLocal
-import TauTrack.Zeta12.Table
-import TauTrack.Zeta12.TateGlobal
-import TauTrack.Zeta12.TatePoleRho
-import TauTrack.Zeta12.Twists
+module
+
+public import TauTrack.BirchSwinnertonDyer.AnalyticRank37
+public import TauTrack.BirchSwinnertonDyer.AnalyticRank389
+public import TauTrack.BirchSwinnertonDyer.Curve11
+public import TauTrack.BirchSwinnertonDyer.Curve11ThreeInputs
+public import TauTrack.BirchSwinnertonDyer.EulerSystemPieces
+public import TauTrack.BirchSwinnertonDyer.GeneralisedStatements
+public import TauTrack.BirchSwinnertonDyer.GeodesicFive
+public import TauTrack.BirchSwinnertonDyer.HeegnerInfiniteOrder
+public import TauTrack.BirchSwinnertonDyer.HeegnerPoints
+public import TauTrack.BirchSwinnertonDyer.ManinLattice11
+public import TauTrack.BirchSwinnertonDyer.Tamagawa11
+public import TauTrack.BirchSwinnertonDyer.Torsion11
+public import TauTrack.BirchSwinnertonDyerCM.CentralValue27
+public import TauTrack.BirchSwinnertonDyerCM.CentralValue27Defs
+public import TauTrack.BirchSwinnertonDyerCM.CentralValue27Fermat
+public import TauTrack.BirchSwinnertonDyerCM.CentralValue27FermatSeries
+public import TauTrack.BirchSwinnertonDyerCM.CentralValue27Mellin
+public import TauTrack.BirchSwinnertonDyerCM.Curve27
+public import TauTrack.BirchSwinnertonDyerCM.Curve27Local
+public import TauTrack.BirchSwinnertonDyerCM.Curve27OneInput
+public import TauTrack.BirchSwinnertonDyerCM.Curve27TwoInputs
+public import TauTrack.BirchSwinnertonDyerCM.EulerCoeff
+public import TauTrack.BirchSwinnertonDyerCM.EulerCoeffCurve
+public import TauTrack.BirchSwinnertonDyerCM.EulerCoeffLocal
+public import TauTrack.BirchSwinnertonDyerCM.Hecke27
+public import TauTrack.BirchSwinnertonDyerCM.Period27
+public import TauTrack.BirchSwinnertonDyerCM.Period27Lattice
+public import TauTrack.BirchSwinnertonDyerCM.ShaTransfer
+public import TauTrack.CMCurves.CubicCount
+public import TauTrack.CMCurves.Eta16Series
+public import TauTrack.CMCurves.Eta27Form
+public import TauTrack.CMCurves.Eta32Form
+public import TauTrack.CMCurves.Eta32Series
+public import TauTrack.CMCurves.Gauss27
+public import TauTrack.CMCurves.Gauss32
+public import TauTrack.CMCurves.GaussIdentity
+public import TauTrack.CMCurves.JacobiTripleFinite
+public import TauTrack.CMCurves.JacobiTripleSpecial
+public import TauTrack.CMCurves.KunnethTrace16
+public import TauTrack.CMCurves.KunnethTrace27
+public import TauTrack.CMCurves.KunnethTrace27Form
+public import TauTrack.CMCurves.LatticeSeries
+public import TauTrack.CMCurves.Level27Series
+public import TauTrack.CMCurves.Modularity27
+public import TauTrack.CMCurves.Modularity32
+public import TauTrack.CMCurves.QuarticCount
+public import TauTrack.CMCurves.TauModTwo
+public import TauTrack.CauchyDirichlet.Basic
+public import TauTrack.CauchyDirichlet.Bell
+public import TauTrack.CauchyDirichlet.Brandt
+public import TauTrack.CauchyDirichlet.CMLadder
+public import TauTrack.CauchyDirichlet.Congruence
+public import TauTrack.CauchyDirichlet.CuspModule
+public import TauTrack.CauchyDirichlet.CuspModuleFree
+public import TauTrack.CauchyDirichlet.EigenSeries
+public import TauTrack.CauchyDirichlet.Hecke
+public import TauTrack.CauchyDirichlet.IsogenyCycles
+public import TauTrack.CauchyDirichlet.LogDerivation
+public import TauTrack.CauchyDirichlet.Matrices
+public import TauTrack.CauchyDirichlet.Noetherian
+public import TauTrack.CauchyDirichlet.OperatorBell
+public import TauTrack.CauchyDirichlet.RankinCohenSeries
+public import TauTrack.CauchyDirichlet.Redheffer
+public import TauTrack.CauchyDirichlet.SigmaSeven
+public import TauTrack.CauchyDirichlet.Witt
+public import TauTrack.Cohomology.BinaryPairing
+public import TauTrack.Cohomology.DeltaBasis
+public import TauTrack.Cohomology.DeltaEndValues
+public import TauTrack.Cohomology.DeltaLValues
+public import TauTrack.Cohomology.DeltaLattice
+public import TauTrack.Cohomology.DeltaPeriods
+public import TauTrack.Cohomology.EichlerShimura
+public import TauTrack.Cohomology.EisensteinCoboundary
+public import TauTrack.Cohomology.HaberlandAlgebra
+public import TauTrack.Cohomology.HeckeTwo
+public import TauTrack.Cohomology.HodgeHecke
+public import TauTrack.Cohomology.HodgeStructure
+public import TauTrack.Cohomology.IntegralHecke
+public import TauTrack.Cohomology.IntegralStructure
+public import TauTrack.Cohomology.LatticePairing
+public import TauTrack.Cohomology.Pairing
+public import TauTrack.Cohomology.Parabolic
+public import TauTrack.Cohomology.PeriodCocycle
+public import TauTrack.Cohomology.PeriodCocycleConverse
+public import TauTrack.Cohomology.PeriodCocycleIff
+public import TauTrack.Cohomology.PeriodConj
+public import TauTrack.Cohomology.PeriodConjPoly
+public import TauTrack.Cohomology.Presentation
+public import TauTrack.CyclesOnTori.AbelJacobiClass
+public import TauTrack.CyclesOnTori.Degenerations
+public import TauTrack.CyclesOnTori.DividedPowers
+public import TauTrack.CyclesOnTori.Divisors
+public import TauTrack.CyclesOnTori.GlueIndex
+public import TauTrack.CyclesOnTori.InputWitnesses
+public import TauTrack.CyclesOnTori.Intersections
+public import TauTrack.CyclesOnTori.Isogenies
+public import TauTrack.CyclesOnTori.IsogenyCycles
+public import TauTrack.CyclesOnTori.MinimalClass
+public import TauTrack.CyclesOnTori.MinimalClassHomology
+public import TauTrack.CyclesOnTori.NeronSeveriProduct
+public import TauTrack.CyclesOnTori.Subtori
+public import TauTrack.CyclesOnTori.Subvarieties
+public import TauTrack.CyclesOnTori.WeilClassesOnSurface
+public import TauTrack.Dedekind.BellHom
+public import TauTrack.Dedekind.CharacterProduct
+public import TauTrack.Dedekind.Cyclotomic
+public import TauTrack.Dedekind.CyclotomicGeneral
+public import TauTrack.Dedekind.LocalFactor
+public import TauTrack.Dedekind.Ramanujan
+public import TauTrack.Dedekind.ThetaLFunction
+public import TauTrack.Dedekind.Twelve
+public import TauTrack.Descent.Cubic1556
+public import TauTrack.Descent.Cubic20308
+public import TauTrack.Descent.ParityAtTwo
+public import TauTrack.Descent.Rank37
+public import TauTrack.Descent.Rank389
+public import TauTrack.Descent.Rank5077
+public import TauTrack.Descent.RankLower
+public import TauTrack.Descent.RankLower389
+public import TauTrack.Descent.RankLower5077
+public import TauTrack.Descent.ShaTwo
+public import TauTrack.EisensteinCongruences.EisensteinGalois
+public import TauTrack.EisensteinCongruences.ElevenFourCongruence
+public import TauTrack.EisensteinCongruences.ElevenFourEigen
+public import TauTrack.EisensteinCongruences.ElevenFourFricke
+public import TauTrack.EisensteinCongruences.FiveFourCongruence
+public import TauTrack.EisensteinCongruences.FiveFourFricke
+public import TauTrack.EisensteinLine.CMZeros
+public import TauTrack.EisensteinLine.LambdaLine
+public import TauTrack.EisensteinLine.Supersingular
+public import TauTrack.EisensteinLine.Table
+public import TauTrack.EisensteinLine.Valence
+public import TauTrack.ElevenFive.Congruence
+public import TauTrack.ElevenFive.Lattice
+public import TauTrack.ElevenFive.Solution
+public import TauTrack.ElevenFive.Theta
+public import TauTrack.ElevenFive.Torsion
+public import TauTrack.ElevenFunctionalEquation.CentralValue
+public import TauTrack.ElevenFunctionalEquation.Fricke
+public import TauTrack.ElevenFunctionalEquation.Solution
+public import TauTrack.EpsteinZeta.ClassZeta
+public import TauTrack.EpsteinZeta.FunctionalEquation
+public import TauTrack.EpsteinZeta.GaussianIntegers
+public import TauTrack.EpsteinZeta.PlanarLattice
+public import TauTrack.EtaQuotients.Congruence11
+public import TauTrack.EtaQuotients.EulerTheta12
+public import TauTrack.EtaQuotients.Level11Function
+public import TauTrack.EtaQuotients.LogDerivative
+public import TauTrack.EtaQuotients.PairEigenform
+public import TauTrack.EtaQuotients.PairForm
+public import TauTrack.EtaQuotients.RademacherPhi
+public import TauTrack.EtaQuotients.RootFunction
+public import TauTrack.EtaQuotients.SiegelDistribution
+public import TauTrack.EtaQuotients.TauCongruence
+public import TauTrack.ExteriorBridge.Bianchi
+public import TauTrack.ExteriorBridge.FockDerivation
+public import TauTrack.ExteriorBridge.HodgeExteriorPower
+public import TauTrack.ExteriorBridge.MaskBridge
+public import TauTrack.ExteriorBridge.MaskWedge
+public import TauTrack.ExteriorBridge.SmallPowers
+public import TauTrack.ExteriorBridge.TypePP
+public import TauTrack.FermatVarieties.Characters
+public import TauTrack.FermatVarieties.HodgeConjectureInstances
+public import TauTrack.FermatVarieties.KunnethCount
+public import TauTrack.FermatVarieties.QuarticFourfold
+public import TauTrack.FermatVarieties.QuarticSurface
+public import TauTrack.FermatVarieties.SexticSurface
+public import TauTrack.FermatVarieties.Sixfold44
+public import TauTrack.GaloisSelmer.ClassArtin
+public import TauTrack.GaloisSelmer.DeligneBridge
+public import TauTrack.GaloisSelmer.FLRankOne
+public import TauTrack.GaloisSelmer.FLSplit
+public import TauTrack.GaloisSelmer.Herbrand
+public import TauTrack.GaloisSelmer.HerbrandSelmer
+public import TauTrack.GaloisSelmer.KummerLine
+public import TauTrack.GaloisSelmer.KummerLineData
+public import TauTrack.GaloisSelmer.KummerPlane
+public import TauTrack.GaloisSelmer.LocalOrder
+public import TauTrack.GaloisSelmer.OrdinaryExamples
+public import TauTrack.GaloisSelmer.RibetClass
+public import TauTrack.GaloisSelmer.RibetContinuous
+public import TauTrack.GaloisSelmer.RibetDelta
+public import TauTrack.GaloisSelmer.RibetKummerLine
+public import TauTrack.GaloisSelmer.RibetLocal
+public import TauTrack.GaloisSelmer.RibetLocalGalois
+public import TauTrack.GaloisSelmer.RibetLocalTrivial
+public import TauTrack.GaloisSelmer.RibetOrdinary
+public import TauTrack.GaloisSelmer.RibetSelmerOrder
+public import TauTrack.GaloisSelmer.RibetUnramified
+public import TauTrack.GaloisSelmer.Selmer
+public import TauTrack.GaloisSelmer.SteinbergWitness
+public import TauTrack.GaloisSelmer.StickelbergerSixNineOne
+public import TauTrack.GaloisSelmer.ZetaLoop
+public import TauTrack.GaussianSurface.GaloisTate
+public import TauTrack.GaussianSurface.H2Package
+public import TauTrack.GaussianSurface.HeckeBridge
+public import TauTrack.GaussianSurface.IdealSum
+public import TauTrack.GaussianSurface.TatePole
+public import TauTrack.GaussianSurface.WeilFrobenius
+public import TauTrack.Haberland.ArcPairing
+public import TauTrack.Haberland.BoundaryForm
+public import TauTrack.Haberland.BoundaryGreen
+public import TauTrack.Haberland.EigenDecomposition
+public import TauTrack.Haberland.Formula
+public import TauTrack.Haberland.HeckeSelfAdjoint
+public import TauTrack.Haberland.Isotropy
+public import TauTrack.Haberland.PeterssonPlane
+public import TauTrack.Haberland.Polarization
+public import TauTrack.Haberland.Positivity
+public import TauTrack.Haberland.ShearGreen
+public import TauTrack.Haberland.TopDecay
+public import TauTrack.Haberland.VectorEichler
+public import TauTrack.HeckeBoundary.EisensteinDlog
+public import TauTrack.HeckeBoundary.Recursion
+public import TauTrack.HeckeBoundary.TorsionCongruence
+public import TauTrack.HeckeCharacters.GaussNonvanishingReal
+public import TauTrack.HeckeCharacters.GaussPowerL
+public import TauTrack.HeckeCharacters.GaussPsiL
+public import TauTrack.HeckeCharacters.GaussPsiSquared
+public import TauTrack.HeckeCharacters.GaussTheta
+public import TauTrack.HeckeCharacters.GaussianPsi
+public import TauTrack.HeckeCharacters.PrincipalIdealDomain
+public import TauTrack.HeckeCharacters.SquareSplit
+public import TauTrack.HeckeZeta12.Solution
+public import TauTrack.HexagonalMinimum.Solution
+public import TauTrack.HodgeOnPowers.CodimTwo
+public import TauTrack.HodgeOnPowers.CodimTwoFour
+public import TauTrack.HodgeOnPowers.CodimTwoFourData
+public import TauTrack.HodgeOnPowers.ProductEndomorphisms
+public import TauTrack.HodgeOnPowers.ProductIntersection
+public import TauTrack.HodgeOnPowers.ProductPicard
+public import TauTrack.HodgeStructures.CircleType
+public import TauTrack.HodgeStructures.DeligneCircle
+public import TauTrack.HodgeStructures.HodgeClasses
+public import TauTrack.HodgeStructures.HodgeConjectureFor
+public import TauTrack.HodgeStructures.IsotropicLine
+public import TauTrack.HodgeStructures.SiegelHOneZero
+public import TauTrack.HodgeStructures.SymplecticOrthogonal
+public import TauTrack.HodgeStructures.WeightOneNoClasses
+public import TauTrack.HodgeStructures.WeightTwoPlucker
+public import TauTrack.Hub.BlockRealise
+public import TauTrack.Hub.CayleyFrame
+public import TauTrack.Hub.CheckerboardRoots
+public import TauTrack.Hub.CodeTheta
+public import TauTrack.Hub.ConductorTower
+public import TauTrack.Hub.D4Certs
+public import TauTrack.Hub.D4Count
+public import TauTrack.Hub.E8Hurwitz
+public import TauTrack.Hub.EnergyCount
+public import TauTrack.Hub.EulerPrimes
+public import TauTrack.Hub.FrameBlocks
+public import TauTrack.Hub.FrameComplex
+public import TauTrack.Hub.FrameCount
+public import TauTrack.Hub.FrobeniusPencil
+public import TauTrack.Hub.GaussianE8
+public import TauTrack.Hub.GluedFrames
+public import TauTrack.Hub.HexCayley
+public import TauTrack.Hub.HexFrameCount
+public import TauTrack.Hub.HexFrames
+public import TauTrack.Hub.HexSiegel
+public import TauTrack.Hub.HexSublattice
+public import TauTrack.Hub.HurwitzGeneral
+public import TauTrack.Hub.HurwitzTower
+public import TauTrack.Hub.K12Theta
+public import TauTrack.Hub.K12ThetaConst
+public import TauTrack.Hub.LeechFrame
+public import TauTrack.Hub.LeechGolay
+public import TauTrack.Hub.LiouvilleSigma
+public import TauTrack.Hub.LiouvilleTwelve
+public import TauTrack.Hub.LiouvilleZeta12
+public import TauTrack.Hub.LocalFactors
+public import TauTrack.Hub.NullCone
+public import TauTrack.Hub.OddMoments
+public import TauTrack.Hub.RHPencil
+public import TauTrack.Hub.RamanujanEuler
+public import TauTrack.Hub.RelativePencil
+public import TauTrack.Hub.RootConfig
+public import TauTrack.Hub.SchottkyCount
+public import TauTrack.Hub.SerrePoint
+public import TauTrack.Hub.SiegelCayley
+public import TauTrack.Hub.SiegelCount
+public import TauTrack.Hub.SiegelLinks
+public import TauTrack.Hub.SiegelS62Bridge
+public import TauTrack.Hub.SiegelStabiliser
+public import TauTrack.Hub.SpinorFactor
+public import TauTrack.Hub.TamagawaDictionary
+public import TauTrack.Hub.TateRule11
+public import TauTrack.Hub.TauFromCurves
+public import TauTrack.Hub.TauTermByTerm
+public import TauTrack.Hub.TemperedPencil
+public import TauTrack.Hub.ThetaLanden
+public import TauTrack.Hub.ThetaPoisson
+public import TauTrack.Hub.TwistSplit
+public import TauTrack.Hub.UnitaryCount
+public import TauTrack.Hub.UnitaryMonomial
+public import TauTrack.KroneckerLimit.AtI
+public import TauTrack.KroneckerLimit.AtRho
+public import TauTrack.KroneckerLimit.CotangentRow
+public import TauTrack.KroneckerLimit.EtaRows
+public import TauTrack.KroneckerLimit.Formula
+public import TauTrack.KroneckerLimit.RowBound
+public import TauTrack.KroneckerLimit.RowSum
+public import TauTrack.Laplace.ThetaHeat
+public import TauTrack.LatticeCounts.HexagonalCount
+public import TauTrack.LatticeCounts.HexagonalKronecker
+public import TauTrack.LatticeCounts.LambertChi3
+public import TauTrack.LatticeCounts.LambertChi4
+public import TauTrack.LatticeCounts.TwoSquares
+public import TauTrack.LatticeLadder.AtI
+public import TauTrack.LatticeLadder.AtIEtaForm
+public import TauTrack.LatticeLadder.AtIEulerFactors
+public import TauTrack.LatticeLadder.AtIEulerProduct
+public import TauTrack.LatticeLadder.AtIEulerProductForms
+public import TauTrack.LatticeLadder.AtIMultiplicative
+public import TauTrack.LatticeLadder.AtIMultiplicativeInstance
+public import TauTrack.LatticeLadder.AtIRungFour
+public import TauTrack.LatticeLadder.AtIRungsThreeFour
+public import TauTrack.LatticeLadder.AtRho
+public import TauTrack.LatticeLadder.AtRhoMultiplicative
+public import TauTrack.LatticeLadder.AtRhoRungFive
+public import TauTrack.LatticeLadder.AtRhoRungFour
+public import TauTrack.LatticeLadder.AtRhoRungThree
+public import TauTrack.LatticeLadder.CubicSystem
+public import TauTrack.LatticeLadder.CubicSystemNorm
+public import TauTrack.LatticeLadder.EightSquares
+public import TauTrack.LatticeLadder.EulerSigma
+public import TauTrack.LatticeLadder.HalfPlaneLifts
+public import TauTrack.LatticeLadder.LambertChi3Square
+public import TauTrack.LatticeLadder.Multiplicative
+public import TauTrack.LatticeLadder.PlanePowers
+public import TauTrack.LatticeLadder.RamanujanSigma
+public import TauTrack.LatticeLadder.RungBell
+public import TauTrack.LatticeLadder.RungForms
+public import TauTrack.LatticeLadder.SigmaThree
+public import TauTrack.LatticeWalks.CoisoWalk
+public import TauTrack.LatticeWalks.IsotropicWalk
+public import TauTrack.LatticeWalks.KlingenWalk
+public import TauTrack.LatticeWalks.OddOrder
+public import TauTrack.LatticeWalks.RhoTwoTorsion
+public import TauTrack.LatticeWalks.RibetWalk
+public import TauTrack.LatticeWalks.SiegelCharTwo
+public import TauTrack.LatticeWalks.SiegelWalk
+public import TauTrack.LerchFormula.Solution
+public import TauTrack.LevelEleven.Basic
+public import TauTrack.LevelEleven.CuspForm
+public import TauTrack.LevelEleven.Dimension
+public import TauTrack.LevelEleven.EtaSq
+public import TauTrack.LevelEleven.Hecke
+public import TauTrack.LevelEleven.Integral
+public import TauTrack.LevelEleven.Invariance
+public import TauTrack.LevelEleven.QExpansion
+public import TauTrack.LevelEleven.Solution
+public import TauTrack.LevelThirtySeven.Cusp
+public import TauTrack.LevelThirtySeven.HeckeTwo
+public import TauTrack.LevelThirtySeven.Shells
+public import TauTrack.LevelThirtySeven.Theta
+public import TauTrack.LevelThirtySeven.ThetaRelation
+public import TauTrack.Manin.Level11
+public import TauTrack.Manin.Level11Bilinear
+public import TauTrack.Manin.Level11EichlerShimura
+public import TauTrack.Manin.Level11Integrality
+public import TauTrack.Manin.Level11Lattice
+public import TauTrack.Manin.Level11Order
+public import TauTrack.Manin.Level11Periods
+public import TauTrack.Manin.Level11Twist
+public import TauTrack.Manin.Level11TwistThree
+public import TauTrack.Manin.LevelN
+public import TauTrack.Manin.PeterssonSymbols
+public import TauTrack.Manin.RiemannBilinear
+public import TauTrack.ManinSymbols.HeckeRelation
+public import TauTrack.ManinSymbols.HeckeTwo
+public import TauTrack.ManinSymbols.Level37
+public import TauTrack.ManinSymbols.Level389
+public import TauTrack.ManinSymbols.LinearSystem
+public import TauTrack.MixedHodge.Extension
+public import TauTrack.MixedHodge.PointExtension
+public import TauTrack.MixedHodge.TateParameter
+public import TauTrack.Orbifold.Triangle
+public import TauTrack.Orbifold.WeightedHopf
+public import TauTrack.ParityDescent.Cubes
+public import TauTrack.ParityDescent.Cubic108
+public import TauTrack.ParityDescent.Cubic44
+public import TauTrack.ParityDescent.CubicCoords
+public import TauTrack.ParityDescent.Descent27Local
+public import TauTrack.ParityDescent.Descent27Valuation
+public import TauTrack.ParityDescent.FermatCubes
+public import TauTrack.ParityDescent.Isogeny11
+public import TauTrack.ParityDescent.Parity37
+public import TauTrack.ParityDescent.ParityAtPrime
+public import TauTrack.ParityDescent.ParityCube
+public import TauTrack.ParityDescent.ParityObstruction11
+public import TauTrack.ParityDescent.Rank11
+public import TauTrack.ParityDescent.Rank27
+public import TauTrack.ParityDescent.Selmer11
+public import TauTrack.ParityDescent.Sha27Two
+public import TauTrack.PsiRankinSelberg.CosetPairs
+public import TauTrack.PsiRankinSelberg.CycloTwelve
+public import TauTrack.PsiRankinSelberg.DualDropH
+public import TauTrack.PsiRankinSelberg.DualEtaIds
+public import TauTrack.PsiRankinSelberg.DualOrbits
+public import TauTrack.PsiRankinSelberg.DualSeries
+public import TauTrack.PsiRankinSelberg.DualSign
+public import TauTrack.PsiRankinSelberg.DualUnfold
+public import TauTrack.PsiRankinSelberg.DualWeight
+public import TauTrack.PsiRankinSelberg.EisensteinDual
+public import TauTrack.PsiRankinSelberg.Eta26Form
+public import TauTrack.PsiRankinSelberg.Eta26Hecke
+public import TauTrack.PsiRankinSelberg.Eta26Series
+public import TauTrack.PsiRankinSelberg.EtaCharMul
+public import TauTrack.PsiRankinSelberg.EtaDirichlet
+public import TauTrack.PsiRankinSelberg.EtaFricke
+public import TauTrack.PsiRankinSelberg.EtaLattice
+public import TauTrack.PsiRankinSelberg.F1Form
+public import TauTrack.PsiRankinSelberg.F1Lattice
+public import TauTrack.PsiRankinSelberg.F1Shifts
+public import TauTrack.PsiRankinSelberg.HeckeLadder
+public import TauTrack.PsiRankinSelberg.HeckeSplit
+public import TauTrack.PsiRankinSelberg.LocalRankin
+public import TauTrack.PsiRankinSelberg.NormalizerSubst
+public import TauTrack.PsiRankinSelberg.PairingWeight
+public import TauTrack.PsiRankinSelberg.PrimitiveSplit
+public import TauTrack.PsiRankinSelberg.PsiIdeal
+public import TauTrack.PsiRankinSelberg.PsiLSeries
+public import TauTrack.PsiRankinSelberg.PsiPrimes
+public import TauTrack.PsiRankinSelberg.RankinEuler
+public import TauTrack.PsiRankinSelberg.RankinHecke
+public import TauTrack.PsiRankinSelberg.RankinL
+public import TauTrack.PsiRankinSelberg.RankinTate
+public import TauTrack.PsiRankinSelberg.ShimuraContinuation
+public import TauTrack.PsiRankinSelberg.ShimuraInputs
+public import TauTrack.PsiRankinSelberg.ShimuraKernel
+public import TauTrack.PsiRankinSelberg.ShimuraLink
+public import TauTrack.PsiRankinSelberg.ShimuraUnfold
+public import TauTrack.PsiRankinSelberg.StripPair
+public import TauTrack.PsiRankinSelberg.ThetaCoeffs
+public import TauTrack.PsiRankinSelberg.TwistFE
+public import TauTrack.PsiRankinSelberg.TwistTheta
+public import TauTrack.PsiRankinSelberg.UnfoldGamma0
+public import TauTrack.Puncture.EisensteinMoments
+public import TauTrack.QuadraticTwistRank.Solution
+public import TauTrack.RamanujanLValues.Solution
+public import TauTrack.RamanujanTau.Basic
+public import TauTrack.RamanujanTau.Solution
+public import TauTrack.RankinSelberg.Continuation
+public import TauTrack.RankinSelberg.CosetSum
+public import TauTrack.RankinSelberg.EisensteinBound
+public import TauTrack.RankinSelberg.Identity
+public import TauTrack.RankinSelberg.Kernel
+public import TauTrack.RankinSelberg.LFunction
+public import TauTrack.RankinSelberg.Level11
+public import TauTrack.RankinSelberg.Residue
+public import TauTrack.RankinSelberg.StripLIntegral
+public import TauTrack.RankinSelberg.SymSquare
+public import TauTrack.RankinSelberg.SymSquare11
+public import TauTrack.RankinSelberg.SymSquarePeriods
+public import TauTrack.RankinSelberg.Trace
+public import TauTrack.RankinSelberg.TwoForms
+public import TauTrack.RankinSelberg.Unfolding
+public import TauTrack.Schottky.BlockSplit
+public import TauTrack.Schottky.CuspForm
+public import TauTrack.Schottky.DimensionCount
+public import TauTrack.Schottky.FourierDictionary
+public import TauTrack.Schottky.LatticeCongruence24
+public import TauTrack.Schottky.MatroidBlindness
+public import TauTrack.Schottky.NoCuspForms
+public import TauTrack.Schottky.ProductLocusReflection
+public import TauTrack.Schottky.ProductPrinciple
+public import TauTrack.Schottky.ReflectionLines
+public import TauTrack.SerreDerivative.Basic
+public import TauTrack.SerreDerivative.Hessian
+public import TauTrack.SerreDerivative.HessianForm
+public import TauTrack.SerreDerivative.QExpansion
+public import TauTrack.SerreDerivative.RankinCohen
+public import TauTrack.SerreDerivative.Sl2
+public import TauTrack.SerreDerivative.Solution
+public import TauTrack.ShaThreeDescent.Sha27ThreeAdic
+public import TauTrack.ShaThreeDescent.Sha27ThreeDualKernel
+public import TauTrack.ShaThreeDescent.Sha27ThreeInertiaGalois
+public import TauTrack.ShaThreeDescent.Sha27ThreeInertiaLocal
+public import TauTrack.ShaThreeDescent.Sha27ThreeKernel
+public import TauTrack.ShaThreeDescent.Sha27ThreeKummerGroup
+public import TauTrack.ShaThreeDescent.Sha27ThreeLocal
+public import TauTrack.ShaThreeDescent.Sha27ThreeLocalDual
+public import TauTrack.ShaThreeDescent.Sha27ThreeLocalPlace
+public import TauTrack.ShaThreeDescent.Sha27ThreeMu
+public import TauTrack.ShaThreeDescent.Sha27ThreeMuEquiv
+public import TauTrack.ShaThreeDescent.Sha27ThreeMuLocal
+public import TauTrack.ShaThreeDescent.Sha27ThreeRelaxed
+public import TauTrack.ShaThreeDescent.Sha27ThreeRelaxedClass
+public import TauTrack.ShaThreeDescent.Sha27ThreeRelaxedReal
+public import TauTrack.ShaThreeDescent.Sha27ThreeSelmerBound
+public import TauTrack.ShaThreeDescent.Sha27ThreeSelmerDual
+public import TauTrack.ShaThreeDescent.Sha27ThreeSelmerKummer
+public import TauTrack.ShaThreeDescent.Sha27ThreeSha
+public import TauTrack.ShaThreeDescent.Sha27ThreeShaPhi
+public import TauTrack.ShaThreeDescent.Sha27ThreeStrict
+public import TauTrack.ShaThreeDescent.Sha27ThreeStrictChar
+public import TauTrack.ShaThreeDescent.Sha27ThreeStrictZero
+public import TauTrack.ShaThreeDescent.Sha27ThreeTamagawa
+public import TauTrack.ShaThreeDescent.Sha27ThreeTamagawaPlace
+public import TauTrack.ShaThreeDescent.Sha27ThreeVelu
+public import TauTrack.Siegel.Basic
+public import TauTrack.Siegel.BlockDiagonal
+public import TauTrack.Siegel.BlockRestriction
+public import TauTrack.Siegel.ComplexStructure
+public import TauTrack.Siegel.CornerCompletion
+public import TauTrack.Siegel.CuspForm
+public import TauTrack.Siegel.DegreeOne
+public import TauTrack.Siegel.Dickson
+public import TauTrack.Siegel.DualPair
+public import TauTrack.Siegel.Equivariance
+public import TauTrack.Siegel.Examples
+public import TauTrack.Siegel.Form
+public import TauTrack.Siegel.Fourier
+public import TauTrack.Siegel.FourierCoeff
+public import TauTrack.Siegel.FourierDegreeTwo
+public import TauTrack.Siegel.FourierExpansion
+public import TauTrack.Siegel.FourierJacobi
+public import TauTrack.Siegel.FourierProduct
+public import TauTrack.Siegel.FourierSeriesForm
+public import TauTrack.Siegel.FourierUnique
+public import TauTrack.Siegel.FundamentalDomain
+public import TauTrack.Siegel.Generation
+public import TauTrack.Siegel.Generators
+public import TauTrack.Siegel.GradedRing
+public import TauTrack.Siegel.HalfIntegralLaw
+public import TauTrack.Siegel.Hamiltonian
+public import TauTrack.Siegel.Hecke
+public import TauTrack.Siegel.HeckeCosets
+public import TauTrack.Siegel.HeckeDouble
+public import TauTrack.Siegel.HeckeFourier
+public import TauTrack.Siegel.HeckeLagrangian
+public import TauTrack.Siegel.HeckePhi
+public import TauTrack.Siegel.HeckeRep
+public import TauTrack.Siegel.HeckeTriangular
+public import TauTrack.Siegel.HeightMax
+public import TauTrack.Siegel.Hodge
+public import TauTrack.Siegel.InvariantMeasure
+public import TauTrack.Siegel.JacobiBound
+public import TauTrack.Siegel.JacobiBoundIndex
+public import TauTrack.Siegel.JacobiDimBound
+public import TauTrack.Siegel.JacobiDimEq
+public import TauTrack.Siegel.JacobiDimOne
+public import TauTrack.Siegel.JacobiDimTwelve
+public import TauTrack.Siegel.JacobiForm
+public import TauTrack.Siegel.JacobiHolomorphic
+public import TauTrack.Siegel.JacobiIndexOne
+public import TauTrack.Siegel.JacobiModular
+public import TauTrack.Siegel.JacobiSL2
+public import TauTrack.Siegel.JacobiUnique
+public import TauTrack.Siegel.JacobiV
+public import TauTrack.Siegel.JacobiVForm
+public import TauTrack.Siegel.Kaehler
+public import TauTrack.Siegel.KaehlerCalculus
+public import TauTrack.Siegel.KohnenPlusDimension
+public import TauTrack.Siegel.KohnenTen
+public import TauTrack.Siegel.KohnenTwelve
+public import TauTrack.Siegel.Lagrangian
+public import TauTrack.Siegel.LagrangianCount
+public import TauTrack.Siegel.LevelOneSeries
+public import TauTrack.Siegel.Maass
+public import TauTrack.Siegel.MaassHecke
+public import TauTrack.Siegel.MaassLift
+public import TauTrack.Siegel.ParametricRect
+public import TauTrack.Siegel.ParityGenusTwo
+public import TauTrack.Siegel.Petersson
+public import TauTrack.Siegel.PhiFourteen
+public import TauTrack.Siegel.PhiTenForm
+public import TauTrack.Siegel.PhiTenOne
+public import TauTrack.Siegel.PhiTwelveForm
+public import TauTrack.Siegel.PhiTwelveOne
+public import TauTrack.Siegel.PlusSpace
+public import TauTrack.Siegel.PlusSpaceComponents
+public import TauTrack.Siegel.PlusSpaceConverse
+public import TauTrack.Siegel.PlusSpaceCusps
+public import TauTrack.Siegel.PlusSpaceFricke
+public import TauTrack.Siegel.PlusSpaceLevel
+public import TauTrack.Siegel.PlusSpaceLevelConverse
+public import TauTrack.Siegel.PlusSpaceLevelCusps
+public import TauTrack.Siegel.PlusSpaceLevelFour
+public import TauTrack.Siegel.PlusSpaceLevelImage
+public import TauTrack.Siegel.PlusSpaceLevelRank
+public import TauTrack.Siegel.PlusSpaceLevelSqfree
+public import TauTrack.Siegel.Reduction
+public import TauTrack.Siegel.SiegelPhi
+public import TauTrack.Siegel.SiegelPhiCusp
+public import TauTrack.Siegel.SiegelPhiHom
+public import TauTrack.Siegel.SiegelPhiN
+public import TauTrack.Siegel.SiegelPhiNForm
+public import TauTrack.Siegel.SiegelPhiNHom
+public import TauTrack.Siegel.SiegelPhiTheta
+public import TauTrack.Siegel.SiegelPhiTower
+public import TauTrack.Siegel.SlashTriangular
+public import TauTrack.Siegel.Solution
+public import TauTrack.Siegel.SymCongruence
+public import TauTrack.Siegel.Tamagawa
+public import TauTrack.Siegel.Theta
+public import TauTrack.Siegel.ThetaCoeff
+public import TauTrack.Siegel.ThetaCoupled
+public import TauTrack.Siegel.ThetaForm
+public import TauTrack.Siegel.ThetaFourier
+public import TauTrack.Siegel.ThetaHolomorphic
+public import TauTrack.Siegel.ThetaInversion
+public import TauTrack.Siegel.ThetaInversionGeneral
+public import TauTrack.Siegel.ThetaInversionLattice
+public import TauTrack.Siegel.ThetaJacobi
+public import TauTrack.Siegel.ThetaModular
+public import TauTrack.Siegel.ThetaOneDerivative
+public import TauTrack.Siegel.ThetaOrthogonal
+public import TauTrack.Siegel.TorusLift
+public import TauTrack.Siegel.TunnellCusps
+public import TauTrack.Siegel.TunnellSeries
+public import TauTrack.Siegel.Volume
+public import TauTrack.SiegelDiagonal.GaussianTheta
+public import TauTrack.SiegelDiagonal.OrderTwo
+public import TauTrack.SiegelDiagonal.Vanishing
+public import TauTrack.SiegelDiagonal.WeightTwelve
+public import TauTrack.SiegelEisenstein.GarrettPullback
+public import TauTrack.SiegelEisenstein.GarrettSumRule
+public import TauTrack.SiegelEisenstein.HeatPositivity
+public import TauTrack.SiegelEisenstein.HeckeKernelTwelve
+public import TauTrack.SiegelEisenstein.HeckeSpectral
+public import TauTrack.SiegelEisenstein.LagrangianCusp
+public import TauTrack.SiegelEisenstein.LagrangianEpstein
+public import TauTrack.SiegelEisenstein.LagrangianGenusOne
+public import TauTrack.SiegelEisenstein.LagrangianHecke
+public import TauTrack.SiegelEisenstein.LagrangianHeckeSum
+public import TauTrack.SiegelEisenstein.LagrangianNonSplit
+public import TauTrack.SiegelEisenstein.LagrangianNonSplitSum
+public import TauTrack.SiegelEisenstein.LagrangianPetersson
+public import TauTrack.SiegelEisenstein.LagrangianPoints
+public import TauTrack.SiegelEisenstein.LagrangianSeed
+public import TauTrack.SiegelEisenstein.LagrangianSpectral
+public import TauTrack.SiegelEisenstein.LagrangianSplit
+public import TauTrack.SiegelEisenstein.LagrangianStrip
+public import TauTrack.SiegelEisenstein.LagrangianSymSq
+public import TauTrack.SiegelEisenstein.LagrangianUnfold
+public import TauTrack.SiegelEisenstein.PeterssonHecke
+public import TauTrack.SiegelEisenstein.SiegelEisenstein
+public import TauTrack.SiegelEisenstein.SiegelEisensteinCoeff
+public import TauTrack.SiegelEisenstein.SpectralPositivity
+public import TauTrack.SiegelEisenstein.StripParseval
+public import TauTrack.SiegelSingularSeries.Solution
+public import TauTrack.SiegelTheta.Solution
+public import TauTrack.SingularSeries.GenusClimb
+public import TauTrack.SingularSeries.GenusDiscriminant
+public import TauTrack.SingularSeries.GenusHyperbolic
+public import TauTrack.SingularSeries.GenusNormalForm
+public import TauTrack.SingularSeries.GenusVeronese
+public import TauTrack.SingularSeries.KaufholdCohen
+public import TauTrack.SingularSeries.PluckerContent
+public import TauTrack.SingularSeries.PluckerPrimePowers
+public import TauTrack.SingularSeries.PluckerRankTwo
+public import TauTrack.SingularSeries.PluckerRootCount
+public import TauTrack.SingularSeries.PluckerSingularSeries
+public import TauTrack.SingularSeries.PluckerSublattice
+public import TauTrack.SymplecticGeneration.Solution
+public import TauTrack.Systole.Basic
+public import TauTrack.Systole.Convexity
+public import TauTrack.Systole.Epstein
+public import TauTrack.Systole.Extrema
+public import TauTrack.Systole.Maximum
+public import TauTrack.Systole.Saddle
+public import TauTrack.Systole.Squeeze
+public import TauTrack.Szpiro.ArchimedeanTerm
+public import TauTrack.Szpiro.Montgomery
+public import TauTrack.Szpiro.MontgomeryBoxes
+public import TauTrack.Szpiro.MontgomeryLattice
+public import TauTrack.TatePoles.FermatQuartic
+public import TauTrack.TatePoles.LocalRankinSelberg
+public import TauTrack.TatePoles.PoleCount
+public import TauTrack.TatePoles.TensorEuler
+public import TauTrack.Tones.Comma
+public import TauTrack.Tones.EtaCharacter
+public import TauTrack.Tones.Pitch
+public import TauTrack.Tones.Solution
+public import TauTrack.WeilClasses.Discriminant
+public import TauTrack.WeilClasses.Family
+public import TauTrack.WeilClasses.HodgeOnProduct
+public import TauTrack.WeilClasses.IntegralClasses
+public import TauTrack.WeilClasses.PureSpinor
+public import TauTrack.WeilClasses.SpinorModule
+public import TauTrack.WeilSeed.Coordinates
+public import TauTrack.WeilSeed.Family
+public import TauTrack.WeilSeed.Lefschetz
+public import TauTrack.WeilSeed.LefschetzData
+public import TauTrack.WeilSeed.LefschetzExteriorPower
+public import TauTrack.WeilSeed.MarkmanShape
+public import TauTrack.WeilSeed.Member
+public import TauTrack.WeilSeed.Transport
+public import TauTrack.Zeros.BesselK
+public import TauTrack.Zeros.CatalanDerivative
+public import TauTrack.Zeros.ClassNumberValues
+public import TauTrack.Zeros.CoprimeEisenstein
+public import TauTrack.Zeros.Eisenstein
+public import TauTrack.Zeros.EisensteinConstantTerm
+public import TauTrack.Zeros.EisensteinFE
+public import TauTrack.Zeros.EisensteinFourier
+public import TauTrack.Zeros.EisensteinFourierSeries
+public import TauTrack.Zeros.EisensteinLaplace
+public import TauTrack.Zeros.EisensteinLattice
+public import TauTrack.Zeros.EisensteinPrimes
+public import TauTrack.Zeros.EisensteinTerm
+public import TauTrack.Zeros.EisensteinTheta
+public import TauTrack.Zeros.EisensteinValues
+public import TauTrack.Zeros.IdealCount
+public import TauTrack.Zeros.LerchStirling
+public import TauTrack.Zeros.OddDerivative
+public import TauTrack.Zeros.Potential
+public import TauTrack.Zeros.Primes
+public import TauTrack.Zeros.RealEisenstein
+public import TauTrack.Zeros.TwoSquares
+public import TauTrack.Zeta12.AllGenera
+public import TauTrack.Zeta12.FermatQuotientInvariants
+public import TauTrack.Zeta12.ForcedTotal
+public import TauTrack.Zeta12.ForcedZeros
+public import TauTrack.Zeta12.GKSCycle
+public import TauTrack.Zeta12.GKSKunneth
+public import TauTrack.Zeta12.GaloisRho
+public import TauTrack.Zeta12.HarmonicPalindrome
+public import TauTrack.Zeta12.HarmonicStokes
+public import TauTrack.Zeta12.IdealSumRho
+public import TauTrack.Zeta12.JacobiHecke
+public import TauTrack.Zeta12.MixedProduct
+public import TauTrack.Zeta12.MixedSignLocal
+public import TauTrack.Zeta12.OddRows
+public import TauTrack.Zeta12.PicardInvariants
+public import TauTrack.Zeta12.Rank288
+public import TauTrack.Zeta12.Rank32
+public import TauTrack.Zeta12.Rank432
+public import TauTrack.Zeta12.Rank432b
+public import TauTrack.Zeta12.RankFermat
+public import TauTrack.Zeta12.RankTwistSum
+public import TauTrack.Zeta12.RootNumberLocal
+public import TauTrack.Zeta12.Table
+public import TauTrack.Zeta12.TateGlobal
+public import TauTrack.Zeta12.TatePoleRho
+public import TauTrack.Zeta12.Twists
 
 /-!
 # TauTrack

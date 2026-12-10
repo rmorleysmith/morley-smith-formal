@@ -1,4 +1,6 @@
-import TauTrack.SiegelEisenstein.LagrangianSplit
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianSplit
 
 /-!
 # The non-split part of genus two at `diag(z, w)`, and the coupling `τ`
@@ -48,6 +50,8 @@ correspondences weighted by `x^{2ν}`, which shifts the symmetric-square `L`-val
   Petersson product, Hecke operators and eigenbasis and the corpus's `RankinSelberg/` are the
   inputs to use.
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane Filter Topology
 open scoped MatrixGroups ComplexConjugate

@@ -1,7 +1,9 @@
-import TauTrack.BirchSwinnertonDyerCM.CentralValue27FermatSeries
-import TauTrack.LatticeLadder.CubicSystem
-import TauTrack.BirchSwinnertonDyerCM.CentralValue27
-import TauTrack.BirchSwinnertonDyerCM.CentralValue27Defs
+module
+
+public import TauTrack.BirchSwinnertonDyerCM.CentralValue27FermatSeries
+public import TauTrack.LatticeLadder.CubicSystem
+public import TauTrack.BirchSwinnertonDyerCM.CentralValue27
+public import TauTrack.BirchSwinnertonDyerCM.CentralValue27Defs
 
 /-!
 # The central value of `27a3`: the Fermat side
@@ -22,6 +24,8 @@ import TauTrack.BirchSwinnertonDyerCM.CentralValue27Defs
 `Conv`, `conv_tac` and the `rev_*'` lemmas evaluate polynomial identities among convergent series at a
 real point.
 -/
+
+@[expose] public section
 
 open PowerSeries Filter Topology MeasureTheory Set
 

@@ -1,4 +1,6 @@
-import TauTrack.Hub.RelativePencil
+module
+
+public import TauTrack.Hub.RelativePencil
 
 /-!
 # Hub: the pencil sorts cusp from Eisenstein
@@ -28,6 +30,8 @@ Credits: Weil (1948); Ramanujan (1916) and Petersson for the conjecture; Deligne
 Saito–Kurokawa (Kurokawa 1978, Maass, Andrianov, Zagier) for the lifts and their failure of
 Ramanujan; Weissauer (2009) for genus two.
 -/
+
+@[expose] public section
 
 open Complex
 

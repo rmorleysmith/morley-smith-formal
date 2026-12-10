@@ -1,5 +1,7 @@
-import Mathlib
-import TauTrack.Zeta12.JacobiHecke
+module
+
+public import Mathlib
+public import TauTrack.Zeta12.JacobiHecke
 
 /-!
 # Tate's global formula for the root number of `P`
@@ -48,6 +50,8 @@ the Rankin–Selberg unfolding (`PsiRankinSelberg/DualSign`), an independent com
   below `300`.
 - `L(P, s) = L(ψ, s)`, which rests on it.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12.TateGlobal
 

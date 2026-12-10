@@ -1,6 +1,8 @@
-import TauTrack.Hub.HexCayley
-import TauTrack.Hub.FrameCount
-import TauTrack.LatticeCounts.LambertChi3
+module
+
+public import TauTrack.Hub.HexCayley
+public import TauTrack.Hub.FrameCount
+public import TauTrack.LatticeCounts.LambertChi3
 
 /-!
 # Counting the hexagonal frame at energy `n`
@@ -25,6 +27,8 @@ with `(2, 4, χ₋₄)` replaced by `(√−3, 3, χ₋₃)`. Weighting by `Ã^k
 weight-`k` Bergman kernel at `ρ`: `r(n)` times the `k`-th hexagonal moment at `n + 3`, and the moments
 vanish unless `6 ∣ k` (`hexMoment_eq_zero_of_odd`, `hexMoment_eq_zero_of_not_three_dvd`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub.HexFrameCount
 

@@ -1,7 +1,9 @@
-import TauTrack.CauchyDirichlet.Bell
-import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
-import Mathlib.NumberTheory.LSeries.Deriv
-import Mathlib.RingTheory.PowerSeries.Derivative
+module
+
+public import TauTrack.CauchyDirichlet.Bell
+public import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
+public import Mathlib.NumberTheory.LSeries.Deriv
+public import Mathlib.RingTheory.PowerSeries.Derivative
 
 /-!
 # Derivations of the Dirichlet algebra
@@ -29,6 +31,8 @@ Credits: the log-derivation and `Λ = μ ⋆ log` are classical (Dirichlet, von 
 Dirichlet ring as power series per prime is Cashwell–Everett (1959); Mathlib's `LSeries_deriv`
 (Michael Stoll) gives `−d/ds`.
 -/
+
+@[expose] public section
 
 open ArithmeticFunction PowerSeries
 open scoped ArithmeticFunction.Omega ArithmeticFunction.zeta ArithmeticFunction.Moebius

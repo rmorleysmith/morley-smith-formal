@@ -1,5 +1,7 @@
-import TauTrack.SiegelDiagonal.OrderTwo
-import TauTrack.LevelEleven.QExpansion
+module
+
+public import TauTrack.SiegelDiagonal.OrderTwo
+public import TauTrack.LevelEleven.QExpansion
 
 /-!
 # Jacobi's derivative formula from a dimension count
@@ -22,6 +24,8 @@ Classical: Jacobi, *Fundamenta Nova* (1829). Our link to it: the dimension of `S
 coefficients `A(1, ±1, 1)` of the Maass lift of `φ_{10,1}` give the square; the sign uses only the
 leading terms of `ϑ` and `η` at `i∞`. No product formula (Jacobi triple product) is used.
 -/
+
+@[expose] public section
 
 open Complex ModularForm
 open scoped Real

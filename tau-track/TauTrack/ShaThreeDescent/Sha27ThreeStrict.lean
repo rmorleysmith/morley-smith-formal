@@ -1,4 +1,6 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeRelaxedClass
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeRelaxedClass
 
 /-!
 # The strict `φ`-Selmer group at 3 is unramified everywhere
@@ -21,6 +23,8 @@ E3–E4 conclude with Minkowski's theorem that it is trivial.
 * `strictSelmer`: `Sel_φ,{3}`.
 * `kerRes_mem_unramifiedKerCohomology_of_mem_strictSelmer`: unramified at every prime.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField
@@ -71,7 +75,7 @@ theorem kerRes_mem_unramifiedKerCohomology_of_mem_strictSelmer
   · have h3 := three_notMem_of_ne_placeThree v hv
     let _ := isIntegral_E27Q_adicCompletion v
     have := isElliptic_integralModel_E27Q_of_notMem v h3
-    rw [SelmerStructure.mem_selmerGroup_strictAt_iff] at hc
+    rw [SelmerStructure.mem_selmerGroup_strictAt_iff, ← phi27.selmerGroup_def τ] at hc
     have hloc := (phi27.mem_selmerGroup_iff_forall_kerRes_mem_localKummerCondition τ).mp hc.1
       (.inl v)
     exact (phi27.baseChange (v.adicCompletion ℚ)).localKummerCondition_le_unramifiedKerCohomology

@@ -1,9 +1,11 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeMuLocal
-import TauTrack.ShaThreeDescent.Sha27ThreeLocalPlace
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Unramified
-import TauCeti.NumberTheory.DedekindDomain.Kummer.SelmerGroup
-import TauCeti.NumberTheory.NumberField.Global.Places.Completion
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeMuLocal
+public import TauTrack.ShaThreeDescent.Sha27ThreeLocalPlace
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Unramified
+public import TauCeti.NumberTheory.DedekindDomain.Kummer.SelmerGroup
+public import TauCeti.NumberTheory.NumberField.Global.Places.Completion
 
 /-!
 # `φ̂`-Selmer classes of 27a3 are Kummer classes unramified outside 3
@@ -29,6 +31,8 @@ S56, Ш[3] batch (stage B1c). Let `φ = phi27 : E → E'` (27a3 → 27a1) over `
 * `exists_kummer_of_mem_selmerGroup_dual`: each `φ̂`-Selmer class is `ε_*⁻¹` of the Kummer class
   of some `a` with `[a] ∈ ℚ({3}, 3)`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField

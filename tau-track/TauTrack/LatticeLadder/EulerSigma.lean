@@ -1,5 +1,7 @@
-import TauTrack.LatticeLadder.AtRhoRungThree
-import TauTrack.LatticeCounts.LambertChi3
+module
+
+public import TauTrack.LatticeLadder.AtRhoRungThree
+public import TauTrack.LatticeCounts.LambertChi3
 
 /-!
 # Euler's logarithmic derivative: `θP = −P·Σ σ(n)xⁿ`
@@ -18,6 +20,8 @@ Used for the fourth rung of the ladder at `ρ` (`LatticeLadder/AtRhoRungFour.lea
 
 Batch S56 (`docs/batches/S56-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

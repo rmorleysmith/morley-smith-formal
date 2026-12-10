@@ -1,5 +1,7 @@
-import TauTrack.Siegel.SiegelPhiCusp
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+module
+
+public import TauTrack.Siegel.SiegelPhiCusp
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 
 /-!
 # A Siegel cusp form of degree two and weight below 12 vanishes on the diagonal
@@ -22,6 +24,8 @@ the Fourier–Jacobi expansion `F(τ, z, τ′) = Σ_c φ_c(τ, z)·e^{πi c τ�
 
 S52 step 7(e) (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 open Matrix Complex UpperHalfPlane ModularForm Filter Topology
 open scoped Real MatrixGroups

@@ -1,4 +1,6 @@
-import TauTrack.Zeta12.ForcedZeros
+module
+
+public import TauTrack.Zeta12.ForcedZeros
 
 /-!
 # The forced zeros of `E_i^a × E_ρ^b` summed over all odd degrees: a closed formula
@@ -24,6 +26,8 @@ binomial coefficient.
 The counts are unconditional statements about the sign functions of `ForcedZeros.lean`; the
 reading of those signs as root numbers is the input stated there.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12
 

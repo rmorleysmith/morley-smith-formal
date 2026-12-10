@@ -1,5 +1,7 @@
-import TauTrack.PsiRankinSelberg.EtaFricke
-import TauTrack.PsiRankinSelberg.DualWeight
+module
+
+public import TauTrack.PsiRankinSelberg.EtaFricke
+public import TauTrack.PsiRankinSelberg.DualWeight
 
 /-!
 # `f₁` under the translations `z ↦ z + k/12`
@@ -25,6 +27,8 @@ translation `T^{1/12} : z ↦ z + 1/12`. This file gives the translations.
 
 Standard axioms only.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup

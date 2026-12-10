@@ -1,6 +1,10 @@
-import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
-import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
-import TauCeti.NumberTheory.LocalField.Unramified.Existence
+module
+
+public import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
+public import TauCeti.RingTheory.DedekindDomain.AdicValuation.RamificationIndex
+public import TauCeti.NumberTheory.LocalField.Unramified.Existence
+import TauCeti.RingTheory.DedekindDomain.AdicValuation.Semilocal
+import TauCeti.NumberTheory.LocalField.Unramified.BaseChange
 
 /-!
 # Local inertia fixing a number field forces an unramified place
@@ -31,6 +35,8 @@ Tau Ceti contributors) with the additional conclusion.
 * `exists_algHom_adicCompletion_eq_and_fixes`.
 * `exists_ramificationIdx_eq_one_of_inertia_le`: some `w | v` has `e(w | v) = 1`.
 -/
+
+@[expose] public section
 
 open IsDedekindDomain NumberField TauCeti
 open scoped TensorProduct NumberField AdicCompletionExtension

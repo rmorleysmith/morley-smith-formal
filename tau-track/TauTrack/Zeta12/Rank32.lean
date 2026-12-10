@@ -1,4 +1,6 @@
-import TauTrack.Zeta12.Rank288
+module
+
+public import TauTrack.Zeta12.Rank288
 
 /-!
 # `y² = x³ − x` has rank 0: complete 2-descent over `ℚ³`
@@ -29,6 +31,8 @@ Fermat's infinite descent. The route here is the descent itself, not Mathlib's
 Mordell–Weil theorem `fg_point_of_numberField`. ZETA12 BSD lead, the base curve of the `χ₋₃`
 twist in `Rank288.lean`.
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine Module
 
@@ -483,7 +487,7 @@ theorem μ₀_mem_classes32a [DecidableEq ℚ] (P : curve32aModel.toAffine.Point
   rcases P with _ | ⟨x, y, hxy⟩
   · -- the origin
     left
-    rw [show curve32aModel.toAffine.μ₀ .zero = 1 from rfl, ← QuotientGroup.mk_one]
+    rw [show curve32aModel.toAffine.μ₀ .zero = 1 from by rw [← Point.zero_def, μ₀_zero], ← QuotientGroup.mk_one]
     exact mk_eq_eltUnit32a 1 _ _ _ one_ne_zero one_ne_zero one_ne_zero (by simp) (by simp)
       (by simp)
   rw [μ₀_some]

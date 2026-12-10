@@ -1,5 +1,9 @@
-import TauTrack.PsiRankinSelberg.PsiPrimes
-import TauTrack.PsiRankinSelberg.RankinTate
+module
+
+public import TauTrack.PsiRankinSelberg.PsiPrimes
+public import TauTrack.PsiRankinSelberg.RankinTate
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.Convergence
+public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Regroup
 
 /-!
 # `L(ψ, s)` over the ideals of `ℤ[ζ₁₂]` is `L_RS`
@@ -25,6 +29,8 @@ Then `L(ψ, t) = L_RS(t)` (`LSeries_psi_eq`), `Λ_ψ` is the completion of the i
 (`completedRS_eq_psi`), and Hecke's functional equation with Tate's root number holds for it
 (`completedRS_four_sub_tateW`).
 -/
+
+@[expose] public section
 
 open NumberField Ideal TauCeti PowerSeries
 open scoped nonZeroDivisors LSeries.notation
@@ -378,7 +384,7 @@ theorem LSeries_rsCoeff_eq_tsum_ideals {t : ℂ} (ht : 5 / 2 < t.re) :
     LSeries rsCoeff t =
       ∑' 𝔞 : (Ideal (𝓞 Kz))⁰, psiHom 𝔞 / (absNorm (𝔞 : Ideal (𝓞 Kz)) : ℂ) ^ t := by
   rw [← LSeries_psi_eq, LSeries_normCoeff Kz (summable_idealTerm_psi ht)]
-  rfl
+  exact tsum_congr fun I ↦ idealTerm_def Kz psiArith t I
 
 /-! ### The completed function and its functional equation, over the ideals -/
 

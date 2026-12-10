@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.PsiPrimes
+module
+
+public import TauTrack.PsiRankinSelberg.PsiPrimes
 
 /-!
 # The square of a Hecke character of `ℚ(ζ₁₂)` splits
@@ -31,6 +33,8 @@ ideals of `ℤ[i]` and `ℤ[ω]` (`restrI`, `restrRho`). The third quadratic sub
   `log₉(x̄) = 3 log₉(x)` in `𝔽₉ˣ`, with norms from `K` being `≡ 1 (mod 3)`, and
   `log₄(x̄) = 2 log₄(x)` in `𝔽₄ˣ` (`Phi1_mul_conj`, `Phi2_mul_conj`).
 -/
+
+@[expose] public section
 
 open NumberField Ideal
 

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The local Rankin–Selberg identity
@@ -23,6 +25,8 @@ of `g` is the case `σ = 0`, `Q = −Φ((p))`. For `L(P, s)` the identity reads
 and `f₂ = η(2z)³η(6z)³` (`scripts/numerics/zeta12_rankin_selberg_p.py`). The proof needs no roots:
 the recurrence of order 4 is a polynomial identity in `a_n, a_{n+1}, b_n, b_{n+1}`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.PsiRankinSelberg
 

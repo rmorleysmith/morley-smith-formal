@@ -1,12 +1,15 @@
-import TauTrack.GaloisSelmer.ClassArtin
-import TauTrack.GaloisSelmer.Herbrand
-import TauTrack.GaloisSelmer.LocalOrder
-import TauCeti.NumberTheory.NumberField.RestrictedRamification.Inertia
-import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
-import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
-import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
-import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
-import TauCeti.FieldTheory.Galois.Restriction
+module
+
+public import TauTrack.GaloisSelmer.ClassArtin
+public import TauTrack.GaloisSelmer.Herbrand
+public import TauTrack.GaloisSelmer.LocalOrder
+public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Inertia
+public import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
+public import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
+public import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+public import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
+public import TauCeti.FieldTheory.Galois.Restriction
+import TauCeti.NumberTheory.NumberField.Ideal.IntegersRat
 
 /-!
 # Herbrand bounds the Selmer groups (S74 §3g)
@@ -59,6 +62,8 @@ Classical: Herbrand (1932) and Ribet (1976) for the eigenspaces and the converse
 pattern (Wiles 1995, Prop. 1.6; Darmon–Diamond–Taylor Thm 2.19 `[memory]`), here only in the
 one-place-relaxed inequality form. Artin reciprocity for `L₀ / F₀` is TauCeti's.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.ClassFieldTheory TauCeti.RestrictedRamification
   TauCeti.ContCohomology TauCeti.GlobalNumberFields IsDedekindDomain IsCyclotomicExtension.Rat
@@ -144,7 +149,7 @@ theorem sepClosureEmbMap_commutes (τ : SepClosureEmb K v)
 theorem localToGaloisGroupS_eq_restrictionS (S : Set (HeightOneSpectrum (𝓞 K)))
     (τ : SepClosureEmb K v) (d : AbsoluteGaloisGroup (v.adicCompletion K)) :
     localToGaloisGroupS K S v τ d = restrictionS K (SeparableClosure K) S (sepClosureEmbMap τ d) :=
-  rfl
+  localToGaloisGroupS_apply K S v τ d
 
 end SepClosureEmb
 

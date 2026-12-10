@@ -1,4 +1,6 @@
-import TauTrack.Szpiro.MontgomeryBoxes
+module
+
+public import TauTrack.Szpiro.MontgomeryBoxes
 
 /-!
 # Solution: the hexagonal lattice is the minimum of theta and Epstein; `y⁶|Δ|` peaks at `ρ`
@@ -20,6 +22,8 @@ units of `ℤ[ρ]` cancel the linear terms, Conway's topograph relation near `ρ
 `Szpiro/MontgomeryBoxes.lean`). Montgomery's own proof uses two monotonicity lemmas from Jacobi's
 triple product.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane
 open scoped Real
@@ -60,8 +64,10 @@ theorem summable_epstein (τ : ℍ) {s : ℝ} (hs : 1 < s) :
 function for `s > 1`. -/
 theorem epstein_minimal (τ : ℍ) {s : ℝ} (hs : 1 < s) :
     ∑' p : ℤ × ℤ, (UpperHalfPlane.ρ.im / ‖(p.1 : ℂ) * UpperHalfPlane.ρ + p.2‖ ^ 2) ^ s ≤
-      ∑' p : ℤ × ℤ, (τ.im / ‖(p.1 : ℂ) * τ + p.2‖ ^ 2) ^ s :=
-  TauTrack.Szpiro.epsteinMinimalAtRho τ s hs
+      ∑' p : ℤ × ℤ, (τ.im / ‖(p.1 : ℂ) * τ + p.2‖ ^ 2) ^ s := by
+  rw [(UpperHalfPlane.hasSum_epsteinZeta UpperHalfPlane.ρ hs).tsum_eq,
+    (UpperHalfPlane.hasSum_epsteinZeta τ hs).tsum_eq]
+  exact TauTrack.Szpiro.epsteinMinimalAtRho τ s hs
 
 /-- `(Im τ)⁶ |Δ(τ)|` is largest at `ρ`. -/
 theorem discriminant_max (τ : ℍ) :

@@ -1,8 +1,11 @@
-import TauTrack.ParityDescent.Rank11
-import TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Isogeny
+module
+
+public import TauTrack.ParityDescent.Rank11
+public import TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Isogeny
+import Mathlib.LinearAlgebra.Dimension.Torsion.Finite
 
 /-!
 # The 5-isogeny `X₁(11) → X₀(11)`, and rank 0 for 11a1
@@ -26,6 +29,8 @@ and `(X′, Y′)` satisfies `Y′² + Y′ = X′³ − X′² − 10X′ − 2
 
 S52 step 1(b) (`docs/batches/S52-progress.md`, CS-R1b).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine TauCeti Module
 open TauCeti.WorkedExamples (curve11a2 curve11a3)

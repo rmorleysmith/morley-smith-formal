@@ -1,6 +1,8 @@
-import TauTrack.CMCurves.Modularity27
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import TauTrack.CMCurves.Modularity27
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # The central value of `27a3`: the shared objects of the Fermat-cubic route
@@ -14,6 +16,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 The Mellin side, `L(f, 1) = (1/3)·∫₀¹ x^{−2/3}·G(x) dx`, is stated where the cusp form is available.
 -/
+
+@[expose] public section
 
 open PowerSeries
 

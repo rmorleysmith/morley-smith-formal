@@ -1,6 +1,8 @@
-import Mathlib.NumberTheory.FLT.Three
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.NumberTheory.FLT.Three
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic
 
 /-!
 # Cubes: the congruence modulo 9, the cube 1728, and the two sums at 1729
@@ -23,6 +25,8 @@ excluded a class by reading two quadratic forms modulo 4. For cubes the modulus 
 The parity method itself on a curve of `j = 0` is in `ParityDescent/ParityCube.lean`.
 S52 queue row 6 (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.ParityDescent
 

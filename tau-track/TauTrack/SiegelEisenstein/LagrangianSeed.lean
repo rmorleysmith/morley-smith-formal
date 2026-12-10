@@ -1,4 +1,6 @@
-import TauTrack.SiegelEisenstein.LagrangianUnfold
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianUnfold
 
 /-!
 # S3b: the seed's Fourier expansion (Lipschitz)
@@ -25,6 +27,8 @@ sum which, paired with a cusp form `f(w)`, gives the Hecke operator `T_n` on `f`
 Done: the residue reindexing and the expansion. Used by `SiegelEisenstein/LagrangianStrip.lean` (S4: periodicity and
 holomorphy of the seed) and `SiegelEisenstein/LagrangianPetersson.lean` (S5: the seed as one `q`-series).
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane
 open scoped MatrixGroups Nat

@@ -1,4 +1,6 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeStrict
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeStrict
 
 /-!
 # A class of `Sel_φ,{3}` is a cubic character killing every local inertia group
@@ -24,6 +26,8 @@ turn this into `χ_c = 1` by Minkowski's theorem.
 * `strictChar`: `c ↦ χ_c`.
 * `strictChar_apply_inertia`: `χ_c(τ_v g) = 1` for `g` in the inertia group of `ℚ_v`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.ContCohomology
 open scoped NumberField
@@ -85,6 +89,7 @@ theorem strictChar_apply_inertia
     AddMonoidHom.mem_ker] at h
   have h' := h
   erw [explicitMap1_mk] at h'
+  rw [explicitRes1_mk] at h'
   have htriv : ∀ (s : separableClosureInertiaSubgroup (v.adicCompletion ℚ))
       (m : (Hom.ofIsogeny (phi27.baseChange (v.adicCompletion ℚ))).KerCoeff), s • m = m :=
     fun s m ↦ smul_kerCoeff_baseChange_phi27 _ (τ (.inl v)) (s : AbsoluteGaloisGroup _) m

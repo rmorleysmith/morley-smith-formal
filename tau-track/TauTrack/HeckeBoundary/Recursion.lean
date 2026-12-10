@@ -1,5 +1,8 @@
-import TauTrack.HeckeBoundary.TorsionCongruence
-import TauTrack.RankinSelberg.SymSquare11
+module
+
+public import TauTrack.HeckeBoundary.TorsionCongruence
+public import TauTrack.RankinSelberg.SymSquare11
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # One recursion, two systems of eigenvalues
@@ -22,6 +25,8 @@ the boundary (`sigmaStar_prime_pow`). At the level itself both are constant:
 
 S55 step 4 (the unpublished plan of S55).
 -/
+
+@[expose] public section
 
 open scoped ArithmeticFunction.sigma
 

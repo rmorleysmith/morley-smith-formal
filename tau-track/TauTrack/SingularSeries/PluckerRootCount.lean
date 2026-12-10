@@ -1,4 +1,6 @@
-import TauTrack.SingularSeries.PluckerContent
+module
+
+public import TauTrack.SingularSeries.PluckerContent
 
 /-!
 # S65 F7: the local Siegel series of genus two counts roots of the genus-one form
@@ -30,6 +32,8 @@ Done (30 Nov 2026): the root-count formula at every prime, the square-root form 
 ramified base. Open: the count of square roots of `p^e Δ₀` in closed form (Kaufhold's polynomial for
 every `T` with `p ∤ n` at once), and `p ∣ n` by the swap `(n, r, m) ↦ (m, r, n)`.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

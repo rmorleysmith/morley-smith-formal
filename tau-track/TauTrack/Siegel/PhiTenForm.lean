@@ -1,5 +1,7 @@
-import TauTrack.Siegel.PhiTenOne
-import TauTrack.Siegel.JacobiIndexOne
+module
+
+public import TauTrack.Siegel.PhiTenOne
+public import TauTrack.Siegel.JacobiIndexOne
 
 /-!
 # `φ_{10,1}` as a Jacobi form, and its Maass lift `χ₁₀`
@@ -23,6 +25,8 @@ import TauTrack.Siegel.JacobiIndexOne
 
 Credits: Eichler–Zagier (1985), Theorem 3.6 and §6; Maass (1979); Igusa (1962) for `χ₁₀`.
 -/
+
+@[expose] public section
 
 open Complex ModularForm
 open scoped Real

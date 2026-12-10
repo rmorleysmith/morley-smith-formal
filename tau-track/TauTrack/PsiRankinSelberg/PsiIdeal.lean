@@ -1,6 +1,8 @@
-import TauTrack.PsiRankinSelberg.CycloTwelve
-import TauTrack.PsiRankinSelberg.RankinHecke
-import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Basic
+module
+
+public import TauTrack.PsiRankinSelberg.CycloTwelve
+public import TauTrack.PsiRankinSelberg.RankinHecke
+public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Basic
 
 /-!
 # The Hecke character `ψ` on the ideals of `ℤ[ζ₁₂]`
@@ -23,6 +25,8 @@ S69, the ideal layer of stage 5(d) (`docs/S69-RANKIN-SELBERG-P.md`).
   on ideals of norm not prime to `6` (`psiHom_eq_zero_of_not_coprime`). As a TauCeti ideal
   arithmetic function it is multiplicative (`isMultiplicative_psiArith`).
 -/
+
+@[expose] public section
 
 open NumberField Ideal
 open scoped nonZeroDivisors

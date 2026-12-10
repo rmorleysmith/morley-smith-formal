@@ -1,4 +1,6 @@
-import TauTrack.Siegel.PlusSpaceCusps
+module
+
+public import TauTrack.Siegel.PlusSpaceCusps
 
 /-!
 # From Kohnen's plus space back to Jacobi forms of index one
@@ -18,6 +20,8 @@ A shift by a quarter multiplies the two residue classes by `1` and `i^{3j}`, so 
 two linear equations for `h₀(−1/τ)` and `h₁(−1/τ)`. The plus condition is what makes two equations
 enough.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology
 open scoped Real MatrixGroups UpperHalfPlane

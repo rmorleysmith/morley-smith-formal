@@ -1,4 +1,6 @@
-import TauTrack.BirchSwinnertonDyerCM.Period27
+module
+
+public import TauTrack.BirchSwinnertonDyerCM.Period27
 
 /-!
 # Towards the central value of 27a3: the Fermat integral is the real period
@@ -22,6 +24,8 @@ special-function algebra:
 
 Not proved here: that `L(f, 1)` equals one third of the Fermat integral (steps 1–4 of the sheet).
 -/
+
+@[expose] public section
 
 open Real MeasureTheory Set ProbabilityTheory
 

@@ -1,6 +1,8 @@
-import TauTrack.GaloisSelmer.RibetLocal
-import TauCeti.NumberTheory.LocalField.Tame.Quotient
-import TauTrack.GaloisSelmer.RibetUnramified
+module
+
+public import TauTrack.GaloisSelmer.RibetLocal
+public import TauCeti.NumberTheory.LocalField.Tame.Quotient
+public import TauTrack.GaloisSelmer.RibetUnramified
 
 /-!
 # The Ribet class at a prime of the level, on TauCeti's local Galois groups
@@ -26,6 +28,8 @@ Step 3 (b) of S74, with TauCeti's local Galois theory: `inertiaSubgroup`, `wildI
 The hypotheses on `ρ` at `v` (wild inertia trivial, inertia unipotent) are the Steinberg shape of
 `ρ_f` at `q ∥ N`, cited (Carayol); they are not proved here.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix groupCohomology IsDedekindDomain NumberField
 open TauCeti ValuativeRel

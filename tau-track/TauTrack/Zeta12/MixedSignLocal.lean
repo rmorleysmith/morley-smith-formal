@@ -1,4 +1,6 @@
-import TauTrack.Zeta12.ForcedZeros
+module
+
+public import TauTrack.Zeta12.ForcedZeros
 
 /-!
 # The mixed sign law from local constants
@@ -58,6 +60,8 @@ The conductor exponents come from the conductors of the Hecke characters. The le
 None of these inputs mentions `bbSignMixed`. The arithmetic from them to the formula is proved
 here, and so are the conductor computations.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12.MixedSignLocal
 

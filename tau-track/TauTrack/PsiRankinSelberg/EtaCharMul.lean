@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.Eta26Form
+module
+
+public import TauTrack.PsiRankinSelberg.Eta26Form
 
 /-!
 # The character of an eta quotient is multiplicative in the exponents
@@ -24,6 +26,8 @@ character. See `docs/ETA-MONOID.md`. This is the corrected form of the June 2026
 statement "admissibility is linear" (an unpublished working note), which put every
 admissible eta quotient on `Γ₀(N)` and left out the nebentypus.
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.ModularForm
 open scoped UpperHalfPlane MatrixGroups
@@ -92,6 +96,7 @@ theorem etaQuotientOrder_add (N : ℕ) (r s : ℕ → ℤ) (c : ℤ) :
 theorem mul_mem_functionCharSpace {N : ℕ} [NeZero N] {k l : ℤ} {χ ψ : (ZMod N)ˣ →* ℂˣ}
     {f g : ℍ → ℂ} (hf : f ∈ functionCharSpace k χ) (hg : g ∈ functionCharSpace l ψ) :
     f * g ∈ functionCharSpace (k + l) (χ * ψ) := by
+  rw [mem_functionCharSpace_iff] at hf hg ⊢
   intro γ
   have hdet : (((Matrix.SpecialLinearGroup.mapGL ℝ) (γ : SL(2, ℤ))).det : ℝ) = 1 := by simp
   rw [ModularForm.mul_slash, hf γ, hg γ, hdet, abs_one, one_smul, MonoidHom.mul_apply,

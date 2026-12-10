@@ -1,7 +1,9 @@
-import TauTrack.LatticeLadder.AtRho
-import TauTrack.LatticeLadder.Multiplicative
-import TauTrack.CMCurves.Gauss27
-import Mathlib.Algebra.QuadraticAlgebra.Basic
+module
+
+public import TauTrack.LatticeLadder.AtRho
+public import TauTrack.LatticeLadder.Multiplicative
+public import TauTrack.CMCurves.Gauss27
+public import Mathlib.Algebra.QuadraticAlgebra.Basic
 
 /-!
 # The rungs at `ρ` are multiplicative: the instance of `LadderMul` for `ℤ[ω]`
@@ -40,6 +42,8 @@ primary `≡ 2 (mod 3)`, unique primary associate) for that abstract ring of int
 or principal-ideal instance). The concrete ring is used here because the fibre is given in
 coordinates, and the division with remainder is proved directly.
 -/
+
+@[expose] public section
 
 open Finset
 

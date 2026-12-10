@@ -1,6 +1,8 @@
-import TauTrack.CMCurves.Modularity32
-import TauTrack.BirchSwinnertonDyerCM.Curve27
-import TauTrack.BirchSwinnertonDyerCM.EulerCoeffCurve
+module
+
+public import TauTrack.CMCurves.Modularity32
+public import TauTrack.BirchSwinnertonDyerCM.Curve27
+public import TauTrack.BirchSwinnertonDyerCM.EulerCoeffCurve
 
 /-!
 # The Euler factors of `L(E, s)` for `y² + y = x³`, `y² = x³ − x` and 11a2; BSD for 27a3 from four inputs
@@ -25,6 +27,8 @@ over `ℤ` at a prime (`BirchSwinnertonDyerCM/EulerCoeffCurve.lean`).
   `LFunction_E11Q_prime_pow_add_two`. The factor at 11 (split multiplicative reduction) is not
   treated: `BirchSwinnertonDyerCM/EulerCoeffCurve.lean` covers good and additive reduction only.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve TauCeti TauCeti.WorkedExamples PowerSeries
 

@@ -1,6 +1,8 @@
-import TauTrack.PsiRankinSelberg.F1Lattice
-import TauTrack.PsiRankinSelberg.Eta26Form
-import TauTrack.LatticeLadder.HalfPlaneLifts
+module
+
+public import TauTrack.PsiRankinSelberg.F1Lattice
+public import TauTrack.PsiRankinSelberg.Eta26Form
+public import TauTrack.LatticeLadder.HalfPlaneLifts
 
 /-!
 # `f₁` as a cusp form of weight 2 on `Γ₁(144)`
@@ -27,6 +29,8 @@ is `χ₁₂(d) = (3/d)` (`charF_eq`, by multiplicativity of `(δ/d)` in `δ = 2
 `f₁ ∈ S₂(Γ₀(144), χ₁₂)` (`f1Form_mem_cuspFormCharSpace`). From the libraries: `L(f₁, s) = Σ aₙn^{−s}`
 on `Re s > 2`, `L(f₁, ·)` is entire, and Hecke's two-form functional equation at level 144 holds.
 -/
+
+@[expose] public section
 
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup
@@ -304,7 +308,7 @@ theorem phiFun_eq (d : ℕ) (hd : 0 < d) (τ : ℍ) :
 
 theorem etaF_apply (r : ℕ → ℤ) (hr) (τ : ℍ) :
     etaF r hr τ = ∏ δ ∈ Nat.divisors 144, η ((δ : ℂ) * τ) ^ r δ := by
-  change etaQuotient 144 r (τ : ℂ) = _
+  simp only [etaF, coe_etaQuotientCuspForm]
   rw [etaQuotient_apply]
 
 theorem formF1_eq (τ : ℍ) :

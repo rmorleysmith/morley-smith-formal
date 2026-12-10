@@ -1,5 +1,7 @@
-import TauTrack.ParityDescent.Rank27
-import TauTrack.ParityDescent.Descent27Valuation
+module
+
+public import TauTrack.ParityDescent.Rank27
+public import TauTrack.ParityDescent.Descent27Valuation
 
 /-!
 # The 2-descent of 27a3: the class of `ε = ∛2 − 1` fails the local condition at 2
@@ -22,6 +24,8 @@ unit `η = −(1 + 2T)` (`cubeEta`) are S52's (`ParityDescent/ParityCube.lean`, 
 
 S56, the 2-descent of 27a3 (`docs/batches/S56-progress.md`).
 -/
+
+@[expose] public section
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine WithZero
 

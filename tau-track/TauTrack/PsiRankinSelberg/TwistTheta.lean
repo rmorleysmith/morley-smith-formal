@@ -1,8 +1,10 @@
-import TauTrack.Zeros.EisensteinFE
-import TauTrack.Zeros.CatalanDerivative
-import TauTrack.Dedekind.Twelve
-import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+module
+
+public import TauTrack.Zeros.EisensteinFE
+public import TauTrack.Zeros.CatalanDerivative
+public import TauTrack.Dedekind.Twelve
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 
 /-!
 # The theta function of the weight-one Eisenstein series, and its inversion
@@ -50,6 +52,8 @@ theta series of `Γ₀(N)` with nebentypus, `Σ_{N | c} χ(d) P_z(c, d) e^{−π
 the point `Nz` and time `Nt`: `P_z(Nc, d) = P_{Nz}(c, d)` and `Q_z(Nc, d) = N Q_{Nz}(c, d)`
 (`pf_level`, `qf_level`).
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real
@@ -567,7 +571,7 @@ def resEquiv : ℤ × ZMod N ≃ ℤ :=
   ((Equiv.refl ℤ).prodCongr (ZMod.finEquiv N).symm.toEquiv).trans (Int.divModEquiv N).symm
 
 theorem resEquiv_apply (q : ℤ) (r : ZMod N) : resEquiv N (q, r) = q * N + r.val := by
-  simp [resEquiv, Int.divModEquiv_symm_apply]
+  simp [resEquiv, Int.divModEquiv_symm_apply, finEquiv_symm_val]
 
 theorem resEquiv_cast (q : ℤ) (r : ZMod N) : ((resEquiv N (q, r) : ℤ) : ZMod N) = r := by
   rw [resEquiv_apply]

@@ -1,6 +1,8 @@
-import Mathlib.NumberTheory.ModularForms.DedekindEta
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
+module
+
+public import Mathlib.NumberTheory.ModularForms.DedekindEta
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
 
 /-!
 # Kronecker's limit formula, second piece: `log |η|` as a sum over the rows
@@ -21,6 +23,8 @@ from the row `{cz + d}` at `s = 1`.
 
 S54 strand K, K1(b) (the unpublished plan of S54; construction sheet CS-K in `docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open Complex ModularForm
 open UpperHalfPlane hiding I

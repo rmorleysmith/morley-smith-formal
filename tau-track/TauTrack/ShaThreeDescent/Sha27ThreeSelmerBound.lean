@@ -1,8 +1,10 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeStrictZero
-import TauTrack.ShaThreeDescent.Sha27ThreeRelaxedReal
-import TauTrack.ShaThreeDescent.Sha27ThreeLocalPlace
-import TauTrack.ShaThreeDescent.Sha27ThreeSelmerDual
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Comparison
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeStrictZero
+public import TauTrack.ShaThreeDescent.Sha27ThreeRelaxedReal
+public import TauTrack.ShaThreeDescent.Sha27ThreeLocalPlace
+public import TauTrack.ShaThreeDescent.Sha27ThreeSelmerDual
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Selmer.Isogeny.Comparison
 
 /-!
 # `#Sel_φ ≤ 3`
@@ -29,6 +31,8 @@ Hence `3 · #Sel_φ ≤ 9`. The picture: relaxing the `φ̂`-condition at 3 gain
 
 * `natCard_selmerGroup_phi27_le`: **`#Sel_φ ≤ 3`**.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain TauCeti TauCeti.ContCohomology
 open scoped NumberField

@@ -1,4 +1,6 @@
-import TauTrack.Zeta12.AllGenera
+module
+
+public import TauTrack.Zeta12.AllGenera
 
 /-!
 # `H^n(E^a)` in every degree: the Hodge rows and the CM forms `f_{ψ^j}`
@@ -25,6 +27,8 @@ Hodge rows; its centre (`n` odd) is the centre of each `f_{ψ^j}`. The central o
 analytic side of the Beilinson–Bloch conjecture for these varieties (the BSD conjecture when
 `n = 1`); `scripts/numerics/zeta12_psi_central.py` computes them exactly by modular symbols.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12
 

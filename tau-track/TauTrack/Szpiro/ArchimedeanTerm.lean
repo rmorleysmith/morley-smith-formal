@@ -1,5 +1,7 @@
-import TauCeti.NumberTheory.ModularForms.DedekindEta.LimitFormula
-import Mathlib.NumberTheory.ModularForms.Discriminant
+module
+
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.LimitFormula
+public import Mathlib.NumberTheory.ModularForms.Discriminant
 
 /-!
 # The archimedean term `y⁶|Δ(τ)|` and the hexagonal minimum
@@ -31,6 +33,8 @@ to `TauTrack.Szpiro.MontgomeryBoxes`) needs; the Faltings height itself, and the
   (1959); V. Ennola, *A lemma about the Epstein zeta-function*, ibid. 6 (1964); P. H. Diananda,
   *Notes on two lemmas concerning the Epstein zeta-function*, ibid. 6 (1964).
 -/
+
+@[expose] public section
 
 open Complex Filter Topology UpperHalfPlane
 open scoped Real ModularForm MatrixGroups

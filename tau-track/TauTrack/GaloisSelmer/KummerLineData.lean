@@ -1,4 +1,6 @@
-import TauTrack.GaloisSelmer.KummerLine
+module
+
+public import TauTrack.GaloisSelmer.KummerLine
 
 /-!
 # The Selmer line: data and the two examples (S74 §3j)
@@ -23,6 +25,8 @@ about 5 GB.
 * `natCard_selmerH1_strict_five_four_nine`, `natCard_selmerH1_strict_eleven_four_fiftySeven`: the
   orders, with no hypothesis on a nonzero class.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.RestrictedRamification TauCeti.ContCohomology IsDedekindDomain
 

@@ -1,12 +1,14 @@
-import TauTrack.Siegel.ThetaInversion
-import TauCeti.Analysis.Fourier.Poisson.Lattice
-import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
-import TauCeti.Analysis.Distribution.SchwartzSpace.ZLattice
-import TauCeti.Algebra.Module.ZLattice.Covolume
-import TauCeti.Algebra.Module.ZLattice.Integral
-import TauCeti.Algebra.Module.ZLattice.Dual
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.Matrix.Order
+module
+
+public import TauTrack.Siegel.ThetaInversion
+public import TauCeti.Analysis.Fourier.Poisson.Lattice
+public import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
+public import TauCeti.Analysis.Distribution.SchwartzSpace.ZLattice
+public import TauCeti.Algebra.Module.ZLattice.Covolume
+public import TauCeti.Algebra.Module.ZLattice.Integral
+public import TauCeti.Algebra.Module.ZLattice.Dual
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.Matrix.Order
 
 /-!
 # Theta constants with characteristics: the Poisson identity for `|θ[a, b](Z)|²`
@@ -45,6 +47,8 @@ inversion formula and behind reading `|θ|²` as a theta series of the doubled l
 when `G J G = c² J`, the period matrix of the frame has `S_Z = G / c`, so `|θ[m]|²` is the
 signed frame sum used for Varley's fourfold and in `TauTrack.Hub.K12Theta`.
 -/
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

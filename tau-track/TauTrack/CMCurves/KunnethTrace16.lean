@@ -1,6 +1,8 @@
-import TauTrack.CMCurves.Eta16Series
-import TauTrack.CMCurves.Modularity32
-import Mathlib.NumberTheory.LegendreSymbol.ZModChar
+module
+
+public import TauTrack.CMCurves.Eta16Series
+public import TauTrack.CMCurves.Modularity32
+public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
 /-!
 # Frobenius on `H²(E_i × E_i)` and the eta power `η(4z)⁶`
@@ -27,6 +29,8 @@ level 16, as those of the curve `E_i` are the coefficients of the eta quotient `
 
 The eta side is Jacobi's identity squared (`CMCurves/Eta16Series.lean`). S54 strand C, stage 6.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

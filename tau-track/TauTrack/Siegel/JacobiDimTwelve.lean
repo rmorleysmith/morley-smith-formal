@@ -1,5 +1,7 @@
-import TauTrack.Siegel.PhiTwelveForm
-import TauTrack.Siegel.JacobiDimOne
+module
+
+public import TauTrack.Siegel.PhiTwelveForm
+public import TauTrack.Siegel.JacobiDimOne
 
 /-!
 # `J^cusp_{12,1} = ℂ φ_{12,1}`
@@ -22,6 +24,8 @@ sit at `qζ⁰`), so `d(4) + 2d(3) = 12 ≠ 0`, and
 Credits: Eichler–Zagier (1985), Theorem 9.3 (`J_{k,1}` is free over `M_*` on `φ_{10,1}, φ_{12,1}`
 in the cusp part, and `dim J^cusp_{12,1} = 1`).
 -/
+
+@[expose] public section
 
 open Complex ModularForm
 open UpperHalfPlane hiding I

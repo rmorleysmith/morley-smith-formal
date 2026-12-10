@@ -1,5 +1,7 @@
-import TauTrack.PsiRankinSelberg.EisensteinDual
-import TauTrack.PsiRankinSelberg.ShimuraContinuation
+module
+
+public import TauTrack.PsiRankinSelberg.EisensteinDual
+public import TauTrack.PsiRankinSelberg.ShimuraContinuation
 
 /-!
 # The dual weight of `φ_η`: a Gauss sum supported on `12 ∣ c`
@@ -17,6 +19,8 @@ Fourier transform `φ_η'` of `φ_η(c, d) = η(d)`. Here it is made explicit.
 So the dual series `Σ φ_η'(c, d) P Q^{−s}` runs over `144 ∣ d` and `12 ∣ c`, with the weight
 `24 i χ₋₄(c/12)(1 − 3[36 ∣ c])` on `c`. Standard axioms only.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

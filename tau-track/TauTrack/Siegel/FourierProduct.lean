@@ -1,5 +1,7 @@
-import TauTrack.Siegel.FourierDegreeTwo
-import TauTrack.Siegel.GradedRing
+module
+
+public import TauTrack.Siegel.FourierDegreeTwo
+public import TauTrack.Siegel.GradedRing
 
 /-!
 # The Fourier coefficients of a product, in degree two
@@ -19,6 +21,8 @@ For Siegel modular forms `F`, `G` of degree two and weights `k`, `l`, with coeff
 
 This is stage A of the route to Siegel eigenvalues as theorems (`docs/SIEGEL-EIGEN-ROUTE.md`).
 -/
+
+@[expose] public section
 
 open Matrix Complex
 open scoped Real

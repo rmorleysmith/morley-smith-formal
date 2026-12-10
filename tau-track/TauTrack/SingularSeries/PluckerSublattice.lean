@@ -1,4 +1,6 @@
-import TauTrack.SingularSeries.PluckerPrimePowers
+module
+
+public import TauTrack.SingularSeries.PluckerPrimePowers
 
 /-!
 # S65 F7: the sublattice move at bad primes
@@ -40,6 +42,8 @@ Done (30 Nov 2026): the sublattice move at every prime. The content move is in
 `SingularSeries/KaufholdCohen.lean` gives Kaufhold's polynomial for every `T` at odd `p` and the local factor of
 Cohen's `H(k − 1, N)`.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

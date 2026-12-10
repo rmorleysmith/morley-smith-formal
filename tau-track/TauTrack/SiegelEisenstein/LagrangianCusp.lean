@@ -1,4 +1,6 @@
-import TauTrack.SiegelEisenstein.LagrangianSpectral
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianSpectral
 
 /-!
 # The Hecke kernels are cusp forms (S1–S2 of the spectral route)
@@ -39,6 +41,8 @@ Open (route in the unpublished plan of S62, item (g⁗)): S3 the reproducing int
 Möbius step and `Σ a(y²) y^{−s}` as a Bell-series identity (CauchyDirichlet/EigenSeries.lean,
 Bell.lean). The constant `A` of `heat_weight_ten` needs S3–S6.
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane Filter Topology Metric ModularForm
 open scoped MatrixGroups

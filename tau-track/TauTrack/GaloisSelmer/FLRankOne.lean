@@ -1,9 +1,11 @@
-import TauTrack.GaloisSelmer.FLSplit
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.Algebra.CharP.Lemmas
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.FieldTheory.PrimeField
+module
+
+public import TauTrack.GaloisSelmer.FLSplit
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.Algebra.CharP.Lemmas
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.FieldTheory.PrimeField
 
 /-!
 # The Fontaine–Laffaille functor in rank one: a period object and `jump j ↦ ω^j`
@@ -44,6 +46,8 @@ identification, and the agreement of `Hom(−, flPeriod)` with Fontaine–Laffai
 rank-one objects, are cited, not formalised. The tame model cannot see the wild (peu ramifié)
 extensions of rank two.
 -/
+
+@[expose] public section
 
 open CategoryTheory TauCeti TauCeti.FilteredFrobeniusModule Polynomial
 

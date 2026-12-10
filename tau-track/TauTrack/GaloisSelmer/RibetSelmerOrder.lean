@@ -1,4 +1,6 @@
-import TauTrack.GaloisSelmer.HerbrandSelmer
+module
+
+public import TauTrack.GaloisSelmer.HerbrandSelmer
 
 /-!
 # The Ribet class pins the Selmer orders (S74 §3h)
@@ -37,6 +39,8 @@ The inputs that are not proved here are hypotheses on `ρ`:
 * `K[ρ(G)] = M₂(K)` (Ribet 1977), in the form `hspan`;
 * the ordinary line at `ℓ` (Wiles 1988), for the `ω⁻³` twist.
 -/
+
+@[expose] public section
 
 open NumberField TauCeti TauCeti.RestrictedRamification TauCeti.ContCohomology IsDedekindDomain
   IsLocalRing Matrix

@@ -1,6 +1,8 @@
-import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
-import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
-import TauTrack.BirchSwinnertonDyerCM.Curve27Local
+module
+
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
+public import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
+public import TauTrack.BirchSwinnertonDyerCM.Curve27Local
 
 /-!
 # The period lattice of `y² + y = x³` is hexagonal
@@ -18,6 +20,8 @@ lattice, so that the lattice is `Ω·ℤ[ω]`; the libraries have no statement j
 `WeierstrassCurve.realPeriod` (a real integral) to `WeierstrassCurve.periodLattice` (grep of
 TauCeti's `Analysis/SpecialFunctions/Elliptic` for `realPeriod`, 28 Nov 2026: no hit).
 -/
+
+@[expose] public section
 
 open WeierstrassCurve
 

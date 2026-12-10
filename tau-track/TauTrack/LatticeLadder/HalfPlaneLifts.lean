@@ -1,8 +1,10 @@
-import TauCeti.NumberTheory.ModularForms.ThetaSeries.E8
-import TauTrack.CMCurves.KunnethTrace27Form
-import TauTrack.LatticeLadder.CubicSystem
-import TauTrack.LatticeLadder.AtIEtaForm
-import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
+module
+
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.E8
+public import TauTrack.CMCurves.KunnethTrace27Form
+public import TauTrack.LatticeLadder.CubicSystem
+public import TauTrack.LatticeLadder.AtIEtaForm
+public import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
 
 /-!
 # From `ℤ⟦X⟧` to the half-plane: `E₄` through `Θ_{A₂}`
@@ -46,6 +48,8 @@ classical (Jacobi, Gauss; the cubic theta functions are the Borweins' and Garvan
 
 Batch S56 (`docs/batches/S56-progress.md`).
 -/
+
+@[expose] public section
 
 open TauCeti TauCeti.IntegralLattice TauTrack.LatticeCounts.Lattice TauTrack.CMCurves.Lattice
 open UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup ModularForm PowerSeries

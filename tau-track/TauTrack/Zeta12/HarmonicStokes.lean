@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The symmetry of the harmonic volume of `y¹² = x(1 − x)²`, from Stokes on the faces of the dessin
@@ -31,6 +33,8 @@ Dividing by `B₂B₃B₇`:
 These are the three readings `(2,3 | 7)`, `(3,7 | 2)`, `(7,2 | 3)` of the one `(3,0)` coordinate of
 the Gross–Kudla–Schoen cycle.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12.HarmonicStokes
 

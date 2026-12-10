@@ -1,4 +1,7 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeVelu
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeVelu
+import TauCeti.Data.Nat.Prime.IntCast
 
 /-!
 # The Tamagawa number of `27a1` at 3
@@ -20,6 +23,8 @@ of Step 8, `y² + a₃y - a₆ = y(y + 9)`, has the root `y = 0`, so the local i
 
 Compare `tamagawaNumberAt_curve27_primeThree` (`BirchSwinnertonDyerCM/Curve27Local.lean`): `c₃(27a3) = 1`, type `II`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve IsDedekindDomain ValuativeRel TauCeti TauCeti.WorkedExamples
 open scoped WithZero
@@ -55,7 +60,7 @@ theorem isTateTerminal_curve27a1_integer :
     (fun n x => by simpa using hdvd n x)).2
     (by
       rw [changeIVStar_smul]
-      simp only [IsTateTerminal, b₆]
+      simp only [isTateTerminal_IVStar, b₆]
       norm_num)
   simpa using h
 
@@ -91,11 +96,12 @@ theorem tamagawaNumberAt_curve27a1_primeThree : E27Q'.tamagawaNumberAt primeThre
   rw [tamagawaNumber_eq_tateLocalIndex (W₀.baseChange Kv) (valuation (primeThree.adicCompletion ℚ)) hϖ
     (s := .IVStar) hterm]
   have h3 : W₀.tateLocalIndex 3 .IVStar = 3 := by
-    refine tateLocalIndex_IVStar_of_hasTateYRoot ⟨0, dvd_zero _, ?_⟩
     have ha : (changeIVStar • curve27a1).a₃ = 9 ∧ (changeIVStar • curve27a1).a₆ = 0 := by
       rw [changeIVStar_smul]; exact ⟨rfl, rfl⟩
-    simp only [W₀, C₀, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₆, ha.1, ha.2]
-    simp
+    refine tateLocalIndex_IVStar_of_hasTateYRoot ((hasTateYRoot_iff
+      (by exact_mod_cast irreducible_three_integer.ne_zero) (m := 2) (b₃ := 1) (b₆ := 0)
+      (by simp only [W₀, C₀, WeierstrassCurve.map_a₃, ha.1]; norm_num)
+      (by simp only [W₀, C₀, WeierstrassCurve.map_a₆, ha.2]; norm_num)).2 ⟨0, by simp⟩)
   have h4 : (integralModel O (W₀.baseChange Kv)).tateLocalIndex 3 .IVStar = 3 := by
     rw [hint]; exact h3
   exact h4

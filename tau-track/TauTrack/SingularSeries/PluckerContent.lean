@@ -1,4 +1,6 @@
-import TauTrack.SingularSeries.PluckerSublattice
+module
+
+public import TauTrack.SingularSeries.PluckerSublattice
 
 /-!
 # S65 F7: the content move at bad primes
@@ -32,6 +34,8 @@ vertex mod `p`.
 Done (30 Nov 2026): the content move at every prime. Open: the ramified base
 `(1 − X)(1 − p²X²)` at `p ∥ Δ` and the reduction of every `T` to `p^a(n, 0, p^{2b+d}m₀)`.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

@@ -1,5 +1,7 @@
-import TauTrack.RankinSelberg.StripLIntegral
-import TauTrack.RankinSelberg.TwoForms
+module
+
+public import TauTrack.RankinSelberg.StripLIntegral
+public import TauTrack.RankinSelberg.TwoForms
 
 /-!
 # Parseval for two `q`-series, and the strip integral of `f ḡ y^{s+1}`
@@ -14,6 +16,8 @@ by polarization (`f ḡ = ¼ Σⱼ iʲ |f + iʲ g|²`, `RankinSelberg.mul_conj_e
 Mathlib's Parseval identity `hasSum_norm_sq_qExpansion_coeff_mul_exp`. The forms `f + iʲ g` are
 again `q`-series (`IsQSeries.add_smul`), with coefficients `aₙ + iʲ bₙ` (`coeff_add_smul'`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 open UpperHalfPlane hiding I

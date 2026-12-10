@@ -1,5 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
-import Mathlib.Analysis.PSeries
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
+public import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.Complex.UpperHalfPlane.Exp
 
 /-!
 # Kronecker's limit formula, first piece: one row of the lattice at `s = 1`
@@ -20,6 +23,8 @@ the eta side of the limit formula.
 
 S54 strand K, K1(a) (the unpublished plan of S54; construction sheet CS-K in `docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open UpperHalfPlane
 open Complex hiding I

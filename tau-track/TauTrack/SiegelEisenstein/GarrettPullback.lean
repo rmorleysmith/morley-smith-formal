@@ -1,6 +1,8 @@
-import TauTrack.SiegelEisenstein.HeatPositivity
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
-import Mathlib.NumberTheory.ModularForms.EisensteinSeries.IsBoundedAtImInfty
+module
+
+public import TauTrack.SiegelEisenstein.HeatPositivity
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic
+public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.IsBoundedAtImInfty
 
 /-!
 # Garrett's pullback formula at level one
@@ -33,6 +35,8 @@ Done, no inputs. The range `k > 6` comes from the corpus's convergence bound for
 `SiegelEisenstein/SiegelEisenstein.lean`: `E⁽²⁾_k ∈ M_k(Sp₄(ℤ))`, this formula for its restriction to `ℍ × ℍ`
 (`garrett_restriction`), and `Φ E⁽²⁾_k = E_k`. Open: the level-32 / CM versions.
 -/
+
+@[expose] public section
 
 open Matrix
 open UpperHalfPlane hiding I

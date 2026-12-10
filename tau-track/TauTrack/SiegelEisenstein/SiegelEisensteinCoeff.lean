@@ -1,5 +1,7 @@
-import TauTrack.SiegelEisenstein.GarrettSumRule
-import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
+module
+
+public import TauTrack.SiegelEisenstein.GarrettSumRule
+public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 
 /-!
 # The singular coefficients of `E⁽²⁾_k` and Garrett's sum rule (S65, stage F4)
@@ -22,6 +24,8 @@ For the genus-two Siegel Eisenstein series `E⁽²⁾_k = siegelEisenstein2 k hk
 Done (30 Nov 2026): all of the above, `k > 6` even. Open: the positive definite coefficients
 themselves (stages F5–F7 of the unpublished plan of S65).
 -/
+
+@[expose] public section
 
 open Matrix Complex UpperHalfPlane ModularForm
 open scoped Real MatrixGroups Nat

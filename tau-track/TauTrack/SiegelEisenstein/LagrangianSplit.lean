@@ -1,4 +1,6 @@
-import TauTrack.SiegelEisenstein.LagrangianGenusOne
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianGenusOne
 
 
 /-!
@@ -50,6 +52,8 @@ from `SL(2, ℤ) × SL(2, ℤ) → Sp(4, ℤ)` (`splitSp`).
   coupling `τ`). The sum and its spectral side (Garrett–Böcherer pullback, `Σ_f L(Sym² f) f(z) f(w)`)
   are not shown. Hard.
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane EisensteinSeries
 open scoped MatrixGroups

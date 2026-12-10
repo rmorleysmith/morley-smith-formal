@@ -1,5 +1,7 @@
-import TauTrack.SingularSeries.GenusNormalForm
-import Mathlib.NumberTheory.LegendreSymbol.Basic
+module
+
+public import TauTrack.SingularSeries.GenusNormalForm
+public import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-!
 # S65: the sign of the even rung, and the points of the quadric
@@ -22,6 +24,8 @@ points of the quadric `Q_A = 0` over `𝔽_p` without Gauss sums, at every good 
 included (`quadric_count_odd`, `quadric_count_even`), and with the Legendre symbol at odd `p`
 (`quadric_count_legendre`).
 -/
+
+@[expose] public section
 
 open Matrix Finset
 

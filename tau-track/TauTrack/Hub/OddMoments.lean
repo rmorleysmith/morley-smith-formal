@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Hub: odd moments see only the twist-odd part
@@ -29,6 +31,8 @@ Credits: Serre (letters, 2003; Lauter's appendix) for the obstruction; Ichikawa 
 Lachaud–Ritzenthaler–Zykin (2010) for the criterion "a Jacobian iff `χ₁₈` is a square"; Bergström,
 Faber and van der Geer (2014) for odd local systems on `M₃` and Teichmüller forms.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Hub
 

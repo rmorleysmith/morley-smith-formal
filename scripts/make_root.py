@@ -19,7 +19,7 @@ def main():
             if f.endswith(".lean") and f != "Challenge.lean":
                 mods.append(os.path.relpath(os.path.join(d, f), TT)[:-5].replace(os.sep, "."))
     mods.sort()
-    text = "".join(f"import {m}\n" for m in mods) + '''
+    text = "module\n\n" + "".join(f"public import {m}\n" for m in mods) + '''
 /-!
 # TauTrack
 

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # The root number of `P` on `y¹² = x(1 − x)²`: the local Gauss sums
@@ -39,6 +41,8 @@ idempotents `3, −2` of `O/𝔣`, the additive character `x ↦ e(Tr(x/12))` sp
 - So `W(P) = W_∞ · τ/√144 = −1`, with `W_∞ = i^{±(1 + 3)} = 1`. Locally `W₂ = +1` and `W₃ = −1`.
   The value `τ₃ = −3` is Stickelberger's pure Gauss sum for a quartic character of `𝔽₉`.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12.RootNumberLocal
 

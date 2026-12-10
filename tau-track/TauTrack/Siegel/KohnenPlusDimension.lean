@@ -1,6 +1,8 @@
-import TauTrack.Siegel.JacobiDimEq
-import TauTrack.Siegel.PlusSpaceComponents
-import TauTrack.Siegel.PlusSpaceConverse
+module
+
+public import TauTrack.Siegel.JacobiDimEq
+public import TauTrack.Siegel.PlusSpaceComponents
+public import TauTrack.Siegel.PlusSpaceConverse
 
 /-!
 # Kohnen's count: `dim S⁺_{k−½}(Γ₀(4)) = dim S_{2k−2}(SL₂(ℤ))`
@@ -23,6 +25,8 @@ Classical: Kohnen (1980), the plus space `M⁺_{k+½}(Γ₀(4)) ≅ M_{2k}(SL₂
 `[memory]`; here only the dimension, through Eichler–Zagier's `J_{k,1} ≅ M⁺_{k−½}`. The Hecke
 equivariance (Shimura's lift) is not here.
 -/
+
+@[expose] public section
 
 open Complex Filter Topology
 open scoped Real MatrixGroups UpperHalfPlane

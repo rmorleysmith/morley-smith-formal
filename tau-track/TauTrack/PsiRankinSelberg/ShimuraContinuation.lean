@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.ShimuraKernel
+module
+
+public import TauTrack.PsiRankinSelberg.ShimuraKernel
 
 /-!
 # Continuation of the Shimura integral for `f₁ ⊗ f₂`
@@ -34,6 +36,8 @@ with `G_φ` stage 3's theta function (`TwistFE.thetaFE`).
   So the right side continues to an entire function of `s`. The dual side `Λ_I(φ_η', s)` is
   stage 5(c).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Filter Asymptotics UpperHalfPlane Set
 open CongruenceSubgroup ModularGroup

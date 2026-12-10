@@ -1,6 +1,8 @@
-import TauTrack.CauchyDirichlet.Basic
-import TauTrack.LatticeLadder.CubicSystem
-import Mathlib.Tactic
+module
+
+public import TauTrack.CauchyDirichlet.Basic
+public import TauTrack.LatticeLadder.CubicSystem
+public import Mathlib.Tactic
 
 /-!
 # Formal Rankin–Cohen brackets on `q`-series and the third rung at `ρ`
@@ -27,6 +29,8 @@ two weight-one theta series; it does not reprove `rung_three` (`LatticeLadder/At
 The brackets are Rankin's (1956) and Cohen's (1975); `a`, `b`, `c` and their identities are those of
 J. M. Borwein, P. B. Borwein and F. G. Garvan. No novelty is claimed.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 
@@ -138,13 +142,13 @@ section CMLadder
 
 open TauTrack.CMCurves TauTrack.LatticeCounts TauTrack.LatticeCounts.Lattice TauTrack.CMCurves.Lattice TauTrack.LatticeLadder
 
-private theorem three_ne : (3 : ℕ) ≠ 0 := by norm_num
+theorem three_ne : (3 : ℕ) ≠ 0 := by norm_num
 
-private noncomputable abbrev P := pentagonalSeries ℤ
-private noncomputable abbrev P₃ := expand 3 three_ne (pentagonalSeries ℤ)
-private noncomputable abbrev Θ := thetaHex
-private noncomputable abbrev S := sigmaS
-private noncomputable abbrev S₃ := expand 3 three_ne sigmaS
+local notation "P" => pentagonalSeries ℤ
+local notation "P₃" => expand 3 three_ne (pentagonalSeries ℤ)
+local notation "Θ" => thetaHex
+local notation "S" => sigmaS
+local notation "S₃" => expand 3 three_ne sigmaS
 
 /-- The pentagonal series is a unit in `ℤ⟦X⟧` since its constant term is `1`. -/
 theorem pentagonalSeries_isUnit : IsUnit P :=

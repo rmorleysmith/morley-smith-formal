@@ -1,4 +1,6 @@
-import TauTrack.WeilSeed.Transport
+module
+
+public import TauTrack.WeilSeed.Transport
 
 /-!
 # A connected family of Weil type through the seeds, polarised by one `K`-rational form
@@ -29,6 +31,8 @@ families, one inside the other.
 
 S52 step 5 (`docs/batches/S52-progress.md`).
 -/
+
+@[expose] public section
 
 namespace TauTrack.WeilSeed
 

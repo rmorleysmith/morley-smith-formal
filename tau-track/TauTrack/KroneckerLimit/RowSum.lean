@@ -1,5 +1,7 @@
-import TauTrack.KroneckerLimit.CotangentRow
-import TauTrack.KroneckerLimit.EtaRows
+module
+
+public import TauTrack.KroneckerLimit.CotangentRow
+public import TauTrack.KroneckerLimit.EtaRows
 
 /-!
 # Kronecker's limit formula, third piece: the rows of the torus at `s = 1` add up to `log |η|`
@@ -20,6 +22,8 @@ only because each row has been compared with its average: the excesses are expon
 
 S54 strand K, steps 5–6 of CS-K (`docs/batches/S54-progress.md`).
 -/
+
+@[expose] public section
 
 open Complex ModularForm
 open UpperHalfPlane hiding I

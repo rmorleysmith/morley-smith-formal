@@ -1,5 +1,7 @@
-import TauTrack.PsiRankinSelberg.DualSeries
-import TauTrack.PsiRankinSelberg.F1Shifts
+module
+
+public import TauTrack.PsiRankinSelberg.DualSeries
+public import TauTrack.PsiRankinSelberg.F1Shifts
 
 /-!
 # The dual integral: `h` drops out
@@ -27,6 +29,8 @@ for `Re s > 3/2`.
 Integrability on `D₁₄₄` is `DualSeries.integrableOn_dualIntegrand`, moved by the substitution
 (`NormalizerSubst.integrableOn_domainN_comp_vadd`).
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 open UpperHalfPlane hiding I

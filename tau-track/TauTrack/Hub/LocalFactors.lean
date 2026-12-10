@@ -1,7 +1,9 @@
-import TauTrack.SingularSeries.KaufholdCohen
-import TauTrack.SingularSeries.GenusDiscriminant
-import TauTrack.CauchyDirichlet.Witt
-import TauTrack.CauchyDirichlet.Congruence
+module
+
+public import TauTrack.SingularSeries.KaufholdCohen
+public import TauTrack.SingularSeries.GenusDiscriminant
+public import TauTrack.CauchyDirichlet.Witt
+public import TauTrack.CauchyDirichlet.Congruence
 
 /-!
 # Hub: every local factor is a Witt vector
@@ -33,6 +35,8 @@ Classical: Witt (1937) and Cartier for the Witt model of local factors; Katsurad
 (1959) for the Siegel factors. No novelty is claimed. What is ours: the Siegel factors were derived by
 counting on the Veronese cone (S65), and this file puts them next to the Hecke factors as Witt vectors.
 -/
+
+@[expose] public section
 
 open PowerSeries TauCeti TauCeti.BigWitt Finset
 open scoped Matrix

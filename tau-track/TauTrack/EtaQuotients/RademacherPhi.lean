@@ -1,5 +1,8 @@
-import TauCeti.NumberTheory.ModularForms.DedekindEta.DedekindSum
-import TauCeti.Analysis.Complex.Sqrt
+module
+
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.DedekindSum
+public import TauCeti.Analysis.Complex.Sqrt
+import TauCeti.Analysis.Complex.UpperHalfPlane.MoebiusAction
 
 /-!
 # Rademacher's function `Φ`: the eta multiplier as an integer
@@ -35,6 +38,8 @@ That reading is `[memory]` and is not formalised here.
 
 S54 strand R, R1 (the unpublished plan of S54).
 -/
+
+@[expose] public section
 
 open Complex Matrix.SpecialLinearGroup TauCeti TauCeti.ModularForm
 open scoped Real MatrixGroups UpperHalfPlane ModularForm

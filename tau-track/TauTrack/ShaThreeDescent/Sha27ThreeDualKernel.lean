@@ -1,6 +1,9 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeKernel
-import TauTrack.ShaThreeDescent.Sha27ThreeMu
-import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Isogeny
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeKernel
+public import TauTrack.ShaThreeDescent.Sha27ThreeMu
+public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.WeilPairing.Isogeny
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Degree
 
 /-!
 # `E'(ℚ₃)[φ̂] = 0`
@@ -19,6 +22,8 @@ value `e_ψ(P, Q)` is then a Galois-invariant cube root of unity. If `K` has non
 * `ker_dual_phi27_map_eq_bot`: `E'(K)[φ̂] = 0` when `μ₃(Kˢ)` has no nonzero invariants.
 * `ker_dual_phi27_primeThree_eq_bot`: **`E'(ℚ₃)[φ̂] = 0`**.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti TauCeti.ContCohomology IsDedekindDomain
 

@@ -1,5 +1,7 @@
-import TauTrack.SiegelEisenstein.LagrangianSeed
-import TauTrack.Haberland.VectorEichler
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianSeed
+public import TauTrack.Haberland.VectorEichler
 
 /-!
 # S4: the Petersson product of the Hecke kernel, unfolded to the strip
@@ -29,6 +31,8 @@ Done: the unfolding identity. The integrability hypothesis is discharged, and th
 computed, in `SiegelEisenstein/LagrangianPetersson.lean` (`strip_stripFun`, `petersson_heckeKernel`), through the
 strip Parseval of `SiegelEisenstein/StripParseval.lean`.
 -/
+
+@[expose] public section
 
 open Matrix UpperHalfPlane Metric
 open scoped MatrixGroups Nat ModularForm Pointwise ENNReal Function

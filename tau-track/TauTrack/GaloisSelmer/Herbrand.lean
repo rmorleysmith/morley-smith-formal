@@ -1,6 +1,8 @@
-import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.StickelbergerPhi.Smoothing
-import Mathlib.Tactic.NormNum.Prime
-import TauCeti.NumberTheory.NumberField.Cyclotomic.RootsOfUnity
+module
+
+public import TauCeti.NumberTheory.NumberField.PowerResidueSymbol.StickelbergerPhi.Smoothing
+public import Mathlib.Tactic.NormNum.Prime
+public import TauCeti.NumberTheory.NumberField.Cyclotomic.RootsOfUnity
 
 /-!
 # Eigenspaces of the cyclotomic class group killed by Stickelberger (S74 §3g)
@@ -20,6 +22,8 @@ For `m = ℓ ∈ {13, 61}` and `χ = ω^{±3}` the scalar at `b = 2` is computed
 (`cyclotomic13_eigen_eq_zero`, `cyclotomic61_eigen_eq_zero`). Herbrand's theorem gets the same
 result from `13 ∤ B₁₀`, `13 ∤ B₄`, `61 ∤ B₅₈`, `61 ∤ B₄`.
 -/
+
+@[expose] public section
 
 open NumberField IsCyclotomicExtension.Rat
 open scoped Pointwise nonZeroDivisors

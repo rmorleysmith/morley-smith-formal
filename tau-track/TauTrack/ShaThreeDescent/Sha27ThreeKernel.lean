@@ -1,5 +1,7 @@
-import TauTrack.ShaThreeDescent.Sha27ThreeLocal
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
+module
+
+public import TauTrack.ShaThreeDescent.Sha27ThreeLocal
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
 
 /-!
 # The kernel of `φ : 27a3 → 27a1` on points over every field
@@ -20,6 +22,8 @@ field `K ⊇ ℚ`; with `natCard_ker_phi27_map_le`, `E(K)[φ]` has exactly three
 * `pointMap_phi27_map_pointT`: `φ(T) = O` over every field of characteristic 0.
 * `natCard_ker_phi27_map`: `#E(K)[φ] = 3`.
 -/
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti
 

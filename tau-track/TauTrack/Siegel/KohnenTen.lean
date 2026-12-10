@@ -1,4 +1,6 @@
-import TauTrack.Siegel.JacobiDimOne
+module
+
+public import TauTrack.Siegel.JacobiDimOne
 
 /-!
 # `χ₁₀` is a Hecke eigenform: Kohnen's relation for `φ_{10,1}`, unconditionally
@@ -21,6 +23,8 @@ proved, for every prime `p`, from `J^cusp_{10,1} = ℂ φ_{10,1}` (`JacobiDimOne
 correspondence (`a_2 = c₀(12) − 2⁸ = −528`). Credits: Maass (1979), Andrianov (1979),
 Eichler–Zagier (1985) §6, Kohnen (1980).
 -/
+
+@[expose] public section
 
 open Complex
 open scoped Real

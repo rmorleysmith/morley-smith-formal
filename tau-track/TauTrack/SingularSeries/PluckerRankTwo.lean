@@ -1,5 +1,7 @@
-import TauTrack.SiegelEisenstein.LagrangianHeckeSum
-import TauTrack.SingularSeries.PluckerSingularSeries
+module
+
+public import TauTrack.SiegelEisenstein.LagrangianHeckeSum
+public import TauTrack.SingularSeries.PluckerSingularSeries
 
 /-!
 # The Plücker points with `a ≠ 0` (S65, stage F1)
@@ -26,6 +28,8 @@ the Siegel Eisenstein series the points with `a ≠ 0` carry the positive defini
 
 Done (30 Nov 2026): everything above.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped MatrixGroups

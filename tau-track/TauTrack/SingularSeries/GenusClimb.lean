@@ -1,5 +1,7 @@
-import TauTrack.SingularSeries.GenusVeronese
-import TauTrack.SingularSeries.PluckerPrimePowers
+module
+
+public import TauTrack.SingularSeries.GenusVeronese
+public import TauTrack.SingularSeries.PluckerPrimePowers
 
 /-!
 # S65: climbing the prime powers in every degree
@@ -28,6 +30,8 @@ Consequences (`siegelCoeff_eq_rankSum`, `siegelCoeff_eq_zero_of_lt`, `sum_rankSu
 `j > n`; `Σ_j c_j = 0`, i.e. `b_p(T, X)` has the factor `1 − X` in every degree; and `c_1` is the
 genus-`n` prime rule `(p − 1)c_1 = p #{v ≠ 0 : Q_A(v) = 0} − (pⁿ − 1)` (SingularSeries/GenusVeronese).
 -/
+
+@[expose] public section
 
 open Matrix Finset Complex
 open scoped Real

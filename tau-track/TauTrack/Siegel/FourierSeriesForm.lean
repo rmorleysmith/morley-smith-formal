@@ -1,6 +1,8 @@
-import TauTrack.Siegel.FourierDegreeTwo
-import TauTrack.Siegel.Fourier
-import TauTrack.Siegel.ThetaHolomorphic
+module
+
+public import TauTrack.Siegel.FourierDegreeTwo
+public import TauTrack.Siegel.Fourier
+public import TauTrack.Siegel.ThetaHolomorphic
 
 /-!
 # Siegel modular forms of degree two from their Fourier coefficients: the analytic part
@@ -21,6 +23,8 @@ positive semidefinite `(n, r, m)` (`le_pair`), and `|r| ≤ n + m`, so the terms
 
 This is the analytic half of the Maass lift (`MaassLift.lean`).
 -/
+
+@[expose] public section
 
 open Matrix Complex
 open scoped Real ComplexOrder

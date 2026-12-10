@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.DualEtaIds
+module
+
+public import TauTrack.PsiRankinSelberg.DualEtaIds
 
 /-!
 # The orbit of `0`: the dual series at `−1/u` and the unfolding
@@ -18,6 +20,8 @@ The weight `ψ` at `12v` satisfies `ψ(3w) = −ψ(w) + 3ψ_A(w)`, `ψ_A` its pa
 `E_Ψ` is `L(2s − 1, χ₋₄)(1 + 3^{2−2s})` times the primitive series, as in the plan, without
 dividing by an `L`-value.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 open UpperHalfPlane hiding I

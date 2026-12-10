@@ -1,4 +1,6 @@
-import TauTrack.PsiRankinSelberg.PrimitiveSplit
+module
+
+public import TauTrack.PsiRankinSelberg.PrimitiveSplit
 
 /-!
 # The level-`M` Eisenstein series of the unfolding is the twisted series at `Mz`
@@ -16,6 +18,8 @@ Writing `c = M c'`, the point `z` is replaced by `Mz` (`pf_level`, `qf_level`):
 which is stage 3's series with the periodic weight `φ(c', d) = η(d)`, whose continuation and
 functional equation are `TwistFE.completedTwist_eq` and its neighbours.
 -/
+
+@[expose] public section
 
 open Complex
 open scoped UpperHalfPlane

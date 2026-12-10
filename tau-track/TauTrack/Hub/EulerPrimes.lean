@@ -1,5 +1,8 @@
-import TauTrack.Hub.TauFromCurves
-import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
+module
+
+public import TauTrack.Hub.TauFromCurves
+public import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
+import Mathlib.Tactic.NormNum.Prime
 
 /-!
 # Hub: Euler's primes `n² + n + 41` and the `163` term of `τ(p)`
@@ -30,6 +33,8 @@ Credits: Euler (1772); Rabinowitsch (1913); Heegner, Baker and Stark for the cla
 (in TauCeti); Deuring (1941); Harder (2003) for the congruence.
 -/
 
+@[expose] public section
+
 open TauCeti TauCeti.BinaryQuadraticForm
 
 namespace TauTrack.Hub
@@ -41,7 +46,7 @@ theorem hurwitz_163 : TauCeti.hurwitzClassNumber 163 = 1 := by
   have hS : (Nat.divisors 163).filter (fun g ↦ g ^ 2 ∣ 163) = {1} := by decide
   rw [hS, Finset.sum_singleton,
     card_primitiveReducedForms_eq_one_of_mem_heegnerDiscriminants
-      (by decide)]
+      (by simp)]
   norm_num
 
 theorem euler_disc (n : ℕ) : 4 * ((n ^ 2 + n + 41 : ℕ) : ℤ) - (2 * n + 1 : ℤ) ^ 2 = 163 := by

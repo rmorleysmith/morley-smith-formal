@@ -1,7 +1,9 @@
-import TauTrack.GaloisSelmer.RibetLocalTrivial
-import TauTrack.GaloisSelmer.RibetUnramified
-import TauCeti.NumberTheory.NumberField.RestrictedRamification.Cohomology
-import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
+module
+
+public import TauTrack.GaloisSelmer.RibetLocalTrivial
+public import TauTrack.GaloisSelmer.RibetUnramified
+public import TauCeti.NumberTheory.NumberField.RestrictedRamification.Cohomology
+public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
 
 /-!
 # The Ribet class in continuous cohomology, in a finite group
@@ -28,6 +30,8 @@ Step 3 (d) of S74 (`docs/S74-GALOIS-SELMER.md`). The class of `RibetClass.lean` 
 * **`ribet_class_continuous_finite`**: with `S` finite and `k` finite, `H¹(G_{K,S}, k(ā/d̄))` is finite
   (`finite_H1_charMod`, from TauCeti's `finite_H1_galoisGroupS`) and nonzero.
 -/
+
+@[expose] public section
 
 open IsLocalRing Matrix groupCohomology IsDedekindDomain NumberField
 open TauCeti TauCeti.RestrictedRamification TauCeti.ContCohomology

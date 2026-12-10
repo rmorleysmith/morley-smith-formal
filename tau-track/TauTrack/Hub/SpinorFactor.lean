@@ -1,4 +1,6 @@
-import TauTrack.Hub.TemperedPencil
+module
+
+public import TauTrack.Hub.TemperedPencil
 
 /-!
 # Hub: the genus-two spinor factor as a pencil over `K⁺`
@@ -33,6 +35,8 @@ Maass, Andrianov, Zagier) for the lifts; Kurokawa (1978) for the weight-20 non-l
 eigenvalues; Igusa (1962) for the generators; Weissauer (2009) for Ramanujan–Petersson for non-lifts;
 Deligne (1974) in genus one.
 -/
+
+@[expose] public section
 
 open Complex
 

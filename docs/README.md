@@ -89,10 +89,7 @@ lake build                              # the library
 lake env lean TauTrack.lean             # the root file: every module imported together
 ```
 
-The files are not `module` files. `tau-track/lakefile.toml` sets `allowNonModules = true`; without it Lake warns,
-for every file and every Mathlib import, that Mathlib is designed for the module system, replays those warnings
-for every dependent module, and on large import closures runs out of memory or aborts with "Stack overflow
-detected".
+Every file in `tau-track/` uses the Lean module system (`module` header, no `allowNonModules`).
 
 The toolchain is in `tau-track/lean-toolchain`, the TauCeti commit in `tau-track/lakefile.toml`. A few modules
 need 8 to 10 GB of memory while they are elaborated, and the root file about 16 GB; `scripts/build_tau_track.sh`

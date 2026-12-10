@@ -1,7 +1,9 @@
-import TauTrack.Siegel.JacobiSL2
-import TauTrack.Siegel.JacobiBound
-import Mathlib.NumberTheory.ModularForms.Discriminant
-import Mathlib.Analysis.Complex.TaylorSeries
+module
+
+public import TauTrack.Siegel.JacobiSL2
+public import TauTrack.Siegel.JacobiBound
+public import Mathlib.NumberTheory.ModularForms.Discriminant
+public import Mathlib.Analysis.Complex.TaylorSeries
 
 /-!
 # The Jacobi cusp form `φ_{10,1} = η¹⁸ ϑ₁²`
@@ -22,6 +24,8 @@ import Mathlib.Analysis.Complex.TaylorSeries
 Credits: Jacobi (theta functions, 1829); Dedekind (η, 1877); Eichler–Zagier, *The Theory of Jacobi
 Forms* (1985), Theorem 3.6, for `φ_{10,1} = η¹⁸ϑ₁²`.
 -/
+
+@[expose] public section
 
 open Complex ModularForm
 open scoped Real

@@ -1,5 +1,7 @@
-import TauTrack.HodgeOnPowers.CodimTwo
-import TauTrack.ExteriorBridge.FockDerivation
+module
+
+public import TauTrack.HodgeOnPowers.CodimTwo
+public import TauTrack.ExteriorBridge.FockDerivation
 
 /-!
 # The bitmask model is Mathlib's exterior power: `derMat` is the matrix of `exteriorPower.lieMap`
@@ -32,6 +34,8 @@ All statements hold for `d` with `BitFacts d`; the general statement for every `
 on `Nat.testBit` that are not written. S52 queue row 8(b) (`docs/batches/S52-progress.md`, sheet
 CS-Bridge).
 -/
+
+@[expose] public section
 
 open TauTrack.HodgeOnPowers.CodimTwo
 

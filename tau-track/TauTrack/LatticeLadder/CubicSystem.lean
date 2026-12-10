@@ -1,7 +1,9 @@
-import TauTrack.LatticeLadder.CubicSystemNorm
-import TauTrack.LatticeLadder.AtRhoRungFive
-import TauTrack.LatticeLadder.RamanujanSigma
-import TauTrack.LatticeLadder.AtIRungsThreeFour
+module
+
+public import TauTrack.LatticeLadder.CubicSystemNorm
+public import TauTrack.LatticeLadder.AtRhoRungFive
+public import TauTrack.LatticeLadder.RamanujanSigma
+public import TauTrack.LatticeLadder.AtIRungsThreeFour
 
 /-!
 # The cubic system at `ρ`
@@ -33,6 +35,8 @@ and such a series is zero.
 
 Batch S56 (`docs/batches/S56-progress.md`).
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

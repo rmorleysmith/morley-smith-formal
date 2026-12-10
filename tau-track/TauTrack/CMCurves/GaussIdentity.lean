@@ -1,4 +1,6 @@
-import TauTrack.CMCurves.Modularity32
+module
+
+public import TauTrack.CMCurves.Modularity32
 
 /-!
 # Gauss's identity as a power series identity: `η(τ)²/η(2τ)` is the signed theta series of `ℤ`
@@ -17,6 +19,8 @@ The proof takes the limit `M → ∞` in `gauss_finite` (`CMCurves/JacobiTripleS
 
 S54, the Siegel–eta sheet (`docs/batches/S54-progress.md`), first piece.
 -/
+
+@[expose] public section
 
 open PowerSeries Finset
 

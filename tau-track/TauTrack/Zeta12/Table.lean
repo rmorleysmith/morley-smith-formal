@@ -1,5 +1,7 @@
-import TauTrack.Zeta12.MixedProduct
-import TauTrack.Zeta12.AllGenera
+module
+
+public import TauTrack.Zeta12.MixedProduct
+public import TauTrack.Zeta12.AllGenera
 
 /-!
 # The `ℚ(ζ₁₂)` table as a theorem
@@ -42,6 +44,8 @@ For `(E_i × E_ρ)²` the lattice is `NS(E_i²) ⊕ NS(E_ρ²)`, from the classi
 (`finrank_NSiRho`). The decomposition itself is a reading, not formalised here: `rankFourfold` is
 *defined* as the rank of the product, so for the fourfold row the decomposition is an input.
 -/
+
+@[expose] public section
 
 namespace TauTrack.Zeta12
 

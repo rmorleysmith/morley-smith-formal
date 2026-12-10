@@ -1,4 +1,6 @@
-import Mathlib.NumberTheory.ArithmeticFunction.LFunction
+module
+
+public import Mathlib.NumberTheory.ArithmeticFunction.LFunction
 
 /-!
 # The value of an Euler product of arithmetic functions
@@ -20,6 +22,8 @@ This file evaluates it.
 Nothing here is about curves. Used in `BirchSwinnertonDyerCM/EulerCoeff.lean` for the `L`-function of a Weierstrass
 curve over `ℚ`.
 -/
+
+@[expose] public section
 
 open Filter Finset
 
