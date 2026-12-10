@@ -1,0 +1,140 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Barner–Weil real-space positivity criterion for RH, Dirichlet GRH, and Dedekind ERH"
+  description: >-
+    Unconditional equivalence between the Riemann Hypothesis (for ζ), the Generalized Riemann
+    Hypothesis (for every primitive Dirichlet character χ ≠ 1 modulo N, even or odd, real or
+    complex, and globally across all moduli and characters), and the Extended Riemann Hypothesis
+    (for the Dedekind zeta function ζ_K of every number field K), and positivity of Weil's
+    explicit-formula quadratic functional written in Barner's pure real-space form.
+    All archimedean terms are expressed directly as real-line integrals for Γ_ℝ(s), Γ_ℝ(s + 1),
+    and Γ_ℂ(s) with no digamma or library-specific L-function types in Challenge.lean; all
+    non-archimedean terms are prime-power sums over rational primes or nonzero prime ideals of 𝓞_K.
+    Both the general C²_c(ℝ, ℂ) form (retaining the polar term ĝ(0) + ĝ(1) where present) and the
+    pure ℝ-valued pole-annihilated C^∞_c(ℝ, ℝ) form (ĝ(0) = ĝ(1) = 0) are proved for ζ and every
+    Dedekind ζ_K.
+    Method: unconditional Weil explicit formulas derived from TauCeti's first Riesz formula via
+    integration by parts with L = D² − 1/4, matched to Barner's real-space integrals by dominated
+    convergence on Gauss's digamma series; converse by Laplace-transform domination, polarization,
+    and annihilation of off-line zeros with maximal distance from Re s = 1/2.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11M26", "11M06", "11R42", "11M36"]
+
+sources:
+  - title: "Sur les « formules explicites » de la théorie des nombres premiers"
+    authors:
+      - "André Weil"
+    id: "Comm. Sém. Math. Univ. Lund, Tome Supplémentaire (1952), 252–265"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Original formulation of the explicit formula and the Weil positivity criterion for RH and
+      GRH. Bibliographic data verified on 10 December 2026; the paper itself was not consulted
+      directly for this file.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "On A. Weil's explicit formula"
+    authors:
+      - "Klaus Barner"
+    id: "Journal für die reine und angewandte Mathematik 323 (1981), 139–152, doi:10.1515/crll.1981.323.139"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Real-space form of the archimedean distribution of Weil's explicit formula for ζ, Dirichlet
+      L(s, χ), and Dedekind ζ_K. Bibliographic data and DOI verified on 10 December 2026; the
+      paper itself was not consulted directly for this file.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571"
+    relationship: "builds-on"
+    note: >-
+      Imported as a dependency (tag main-2026-12-01). Used: first Riesz explicit formulas for ζ,
+      Dedekind ζ_K, and primitive Dirichlet L(s, χ); meromorphic continuation and functional
+      equations (`completedDedekindZeta`, `dirichletData`); Gauss's digamma series; and order-1
+      Hadamard zero-divisor summability. A grep of this TauCeti commit on 10 December 2026 found
+      no formalization of Weil's explicit formula or Weil's positivity criterion.
+
+status:
+  scope: >-
+    Fully proved for Riemann ζ, every primitive Dirichlet character χ ≠ 1 (even or odd, real or
+    complex), global GRH across all moduli and characters, and the Dedekind zeta function ζ_K of
+    every number field K, using only Mathlib definitions in Challenge.lean. Not included: Weil
+    positivity for general Artin or higher-rank automorphic L-functions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "Gemini (Google DeepMind)"]
+      framework: "Claude Code; Antigravity"
+      tool_setup: >-
+        The author directed the explicit-formula architecture and the extension to Weil positivity
+        equivalences across ζ, Dirichlet L-functions, and Dedekind ζ_K; Claude built the
+        unconditional Weil explicit formulas in TauTrack/ExplicitFormula/ and Gemini built the
+        converse, Barner real-space bridges, and Comparator packaging; the Lean kernel and
+        Comparator verified the result.
+      cost:
+        wall_time: "a few hours for the converse and Barner real-space layer (on top of the explicit formulas)"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "Challenge.lean imports only Mathlib; Solution.lean builds on TauCeti (AI-written, Apache-2.0)."
+
+fidelity:
+  divergences: >-
+    The complex-valued criteria use C²_c(ℝ, ℂ) test functions and retain the polar term
+    ĝ(0) + ĝ(1) (for ζ and ζ_K) under ComplexOrder, which simultaneously requires Im = 0 and
+    Re ≥ 0. For ζ and ζ_K, the pure ℝ-valued criteria additionally match the classical
+    pole-annihilated C^∞_c(ℝ, ℝ) formulation (ĝ(0) = ĝ(1) = 0). DedekindERH K is stated directly
+    in terms of Mathlib's NumberField.dedekindZeta K via its analytic continuation to ℂ \ {1},
+    whose existence is proved unconditionally and whose uniqueness follows by the identity theorem.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Not independently reviewed."
+
+alignment:
+  namespace: "WeilPositivityGRH"
+  statements:
+    - source: "Weil (1952) & Barner (1981): C²_c(ℝ, ℂ) Barner–Weil criterion for RH"
+      lean: "WeilPositivityGRH.riemannHypothesis_iff_barnerWeilPositivity"
+      module: "TauTrack.WeilPositivityGRH.Challenge"
+      status: "proved"
+    - source: "Weil (1952) & Barner (1981): pure real pole-annihilated Barner–Weil criterion for RH"
+      lean: "WeilPositivityGRH.riemannHypothesis_iff_barnerWeilPositivity_real"
+      module: "TauTrack.WeilPositivityGRH.Challenge"
+      status: "proved"
+    - source: "Weil (1952) & Barner (1981): Barner–Weil criterion for primitive Dirichlet L(s, χ)"
+      lean: "WeilPositivityGRH.dirichletGRH_iff_barnerWeilPositivity"
+      module: "TauTrack.WeilPositivityGRH.Challenge"
+      status: "proved"
+    - source: "Weil (1952) & Barner (1981): global Barner–Weil criterion for Dirichlet GRH"
+      lean: "WeilPositivityGRH.globalGRH_iff_barnerWeilPositivity"
+      module: "TauTrack.WeilPositivityGRH.Challenge"
+      status: "proved"
+    - source: "Hecke (1917): analytic continuation of Dedekind ζ_K to ℂ \\ {1}"
+      lean: "WeilPositivityGRH.exists_dedekindZeta_continuation"
+      module: "TauTrack.WeilPositivityGRH.Challenge"
+      status: "proved"
+    - source: "Weil (1952) & Barner (1981): C²_c(ℝ, ℂ) Barner–Weil criterion for Dedekind ERH"
+      lean: "WeilPositivityGRH.dedekindERH_iff_barnerWeilPositivity"
+      module: "TauTrack.WeilPositivityGRH.Challenge"
+      status: "proved"
+    - source: "Weil (1952) & Barner (1981): pure real pole-annihilated Barner–Weil criterion for Dedekind ERH"
+      lean: "WeilPositivityGRH.dedekindERH_iff_barnerWeilPositivity_real"
+      module: "TauTrack.WeilPositivityGRH.Challenge"
+      status: "proved"

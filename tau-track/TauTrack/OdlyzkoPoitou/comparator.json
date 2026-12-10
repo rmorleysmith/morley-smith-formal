@@ -1,0 +1,20 @@
+{
+  "challenge_module": "TauTrack.OdlyzkoPoitou.Challenge",
+  "solution_module": "TauTrack.OdlyzkoPoitou.Solution",
+  "theorem_names": [
+    "OdlyzkoPoitou.odlyzko_poitou_log_discr",
+    "OdlyzkoPoitou.odlyzko_poitou_rootDiscr",
+    "OdlyzkoPoitou.exists_finrank_le_of_rootDiscr_lt",
+    "OdlyzkoPoitou.exists_finrank_le_of_isTotallyReal_of_rootDiscr_lt",
+    "OdlyzkoPoitou.exists_finrank_le_of_rootDiscr_le_twenty",
+    "OdlyzkoPoitou.exists_finrank_le_of_isTotallyReal_of_rootDiscr_le_fiftysix",
+    "OdlyzkoPoitou.odlyzko_serre_log_discr_of_erh",
+    "OdlyzkoPoitou.odlyzko_serre_rootDiscr_of_erh",
+    "OdlyzkoPoitou.exists_finrank_le_of_rootDiscr_lt_of_erh",
+    "OdlyzkoPoitou.exists_finrank_le_of_isTotallyReal_of_rootDiscr_lt_of_erh",
+    "OdlyzkoPoitou.rootDiscr_eq_of_isUnramifiedAt",
+    "OdlyzkoPoitou.unramified_tower_stabilizes_of_rootDiscr_lt",
+    "OdlyzkoPoitou.unramified_totallyReal_tower_stabilizes_of_rootDiscr_lt"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -71,8 +71,10 @@ needs. Every file in `tau-track/` uses the Lean module system. Their comments re
 | [The hexagonal lattice is the minimum of theta and Epstein](tau-track/TauTrack/HexagonalMinimum) | For `τ ∈ ℍ` and `Q_τ(c, d) = \|cτ + d\|²/Im τ`, the norm form of a lattice of covolume one, and `ρ = −1/2 + i√3/2`: the theta function `Θ_τ(t) = Σ exp(−πt Q_τ(c, d))` over `ℤ²` satisfies `Θ_ρ(t) ≤ Θ_τ(t)` for every `t > 0` (Montgomery 1988); the Epstein zeta function `Σ Q_τ(c, d)^{−s}` is smallest at `ρ` for every real `s > 1` (Rankin, Cassels, Ennola, Diananda); and `(Im τ)⁶\|Δ(τ)\| ≤ (Im ρ)⁶\|Δ(ρ)\|`. The proof keeps Montgomery's reduction to the fundamental domain and replaces his two monotonicity lemmas by a lattice inequality at `ρ`, in which the six units of `ℤ[ρ]` cancel the linear terms, Conway's topograph relation near `ρ + 1`, and a cover of the rest by 85 boxes, each one rational inequality. The last statement follows by TauCeti's form of Kronecker's limit formula. | [`Challenge.lean`](tau-track/TauTrack/HexagonalMinimum/Challenge.lean) |
 | [Lerch's formula](tau-track/TauTrack/LerchFormula) | For `a ∈ (0, 1]`, Mathlib's Hurwitz zeta function satisfies `∂ₛζ(0, a) = log Γ(a) − ½ log 2π`. The proof writes `ζ(s, a) = a^{1−s}/(s − 1) + a^{−s}/2 + s(s + 1)∫₀^∞ P(t)(t + a)^{−s−2} dt` for `Re s > −1`, with `P(t) = (fract t − fract t²)/2`, by the fundamental theorem of calculus on each `[n, n + 1]`; at `s = 0` the integral is Stieltjes's form of Stirling's remainder for `log Γ(a)` (TauCeti). | [`Challenge.lean`](tau-track/TauTrack/LerchFormula/Challenge.lean) |
 | [Li's 1997 derivative criterion and generalized Li's criterion for RH and GRH](tau-track/TauTrack/LiCriterionGRH) | For `ξ(s) = s(s − 1)Λ₀(s) + 1` and `ξ_χ(s) = N^{s/2}Λ(s, χ)` of every primitive Dirichlet character `χ ≠ 1` (real or complex): the nontrivial zeros are unbounded, the multiplicity-weighted Li series `λ_n(f) = Σ_ρ m_ρ Re(1 − (1 − 1/ρ)^n)` converges for every `n ≥ 0`, and equals Xian-Jin Li's 1997 derivative formula `(1/(n − 1)!) (d^n/dx^n)|_{x=1} [x^{n−1} log Re(ξ(x))]` for `ζ` and `Re((1/(n − 1)!) (d^n/ds^n)|_{s=1} [s^{n−1} log(ξ_χ(s)/ξ_χ(1))])` for primitive `χ ≠ 1`. `RiemannHypothesis` holds iff `λ_n(ξ) > 0` for all `n ≥ 1`, iff the distinct-zero sums are positive, iff the real derivative formula is positive; `DirichletGRH χ` holds iff `λ_n(ξ_χ) > 0` iff the complex derivative formula is positive; and global GRH holds iff the derivative positivity holds for `ζ` and every primitive `χ ≠ 1`. | [`Challenge.lean`](tau-track/TauTrack/LiCriterionGRH/Challenge.lean) |
+| [Barner–Weil positivity for RH, Dirichlet GRH, and Dedekind ERH](tau-track/TauTrack/WeilPositivityGRH) | Unconditional equivalence between the Riemann Hypothesis (for `ζ`), the Generalized Riemann Hypothesis (for every primitive Dirichlet character `χ ≠ 1` mod `N`, and globally across all moduli and characters), and the Extended Riemann Hypothesis (for the Dedekind zeta function `ζ_K` of every number field `K`), and positivity of Weil's explicit-formula quadratic functional written in Barner's real-space form. Also establishes unconditional analytic continuation of Mathlib's `NumberField.dedekindZeta K` to `ℂ \ {1}`, and includes pure `ℝ`-valued pole-annihilated criteria for `ζ` and `ζ_K`. The proofs (in [`ExplicitFormula/`](tau-track/TauTrack/ExplicitFormula)) derive Weil's explicit formulas from TauCeti's first Riesz formulas by integration by parts with `D² − 1/4`, match the archimedean terms to Barner's real-space integrals via Gauss's digamma series, and prove the converse by annihilating off-line zeros of maximal distance from `Re s = 1/2`. | [`Challenge.lean`](tau-track/TauTrack/WeilPositivityGRH/Challenge.lean) |
+| [Odlyzko–Poitou discriminant lower bounds and unramified towers](tau-track/TauTrack/OdlyzkoPoitou) | For every `ε > 0`, there is a universal constant `C` such that every number field `K` of signature `(r₁, r₂)` satisfies unconditionally `r₁(log(4π) + γ + 1 − ε) + 2r₂(log(4π) + γ − ε) − C ≤ log \|d_K\|`, giving asymptotic root-discriminant lower bounds `4π e^{1+γ} ≈ 60.84` (totally real) and `4π e^γ ≈ 22.38` (general), with uniform degree bounds below those thresholds (including concrete thresholds `20` and `56`). Under `DedekindERH K`, the constants sharpen to `8π e^{γ+π/2} ≈ 215.33` and `8π e^γ ≈ 44.76`. Root discriminant is invariant in extensions unramified at all finite primes, so any ascending chain of finite unramified extensions over a field with `\|d_K\|^{1/n} < 4π e^γ` (or totally real with `< 4π e^{1+γ}`) terminates in finitely many steps. The proofs apply Barner's real-space explicit formula for `ζ_K` to a smooth compactly supported autocorrelation family divided by `cosh(x/2)`, proved unconditionally nonnegative on the open critical strip via a one-pole contour shift for `sech`. | [`Challenge.lean`](tau-track/TauTrack/OdlyzkoPoitou/Challenge.lean) |
 
-All fifteen are known mathematics. The source each proof follows, and whether it was consulted or
+All seventeen are known mathematics. The source each proof follows, and whether it was consulted or
 cited from memory, is recorded in its `formalization.yaml`. For the three results added in December
 2026: the analytic continuation and functional equation of the `L`-functions of Hecke characters
 are Hecke's (1918, 1920), and the root number is given by Tate's thesis (1950); the proof here
@@ -94,13 +96,17 @@ with two monotonicity lemmas from Jacobi's triple product; the proof here keeps 
 replaces the two lemmas as the table says. Lerch's formula (1894) is usually proved through
 Hurwitz's or Hermite's integral formula with Binet's second formula, or through the functional
 equation of Hurwitz's zeta function; the proof here uses the periodic kernel of Stirling's
-remainder, which `ζ(s, a)` and `log Γ(a)` share. For the result added on 10 December 2026: Li's
-criterion and derivative formula for `ζ` are Xian-Jin Li's (1997), extended to weighted multisets
-by Bombieri and Lagarias (1999) and to non-self-dual `L`-functions by Lagarias (2007); the proof
-here uses TauCeti's order-1 Hadamard partial-fraction factorization and Gauss's digamma bound for
-zero unboundedness, simultaneous Dirichlet approximation on the finite maximizing set of
+remainder, which `ζ(s, a)` and `log Γ(a)` share. For the three results added on 10 December 2026:
+Li's criterion and derivative formula for `ζ` are Xian-Jin Li's (1997), extended to weighted
+multisets by Bombieri and Lagarias (1999) and to non-self-dual `L`-functions by Lagarias (2007);
+the proof here uses TauCeti's order-1 Hadamard partial-fraction factorization and Gauss's digamma
+bound for zero unboundedness, simultaneous Dirichlet approximation on the finite maximizing set of
 `‖1 − 1/ρ‖` for the converse, and term-by-term differentiation via the Leibniz rule for the
-derivative identity.
+derivative identity. Weil's explicit formula and positivity criterion are Weil's (1952), written
+here in Barner's real-space form (1981) across `ζ`, primitive Dirichlet `L`-functions, and
+Dedekind `ζ_K`; the analytic discriminant lower bounds and their consequence for unramified towers
+are Odlyzko's (1975, 1976) and Poitou's (1977) (with Serre's ERH constants), derived from the same
+Barner real-space explicit formula for `ζ_K`.
 
 Check them with `cd tau-track && lake exe cache get && ./check.sh`.
 `check.sh` skips the comparator for a result that carries a `CI-SKIP` file, because its kernel
@@ -109,8 +115,8 @@ is such a result: check it locally with `lake comparator --config=TauTrack/Raman
 
 ## The library behind them
 
-`tau-track/TauTrack/` holds 757 modules in 64 folders named by subject
-(201,720 lines). The fifteen results above are the entries that carry a
+`tau-track/TauTrack/` holds 780 modules in 67 folders named by subject
+(213,946 lines). The seventeen results above are the entries that carry a
 `Challenge.lean`; the rest is stated and proved in the same package without that packaging. Each module's
 docstring says what it proves, its sources and the batch of work it came from.
 

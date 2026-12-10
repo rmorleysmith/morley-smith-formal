@@ -1,0 +1,188 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Odlyzko–Poitou analytic discriminant lower bounds and finiteness of unramified towers"
+  description: >-
+    Sharp asymptotic analytic lower bounds for the discriminants of number fields, both
+    unconditionally (Odlyzko 1975/1976, Poitou 1977) and under the Extended Riemann Hypothesis
+    (Odlyzko–Serre 1975/1977), together with degree bounds and unconditional finiteness of
+    unramified towers.
+    For every ε > 0, there exists a universal constant C such that every number field K of
+    degree n = r₁ + 2 r₂ satisfies unconditionally
+    r₁ (log(4π) + γ + 1 − ε) + 2 r₂ (log(4π) + γ − ε) − C ≤ log |d_K|,
+    giving asymptotic root-discriminant lower bounds 4π e^{1 + γ} ≈ 60.84 (totally real) and
+    4π e^γ ≈ 22.38 (general), strictly improving Minkowski's geometry-of-numbers bounds
+    (e² ≈ 7.39 and πe²/4 ≈ 5.80; concrete unconditional degree bounds are recorded at thresholds
+    20 and 56). Under DedekindERH K, the constants sharpen to 8π e^{γ + π/2} ≈ 215.33 (totally
+    real) and 8π e^γ ≈ 44.76 (general). Because the root discriminant is invariant in extensions
+    unramified at all finite primes, any number field K with rootDiscr K < 4π e^γ (or totally real
+    with rootDiscr K < 4π e^{1 + γ}) admits no infinite ascending chain of finite unramified
+    (resp. totally real unramified) extensions, ruling out infinite Hilbert class field towers.
+    Method: Barner's real-space Weil explicit formula for Dedekind ζ_K evaluated on the smooth
+    compactly supported autocorrelation family odlyzkoBump T (ERH) and odlyzkoKernel T x =
+    odlyzkoBump T x / cosh(x / 2) (unconditional, whose bilateral Fourier transform has
+    nonnegative real part across the entire open critical strip 0 < Re ρ < 1 by a one-pole
+    contour-shift identity for sech and Fubini), followed by dominated convergence as T → ∞.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11R29", "11R42", "11R37", "11M26"]
+
+sources:
+  - title: "Some analytic estimates of class numbers and discriminants"
+    authors:
+      - "Andrew M. Odlyzko"
+    id: "Inventiones Mathematicae 29 (1975), no. 3, 275–286, doi:10.1007/BF01389854"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      First analytic lower bounds for discriminants of number fields via Dedekind zeta functions,
+      improving on Minkowski's bound unconditionally and under GRH. Bibliographic data and DOI
+      verified on 10 December 2026; the paper itself was not consulted directly for this file.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Lower bounds for discriminants of number fields"
+    authors:
+      - "Andrew M. Odlyzko"
+    id: "Acta Arithmetica 29 (1976), no. 3, 275–297, doi:10.4064/aa-29-3-275-297"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Refined analytic discriminant lower bounds and explicit-formula method. Bibliographic data
+      and DOI verified on 10 December 2026; the paper itself was not consulted directly for this
+      file.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Minorations de discriminants (d'après A. M. Odlyzko)"
+    authors:
+      - "Georges Poitou"
+    id: "Séminaire Bourbaki 1975/76, Exposé 479, Lecture Notes in Mathematics 567 (1977), 136–153, doi:10.1007/BFb0089808"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Formulation of Odlyzko's and Serre's discriminant bounds directly from Weil's explicit
+      formula with the sharp asymptotic constants 4π e^{1 + γ} / 4π e^γ (unconditional) and
+      8π e^{γ + π/2} / 8π e^γ (under ERH), and application to Hilbert class field towers.
+      Bibliographic data and DOI verified on 10 December 2026; the paper itself was not consulted
+      directly for this file.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571"
+    relationship: "builds-on"
+    note: >-
+      Imported as a dependency (tag main-2026-12-01). Used: meromorphic continuation and first
+      Riesz explicit formula of Dedekind ζ_K, Gauss's digamma series, and the discriminant tower
+      formula (`rootDiscr_eq_mul_rpow_absNorm_differentIdeal`). Note that TauCeti's
+      `NumberField/Discriminant/RootDiscr.lean` proves only Minkowski's thresholds (2, 3, 4) and
+      explicitly remarks that Odlyzko's and Poitou's analytic bounds are not yet formalized there.
+
+status:
+  scope: >-
+    Fully proved: sharp asymptotic Odlyzko–Poitou (unconditional) and Odlyzko–Serre (ERH)
+    discriminant bounds, uniform degree bounds below the sharp thresholds (and concrete bounds at
+    20 and 56), invariance of rootDiscr in unramified extensions, and unconditional stabilization
+    of unramified towers (ruling out infinite Hilbert class field towers below 4π e^γ ≈ 22.38 and
+    totally real below 4π e^{1 + γ} ≈ 60.84). Not included: explicit small-degree Odlyzko tables
+    using prime-ideal contributions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "Gemini (Google DeepMind)"]
+      framework: "Claude Code; Antigravity"
+      tool_setup: >-
+        The author directed the search for stronger unconditional consequences of the Dedekind
+        explicit-formula stack; Claude built the unconditional Dedekind Weil explicit formula in
+        formula in TauTrack/ExplicitFormula/ and Gemini designed and proved the Barner real-space
+        bridge, sech contour-shift positivity on the critical strip, Odlyzko–Poitou/Serre limits,
+        unramified tower finiteness, and Comparator packaging; the Lean kernel and Comparator
+        verified the result.
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "Challenge.lean imports only Mathlib; Solution.lean builds on TauCeti (AI-written, Apache-2.0)."
+
+fidelity:
+  divergences: >-
+    All unconditional statements (odlyzko_poitou_log_discr, odlyzko_poitou_rootDiscr,
+    exists_finrank_le_of_*, rootDiscr_eq_of_isUnramifiedAt, unramified_*_tower_stabilizes_*)
+    depend only on Mathlib's NumberField, discr, nrRealPlaces, nrComplexPlaces, and
+    Algebra.IsUnramifiedAt, with no zeta-function definition needed. For the ERH statements,
+    DedekindERH K is defined directly in terms of the analytic continuation to ℂ \ {1} of
+    Mathlib's NumberField.dedekindZeta K. Unramified tower finiteness is stated for arbitrary
+    ascending chains of finite unramified extensions inside an ambient field Ω, which strictly
+    subsumes the Hilbert class field tower.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Not independently reviewed."
+
+alignment:
+  namespace: "OdlyzkoPoitou"
+  statements:
+    - source: "Odlyzko (1975/1976) & Poitou (1977): unconditional logarithmic discriminant bound"
+      lean: "OdlyzkoPoitou.odlyzko_poitou_log_discr"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Odlyzko (1975/1976) & Poitou (1977): unconditional root-discriminant bound"
+      lean: "OdlyzkoPoitou.odlyzko_poitou_rootDiscr"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Odlyzko–Poitou: unconditional uniform degree bound below 4π e^γ"
+      lean: "OdlyzkoPoitou.exists_finrank_le_of_rootDiscr_lt"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Odlyzko–Poitou: unconditional totally-real degree bound below 4π e^{1 + γ}"
+      lean: "OdlyzkoPoitou.exists_finrank_le_of_isTotallyReal_of_rootDiscr_lt"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Odlyzko–Poitou: concrete degree bound for rootDiscr K ≤ 20"
+      lean: "OdlyzkoPoitou.exists_finrank_le_of_rootDiscr_le_twenty"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Odlyzko–Poitou: concrete totally-real degree bound for rootDiscr K ≤ 56"
+      lean: "OdlyzkoPoitou.exists_finrank_le_of_isTotallyReal_of_rootDiscr_le_fiftysix"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Odlyzko–Serre (1975) & Poitou (1977): ERH logarithmic discriminant bound"
+      lean: "OdlyzkoPoitou.odlyzko_serre_log_discr_of_erh"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Odlyzko–Serre (1975) & Poitou (1977): ERH root-discriminant bound"
+      lean: "OdlyzkoPoitou.odlyzko_serre_rootDiscr_of_erh"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Odlyzko–Serre (ERH): uniform degree bound below 8π e^γ"
+      lean: "OdlyzkoPoitou.exists_finrank_le_of_rootDiscr_lt_of_erh"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Odlyzko–Serre (ERH): totally-real degree bound below 8π e^{γ + π/2}"
+      lean: "OdlyzkoPoitou.exists_finrank_le_of_isTotallyReal_of_rootDiscr_lt_of_erh"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Invariance of root discriminant in unramified extensions"
+      lean: "OdlyzkoPoitou.rootDiscr_eq_of_isUnramifiedAt"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Odlyzko–Poitou: unconditional finiteness of unramified towers below 4π e^γ"
+      lean: "OdlyzkoPoitou.unramified_tower_stabilizes_of_rootDiscr_lt"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"
+    - source: "Odlyzko–Poitou: unconditional finiteness of totally real unramified towers below 4π e^{1 + γ}"
+      lean: "OdlyzkoPoitou.unramified_totallyReal_tower_stabilizes_of_rootDiscr_lt"
+      module: "TauTrack.OdlyzkoPoitou.Challenge"
+      status: "proved"

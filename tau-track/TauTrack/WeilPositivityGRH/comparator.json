@@ -1,0 +1,14 @@
+{
+  "challenge_module": "TauTrack.WeilPositivityGRH.Challenge",
+  "solution_module": "TauTrack.WeilPositivityGRH.Solution",
+  "theorem_names": [
+    "WeilPositivityGRH.riemannHypothesis_iff_barnerWeilPositivity",
+    "WeilPositivityGRH.riemannHypothesis_iff_barnerWeilPositivity_real",
+    "WeilPositivityGRH.dirichletGRH_iff_barnerWeilPositivity",
+    "WeilPositivityGRH.globalGRH_iff_barnerWeilPositivity",
+    "WeilPositivityGRH.exists_dedekindZeta_continuation",
+    "WeilPositivityGRH.dedekindERH_iff_barnerWeilPositivity",
+    "WeilPositivityGRH.dedekindERH_iff_barnerWeilPositivity_real"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
