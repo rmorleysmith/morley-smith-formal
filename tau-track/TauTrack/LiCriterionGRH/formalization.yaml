@@ -1,0 +1,189 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Xian-Jin Li's 1997 derivative criterion and generalized Li's criterion for RH and GRH"
+  description: >-
+    For Riemann's entire completion ξ(s) = s(s − 1) Λ₀(s) + 1 (twice the classical ξ-function)
+    and for the entire completed L-function ξ_χ(s) = N^{s/2} Λ(s, χ) of every primitive Dirichlet
+    character χ ≠ 1 modulo N (real or complex), define the multiplicity-weighted Li coefficients
+    λ_n(f) = ∑_ρ m_ρ Re(1 − (1 − 1/ρ)^n) and distinct-zero Bombieri–Lagarias coefficients
+    ∑_ρ Re(1 − (1 − 1/ρ)^n) over the zeros of f. Proved unconditionally:
+    (1) ξ and every primitive ξ_χ (χ ≠ 1) have zeros of arbitrarily large norm, and their
+    multiplicity-weighted Li series converge absolutely for every n ≥ 0;
+    (2) Xian-Jin Li's 1997 derivative identity: for every n ≥ 1,
+    λ_n(ξ) = (1 / (n − 1)!) (d^n / dx^n)|_{x=1} [x^{n−1} Real.log (Re (ξ x))] in pure real
+    variables, and λ_n(ξ_χ) = Re ((1 / (n − 1)!) (d^n / ds^n)|_{s=1} [s^{n−1} log (ξ_χ(s) / ξ_χ(1))])
+    for every primitive χ ≠ 1 (real or complex);
+    (3) RiemannHypothesis holds if and only if λ_n(ξ) > 0 for all n ≥ 1, if and only if the
+    distinct-zero coefficients are positive for all n ≥ 1, and if and only if Xian-Jin Li's 1997
+    real derivative formula is positive for all n ≥ 1;
+    (4) For every primitive Dirichlet character χ ≠ 1 (real or complex), DirichletGRH χ holds if
+    and only if λ_n(ξ_χ) > 0 for all n ≥ 1, and if and only if Li's 1997 complex derivative
+    formula is positive for all n ≥ 1;
+    (5) Global GRH (across all moduli N ≥ 1 and all Dirichlet characters χ) holds if and only if
+    Li's 1997 derivative criterion holds for ζ and for every primitive χ ≠ 1.
+    Method: zero unboundedness from Hadamard partial fractions and Gauss's digamma lower bound;
+    converse via Pigeonhole simultaneous Dirichlet approximation on the finite maximizing set
+    argmax ‖1 − 1/ρ‖ and the binomial tail bound C(n, k) ≤ n² C(n − 2, k − 2); and Li's 1997
+    derivative identity by term-by-term differentiation of TauCeti's locally uniform Hadamard
+    expansion at s = 1 together with the general Leibniz rule.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11M26", "11M06", "11M36"]
+
+sources:
+  - title: "The Positivity of a Sequence of Numbers and the Riemann Hypothesis"
+    authors:
+      - "Xian-Jin Li"
+    id: "Journal of Number Theory 65 (1997), no. 2, 325–333, doi:10.1006/jnth.1997.2137"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Theorem 1: equivalence of the Riemann Hypothesis with positivity of the multiplicity-weighted
+      Li coefficients λ_n and their derivative formula (1/(n−1)!) (d^n/ds^n)|_{s=1} [s^{n−1} log ξ(s)].
+      The Lean proof derives the derivative formula directly from Hadamard's locally uniform partial
+      fractions and the Leibniz rule rather than a Möbius substitution. Bibliographic data and DOI
+      verified on 10 December 2026; the paper itself was not consulted directly for this file.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Complements to Li's Criterion for the Riemann Hypothesis"
+    authors:
+      - "Enrico Bombieri"
+      - "Jeffrey C. Lagarias"
+    id: "Journal of Number Theory 77 (1999), no. 2, 274–287, doi:10.1006/jnth.1999.2392"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      General weighted and distinct-zero multiset formulation of Li's criterion (both directions
+      proved uniformly for any weight 1 ≤ w(ρ) with ∑ w(ρ)/(1 + ‖ρ‖)² < ∞). Bibliographic data and
+      DOI verified on 10 December 2026; the paper itself was not consulted directly for this file.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Li Coefficients for Automorphic L-Functions"
+    authors:
+      - "Jeffrey C. Lagarias"
+    id: "Annales de l'Institut Fourier 57 (2007), no. 5, 1689–1740, doi:10.5802/aif.2311"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Extension of Li's criterion and derivative formula to non-self-dual L-functions (here
+      instantiated for every primitive Dirichlet character χ ≠ 1, real or complex, and global GRH;
+      the abstract weighted engine in Criterion.lean and Derivative.lean applies to any order-1
+      entire function with symmetric zero set and unbounded zeros). Bibliographic data and DOI
+      verified on 10 December 2026; the paper itself was not consulted directly for this file.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571"
+    relationship: "builds-on"
+    note: >-
+      Imported as a dependency (tag main-2026-12-01). Used: order-1 Hadamard partial-fraction
+      factorization (`OrderLE.logDeriv_eq_add_tsum`, `OrderLE.hasSumLocallyUniformlyOn_logDeriv_sub`,
+      `OrderLE.re_logDeriv_eq_add_tsum_add_tsum`), zero-divisor summability, Gauss's digamma series,
+      and completed Dirichlet L-function properties (`dirichletData`, `GRH`). A grep of this
+      TauCeti commit on 10 December 2026 found no formalization of Li's coefficients, Li's
+      criterion, or Li's derivative formula (only a citation to Bombieri–Lagarias 1999 as
+      background for zero multiplicities in `RiemannZeta/Multiplicity.lean`).
+
+status:
+  scope: >-
+    Fully proved for Riemann ζ, every primitive Dirichlet character χ ≠ 1 (real or complex), and
+    global GRH across all moduli and characters, using only Mathlib definitions in Challenge.lean.
+    The abstract modules Criterion.lean and Derivative.lean prove the weighted equivalence and
+    derivative formula for general entire functions of order ≤ 1. Not included: asymptotic
+    estimates for λ_n as n → ∞, and Beurling–Nyman's L² criterion.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        The author directed the target (extending Li's criterion beyond distinct-zero ζ to true
+        multiplicity-weighted coefficients, Xian-Jin Li's 1997 derivative formula, and GRH across
+        Dirichlet L-functions) and reviewed the proof architecture; the agent wrote and verified the
+        Lean proofs, and the Lean kernel and Comparator verified the result.
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "Challenge.lean imports only Mathlib; Solution.lean builds on TauCeti (AI-written, Apache-2.0)."
+
+fidelity:
+  divergences: >-
+    For ζ, Challenge.lean uses ξ(s) = s(s − 1) Λ₀(s) + 1 = 2 ξ_classical(s), which differs from
+    Riemann's ½ s(s − 1) π^{−s/2} Γ(s/2) ζ(s) by the constant factor 2; since deg(x^{n−1}) < n,
+    multiplying ξ by any positive real constant leaves both the zero set (with multiplicities) and
+    (d^n / dx^n)|_{x=1} [x^{n−1} log ξ(x)] identically unchanged for all n ≥ 1. For primitive
+    Dirichlet χ ≠ 1 (where ξ_χ(1) can be an arbitrary nonzero complex number), dividing by ξ_χ(1)
+    inside Complex.log places ξ_χ(s) / ξ_χ(1) in Complex.slitPlane near s = 1 without altering any
+    derivative of order ≥ 1 of log ξ_χ. Summability of the spectral Li series is proved explicitly.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Not independently reviewed."
+
+alignment:
+  namespace: "LiCriterionGRH"
+  statements:
+    - source: "Unboundedness of nontrivial zeros of ζ"
+      lean: "LiCriterionGRH.unbounded_zeros_xi"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"
+    - source: "Convergence of the multiplicity-weighted Li series for ζ"
+      lean: "LiCriterionGRH.summable_liCoeff_xi"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"
+    - source: "Li (1997), Theorem 1: real derivative formula for λ_n(ζ)"
+      lean: "LiCriterionGRH.liCoeff_xi_eq_iteratedDeriv_real"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"
+    - source: "Li (1997), Theorem 1: multiplicity-weighted Li criterion for RH"
+      lean: "LiCriterionGRH.riemannHypothesis_iff_li_pos"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"
+    - source: "Bombieri–Lagarias (1999): distinct-zero Li criterion for RH"
+      lean: "LiCriterionGRH.riemannHypothesis_iff_li_distinct_pos"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"
+    - source: "Li (1997), Theorem 1: pure real derivative positivity criterion for RH"
+      lean: "LiCriterionGRH.riemannHypothesis_iff_li_derivative_real_pos"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"
+    - source: "Unboundedness of nontrivial zeros of primitive Dirichlet L(s, χ)"
+      lean: "LiCriterionGRH.unbounded_zeros_xiChi"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"
+    - source: "Convergence of the multiplicity-weighted Li series for primitive L(s, χ)"
+      lean: "LiCriterionGRH.summable_liCoeff_xiChi"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"
+    - source: "Li (1997) & Lagarias (2007): derivative formula for λ_n(L(s, χ))"
+      lean: "LiCriterionGRH.liCoeff_xiChi_eq_re_iteratedDeriv"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"
+    - source: "Generalized Li criterion for primitive Dirichlet L(s, χ)"
+      lean: "LiCriterionGRH.dirichletGRH_iff_li_pos"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"
+    - source: "Generalized Li 1997 derivative criterion for primitive Dirichlet L(s, χ)"
+      lean: "LiCriterionGRH.dirichletGRH_iff_li_derivative_pos"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"
+    - source: "Global GRH via Xian-Jin Li's 1997 derivative positivity"
+      lean: "LiCriterionGRH.globalGRH_iff_li_derivative_pos"
+      module: "TauTrack.LiCriterionGRH.Challenge"
+      status: "proved"

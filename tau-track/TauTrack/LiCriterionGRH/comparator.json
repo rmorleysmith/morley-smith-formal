@@ -1,0 +1,19 @@
+{
+  "challenge_module": "TauTrack.LiCriterionGRH.Challenge",
+  "solution_module": "TauTrack.LiCriterionGRH.Solution",
+  "theorem_names": [
+    "LiCriterionGRH.unbounded_zeros_xi",
+    "LiCriterionGRH.summable_liCoeff_xi",
+    "LiCriterionGRH.liCoeff_xi_eq_iteratedDeriv_real",
+    "LiCriterionGRH.riemannHypothesis_iff_li_pos",
+    "LiCriterionGRH.riemannHypothesis_iff_li_distinct_pos",
+    "LiCriterionGRH.riemannHypothesis_iff_li_derivative_real_pos",
+    "LiCriterionGRH.unbounded_zeros_xiChi",
+    "LiCriterionGRH.summable_liCoeff_xiChi",
+    "LiCriterionGRH.liCoeff_xiChi_eq_re_iteratedDeriv",
+    "LiCriterionGRH.dirichletGRH_iff_li_pos",
+    "LiCriterionGRH.dirichletGRH_iff_li_derivative_pos",
+    "LiCriterionGRH.globalGRH_iff_li_derivative_pos"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

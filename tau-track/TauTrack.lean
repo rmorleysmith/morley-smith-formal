@@ -357,6 +357,9 @@ public import TauTrack.LevelThirtySeven.HeckeTwo
 public import TauTrack.LevelThirtySeven.Shells
 public import TauTrack.LevelThirtySeven.Theta
 public import TauTrack.LevelThirtySeven.ThetaRelation
+public import TauTrack.LiCriterionGRH.Criterion
+public import TauTrack.LiCriterionGRH.Derivative
+public import TauTrack.LiCriterionGRH.Solution
 public import TauTrack.Manin.Level11
 public import TauTrack.Manin.Level11Bilinear
 public import TauTrack.Manin.Level11EichlerShimura
