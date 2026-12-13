@@ -8,11 +8,30 @@ that imports only Mathlib (any auxiliary definition is written out in the file),
 same way the [Palomar registry](https://palomar-registry.org/) checks submissions. Each result has its own
 `formalization.yaml`, recording its sources, its scope and how AI was used.
 
-Lean `v4.35.0`, Mathlib `v4.35.0`, every file in the module system. No `sorry` outside the
-`Challenge.lean` statements, which are stated with `sorry` by design and proved in `Solution.lean`;
-only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+Lean `v4.35.0`, Mathlib `v4.35.0` in `MorleySmithFormal/` (14 results), and Lean `v4.37.0-rc1`
+with TauCeti + Mathlib in `tau-track/` (19 packaged results across an 836-module library; 33
+Comparator-verified entries in total). Every file uses the Lean module system; no `sorry` outside
+the `Challenge.lean` statements, which are stated with `sorry` by design and proved in
+`Solution.lean`; only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+Registered entries appear on the [Palomar Registry](https://palomar-registry.org/).
 
-## Results
+## How the library fits together
+
+Rather than isolated formalisations, most of the repository is organised around three linked ideas:
+
+1. **Arithmetic convolutions and modular forms.** Comparing multiplicative Euler products (Dirichlet
+   series and Hecke recursions) with additive `q`-series (theta series, eta quotients, and Ramanujan
+   differential equations) turns congruences and critical `L`-values into explicit finite checks.
+2. **Quadratic and definite-quaternion lattices across the Siegel `Φ`-tower.** Counting single
+   vectors on lattices gives genus-1 modular forms; counting `g`-tuples by their `g × g` Gram
+   matrix builds Siegel theta series across all degrees `g ≥ 0`, linked by Siegel's boundary
+   pinch `Φ` and by Plücker / Klein-quadric (`Λ² ℤ⁴`) geometry in genus `2`.
+3. **Explicit formulas and special values.** Rankin–Selberg unfolding, Barner's real-space form of
+   Weil's explicit formula, and Hadamard zero-sum factorisations connect analytic properties of
+   `ζ(s)`, Dirichlet `L(s, χ)`, Dedekind `ζ_K(s)`, and elliptic-curve `L`-functions directly to
+   positivity criteria, discriminant bounds, and discrete lattice counts.
+
+## Results (Mathlib only)
 
 | Result | Statement | Read first |
 |---|---|---|
@@ -73,52 +92,74 @@ needs. Every file in `tau-track/` uses the Lean module system. Their comments re
 | [Li's 1997 derivative criterion and generalized Li's criterion for RH and GRH](tau-track/TauTrack/LiCriterionGRH) | For `ξ(s) = s(s − 1)Λ₀(s) + 1` and `ξ_χ(s) = N^{s/2}Λ(s, χ)` of every primitive Dirichlet character `χ ≠ 1` (real or complex): the nontrivial zeros are unbounded, the multiplicity-weighted Li series `λ_n(f) = Σ_ρ m_ρ Re(1 − (1 − 1/ρ)^n)` converges for every `n ≥ 0`, and equals Xian-Jin Li's 1997 derivative formula `(1/(n − 1)!) (d^n/dx^n)|_{x=1} [x^{n−1} log Re(ξ(x))]` for `ζ` and `Re((1/(n − 1)!) (d^n/ds^n)|_{s=1} [s^{n−1} log(ξ_χ(s)/ξ_χ(1))])` for primitive `χ ≠ 1`. `RiemannHypothesis` holds iff `λ_n(ξ) > 0` for all `n ≥ 1`, iff the distinct-zero sums are positive, iff the real derivative formula is positive; `DirichletGRH χ` holds iff `λ_n(ξ_χ) > 0` iff the complex derivative formula is positive; and global GRH holds iff the derivative positivity holds for `ζ` and every primitive `χ ≠ 1`. | [`Challenge.lean`](tau-track/TauTrack/LiCriterionGRH/Challenge.lean) |
 | [Barner–Weil positivity for RH, Dirichlet GRH, and Dedekind ERH](tau-track/TauTrack/WeilPositivityGRH) | Unconditional equivalence between the Riemann Hypothesis (for `ζ`), the Generalized Riemann Hypothesis (for every primitive Dirichlet character `χ ≠ 1` mod `N`, and globally across all moduli and characters), and the Extended Riemann Hypothesis (for the Dedekind zeta function `ζ_K` of every number field `K`), and positivity of Weil's explicit-formula quadratic functional written in Barner's real-space form. Also establishes unconditional analytic continuation of Mathlib's `NumberField.dedekindZeta K` to `ℂ \ {1}`, and includes pure `ℝ`-valued pole-annihilated criteria for `ζ` and `ζ_K`. The proofs (in [`ExplicitFormula/`](tau-track/TauTrack/ExplicitFormula)) derive Weil's explicit formulas from TauCeti's first Riesz formulas by integration by parts with `D² − 1/4`, match the archimedean terms to Barner's real-space integrals via Gauss's digamma series, and prove the converse by annihilating off-line zeros of maximal distance from `Re s = 1/2`. | [`Challenge.lean`](tau-track/TauTrack/WeilPositivityGRH/Challenge.lean) |
 | [Odlyzko–Poitou discriminant lower bounds and unramified towers](tau-track/TauTrack/OdlyzkoPoitou) | For every `ε > 0`, there is a universal constant `C` such that every number field `K` of signature `(r₁, r₂)` satisfies unconditionally `r₁(log(4π) + γ + 1 − ε) + 2r₂(log(4π) + γ − ε) − C ≤ log \|d_K\|`, giving asymptotic root-discriminant lower bounds `4π e^{1+γ} ≈ 60.84` (totally real) and `4π e^γ ≈ 22.38` (general), with uniform degree bounds below those thresholds (including concrete thresholds `20` and `56`). Under `DedekindERH K`, the constants sharpen to `8π e^{γ+π/2} ≈ 215.33` and `8π e^γ ≈ 44.76`. Root discriminant is invariant in extensions unramified at all finite primes, so any ascending chain of finite unramified extensions over a field with `\|d_K\|^{1/n} < 4π e^γ` (or totally real with `< 4π e^{1+γ}`) terminates in finitely many steps. The proofs apply Barner's real-space explicit formula for `ζ_K` to a smooth compactly supported autocorrelation family divided by `cosh(x/2)`, proved unconditionally nonnegative on the open critical strip via a one-pole contour shift for `sech`. | [`Challenge.lean`](tau-track/TauTrack/OdlyzkoPoitou/Challenge.lean) |
+| [The Serre derivative of `Δ`, and `D` as a Lie derivative on `ℂ[E₂, E₄, E₆]`](tau-track/TauTrack/SerreDerivative) | With `D = (2πi)⁻¹ d/dz` and `∂_k = D − (k/12)E₂`: `∂₁₂ Δ = 0`, `D Δ = E₂ · Δ`, and on any polynomial `P(E₂, E₄, E₆)` the operator `D` coincides with the derivation `X₀ ↦ (X₀² − X₁)/12`, `X₁ ↦ (X₀X₁ − X₂)/3`, `X₂ ↦ (X₀X₂ − X₁²)/2` (Ramanujan's vector field on `ℂ³`). | [`Challenge.lean`](tau-track/TauTrack/SerreDerivative/Challenge.lean) |
 | [Tunnell's congruent-number criterion (`n ≡ 3 mod 8`) and explicit quaternary theta and Gram-count identities at levels 32 and 37](tau-track/TauTrack/TunnellBochererBSD) | For `E_n : y² = x³ − n² x` (`n ≥ 1`), every torsion point of `E_n(ℚ)` is 2-torsion and `n` is a congruent number iff `rank E_n(ℚ) ≠ 0`; Fermat's `u⁴ − v⁴ ≠ w²`, `¬ IsCongruentNumber 1`, `rank E₁(ℚ) = 0`, `L(E₁, 1) ≠ 0`, and the BSD rank clause for `E₁ : y² = x³ − x` hold unconditionally. For every squarefree `n ≡ 3 (mod 8)`, `(congruentCurve n).LSeries` extends to an entire function `F_n` satisfying `(√n · F_n(1))/(√3 · F_3(1)) = (2 · #{x² + 2y² + 32z² = n} − #{x² + 2y² + 8z² = n})²/16`, so `F_n(1) = 0 ↔ #{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n}` unconditionally (`F_n(1) ≠ 0` at `n = 3, 11, 19`; `219` is a congruent number with positive Mordell–Weil rank and `F_{219}(1) = 0`), and `IsCongruentNumber n` is equivalent to that ternary equality assuming only the BSD rank clause on `E_n`. For the explicit all-genera quaternary theta combination `yoshida32 = (Θ_{R₁} − 3Θ_{R₂} + 2Θ_{I₁₂})/6` built from the Pizer orders `R₁, R₂` of reduced discriminant `32` (index `16` in the Hurwitz maximal order) and their connecting ideal `I₁₂`: `yoshida32` vanishes in genera `0` and `1`, satisfies the boundary pinch limit in every degree (giving `0` in genus `2`), is non-zero on `ℍ₂`, and its principal genus-2 Gram count satisfies `(√n · F_n(1))/(√3 · F_3(1)) = yoshidaCoeff32(principalMatRed(−n))²/4`; for the explicit level-`37` Gram-count difference `yoshidaCoeff37a`, the automorphism-weighted sum over all Gauss-reduced positive-definite even `2 × 2` matrices (counting imprimitive as well as primitive forms) vanishes for every `D < 0` (forcing principal vanishing whenever that full reduced set is a singleton, plus nine separately proved Heegner discriminants), while explicit character-weighted sums evaluate to `2` at `D = −15` and `3/2` at `D = −23`. | [`Challenge.lean`](tau-track/TauTrack/TunnellBochererBSD/Challenge.lean) |
 
-All eighteen are known mathematics. The source each proof follows, and whether it was consulted or
-cited from memory, is recorded in its `formalization.yaml`. For the three results added in December
-2026: the analytic continuation and functional equation of the `L`-functions of Hecke characters
-are Hecke's (1918, 1920), and the root number is given by Tate's thesis (1950); the proof here
-re-derives the case of this `ψ` through the Rankin–Selberg method (Rankin 1939, Selberg 1940) in
-Shimura's form for forms with character (1976), with `f₁` a theta series with Hecke character and
-`f₂` an eta quotient (Newman 1957, 1959; Ligozat 1975). The local factors of the singular series
-are Kaufhold's (1959), and their divisor-sum form is Maass's (1971) and Cohen's (1975), for the
-Fourier coefficients of Siegel's Eisenstein series (Siegel 1939); the proof here re-derives them
-by counting points on the cone `bc = x²` of Plücker coordinates: modulo `p` through the Veronese
-map from the projective line, and modulo `p^j` by two lattice moves (scaling `T` by `p`, passing
-to an index-`p` sublattice) proved by Hensel lifting. The rank formula over a quadratic
-extension is the classical decomposition through the quadratic twist (as in Silverman, *The
-Arithmetic of Elliptic Curves*, Ch. X); rank 0 of `y² = x³ − x` over `ℚ` is Fermat's theorem that
-1 is not a congruent number, and rank 0 of `y² = x³ − 432` over `ℚ` is Euler's case `n = 3` of
-Fermat's last theorem, both proved here by 2-descents written for this work. For the two results added on 8
-December 2026: Montgomery's theorem (1988) gives the minimum of the Epstein zeta function (Rankin
-1953, Cassels 1959, Ennola and Diananda 1964) through the Mellin transform, and Montgomery proves it
-with two monotonicity lemmas from Jacobi's triple product; the proof here keeps his reduction and
-replaces the two lemmas as the table says. Lerch's formula (1894) is usually proved through
-Hurwitz's or Hermite's integral formula with Binet's second formula, or through the functional
-equation of Hurwitz's zeta function; the proof here uses the periodic kernel of Stirling's
-remainder, which `ζ(s, a)` and `log Γ(a)` share. For the three results added on 10 December 2026:
-Li's criterion and derivative formula for `ζ` are Xian-Jin Li's (1997), extended to weighted
-multisets by Bombieri and Lagarias (1999) and to non-self-dual `L`-functions by Lagarias (2007);
-the proof here uses TauCeti's order-1 Hadamard partial-fraction factorization and Gauss's digamma
-bound for zero unboundedness, simultaneous Dirichlet approximation on the finite maximizing set of
-`‖1 − 1/ρ‖` for the converse, and term-by-term differentiation via the Leibniz rule for the
-derivative identity. Weil's explicit formula and positivity criterion are Weil's (1952), written
-here in Barner's real-space form (1981) across `ζ`, primitive Dirichlet `L`-functions, and
-Dedekind `ζ_K`; the analytic discriminant lower bounds and their consequence for unramified towers
-are Odlyzko's (1975, 1976) and Poitou's (1977) (with Serre's ERH constants), derived from the same
-Barner real-space explicit formula for `ζ_K`. For the result added on 12 December 2026: Tunnell's ternary congruent-number criterion is Tunnell's
-(1983), built classically on Waldspurger's central `L`-value theorem (1981) and Shimura's
-half-integral weight correspondence, while Yoshida's genus-2 quaternion theta lifts (1980) and
-Böcherer's central-value conjecture (1986) provide the mathematical background for the explicit
-quaternary theta and Gram-count identities; the proof here (`GrossZagier/`) establishes the
-unconditional `n ≡ 3 (mod 8)` central `L`-value ratio by extending Gross's definite-quaternion
-height-pairing and Rankin–Selberg trace method (1987) to composite level `N = 32` across all
-negative fundamental discriminants `D = −n`, matches Tunnell's ternary difference to optimal
-embedding counts into the two Pizer orders `R₁, R₂` of reduced discriminant `32` (index `16` in the
-Hurwitz maximal order) and to principal genus-2 Gram counts of `yoshida32`, and proves universal
-all-`D` weighted cancellation for the level-`37` Gram-count difference `yoshidaCoeff37a` via an
-explicit Klein-quadric (`Λ² ℤ⁴`) signed-permutation isometry between `gram37C` and `gram37D`.
+### Classical provenance, proof routes, and explicit identities
+
+Each result's `formalization.yaml` records its sources and whether each source was consulted
+directly or cited from memory. Across the nineteen `tau-track/` entries:
+
+- **Classical and established literature results (the first eighteen entries, and the classical core
+  of `TunnellBochererBSD`).**
+  - The level-11 newform, Ramanujan's `τ` and Serre derivative / Ramanujan vector field (Ramanujan
+    1916), Siegel theta series and symplectic generation (Siegel 1939), Ramanujan's critical
+    `L`-value ratios, and the twelve characters of `SL(2, ℤ)` are classical modular-form theory.
+  - For the early December 2026 entries: analytic continuation and functional equations of Hecke
+    characters are Hecke's (1918, 1920) with root numbers from Tate's thesis (1950), proved here
+    through Shimura's Rankin–Selberg unfolding (1976) of a CM theta series against an eta quotient
+    (Newman 1957, 1959; Ligozat 1975). The local factors of the genus-2 singular series are
+    Kaufhold's (1959), Maass's (1971), and Cohen's (1975), re-derived here by counting points on
+    the Plücker cone `bc = x²` via the Veronese map modulo `p` and two lattice moves with Hensel
+    lifting. The quadratic-twist rank formula is classical (Silverman, *The Arithmetic of Elliptic
+    Curves*, Ch. X), with rank 0 of `y² = x³ − x` (Fermat) and `y² = x³ − 432` (Euler) proved by
+    complete 2-descents written for this work.
+  - For the 8 December 2026 entries: Montgomery's minimum of theta (1988) and the Epstein zeta
+    minimum (Rankin 1953, Cassels 1959, Ennola and Diananda 1964) are proved here by keeping
+    Montgomery's fundamental-domain reduction and replacing his two triple-product monotonicity
+    lemmas with a lattice inequality at `ρ`, Conway's topograph near `ρ + 1`, and an 85-box rational
+    cover. Lerch's formula (1894) is proved here via the periodic kernel of Stirling's remainder
+    shared by `ζ(s, a)` and `log Γ(a)`.
+  - For the 10 December 2026 entries: Li's criterion and derivative formula are Xian-Jin Li's
+    (1997), extended by Bombieri–Lagarias (1999) and Lagarias (2007), proved here via Hadamard
+    partial-fraction factorization, simultaneous Dirichlet approximation on the maximizing zero
+    set, and the Leibniz rule. Weil's explicit formula and positivity criterion are Weil's (1952) in
+    Barner's real-space form (1981), established here uniformly across `ζ`, primitive Dirichlet
+    `L`-functions, and Dedekind `ζ_K`; the analytic discriminant lower bounds and unramified-tower
+    finiteness are Odlyzko's (1975, 1976) and Poitou's (1977) (with Serre's ERH constants), derived
+    from that same Barner real-space explicit formula via a contour-shifted `sech` kernel.
+  - Within **`TunnellBochererBSD`** (12–13 December 2026), the classical results are: the 2-torsion
+    and Mordell–Weil rank equivalence for `E_n`, Fermat's fourth-power descent and unconditional
+    rank-0 BSD for `E₁`, entire analytic continuation of `L(E_n, s)`, Waldspurger's (1981) and
+    Tunnell's (1983) unconditional central `L`-value ratio and congruent-number criterion for
+    squarefree `n ≡ 3 (mod 8)`, and the evaluations at `n = 3, 11, 19, 219`. Rather than going
+    through half-integral weight Shimura–Waldspurger lifts, the proof here adapts Gross's
+    definite-quaternion height-pairing and Rankin–Selberg trace method (1987) from prime levels to
+    composite level `N = 32` across all negative fundamental discriminants `D = −n` (using the two
+    Pizer orders `R₁, R₂` of reduced discriminant `32` and index `16` in the Hurwitz maximal order,
+    together with a self-contained Dirichlet–Gauss–Seeber `3 × 3` unimodular reduction for
+    `r₃(n) ≠ 0` at `n ≡ 3 mod 8`).
+- **Explicit quaternary identities in `TunnellBochererBSD` (Yoshida 1980 and Böcherer 1986 as
+  background; prior published status unknown).**
+  - **Level-32 explicit theta combination and principal Gram-count identity (`yoshida32`,
+    `yoshidaCoeff32`):** motivated by Yoshida's (1980) genus-2 quaternion theta construction and
+    Böcherer's (1986) central-value conjecture as background, the selected declaration proves
+    vanishing in genera `0` and `1`, the boundary pinch limit in every degree, non-vanishing on
+    `ℍ₂`, and the exact identity
+    `(√n · F_n(1)) / (√3 · F_3(1)) = yoshidaCoeff32(principalMatRed(−n))² / 4` for the explicit
+    Gram matrices `gram32R1`, `gram32R2`, `gram32I12` across all squarefree `n ≡ 3 (mod 8)`. While
+    the general Yoshida–Böcherer correspondence is classical background, we do not know of a prior
+    published statement of this specific explicit Gram-matrix identity.
+  - **Level-37 explicit Gram-count cancellation and character-weighted evaluations
+    (`yoshidaCoeff37a`):** motivated by Yoshida (1980) and Böcherer (1986) as background, the
+    selected declaration proves universal vanishing of the automorphism-weighted sum of
+    `(r_C^{(2)} − r_D^{(2)})/2` over all Gauss-reduced positive-definite even `2 × 2` matrices
+    (counting imprimitive as well as primitive forms) for every `D < 0` via an explicit signed
+    permutation on the six-dimensional Klein quadric (`Λ² ℤ⁴`), together with the singleton
+    reduced-set implication, nine separately proved Heegner cases, and the exact evaluations `2`
+    (`D = −15`) and `3/2` (`D = −23`). Whether this explicit Klein-quadric cancellation proof or
+    these exact closed-form identities for `gram37C` and `gram37D` have been stated previously in
+    the literature is unknown to the author.
 
 Check them with `cd tau-track && lake exe cache get && ./check.sh`.
 `check.sh` skips the comparator for a result that carries a `CI-SKIP` file, because its kernel
@@ -128,7 +169,7 @@ is such a result: check it locally with `lake comparator --config=TauTrack/Raman
 ## The library behind them
 
 `tau-track/TauTrack/` holds 836 modules in 72 folders named by subject
-(264,139 lines). The eighteen results above are the entries that carry a
+(264,139 lines). The nineteen results above are the entries that carry a
 `Challenge.lean`; the rest is stated and proved in the same package without that packaging. Each module's
 docstring says what it proves, its sources and the batch of work it came from.
 
@@ -171,12 +212,13 @@ tau-track/                                     a second Lake package, same layou
 
 ## How AI was used
 
-The questions in this work are Richard Morley-Smith's: the links between areas of mathematics to
-look for, and the choices of what to pursue. Claude (Anthropic), through Claude Code, found the
-relevant theorems in the literature, chose the precise formal statements, and wrote the statements
-and proofs in this repository under the author's direction. Each result's `formalization.yaml`
-records what the AI did for that result, and which sources were read and which were cited without
-being consulted.
+The questions, architectural choices, and research direction in this work are Richard Morley-Smith's:
+the links between areas of mathematics to look for, and the choices of what to pursue. AI assistants
+— **Claude** (Anthropic, through Claude Code) and **Gemini** (Google DeepMind, through Antigravity)
+— helped locate relevant theorems in the literature, design formal statements, and author Lean
+proofs and documentation under the author's direction. Each result's `formalization.yaml` records
+which models were used, what they did for that result, and which sources were consulted directly
+versus cited from memory.
 
 Checking the results does not rely on trusting the AI. Every proof is verified by the Lean
 kernel against Mathlib, and the Comparator checks that each proof establishes exactly the

@@ -1,11 +1,12 @@
 # The tau-track library: documentation
 
 This folder documents `tau-track/`, a Lean 4 library built on [Mathlib](https://github.com/leanprover-community/mathlib4)
-and [TauCeti](https://github.com/TauCetiProject/TauCeti). The library studies a small number of explicit objects
-(two elliptic curves with complex multiplication, the newform of level 11 and a cusp form of level 37, theta series of lattices,
-complex tori and their Hodge classes) and the `L`-functions attached to them. Its statements are checked by the
-Lean kernel; the documents here say what was proved, what was only computed, what was assumed, and how each
-part was reached.
+and [TauCeti](https://github.com/TauCetiProject/TauCeti). The library studies a connected family of
+explicit arithmetic objects (CM elliptic curves, newforms of levels 11, 32, and 37, quadratic and
+definite-quaternion lattices across all Siegel genera, complex tori and their Hodge classes, and
+zeta / `L`-function explicit formulas) and proves both classical theorems and concrete explicit
+identities attached to them. Its statements are checked by the Lean kernel; the documents here say
+what was proved, what was only computed, what was assumed, and how each part was reached.
 
 ## Where to start
 
@@ -27,8 +28,9 @@ part was reached.
 
 ## The map
 
-The Lean files are in `tau-track/TauTrack/`, in folders named by subject. The overview page groups the folders
-into nine themes:
+The Lean files are in `tau-track/TauTrack/`, in folders named by subject (`836` modules in `72`
+folders, `264,139` lines). The overview page groups the foundational folders into nine themes
+(themes 1–9 below), extended in December 2026 by two additional wings (themes 10–11):
 
 1. **The two CM tori and their lattice points.** `y² + y = x³` and `y² = x³ − x`, with complex multiplication by
    `ℤ[ρ]` and `ℤ[i]`: point counts, eta quotients, modularity, Kronecker's limit formula, the zeros of `E₄` and `E₆`.
@@ -50,6 +52,20 @@ into nine themes:
 9. **The Galois strand.** The newforms 5.4.a.a and 11.4.a.a congruent to `E₄` modulo 13 and modulo a prime
    above 61; Ribet's lemma by walks through stable lattices; the Ribet class in Galois cohomology and exact Selmer
    orders (`LATTICE-WALKS.md`, `S74-GALOIS-SELMER.md`).
+10. **Explicit formulas, RH/GRH/ERH equivalences, and discriminant bounds** (`ExplicitFormula/`,
+    `LiCriterionGRH/`, `WeilPositivityGRH/`, `OdlyzkoPoitou/`). Unconditional Barner–Weil real-space
+    positivity equivalences for `ζ`, primitive Dirichlet `L`-functions, global GRH, and Dedekind
+    `ζ_K`; Xian-Jin Li's 1997 derivative criterion; and Odlyzko–Poitou discriminant lower bounds
+    and unramified-tower finiteness.
+11. **Definite-quaternion heights, Tunnell's congruent-number theorem, and quaternary genus-2
+    identities** (`GrossZagier/`, `HurwitzQuaternions/`, `TunnellBochererBSD/`). Composite-level
+    `N = 32` Gross height-pairing and Rankin–Selberg trace factorization on the Pizer orders
+    `R₁, R₂` of reduced discriminant `32` (index `16` in the Hurwitz maximal order); unconditional
+    Tunnell–Waldspurger central `L`-value ratio (`n ≡ 3 mod 8`) and Tunnell's congruent-number
+    criterion under the BSD rank clause; Fermat's rank-0 BSD for `E₁` and the `n = 219` central
+    zero; explicit all-genera quaternary theta combination `yoshida32` and principal Gram-count
+    identity; and universal all-`D` weighted cancellation for `yoshidaCoeff37a` via a 6D
+    Klein-quadric (`Λ² ℤ⁴`) signed-permutation isometry.
 
 The work was done in batches, numbered `S1`, `S2`, … in the roadmap. For the batches `S41` to `S56` the
 documents that were kept (a progress log for each, and for most a plan, a package or a list of sources; none for
@@ -103,15 +119,17 @@ python3 scripts/build_overview.py       # docs/OVERVIEW.md, docs/overview/index.
 scripts/run_all.sh                      # the numerical scripts
 ```
 
-The ten results with a `Challenge.lean` (see the README at the root) are also checked by Lean's Comparator.
+The nineteen results in `tau-track/` with a `Challenge.lean` (plus fourteen Mathlib-only results in
+`MorleySmithFormal/`; see the README at the root) are also checked by Lean's Comparator.
 
 ## How AI was used
 
-The questions, the directions and the choices of what to pursue are the author's. The Lean statements and
-proofs, the scripts and these documents were written by an AI model (Claude, by Anthropic, through Claude Code)
-under his direction, in working sessions that are recorded in the progress logs. Where several proofs or
-searches were made in parallel and then checked together, the logs say so. The author's directions are given in
-the logs in paraphrase.
+The questions, architectural choices, and research direction are the author's. The Lean statements
+and proofs, the scripts, and these documents were written with AI assistants — **Claude** (Anthropic,
+through Claude Code) and **Gemini** (Google DeepMind, through Antigravity) — under the author's
+direction, in working sessions recorded in the progress logs and in each result's
+`formalization.yaml`. Where several proofs or searches were made in parallel and then checked
+together, the logs say so. The author's directions are given in the logs in paraphrase.
 
 Checking the results does not rely on trusting the AI: every proof is verified by the Lean kernel against
 Mathlib and TauCeti. Two further checks were made on the library as a whole. When the files were regrouped by
@@ -129,10 +147,13 @@ something is absent from Mathlib or TauCeti is kept only with the record of the 
   module docstring says so. TauCeti provides, among much else, Hecke operators at every level, the Sturm bound,
   period polynomials and the Eichler–Shimura isomorphism, Hodge structures, Mordell–Weil and Selmer groups of
   elliptic curves, and the worked examples of curves and cubic fields that the descents start from.
-- **The mathematics** is classical or recent work of others, attributed in each module docstring and in the
-  sources files: among them Jacobi, Gauss, Dedekind, Kronecker, Ramanujan, Hecke, Siegel, Eichler, Shimura,
-  Manin, Deligne, Schottky, Igusa, Weil, Shioda, Zagier, Gross, Kolyvagin, Kato, Markman, and the Borweins and
-  Garvan. What is recorded here is a formalisation, a computation or a restatement of it in one framework.
+- **The mathematics** combines classical and recent theorems of others — attributed in each module
+  docstring, `formalization.yaml`, and the sources files (among them Jacobi, Gauss, Dedekind,
+  Kronecker, Ramanujan, Hecke, Siegel, Eichler, Shimura, Manin, Deligne, Schottky, Igusa, Weil,
+  Barner, Li, Odlyzko, Poitou, Tunnell, Waldspurger, Yoshida, Böcherer, Shioda, Zagier, Gross,
+  Kolyvagin, Kato, Markman, and the Borweins and Garvan) — together with distinct formal proof
+  routes and explicit quaternary identities (see the provenance note in the root `README.md` for
+  which identities are classical and which have unknown prior status in the literature).
 - No code was taken from repositories without a licence; statements of theorems proved elsewhere in Lean are
   cited, not copied.
 
