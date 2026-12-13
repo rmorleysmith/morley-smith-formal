@@ -126,8 +126,8 @@ is such a result: check it locally with `lake comparator --config=TauTrack/Raman
 
 ## The library behind them
 
-`tau-track/TauTrack/` holds 833 modules in 72 folders named by subject
-(264,024 lines). The eighteen results above are the entries that carry a
+`tau-track/TauTrack/` holds 836 modules in 72 folders named by subject
+(264,112 lines). The eighteen results above are the entries that carry a
 `Challenge.lean`; the rest is stated and proved in the same package without that packaging. Each module's
 docstring says what it proves, its sources and the batch of work it came from.
 
