@@ -1,7 +1,8 @@
 module
 
+public import TauTrack.HurwitzQuaternions.LatticeShells
 public import Mathlib
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 /-!
 # Galerkin truncations on `T³`: the nonlinearity is energy-neutral (S73 F3)
@@ -36,7 +37,7 @@ open Finset Complex
 namespace TauTrack.HurwitzQuaternions.GalerkinEnergy
 
 /-- Wavevectors of `T³`. -/
-abbrev Wave := Fin 3 → ℤ
+abbrev Wave := LatticeShells.Wave
 
 /-- Complex 3-vectors (Fourier coefficients of a velocity field). -/
 abbrev Vec := Fin 3 → ℂ
@@ -175,7 +176,7 @@ theorem pair_leray_nonlin (hu : IsGalerkinField S u) :
 /-! ### Leray's energy identity for the Galerkin system -/
 
 /-- `|k|²`. -/
-def ksq (k : Wave) : ℝ := ∑ i, ((k i : ℤ) : ℝ) ^ 2
+abbrev ksq := LatticeShells.ksq
 
 /-- The Galerkin vector field `−P_k B_k − ν|k|² û_k`. -/
 noncomputable def galerkinField (S : Finset Wave) (ν : ℝ) (u : Wave → Vec) (k : Wave) : Vec :=

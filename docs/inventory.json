@@ -1,9 +1,9 @@
 {
  "documents": [
   {
-   "bytes": 418383,
+   "bytes": 487404,
    "kind": "generated",
-   "lines": 5000,
+   "lines": 5721,
    "path": "docs/AXIOMS.md",
    "private": false,
    "title": "Axioms"
@@ -135,19 +135,19 @@
    "title": "Named inputs"
   },
   {
-   "bytes": 257614,
+   "bytes": 288222,
    "first_date": "2026-11-20",
    "kind": "generated",
    "last_date": "2026-12-05",
-   "lines": 1517,
+   "lines": 1687,
    "path": "docs/INVENTORY.md",
    "private": false,
    "title": "Inventory"
   },
   {
-   "bytes": 10159,
+   "bytes": 11009,
    "kind": "notes",
-   "lines": 54,
+   "lines": 55,
    "path": "docs/KEY-IDENTITIES.md",
    "private": false,
    "title": "Key Identities, Structural Bridges, and Redundancy Notes"
@@ -181,11 +181,11 @@
    "title": "Numerical checks"
   },
   {
-   "bytes": 41556,
+   "bytes": 44100,
    "first_date": "2026-11-26",
    "kind": "overview",
    "last_date": "2026-11-28",
-   "lines": 411,
+   "lines": 436,
    "path": "docs/OVERVIEW.md",
    "private": false,
    "title": "Overview"
@@ -209,9 +209,9 @@
    "title": "The tau-track library: documentation"
   },
   {
-   "bytes": 817008,
+   "bytes": 828631,
    "kind": "results",
-   "lines": 2287,
+   "lines": 2403,
    "path": "docs/RESULTS.md",
    "private": false,
    "title": "Results"
@@ -323,7 +323,7 @@
    "title": "The class number formula and BSD: one statement for two groups (3 Dec 2026)"
   },
   {
-   "bytes": 3484756,
+   "bytes": 4646294,
    "kind": "data",
    "path": "docs/axioms.tsv",
    "private": false
@@ -347,7 +347,7 @@
    "private": false
   },
   {
-   "bytes": 1000151,
+   "bytes": 1008742,
    "kind": "data",
    "path": "docs/results.json",
    "private": false
@@ -724,11 +724,26 @@
    "private": false
   },
   {
-   "bytes": 1236829,
+   "bytes": 1263344,
    "kind": "figure",
-   "lines": 2460,
+   "lines": 2646,
    "path": "docs/overview/index.html",
    "private": false
+  },
+  {
+   "bytes": 1072760,
+   "kind": "figure",
+   "lines": 2638,
+   "path": "docs/overview/page.html",
+   "private": false
+  },
+  {
+   "bytes": 825,
+   "kind": "notes",
+   "lines": 9,
+   "path": "docs/results/BSDLadder.md",
+   "private": false,
+   "title": "`BSDLadder`: level-11 and level-37 newforms and quaternion shells"
   },
   {
    "bytes": 19985,
@@ -843,9 +858,17 @@
    "title": "`EtaQuotients`: eta quotients as modular forms and as functions on `X₀(N)`"
   },
   {
-   "bytes": 8553,
+   "bytes": 1242,
    "kind": "notes",
-   "lines": 28,
+   "lines": 9,
+   "path": "docs/results/ExplicitFormula.md",
+   "private": false,
+   "title": "`ExplicitFormula`: Barner–Weil real-space explicit formulas and `sech` positivity"
+  },
+  {
+   "bytes": 8921,
+   "kind": "notes",
+   "lines": 29,
    "path": "docs/results/ExteriorBridge.md",
    "private": false,
    "title": "`ExteriorBridge`: the bitmask model identified with Mathlib's exterior powers"
@@ -873,6 +896,14 @@
    "path": "docs/results/GaussianSurface.md",
    "private": false,
    "title": "`GaussianSurface`: the `L`-function of `H²(E_i × E_i)`, its local factors, ideal sums over `ℤ[i]`, the Tate pole and Weil's positivity over `𝔽_q`"
+  },
+  {
+   "bytes": 1920,
+   "kind": "notes",
+   "lines": 10,
+   "path": "docs/results/GrossZagier.md",
+   "private": false,
+   "title": "`GrossZagier`: definite-quaternion heights, composite-level Tunnell–Waldspurger, and quaternary genus-2 identities"
   },
   {
    "bytes": 13027,
@@ -907,6 +938,22 @@
    "title": "`HeckeZeta12`: a Hecke `L`-function of `ℚ(ζ₁₂)`, packaged with a Mathlib-only statement"
   },
   {
+   "bytes": 721,
+   "kind": "notes",
+   "lines": 9,
+   "path": "docs/results/Heegner.md",
+   "private": false,
+   "title": "`Heegner`: Birch–Manin twists and Manin-symbol twist sums"
+  },
+  {
+   "bytes": 563,
+   "kind": "notes",
+   "lines": 8,
+   "path": "docs/results/HexagonalMinimum.md",
+   "private": false,
+   "title": "`HexagonalMinimum`: Montgomery's hexagonal minimum for theta, Epstein zeta, and `(Im τ)⁶ |Δ(τ)|`"
+  },
+  {
    "bytes": 11645,
    "kind": "notes",
    "lines": 34,
@@ -929,6 +976,14 @@
    "path": "docs/results/Hub.md",
    "private": false,
    "title": "`Hub`: the central object: a null cone, its local factors, and the lattice frames"
+  },
+  {
+   "bytes": 1059,
+   "kind": "notes",
+   "lines": 9,
+   "path": "docs/results/HurwitzQuaternions.md",
+   "private": false,
+   "title": "`HurwitzQuaternions`: Hurwitz orders, optimal embeddings, and elementary three-squares existence (`n ≡ 3 mod 8`)"
   },
   {
    "bytes": 4135,
@@ -971,6 +1026,14 @@
    "title": "`LatticeWalks`: Ribet's lemma by walking lattices, for `GL₂` and for the parabolics of `GSp₂ₗ`"
   },
   {
+   "bytes": 488,
+   "kind": "notes",
+   "lines": 8,
+   "path": "docs/results/LerchFormula.md",
+   "private": false,
+   "title": "`LerchFormula`: Lerch's formula `∂_s ζ(0, a) = log Γ(a) − ½ log 2π`"
+  },
+  {
    "bytes": 4256,
    "kind": "notes",
    "lines": 20,
@@ -985,6 +1048,14 @@
    "path": "docs/results/LevelThirtySeven.md",
    "private": false,
    "title": "`LevelThirtySeven`: four quaternary lattices of level 37 and a cusp form on `Γ₀(37)`"
+  },
+  {
+   "bytes": 667,
+   "kind": "notes",
+   "lines": 8,
+   "path": "docs/results/LiCriterionGRH.md",
+   "private": false,
+   "title": "`LiCriterionGRH`: Li's 1997 derivative criterion and generalized Li criterion for RH and GRH"
   },
   {
    "bytes": 13472,
@@ -1009,6 +1080,14 @@
    "path": "docs/results/MixedHodge.md",
    "private": false,
    "title": "`MixedHodge`: extensions of `ℤ(m)` by a Hodge structure"
+  },
+  {
+   "bytes": 768,
+   "kind": "notes",
+   "lines": 8,
+   "path": "docs/results/OdlyzkoPoitou.md",
+   "private": false,
+   "title": "`OdlyzkoPoitou`: Odlyzko–Poitou discriminant lower bounds and unramified towers"
   },
   {
    "bytes": 3346,
@@ -1099,9 +1178,9 @@
    "title": "`ShaThreeDescent`: `Ш(27a3)[3] = 0` by the 3-isogeny `27a3 → 27a1`"
   },
   {
-   "bytes": 73961,
+   "bytes": 75122,
    "kind": "notes",
-   "lines": 207,
+   "lines": 210,
    "path": "docs/results/Siegel.md",
    "private": false,
    "title": "`Siegel`: the Siegel upper half-space, Siegel modular forms, theta series, Fourier and Fourier–Jacobi expansions, Hecke operators, Siegel's `Φ`"
@@ -1163,6 +1242,14 @@
    "title": "`Systole`: the systole of a flat torus as a function on the modular curve"
   },
   {
+   "bytes": 633,
+   "kind": "notes",
+   "lines": 8,
+   "path": "docs/results/Szpiro.md",
+   "private": false,
+   "title": "`Szpiro`: hexagonal lattice minimality, 85-box cover, and archimedean period term"
+  },
+  {
    "bytes": 6504,
    "kind": "notes",
    "lines": 21,
@@ -1179,12 +1266,28 @@
    "title": "`Tones`: the twelve characters of `SL(2, ℤ)` and the arithmetic of twelve tones"
   },
   {
+   "bytes": 1283,
+   "kind": "notes",
+   "lines": 9,
+   "path": "docs/results/TunnellBochererBSD.md",
+   "private": false,
+   "title": "`TunnellBochererBSD`: Tunnell's congruent-number criterion (`n ≡ 3 mod 8`) and explicit quaternary theta/Gram-count identities"
+  },
+  {
    "bytes": 16574,
    "kind": "notes",
    "lines": 42,
    "path": "docs/results/WeilClasses.md",
    "private": false,
    "title": "`WeilClasses`: Weil classes on abelian varieties of Weil type, the discriminant, spinors, and the integral classes `θ^c/c!`"
+  },
+  {
+   "bytes": 695,
+   "kind": "notes",
+   "lines": 8,
+   "path": "docs/results/WeilPositivityGRH.md",
+   "private": false,
+   "title": "`WeilPositivityGRH`: Barner–Weil real-space positivity equivalences for RH, Dirichlet GRH, and Dedekind ERH"
   },
   {
    "bytes": 12352,
@@ -1443,9 +1546,19 @@
    "to": "RamanujanTau"
   },
   {
+   "count": 1,
+   "from": "ExteriorBridge",
+   "to": "CyclesOnTori"
+  },
+  {
    "count": 2,
    "from": "ExteriorBridge",
    "to": "HodgeOnPowers"
+  },
+  {
+   "count": 1,
+   "from": "ExteriorBridge",
+   "to": "Siegel"
   },
   {
    "count": 2,
@@ -1563,7 +1676,7 @@
    "to": "PsiRankinSelberg"
   },
   {
-   "count": 7,
+   "count": 10,
    "from": "GrossZagier",
    "to": "Siegel"
   },
@@ -1633,7 +1746,7 @@
    "to": "CyclesOnTori"
   },
   {
-   "count": 4,
+   "count": 5,
    "from": "HodgeStructures",
    "to": "Siegel"
   },
@@ -1648,7 +1761,7 @@
    "to": "CauchyDirichlet"
   },
   {
-   "count": 1,
+   "count": 2,
    "from": "Hub",
    "to": "Dedekind"
   },
@@ -1733,7 +1846,7 @@
    "to": "CMCurves"
   },
   {
-   "count": 1,
+   "count": 2,
    "from": "LatticeLadder",
    "to": "CauchyDirichlet"
   },
@@ -1761,6 +1874,11 @@
    "count": 2,
    "from": "LevelThirtySeven",
    "to": "ManinSymbols"
+  },
+  {
+   "count": 1,
+   "from": "LevelThirtySeven",
+   "to": "Siegel"
   },
   {
    "count": 1,
@@ -3924,7 +4042,7 @@
    "batches": [
     "S16"
    ],
-   "declarations": 25,
+   "declarations": 36,
    "external_imports": [
     "Mathlib"
    ],
@@ -3945,12 +4063,12 @@
    "imports": [],
    "inputs": [],
    "is_challenge": false,
-   "lines": 201,
+   "lines": 259,
    "module": "TauTrack.CauchyDirichlet.Basic",
    "package": "tau-track",
    "path": "tau-track/TauTrack/CauchyDirichlet/Basic.lean",
-   "sha256": "1fec92fcb55f90ae3b6764579ba8a88b047367b6f1127d9bcecc8619d639b29f",
-   "theorems": 22,
+   "sha256": "8f2c2dd4a8d1042602cccc85a1be83e6e842e786fb76818b5b735a478cd4598c",
+   "theorems": 32,
    "title": "The Cauchy and Dirichlet algebras on coefficient sequences, and the `q`-expansion module"
   },
   {
@@ -4381,7 +4499,7 @@
   {
    "added": "2026-12-06",
    "batches": [],
-   "declarations": 27,
+   "declarations": 16,
    "external_imports": [
     "Mathlib"
    ],
@@ -4399,12 +4517,12 @@
    ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 237,
+   "lines": 180,
    "module": "TauTrack.CauchyDirichlet.RankinCohenSeries",
    "package": "tau-track",
    "path": "tau-track/TauTrack/CauchyDirichlet/RankinCohenSeries.lean",
-   "sha256": "c7a4ed0b510d047f09953344d0dacda0d7a93b921b9aaed05742a2bdba8b275c",
-   "theorems": 23,
+   "sha256": "70b2288fe017df7431fbf016f981a796d15ea9d841581061d5f65867c474a91b",
+   "theorems": 13,
    "title": "Formal Rankin–Cohen brackets on `q`-series and the third rung at `ρ`"
   },
   {
@@ -8368,6 +8486,39 @@
    "title": "The Hodge classes of `E⁴` and `E_i⁴` as subspaces of Mathlib's exterior powers"
   },
   {
+   "batches": [],
+   "declarations": 16,
+   "external_imports": [
+    "Mathlib"
+   ],
+   "folder": "ExteriorBridge",
+   "forbidden": [],
+   "has_doc": true,
+   "headline": [
+    "kleinCoordsEquiv",
+    "kleinCoordsEquiv_pairVec",
+    "coe_wedge2Vec",
+    "repr_ι_mul_ι",
+    "fin4EquivSum",
+    "fin6EquivSum3",
+    "pluckerZ_eq_pluckerInt"
+   ],
+   "imports": [
+    "TauTrack.Siegel.KleinQuadric",
+    "TauTrack.ExteriorBridge.MaskBridge",
+    "TauTrack.CyclesOnTori.Subtori"
+   ],
+   "inputs": [],
+   "is_challenge": false,
+   "lines": 216,
+   "module": "TauTrack.ExteriorBridge.KleinBridge",
+   "package": "tau-track",
+   "path": "tau-track/TauTrack/ExteriorBridge/KleinBridge.lean",
+   "sha256": "5eff30f0ec248f991fb051d3af9ad41332c310066701f7469c95e3d4a9be9326",
+   "theorems": 11,
+   "title": "Coordinate Bridges for the Klein Quadric `Λ²`"
+  },
+  {
    "added": "2026-12-06",
    "batch_folder": "S52",
    "batches": [
@@ -10068,33 +10219,28 @@
   {
    "added": "2026-12-13",
    "batches": [
-    "S52",
     "S79"
    ],
-   "declarations": 23,
+   "declarations": 8,
    "external_imports": [
     "Mathlib"
    ],
    "folder": "GrossZagier",
    "forbidden": [],
    "has_doc": true,
-   "headline": [
-    "level_lattice",
-    "qExpansion_thetaForm_coeff",
-    "coord_sq_le",
-    "representationNumber_eq_shellCount"
-   ],
+   "headline": [],
    "imports": [
+    "TauTrack.Siegel.EvenQuatGram",
     "TauTrack.LevelThirtySeven.Shells"
    ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 315,
+   "lines": 72,
    "module": "TauTrack.GrossZagier.GramPrime",
    "package": "tau-track",
    "path": "tau-track/TauTrack/GrossZagier/GramPrime.lean",
-   "sha256": "949cae4025005c0de00234a30554c077dfea33d23c3d2430ff5211ad4020425c",
-   "theorems": 18,
+   "sha256": "4f502b08976fa1347d59dc759baa285a0ea80c3395ee2530c99ca941ec3c2ac4",
+   "theorems": 6,
    "title": "Quaternary lattices of prime level `p` and their theta series on `Γ₀(p)`"
   },
   {
@@ -10443,9 +10589,8 @@
    "title": "Local `SL(2, ZMod q)` character sums and CRT factorization for Gross Prop. 8.3"
   },
   {
-   "added": "2026-12-13",
    "batches": [],
-   "declarations": 118,
+   "declarations": 59,
    "external_imports": [
     "Mathlib",
     "TauCeti"
@@ -10458,10 +10603,37 @@
     "exists_sl2_mem_reducedEvenForms",
     "eq_of_mem_reducedEvenForms_of_sl2_conj",
     "orbitalRepSum_eq_card_sl2Orbits",
-    "pluckerInt",
-    "pfInt",
-    "gcd6",
-    "card_sl2Orbits_gramC_eq_gramD",
+    "exists_sl4_actPlucker4_eq_gcd6",
+    "orbitalRepSum_eq_of_kleinIso",
+    "orbitalRepSum_eq_of_kleinIso_gram"
+   ],
+   "imports": [
+    "TauTrack.Siegel.KleinQuadric",
+    "TauTrack.Siegel.EvenQuatGram",
+    "TauTrack.GrossZagier.BochererBridge"
+   ],
+   "inputs": [],
+   "is_challenge": false,
+   "lines": 1106,
+   "module": "TauTrack.GrossZagier.KleinOrbitalBocherer",
+   "package": "tau-track",
+   "path": "tau-track/TauTrack/GrossZagier/KleinOrbitalBocherer.lean",
+   "sha256": "8cb815eef95cef5d5c8f0fa76ca52b928bc3c42f4f200aec762ac26f9bf3d1ac",
+   "theorems": 39,
+   "title": "General Klein-Quadric Orbital Böcherer Cancellation"
+  },
+  {
+   "added": "2026-12-13",
+   "batches": [],
+   "declarations": 44,
+   "external_imports": [
+    "Mathlib"
+   ],
+   "folder": "GrossZagier",
+   "forbidden": [],
+   "has_doc": true,
+   "headline": [
+    "kleinIso37",
     "orbitalRepSum_gramC_eq_gramD",
     "orbitalBochererSum37a_eq_zero",
     "embC_eq_zero_of_card_reducedEvenForms_eq_one",
@@ -10469,17 +10641,17 @@
     "orbitalBocherer37a_dichotomy"
    ],
    "imports": [
-    "TauTrack.GrossZagier.BochererBridge",
+    "TauTrack.GrossZagier.KleinOrbitalBocherer",
     "TauTrack.GrossZagier.YoshidaGenusTwo"
    ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 1623,
+   "lines": 499,
    "module": "TauTrack.GrossZagier.OrbitalBocherer37",
    "package": "tau-track",
    "path": "tau-track/TauTrack/GrossZagier/OrbitalBocherer37.lean",
-   "sha256": "42651c559bfea2e98fd9cb51771c1a8cd8e488c110ced2558f04a1d21336f935",
-   "theorems": 86,
+   "sha256": "0b21a5713141ea389f3a104223e6ed02d7f6929d572b1acdcbe785255b865c8d",
+   "theorems": 36,
    "title": "Universal All-`D` Orbital Böcherer Vanishing for `37a1`, Heegner `L`-Values, & Dichotomy"
   },
   {
@@ -10721,7 +10893,7 @@
   {
    "added": "2026-12-13",
    "batches": [],
-   "declarations": 172,
+   "declarations": 152,
    "external_imports": [
     "Mathlib",
     "TauCeti"
@@ -10747,16 +10919,17 @@
     "TauTrack.GrossZagier.Embeddings",
     "TauTrack.HurwitzQuaternions.HurwitzClassOne",
     "TauTrack.CMCurves.Eta32Form",
-    "TauTrack.Siegel.TunnellSeries"
+    "TauTrack.Siegel.TunnellSeries",
+    "TauTrack.Siegel.EvenQuatGram"
    ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 2025,
+   "lines": 1811,
    "module": "TauTrack.GrossZagier.TunnellQuaternions",
    "package": "tau-track",
    "path": "tau-track/TauTrack/GrossZagier/TunnellQuaternions.lean",
-   "sha256": "63e8548c4a7d8e1f6ed6f704a797eb1388ca9c12c0a5841f104165b9ef6c4467",
-   "theorems": 119,
+   "sha256": "abb274c13d8e9d86813e162d2aa6ae2427ed9890007b42f512f6c97527dc7273",
+   "theorems": 103,
    "title": "Pizer orders of discriminant 32, Brandt theta series, and Tunnell's weight-3/2 coefficients"
   },
   {
@@ -10800,7 +10973,7 @@
    "batches": [
     "S87"
    ],
-   "declarations": 182,
+   "declarations": 137,
    "external_imports": [
     "Mathlib"
    ],
@@ -10808,8 +10981,6 @@
    "forbidden": [],
    "has_doc": true,
    "headline": [
-    "evenQuaternaryLattice",
-    "quatCoordEquiv",
     "yoshidaCusp11",
     "yoshidaCusp32",
     "yoshidaLift37",
@@ -10817,8 +10988,7 @@
     "yoshidaDiag37a"
    ],
    "imports": [
-    "TauTrack.Siegel.ThetaCoeff",
-    "TauTrack.Siegel.ThetaInversionLattice",
+    "TauTrack.Siegel.LatticeCholesky",
     "TauTrack.Siegel.ThetaOrthogonal",
     "TauTrack.Siegel.SiegelPhiTower",
     "TauTrack.Siegel.FourierUnique",
@@ -10826,12 +10996,12 @@
    ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 2202,
+   "lines": 1469,
    "module": "TauTrack.GrossZagier.YoshidaGenusTwo",
    "package": "tau-track",
    "path": "tau-track/TauTrack/GrossZagier/YoshidaGenusTwo.lean",
-   "sha256": "1a5d24e70c40f478c2e6592551b40056117df4831996d8a03e5f6a9ddfc720d6",
-   "theorems": 113,
+   "sha256": "c866f95699168eb51410b7570592b888c105ccd6ca3a9b9bc6c11e8f784d0af5",
+   "theorems": 87,
    "title": "S87 Bridge 3b: Quaternary Euclidean Lattices, All-Genera Yoshida Lifts, and Genus-2 Birth"
   },
   {
@@ -12332,16 +12502,14 @@
     "S15",
     "S41"
    ],
-   "declarations": 44,
+   "declarations": 28,
    "external_imports": [
-    "Mathlib",
-    "TauCeti"
+    "Mathlib"
    ],
    "folder": "HodgeStructures",
    "forbidden": [],
    "has_doc": true,
    "headline": [
-    "pf_act",
     "act_omega",
     "det_eq_one_of_isSp",
     "pf_act_of_isSp",
@@ -12362,16 +12530,17 @@
     "im_plucker_I"
    ],
    "imports": [
-    "TauTrack.Siegel.Basic"
+    "TauTrack.Siegel.Basic",
+    "TauTrack.Siegel.KleinQuadric"
    ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 306,
+   "lines": 237,
    "module": "TauTrack.HodgeStructures.SymplecticOrthogonal",
    "package": "tau-track",
    "path": "tau-track/TauTrack/HodgeStructures/SymplecticOrthogonal.lean",
-   "sha256": "1d5f7bf5294ba2e9f2c7b81cfec4281b3d23b97bc5e26810b919480bb0beb283",
-   "theorems": 31,
+   "sha256": "de96e153c435f1b784e43432df6789c1eb198f5a2960a7566078f50d80c9c44d",
+   "theorems": 23,
    "title": "`Sp(4)` acting on `Λ²` of a symplectic 4-space: the orthogonal group of signature `(2, 3)`"
   },
   {
@@ -12586,15 +12755,16 @@
     "cohen_bellSeries"
    ],
    "imports": [
-    "TauTrack.Hub.RelativePencil"
+    "TauTrack.Hub.RelativePencil",
+    "TauTrack.Dedekind.LocalFactor"
    ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 169,
+   "lines": 164,
    "module": "TauTrack.Hub.ConductorTower",
    "package": "tau-track",
    "path": "tau-track/TauTrack/Hub/ConductorTower.lean",
-   "sha256": "376967d76ce88b6e2842996bd4e7eef5b4eeadd582711df94bf34721fb993f78",
+   "sha256": "beb9c49c14db776a7bc87cb60326f9a59e8fdd9dfd1f9766aa8530c493de5378",
    "theorems": 10,
    "title": "Hub: the conductor tower in genus one, by orders and by Bell series"
   },
@@ -14192,14 +14362,16 @@
     "pair_leray_nonlin",
     "hasDerivAt_energy"
    ],
-   "imports": [],
+   "imports": [
+    "TauTrack.HurwitzQuaternions.LatticeShells"
+   ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 262,
+   "lines": 263,
    "module": "TauTrack.HurwitzQuaternions.GalerkinEnergy",
    "package": "tau-track",
    "path": "tau-track/TauTrack/HurwitzQuaternions/GalerkinEnergy.lean",
-   "sha256": "91b38e2b5f35d3fdf7537e148a8387d75488132ae73f818041c6e0e48cfd5e5e",
+   "sha256": "3cc459c4632b3447c8c21358f3b36e185aef63617437af7c80b3cc0427326d3d",
    "theorems": 18,
    "title": "Galerkin truncations on `T³`: the nonlinearity is energy-neutral (S73 F3)"
   },
@@ -14381,7 +14553,7 @@
    "module": "TauTrack.HurwitzQuaternions.HurwitzEmbeddings",
    "package": "tau-track",
    "path": "tau-track/TauTrack/HurwitzQuaternions/HurwitzEmbeddings.lean",
-   "sha256": "82b3f2ea4f50e6dc995f46817deb616de0e0bbba19674679ca976b62c6018392",
+   "sha256": "70245fb5549f26843d70ee60a9b870a763c035a0367ef0fc851c1eb2072a23f0",
    "theorems": 17,
    "title": "Embeddings of quadratic orders in the Hurwitz order count three squares (S73 §23, B1)"
   },
@@ -14517,7 +14689,7 @@
     "S73",
     "S76"
    ],
-   "declarations": 15,
+   "declarations": 16,
    "external_imports": [
     "Mathlib"
    ],
@@ -14533,17 +14705,17 @@
     "halfIntegralLaw_thetaCube"
    ],
    "imports": [
-    "TauTrack.HurwitzQuaternions.GalerkinEnergy",
+    "TauTrack.HurwitzQuaternions.LatticeShells",
     "TauTrack.Siegel.HalfIntegralLaw"
    ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 183,
+   "lines": 190,
    "module": "TauTrack.HurwitzQuaternions.LatticeHeat",
    "package": "tau-track",
    "path": "tau-track/TauTrack/HurwitzQuaternions/LatticeHeat.lean",
-   "sha256": "ae4a754bb6c30f105f4a2ba1982f77dda70a0b8a095caff6a29caaa212bb4684",
-   "theorems": 13,
+   "sha256": "f104797666478d91c739b82c6823c531d9355f1b09425005e822cfb7315a9637",
+   "theorems": 14,
    "title": "The heat trace of `T³` is `θ³` (S73 §10, L1)"
   },
   {
@@ -14552,7 +14724,7 @@
    "batches": [
     "S73"
    ],
-   "declarations": 27,
+   "declarations": 28,
    "external_imports": [
     "Mathlib",
     "TauCeti"
@@ -14563,24 +14735,21 @@
    "headline": [
     "normSq",
     "hasSum_shells",
-    "hasSum_r3",
     "normSq_ne_eight_mul_add_seven",
     "r3_eight_mul_add_seven",
     "r3_four_mul",
     "gaussHurwitz_0_8",
     "r3_eq_hurwitz"
    ],
-   "imports": [
-    "TauTrack.HurwitzQuaternions.LatticeHeat"
-   ],
+   "imports": [],
    "inputs": [],
    "is_challenge": false,
-   "lines": 202,
+   "lines": 201,
    "module": "TauTrack.HurwitzQuaternions.LatticeShells",
    "package": "tau-track",
    "path": "tau-track/TauTrack/HurwitzQuaternions/LatticeShells.lean",
-   "sha256": "204d26ee64ac743704ba9af329afdb1076a2bdd80c9f5ed7aec5a7c45bb03ca3",
-   "theorems": 22,
+   "sha256": "371a836df357728eb4d1f02f73b923f787dddffd5bb9ac1961a9224b567abf1e",
+   "theorems": 21,
    "title": "Shells of `ℤ³`: `θ³ = ∑ r₃(n) qⁿ` and the Hurwitz class numbers (S73 §10, L2)"
   },
   {
@@ -14739,7 +14908,7 @@
    "module": "TauTrack.HurwitzQuaternions.PallCount",
    "package": "tau-track",
    "path": "tau-track/TauTrack/HurwitzQuaternions/PallCount.lean",
-   "sha256": "5bb9cfcc2a2410b2eed500b927f894d87c5e1ae82e23f10327816c1a5e1141e4",
+   "sha256": "0ca0acfa1a047b76c4db18c11f12c50c3916345556436509ff5b2083c0ef4542",
    "theorems": 68,
    "title": "Pall's neighbour count for every odd prime (S73 §12, round 8)"
   },
@@ -14783,7 +14952,7 @@
    "module": "TauTrack.HurwitzQuaternions.QuaternionNeighbours",
    "package": "tau-track",
    "path": "tau-track/TauTrack/HurwitzQuaternions/QuaternionNeighbours.lean",
-   "sha256": "cb5c5d0a5500ed83c8613f59233e0893bd01a85d17ef006bf73c27fd92435829",
+   "sha256": "cd2960963b57ca186016c4a0f2fb12264959cb195b76be454770cf07afe97f3a",
    "theorems": 46,
    "title": "Quaternion neighbours of a shell: `T(p²)` as `p + 1` rotation-dilations (S73 §11, H2–H3)"
   },
@@ -14859,11 +15028,11 @@
    ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 637,
+   "lines": 644,
    "module": "TauTrack.HurwitzQuaternions.RayEuler",
    "package": "tau-track",
    "path": "tau-track/TauTrack/HurwitzQuaternions/RayEuler.lean",
-   "sha256": "5dc294bf0b58676647285d7e9030f041b663cc450ddd33714d2e403c8339bd21",
+   "sha256": "278bbf1ff421951d0cbdf8c77674129a8da3debc1e10c2e051d8464adac5c113",
    "theorems": 43,
    "title": "Rays of `ℤ³`: Hurwitz's recursion gives the Euler factor `ζ(s)ζ(s − 1)/L(s, χ)` (S73 §11, H1)"
   },
@@ -15758,15 +15927,16 @@
     "rung_three"
    ],
    "imports": [
-    "TauTrack.LatticeLadder.AtRho"
+    "TauTrack.LatticeLadder.AtRho",
+    "TauTrack.CauchyDirichlet.Basic"
    ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 480,
+   "lines": 477,
    "module": "TauTrack.LatticeLadder.AtRhoRungThree",
    "package": "tau-track",
    "path": "tau-track/TauTrack/LatticeLadder/AtRhoRungThree.lean",
-   "sha256": "2aa7a9d1123623e5d448b651c75eb10525d6cc7ea77200d362699c5159bcac02",
+   "sha256": "2fc3fe2bfa8882b0f634b87af8b746bcc29f89005c7d907b3eebf2f0685210dd",
    "theorems": 13,
    "title": "The third rung at `ρ` is `η(3z)⁸`"
   },
@@ -16947,33 +17117,29 @@
    "batches": [
     "S52"
    ],
-   "declarations": 30,
-   "external_imports": [],
+   "declarations": 26,
+   "external_imports": [
+    "Mathlib"
+   ],
    "folder": "LevelThirtySeven",
    "forbidden": [],
    "has_doc": true,
    "headline": [
     "coord_sq_le",
-    "representationNumber_eq_shellCount",
-    "shells_gramC",
-    "shells_gramD",
-    "qExpansion_form37a_coeff_eq",
-    "shells_gramA",
-    "shells_gramB",
-    "qExpansion_form37b_coeff_eq",
-    "shells_add_eq"
+    "coordEquiv",
+    "representationNumber_eq_shellCount"
    ],
    "imports": [
     "TauTrack.LevelThirtySeven.Theta"
    ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 294,
+   "lines": 160,
    "module": "TauTrack.LevelThirtySeven.Shells",
    "package": "tau-track",
    "path": "tau-track/TauTrack/LevelThirtySeven/Shells.lean",
-   "sha256": "0a5ea528e80f3be340e7509c71798cbd36eff455f1179f9701b8cf51365100aa",
-   "theorems": 19,
+   "sha256": "f3b9ec1ad3fd02a886375c0344e27a4d75c0faa4ef4354b114ee401fb11f40be",
+   "theorems": 18,
    "title": "Shell counts of the level-37 lattices, and the first coefficients of `form37a`"
   },
   {
@@ -16983,36 +17149,30 @@
     "S51",
     "S52"
    ],
-   "declarations": 28,
+   "declarations": 21,
    "external_imports": [
-    "Mathlib",
-    "TauCeti"
+    "Mathlib"
    ],
    "folder": "LevelThirtySeven",
    "forbidden": [],
    "has_doc": true,
    "headline": [
-    "pos_of_squares",
-    "Gram37",
-    "lattice",
-    "level_lattice",
-    "qExpansion_thetaForm_coeff",
     "gramA",
     "gramB",
     "gramC",
-    "gramD",
-    "qExpansion_form37a_coeff",
-    "qExpansion_form37a_coeff_zero"
+    "gramD"
    ],
-   "imports": [],
+   "imports": [
+    "TauTrack.Siegel.EvenQuatGram"
+   ],
    "inputs": [],
    "is_challenge": false,
-   "lines": 315,
+   "lines": 185,
    "module": "TauTrack.LevelThirtySeven.Theta",
    "package": "tau-track",
    "path": "tau-track/TauTrack/LevelThirtySeven/Theta.lean",
-   "sha256": "63e8599ae9e091d263db606e559cb0282baa6187972b2945f277df63260a6f72",
-   "theorems": 18,
+   "sha256": "c2c65713b9b2add4be83ffeef8b27a89a78eb931492c1423b1409a37b02aa1fe",
+   "theorems": 13,
    "title": "Four lattices of rank 4 and level 37, and their theta series on `Γ₀(37)`"
   },
   {
@@ -22481,6 +22641,50 @@
    "title": "The symplectic group permutes the complex structures `J_Z`"
   },
   {
+   "batches": [],
+   "declarations": 31,
+   "external_imports": [
+    "Mathlib",
+    "TauCeti"
+   ],
+   "folder": "Siegel",
+   "forbidden": [],
+   "has_doc": true,
+   "headline": [
+    "pos_of_squares",
+    "qf",
+    "sumZ",
+    "shellCount",
+    "sumZ_eq",
+    "lattice",
+    "isEven_lattice",
+    "isPosDef_lattice",
+    "determinant_lattice",
+    "level_lattice_dvd",
+    "level_lattice",
+    "coe_thetaForm",
+    "qExpansion_thetaForm_coeff",
+    "representationNumber_lattice_zero",
+    "coord_sq_le",
+    "coordEquiv",
+    "representationNumber_eq_shellCount",
+    "posDefEvenQuaternary",
+    "siegelTheta_m1_eq_thetaForm"
+   ],
+   "imports": [
+    "TauTrack.Siegel.LatticeCholesky"
+   ],
+   "inputs": [],
+   "is_challenge": false,
+   "lines": 390,
+   "module": "TauTrack.Siegel.EvenQuatGram",
+   "package": "tau-track",
+   "path": "tau-track/TauTrack/Siegel/EvenQuatGram.lean",
+   "sha256": "cac77bc75a56921030107d9026659a7b792037ae1429e2c6c0f6f051601c2e40",
+   "theorems": 22,
+   "title": "Even Positive-Definite Quaternary Gram Matrices of Arbitrary Level `N`"
+  },
+  {
    "added": "2026-11-13",
    "batches": [],
    "declarations": 2,
@@ -23839,6 +24043,27 @@
    "title": "The Kähler structure of the Siegel upper half-space: the derivatives"
   },
   {
+   "batches": [],
+   "declarations": 42,
+   "external_imports": [
+    "Mathlib"
+   ],
+   "folder": "Siegel",
+   "forbidden": [],
+   "has_doc": true,
+   "headline": [],
+   "imports": [],
+   "inputs": [],
+   "is_challenge": false,
+   "lines": 278,
+   "module": "TauTrack.Siegel.KleinQuadric",
+   "package": "tau-track",
+   "path": "tau-track/TauTrack/Siegel/KleinQuadric.lean",
+   "sha256": "7e63e3104bb52c7165f42e3b0b613fe2df132807e52ce8420cbb6c8bc0d2cff6",
+   "theorems": 27,
+   "title": "The Klein Quadric `Λ² R⁴ ≅ R⁶`"
+  },
+  {
    "added": "2026-12-06",
    "batches": [],
    "declarations": 10,
@@ -23982,6 +24207,54 @@
    "sha256": "bb4e500ad9d65b8b8e928feee3f00ff6ef19d7dcc17897e5f6fb59008cb182e8",
    "theorems": 12,
    "title": "Duality on `(ℤ/m)^{2n}` and the size of a Lagrangian"
+  },
+  {
+   "batches": [],
+   "declarations": 50,
+   "external_imports": [
+    "Mathlib",
+    "TauCeti"
+   ],
+   "folder": "Siegel",
+   "forbidden": [],
+   "has_doc": true,
+   "headline": [
+    "PosDefEvenQuaternary.ofSquares",
+    "PosDefEvenQuaternary.ofPosDef",
+    "quatCholeskyVec",
+    "quatCholeskyBasis",
+    "evenQuaternaryLattice",
+    "quatCoordEquiv",
+    "isEven_evenQuaternaryLattice",
+    "repNumber_evenQuaternaryLattice",
+    "hasSum_siegelTheta_evenQuaternaryLattice",
+    "summable_norm_fourier_evenQuaternaryLattice",
+    "covolume_evenQuaternaryLattice",
+    "siegelTheta_fricke_evenQuaternaryLattice",
+    "siegelTheta_m1_eq_thetaSeries_realModel",
+    "coord_sq_le_of_mul_diag",
+    "ternaryCholeskyVec",
+    "ternaryLatticeVec",
+    "evenTernaryLattice",
+    "isEven_evenTernaryLattice",
+    "ternaryCholeskyBasis",
+    "ternaryLatticeEquiv",
+    "representationNumber_evenTernaryLattice"
+   ],
+   "imports": [
+    "TauTrack.Siegel.ThetaCoeff",
+    "TauTrack.Siegel.ThetaInversionLattice",
+    "TauTrack.Siegel.DegreeOne"
+   ],
+   "inputs": [],
+   "is_challenge": false,
+   "lines": 890,
+   "module": "TauTrack.Siegel.LatticeCholesky",
+   "package": "tau-track",
+   "path": "tau-track/TauTrack/Siegel/LatticeCholesky.lean",
+   "sha256": "0e874906e3798194e0e1add2722b01d866cc0391ebc2aac23af09321b926c6fb",
+   "theorems": 31,
+   "title": "Rational-Cholesky Euclidean Lattice Engine (Ranks 3 and 4)"
   },
   {
    "added": "2026-12-06",
@@ -24790,6 +25063,40 @@
    "sha256": "305b53907edee94234ec6ae3e700d46ca5c47f4f981b99fd09b60dc7a0fc5318",
    "theorems": 6,
    "title": "Siegel's `Φ` operator in degree two"
+  },
+  {
+   "batches": [],
+   "declarations": 42,
+   "external_imports": [
+    "Mathlib"
+   ],
+   "folder": "Siegel",
+   "forbidden": [],
+   "has_doc": true,
+   "headline": [
+    "fin2EquivSum",
+    "reindexSiegel",
+    "reindexSp",
+    "SiegelModularForm.reindex",
+    "SiegelModularForm.reindex_coeff",
+    "SiegelModularForm.phi_reindex",
+    "siegelPhi_eq_phi",
+    "phi_eq_siegelPhi",
+    "siegelPhi_eq_phi_tower"
+   ],
+   "imports": [
+    "TauTrack.Siegel.SiegelPhi",
+    "TauTrack.Siegel.SiegelPhiTower"
+   ],
+   "inputs": [],
+   "is_challenge": false,
+   "lines": 480,
+   "module": "TauTrack.Siegel.SiegelPhiBridge",
+   "package": "tau-track",
+   "path": "tau-track/TauTrack/Siegel/SiegelPhiBridge.lean",
+   "sha256": "8ed35572d79837532acbde4ad6cf0e7156253d7af75685b2c09bb63031a98be8",
+   "theorems": 36,
+   "title": "Bridging the two `SiegelPhi` stacks"
   },
   {
    "added": "2026-12-06",
@@ -30302,7 +30609,9 @@
   },
   {
    "asserting": false,
-   "documents": [],
+   "documents": [
+    "INVENTORY.md"
+   ],
    "lean": [],
    "lines": 20,
    "needs": [],
@@ -30392,7 +30701,9 @@
   },
   {
    "asserting": true,
-   "documents": [],
+   "documents": [
+    "INVENTORY.md"
+   ],
    "lean": [],
    "lines": 50,
    "needs": [],
@@ -33719,7 +34030,9 @@
   },
   {
    "asserting": true,
-   "documents": [],
+   "documents": [
+    "INVENTORY.md"
+   ],
    "lean": [
     "TauTrack/Szpiro/MontgomeryLattice.lean"
    ],
@@ -33735,7 +34048,9 @@
   },
   {
    "asserting": true,
-   "documents": [],
+   "documents": [
+    "INVENTORY.md"
+   ],
    "lean": [
     "TauTrack/Szpiro/Montgomery.lean"
    ],
@@ -34311,7 +34626,9 @@
   },
   {
    "asserting": false,
-   "documents": [],
+   "documents": [
+    "INVENTORY.md"
+   ],
    "lean": [],
    "lines": 345,
    "needs": [],
@@ -34322,12 +34639,12 @@
   }
  ],
  "totals": {
-  "Lean lines": 264975,
-  "Lean modules": 836,
+  "Lean lines": 265695,
+  "Lean modules": 842,
   "asserting scripts": 202,
-  "declarations": 17896,
-  "document lines": 57670,
-  "documents": 136,
+  "declarations": 17957,
+  "document lines": 61634,
+  "documents": 149,
   "folders in tau-track": 72,
   "forbidden": [
    [
@@ -34445,10 +34762,10 @@
     ]
    ]
   ],
-  "modules with a module docstring": 836,
+  "modules with a module docstring": 842,
   "scripts": 224,
   "scripts passing at the last run": 221,
-  "theorems and lemmas": 14173,
+  "theorems and lemmas": 14221,
   "tools and other files in scripts/": 15
  }
 }

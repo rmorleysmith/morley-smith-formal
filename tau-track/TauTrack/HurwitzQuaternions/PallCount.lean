@@ -1,9 +1,9 @@
 module
 
-public import Mathlib
 public import TauTrack.HurwitzQuaternions.QuaternionNeighbours
 public import TauCeti.NumberTheory.LegendreSymbol.QuadraticChar.Quadric
-public import Mathlib.Tactic
+public import Mathlib.Data.Int.ModEq
+import Mathlib.Tactic
 
 /-!
 # Pall's neighbour count for every odd prime (S73 §12, round 8)
@@ -53,7 +53,7 @@ open Finset
 
 namespace TauTrack.HurwitzQuaternions.PallCount
 
-open QuaternionNeighbours GalerkinEnergy LatticeShells
+open QuaternionNeighbours LatticeShells
 
 /-! ### Quaternion arithmetic on `Quat = ℤ⁴` -/
 

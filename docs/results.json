@@ -5192,8 +5192,8 @@
    "result": "For each datum `Gram37` (a symmetric even integer matrix `G` of size 4, positive definite, with `det G = 37²` and `37·G⁻¹` integral with even diagonal), the lattice `ℤ⁴` with form `G` is even, positive definite, and of level exactly 37.",
    "lean": [
     "TauTrack.LevelThirtySeven.Gram37.level_lattice",
-    "TauTrack.LevelThirtySeven.Gram37.isEven_lattice",
-    "TauTrack.LevelThirtySeven.Gram37.isPosDef_lattice"
+    "TauTrack.Siegel.EvenQuatGram.isEven_lattice",
+    "TauTrack.Siegel.EvenQuatGram.isPosDef_lattice"
    ],
    "file": "LevelThirtySeven/Theta.lean",
    "grade": "Lean",
@@ -5205,7 +5205,7 @@
    "folder": "LevelThirtySeven",
    "result": "The theta series of such a lattice is a modular form of weight 2 on `Γ₀(37)` with trivial character, and its `m`-th `q`-expansion coefficient is the number of lattice vectors with `Q = 2m`.",
    "lean": [
-    "TauTrack.LevelThirtySeven.Gram37.thetaForm",
+    "TauTrack.Siegel.EvenQuatGram.thetaForm",
     "TauTrack.LevelThirtySeven.Gram37.qExpansion_thetaForm_coeff"
    ],
    "file": "LevelThirtySeven/Theta.lean",
@@ -8762,6 +8762,46 @@
    "grade": "Lean",
    "grade_text": "Lean",
    "batch": "S72 (B7)"
+  },
+  {
+   "theme": "siegel",
+   "folder": "Siegel",
+   "result": "Unified rank-3 / rank-4 Cholesky Euclidean lattices (`PosDefTernary`, `PosDefEvenQuaternary`) and generic `EvenQuatGram N` theta/coordinate/representation-number engine shared across levels `11`, `32`, and `37`.",
+   "lean": [
+    "TauTrack.Siegel.evenTernaryLattice",
+    "TauTrack.Siegel.evenQuaternaryLattice",
+    "TauTrack.Siegel.EvenQuatGram.thetaForm"
+   ],
+   "file": "Siegel/LatticeCholesky.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
+  },
+  {
+   "theme": "siegel",
+   "folder": "Siegel",
+   "result": "Exact agreement between the genus-2 `SiegelPhi` (`siegelPhi`) and all-genera `SiegelPhiN` (`phi`) operators via `fin2EquivSum : Fin 2 ≃ Fin 1 ⊕ Fin 1` and `towerEquivFin : tower m ≃ Fin m`.",
+   "lean": [
+    "TauTrack.Siegel.siegelPhi_eq_phi",
+    "TauTrack.Siegel.towerEquivFin"
+   ],
+   "file": "Siegel/SiegelPhiBridge.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
+  },
+  {
+   "theme": "siegel",
+   "folder": "Siegel",
+   "result": "Canonical pure-Mathlib Klein quadric `Λ² R⁴ ≅ R⁶` (`antisym`, `coords`, `pf`, `act`, `wedge2`, Cauchy–Binet `det_gramMat2_eq_wedge2`) shared across `HodgeStructures`, `ExteriorBridge`, `CyclesOnTori`, and `GrossZagier`.",
+   "lean": [
+    "TauTrack.Siegel.KleinQuadric.pf_act",
+    "TauTrack.Siegel.KleinQuadric.det_gramMat2_eq_wedge2"
+   ],
+   "file": "Siegel/KleinQuadric.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
   },
   {
    "theme": "siegel",
@@ -12539,9 +12579,9 @@
    "folder": "HodgeStructures",
    "result": "For a `4 × 4` matrix `g` over a commutative ring and a bivector `A ∈ Λ²R⁴` in Plücker coordinates, `Pf(g A gᵀ) = det g · Pf(A)`, with `Pf(a) = a₁₂a₃₄ − a₁₃a₂₄ + a₁₄a₂₃`.",
    "lean": [
-    "TauTrack.HodgeStructures.Wedge.pf_act"
+    "TauTrack.Siegel.KleinQuadric.pf_act"
    ],
-   "file": "HodgeStructures/SymplecticOrthogonal.lean",
+   "file": "Siegel/KleinQuadric.lean",
    "grade": "Lean",
    "grade_text": "Lean",
    "batch": "S41"
@@ -13203,6 +13243,19 @@
    "grade": "Lean",
    "grade_text": "Lean",
    "batch": "S52"
+  },
+  {
+   "theme": "hodge",
+   "folder": "ExteriorBridge",
+   "result": "Explicit coordinate equivalence bridging `⋀[ℚ]^2 (Fin 4 → ℚ)` (`maskCoordsEquiv`) and `CyclesOnTori.Subtori.pluckerZ` to the canonical Klein quadric `Siegel.KleinQuadric` (`Fin 6 → R`).",
+   "lean": [
+    "TauTrack.ExteriorBridge.KleinBridge.kleinCoordsEquiv",
+    "TauTrack.ExteriorBridge.KleinBridge.pluckerZ_eq_pluckerInt"
+   ],
+   "file": "ExteriorBridge/KleinBridge.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
   },
   {
    "theme": "hodge",
@@ -23780,6 +23833,19 @@
   {
    "theme": "quaternion-tunnell",
    "folder": "GrossZagier",
+   "result": "General Klein-quadric (`Λ² ℤ⁴`) orbital Böcherer cancellation theorem: any bijection `κ : (Fin 6 → ℤ) ≃ (Fin 6 → ℤ)` preserving `pf`, `gcd6`, and intertwining `wedge2 G₂` with `wedge2 G₁` forces `∑_{T ∈ Red_even(D)} (r_{G₁}(T) − r_{G₂}(T)) / #Aut(T) = 0` for all `D < 0`.",
+   "lean": [
+    "TauTrack.GrossZagier.KleinOrbitalBocherer.orbitalRepSum_eq_of_kleinIso",
+    "TauTrack.GrossZagier.KleinOrbitalBocherer.orbitalRepSum_eq_of_kleinIso_gram"
+   ],
+   "file": "GrossZagier/KleinOrbitalBocherer.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
+  },
+  {
+   "theme": "quaternion-tunnell",
+   "folder": "GrossZagier",
    "result": "Genus-2 quaternary Gram-count identities and Klein-quadric (`Λ² ℤ⁴`) signed-permutation cancellation at level `37`.",
    "lean": [
     "TauTrack.GrossZagier.BochererBridge.yoshidaCoeff37b_principalMat",
@@ -23837,13 +23903,13 @@
    "script": 7
   },
   "siegel": {
-   "Lean": 438,
+   "Lean": 441,
    "Lean, given inputs": 4,
    "script": 15,
    "hand": 2
   },
   "hodge": {
-   "Lean": 188,
+   "Lean": 189,
    "script": 37,
    "hand": 11,
    "Lean, given inputs": 8
@@ -23865,7 +23931,7 @@
    "Lean": 5
   },
   "quaternion-tunnell": {
-   "Lean": 6
+   "Lean": 7
   }
  }
 }

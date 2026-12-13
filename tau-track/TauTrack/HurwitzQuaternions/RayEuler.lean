@@ -1,9 +1,16 @@
 module
 
-public import Mathlib
 public import TauTrack.CauchyDirichlet.Bell
 public import TauTrack.HurwitzQuaternions.LatticeShells
-public import Mathlib.Tactic
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+public import Mathlib.NumberTheory.LSeries.Convolution
+public import Mathlib.NumberTheory.LSeries.Linearity
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Tactic
 
 /-!
 # Rays of `ℤ³`: Hurwitz's recursion gives the Euler factor `ζ(s)ζ(s − 1)/L(s, χ)` (S73 §11, H1)
@@ -284,7 +291,7 @@ theorem rayFactor_eq_zero_of_even (n₀ : ℕ) {m : ℕ} (hm : ¬ Odd m) : rayFa
     ext n
     simp only [pmul_apply, rayChar_apply, oddPart_apply]
     split_ifs <;> simp
-  rw [rayFactor, hχ, ← pmul_mul_distrib oddPart_mul, pmul_apply, oddPart_apply, if_neg hm,
+  rw [rayFactor, hχ, ← pmul_mul_distrib oddPart_mul, pmul_apply, oddPart_apply, ite_eq_right hm,
     mul_zero]
 
 /-! ### The ray `L`-series -/
@@ -361,10 +368,10 @@ theorem LSeries_oddPart {s : ℂ} (hs : 1 < s.re) :
   · refine LSeries_congr (fun {n} hn => ?_) s
     rw [oddPart_apply]
     by_cases ho : Odd n
-    · rw [if_pos ho, MulChar.one_apply ((ZMod.isUnit_iff_coprime n 2).mpr
+    · rw [ite_eq_left ho, MulChar.one_apply ((ZMod.isUnit_iff_coprime n 2).mpr
         (Nat.coprime_two_right.mpr ho))]
       simp
-    · rw [if_neg ho, MulChar.map_nonunit]
+    · rw [ite_eq_right ho, MulChar.map_nonunit]
       · simp
       · rwa [ZMod.isUnit_iff_coprime, Nat.coprime_two_right]
   · congr 1

@@ -1,35 +1,20 @@
 module
 
-public import TauCeti.NumberTheory.ModularForms.ThetaSeries.D4
-public import TauCeti.LinearAlgebra.IntegralLattice.StandardCoordinates
-public import TauCeti.LinearAlgebra.IntegralLattice.Signature
-public import TauCeti.LinearAlgebra.IntegralLattice.Level
-public import TauCeti.NumberTheory.ModularForms.ThetaSeries.GeneralLevel
-import Mathlib.LinearAlgebra.Matrix.Integer
+public import TauTrack.Siegel.EvenQuatGram
+import Mathlib.Tactic
 
 /-!
 # Four lattices of rank 4 and level 37, and their theta series on `Γ₀(37)`
 
-No eta quotient of weight 2 lives on `Γ₀(37)` (S51 stage 14, by `scripts/numerics/eta_span.py`). The forms of level 37 come from
-theta series instead. The first lattice is the maximal order of the quaternion algebra
-`(−2, −37)` over `ℚ` (ramified at 37 and at infinity) with twice its reduced norm; the other three
-are its neighbours at 2 (Kneser), found by `scripts/numerics/genus37.py`. Each has determinant
-`37²` and level 37.
+No eta quotient of weight 2 lives on `Γ₀(37)` (S51 stage 14, by `scripts/numerics/eta_span.py`).
+The forms of level 37 come from theta series instead. The first lattice is the maximal order of the
+quaternion algebra `(−2, −37)` over `ℚ` (ramified at 37 and at infinity) with twice its reduced
+norm; the other three are its neighbours at 2 (Kneser), found by `scripts/numerics/genus37.py`.
+Each has determinant `37²` and level 37.
 
-* `Gram37`: a symmetric even integer matrix `G` of size 4 with `G·A = 37`, `A` integral with even
-  diagonal, `det G = 37²`, and `G` positive definite.
-* `Gram37.lattice`: the lattice `ℤ⁴ ⊂ ℚ⁴` with this form. It is even, positive definite, and of
-  level exactly 37 (`Gram37.level_lattice`).
-* `Gram37.thetaForm : ModularForm (Γ₀(37)) 2`: its theta series, from TauCeti's general-level
-  theorem `ZLattice.thetaFormGamma0`; the nebentypus is trivial because the discriminant `37²` is
-  a square.
-* `Gram37.qExpansion_thetaForm_coeff`: the `m`-th coefficient is the number of lattice vectors
-  with `Q = 2m`.
-* `gramA`, `gramB`, `gramC`, `gramD`: the four lattices. Positivity is by completing the square
-  (`pos_of_squares`); for `gramA`,
-  `Q = 2(a + c/2 + d/2)² + 4(b − c/4 − d/2)² + (37/4)c² + (37/2)d²`.
-* `form37a = (θ_C − θ_D)/2` and `form37b = (θ_A − θ_B)/2`: two modular forms of weight 2 on
-  `Γ₀(37)` with constant term 0 (`qExpansion_form37a_coeff`, `qExpansion_form37a_coeff_zero`).
+The generic even quaternary Gram-matrix engine lives in `TauTrack.Siegel.EvenQuatGram`; this file
+specializes `Gram37 := EvenQuatGram 37`, defines `gramA`, `gramB`, `gramC`, `gramD`, and constructs
+the two weight-2 modular forms `form37a = (θ_C − θ_D)/2` and `form37b = (θ_A − θ_B)/2` on `Γ₀(37)`.
 
 S52 step 3(a) (`docs/batches/S52-progress.md`, CS-L37).
 -/
@@ -41,158 +26,43 @@ open scoped MatrixGroups
 
 namespace TauTrack.LevelThirtySeven
 
-open TauCeti.IntegralLattice
+open TauCeti.IntegralLattice TauTrack.Siegel
 
-/-- A sum of four squares in triangular form is positive away from 0. -/
-theorem pos_of_squares (x : Fin 4 → ℚ) (hx : x ≠ 0) {d0 d1 d2 d3 : ℚ} (h0 : 0 < d0) (h1 : 0 < d1)
-    (h2 : 0 < d2) (h3 : 0 < d3) (l01 l02 l03 l12 l13 l23 : ℚ) :
-    0 < d0 * (x 0 + l01 * x 1 + l02 * x 2 + l03 * x 3) ^ 2 +
-      d1 * (x 1 + l12 * x 2 + l13 * x 3) ^ 2 + d2 * (x 2 + l23 * x 3) ^ 2 + d3 * x 3 ^ 2 := by
-  have e0 := mul_nonneg h0.le (sq_nonneg (x 0 + l01 * x 1 + l02 * x 2 + l03 * x 3))
-  have e1 := mul_nonneg h1.le (sq_nonneg (x 1 + l12 * x 2 + l13 * x 3))
-  have e2 := mul_nonneg h2.le (sq_nonneg (x 2 + l23 * x 3))
-  have e3 := mul_nonneg h3.le (sq_nonneg (x 3))
-  by_contra hle
-  have z3 : d3 * x 3 ^ 2 = 0 := by linarith
-  have z2 : d2 * (x 2 + l23 * x 3) ^ 2 = 0 := by linarith
-  have z1 : d1 * (x 1 + l12 * x 2 + l13 * x 3) ^ 2 = 0 := by linarith
-  have z0 : d0 * (x 0 + l01 * x 1 + l02 * x 2 + l03 * x 3) ^ 2 = 0 := by linarith
-  have x3 : x 3 = 0 := by simpa [h3.ne'] using z3
-  have x2 : x 2 = 0 := by
-    rw [x3] at z2
-    simpa [h2.ne'] using z2
-  have x1 : x 1 = 0 := by
-    rw [x2, x3] at z1
-    simpa [h1.ne'] using z1
-  have x0 : x 0 = 0 := by
-    rw [x1, x2, x3] at z0
-    simpa [h0.ne'] using z0
-  apply hx
-  ext i
-  fin_cases i <;> simp [x0, x1, x2, x3]
+export TauTrack.Siegel (pos_of_squares)
 
-/-- The data of an even positive definite quaternary form of determinant `37²` and level
-dividing 37: a Gram matrix `G` and the integral matrix `A = 37·G⁻¹` with even diagonal. -/
-structure Gram37 where
-  /-- The Gram matrix. -/
-  G : Matrix (Fin 4) (Fin 4) ℤ
-  /-- `37·G⁻¹`. -/
-  A : Matrix (Fin 4) (Fin 4) ℤ
-  symm : G.IsSymm
-  even : ∀ i, Even (G i i)
-  evenA : ∀ i, Even (A i i)
-  mul : G * A = Matrix.diagonal fun _ ↦ 37
-  det : G.det = 1369
-  pos : ∀ x : Fin 4 → ℚ, x ≠ 0 → 0 < ∑ i, x i * ∑ j, ((G i j : ℤ) : ℚ) * x j
+/-- An even positive-definite quaternary form of determinant `37²` and level dividing `37`,
+specialized from `TauTrack.Siegel.EvenQuatGram`. -/
+abbrev Gram37 := TauTrack.Siegel.EvenQuatGram 37
 
 namespace Gram37
 
 variable (c : Gram37)
 
-/-- The lattice `ℤ⁴ ⊂ ℚ⁴` with Gram matrix `c.G`. -/
-noncomputable def lattice : IntegralLattice (Fin 4 → ℚ) :=
-  ofGramMatrix (Pi.basisFun ℚ (Fin 4)) c.G c.symm
+theorem determinant_lattice : c.lattice.determinant = 1369 :=
+  (EvenQuatGram.determinant_lattice c).trans (by norm_num)
 
-theorem isEven_lattice : c.lattice.IsEven :=
-  (isEven_ofGramMatrix_iff _ _ _).mpr c.even
-
-theorem isPosDef_lattice : c.lattice.IsPosDef := by
-  rw [isPosDef_iff]
-  intro x hx
-  rw [lattice, form_ofGramMatrix_basisFun_apply]
-  exact c.pos x hx
-
-theorem determinant_lattice : c.lattice.determinant = 1369 := by
-  rw [lattice, determinant_ofGramMatrix, c.det]
-
-instance : c.lattice.IsNondegenerate :=
-  ⟨(c.lattice.determinant_ne_zero_iff).mp (by rw [determinant_lattice]; norm_num)⟩
-
-/-- The level divides 37: `37·G⁻¹` is integral with even diagonal. -/
-theorem level_lattice_dvd : c.lattice.level ∣ 37 := by
-  have h := (c.lattice.level_dvd_iff_gramMatrix
-    (ofGramMatrix.basis (Pi.basisFun ℚ (Fin 4)) c.G c.symm) 37).mpr ?_
-  · exact_mod_cast h
-  refine ⟨c.A, c.evenA, ?_⟩
-  have hG : c.lattice.gramMatrix (ofGramMatrix.basis (Pi.basisFun ℚ (Fin 4)) c.G c.symm) = c.G :=
-    gramMatrix_ofGramMatrix _ _ _
-  rw [hG]
-  have hmul : c.G.map (Int.cast : ℤ → ℚ) * ((1 / 37 : ℚ) • c.A.map (Int.cast : ℤ → ℚ)) = 1 := by
-    have h := congrArg (fun M : Matrix (Fin 4) (Fin 4) ℤ ↦ M.map (Int.cast : ℤ → ℚ)) c.mul
-    simp only [Matrix.map_mul_intCast] at h
-    rw [Matrix.mul_smul, h]
-    ext i j
-    simp only [Matrix.smul_apply, Matrix.map_apply, Matrix.one_apply, Matrix.diagonal_apply,
-      smul_eq_mul]
-    split_ifs <;> norm_num
-  rw [Matrix.inv_eq_right_inv hmul, smul_smul]
-  norm_num
+theorem level_lattice_dvd : c.lattice.level ∣ 37 :=
+  EvenQuatGram.level_lattice_dvd c
 
 /-- **The level is 37.** It divides 37, and it is not 1 because the lattice is not unimodular. -/
 theorem level_lattice : c.lattice.level = 37 := by
-  rcases (Nat.dvd_prime (by decide : Nat.Prime 37)).mp c.level_lattice_dvd with h | h
-  · exfalso
-    have hu := (c.lattice.level_eq_one_iff.mp h).2
-    have hc := (c.lattice.isUnimodular_iff_natCard_discriminantGroup_eq_one).mp hu
-    rw [c.lattice.natCard_discriminantGroup, discriminant_def, determinant_lattice] at hc
-    norm_num at hc
-  · exact h
+  have : Fact (Nat.Prime 37) := ⟨by decide⟩
+  exact EvenQuatGram.level_lattice c
 
-theorem finrank_lattice : finrank ℤ c.lattice = 4 := by
-  rw [finrank_carrier, Module.finrank_fin_fun]
-
-/-- The signed discriminant of the real model is `37²`. -/
 theorem signedDiscr_realModel_lattice :
-    ZLattice.signedDiscr (c.lattice.realModel c.isPosDef_lattice) = 1369 := by
-  rw [signedDiscr_realModel, finrank_lattice, determinant_lattice]
-  norm_num
-
-/-- The nebentypus is trivial: the discriminant `37²` is a square. -/
-theorem nebentypus_realModel_lattice :
-    ((isEven_realModel_iff _ c.isPosDef_lattice).mpr c.isEven_lattice).nebentypus ℂ
-      ⟨2, by simp [finrank_carrier]⟩ = 1 :=
-  (ZLattice.IsEven.nebentypus_eq_one_iff_isSquare _ _).mpr
-    ⟨37, by rw [signedDiscr_realModel_lattice]; norm_num⟩
-
-/-- **The theta series of the lattice as a modular form of weight 2 on `Γ₀(37)`.** -/
-noncomputable def thetaForm : ModularForm ((Gamma0 37).map (mapGL ℝ)) 2 :=
-  (ZLattice.thetaFormGamma0
-    ((isEven_realModel_iff _ c.isPosDef_lattice).mpr c.isEven_lattice)
-    (k := 2) (by simp [finrank_carrier])
-    c.nebentypus_realModel_lattice).mcast rfl
-    (by rw [level_realModel, level_lattice])
+    ZLattice.signedDiscr (c.lattice.realModel c.isPosDef_lattice) = 1369 :=
+  (EvenQuatGram.signedDiscr_realModel_lattice c).trans (by norm_num)
 
 theorem coe_thetaForm :
-    ⇑c.thetaForm = ZLattice.thetaSeries (c.lattice.realModel c.isPosDef_lattice) := by
-  funext z
-  unfold thetaForm
-  exact (ModularForm.mcast_apply _ _ _ z).trans (congrFun (ZLattice.coe_thetaFormGamma0 _ _ _) z)
+    ⇑c.thetaForm = ZLattice.thetaSeries (c.lattice.realModel c.isPosDef_lattice) :=
+  EvenQuatGram.coe_thetaForm c
 
-/-- **The coefficients are representation numbers**: the `m`-th coefficient of the `q`-expansion
-is the number of vectors of the lattice with `Q = 2m`. -/
 theorem qExpansion_thetaForm_coeff (m : ℕ) :
-    (qExpansion 1 c.thetaForm).coeff m = (c.lattice.representationNumber (2 * m) : ℂ) := by
-  rw [coe_thetaForm]
-  exact c.isEven_lattice.qExpansion_thetaSeries_realModel_coeff c.isPosDef_lattice m
+    (qExpansion 1 c.thetaForm).coeff m = (c.lattice.representationNumber (2 * m) : ℂ) :=
+  EvenQuatGram.qExpansion_thetaForm_coeff c m
 
-/-- Only the zero vector has `Q = 0`. -/
-theorem representationNumber_lattice_zero : c.lattice.representationNumber 0 = 1 := by
-  rw [representationNumber_def]
-  have h : c.lattice.vectorsOfNorm 0 = {0} := by
-    ext x
-    simp only [mem_vectorsOfNorm, Set.mem_singleton_iff]
-    constructor
-    · intro hx
-      by_contra hne
-      have hne' : (x : Fin 4 → ℚ) ≠ 0 := fun h0 ↦ hne (Subtype.ext h0)
-      have hp := c.isPosDef_lattice
-      rw [isPosDef_iff] at hp
-      have := hp x hne'
-      rw [norm_apply] at hx
-      linarith
-    · rintro rfl
-      simp
-  rw [h, Set.ncard_singleton]
+theorem representationNumber_lattice_zero : c.lattice.representationNumber 0 = 1 :=
+  EvenQuatGram.representationNumber_lattice_zero c
 
 /-- Half the difference of two of the theta series. -/
 noncomputable def halfDiff (d : Gram37) : ModularForm ((Gamma0 37).map (mapGL ℝ)) 2 :=

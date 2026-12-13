@@ -2,8 +2,8 @@
 
 A concise index of the twelve master identities across all 33 Comparator-verified packages
 (`14` in `MorleySmithFormal/`, `19` in `tau-track/`), the five structural bridges connecting them
-across the 836-module `tau-track/` library, and five engineering/refactoring notes spotted during
-the December 2026 audit.
+across the `tau-track/` library, and the status of the engineering/refactoring consolidations
+spotted during the December 2026 audit.
 
 ---
 
@@ -28,26 +28,27 @@ the December 2026 audit.
 
 ## 2. Five Unifying Structural Bridges
 
-1. **The Klein Quadric / Cauchy–Binet Exterior Map `Λ² ℤ⁴ ≅ ℤ⁶`.**
-   - `MorleySmithFormal/SiegelSimplexArea`: the 2D Gram determinant identity `‖u‖²‖v‖² − ⟨u, v⟩² = (u₁v₂ − u₂v₁)²`.
-   - `CyclesOnTori/Subtori.lean` (`pluckerZ`): maps pairs of vectors in `ℤ⁴` to `Λ² ℤ⁴` to detect `J`-invariant planes as Hodge classes.
-   - `HodgeStructures/SymplecticOrthogonal.lean`, `WeightTwoPlucker.lean`, and `SingularSeries/PluckerSingularSeries.lean` (`plucker`): maps Lagrangians of `ℤ⁴` onto the Plücker cone `bc = x²` (`Sp(4) ≅ Spin(3, 2)`) to prove Garrett's pullback and the Kaufhold–Maass–Cohen singular series.
-   - `GrossZagier/OrbitalBocherer37.lean` (`pluckerInt`, `wedge2Gram`, `kleinIso37`): uses the same 6D Plücker coordinates and Pfaffian `p₀₁p₂₃ − p₀₂p₁₃ + p₀₃p₁₂ = 0` to prove universal all-`D` weighted cancellation at level `37`.
-2. **The All-Genera Siegel `Φ`-Tower & Genus-of-Birth Ladder.**
-   - `Siegel/SiegelPhiTower.lean` + `Siegel/CornerCompletion.lean` (`ker Φ = cusp forms` in every degree) → `Schottky/` (birth at genus `4` for `Θ_{E₈⊕E₈} − Θ_{D₁₆⁺}`) → `GrossZagier/YoshidaGenusTwo.lean` and `TunnellBochererBSD` (birth at genus `2` for `yoshida32`).
+1. **The Klein Quadric / Cauchy–Binet Exterior Map `Λ² ℤ⁴ ≅ ℤ⁶` (unified in `Siegel/KleinQuadric.lean` & `ExteriorBridge/KleinBridge.lean`).**
+   - `Siegel/KleinQuadric.lean`: single pure-Mathlib canonical `Λ² R⁴ ≅ R⁶` Klein quadric (`antisym`, `coords`, `pf`, `act`, `wedge2`, `pluckerPair`, Cauchy–Binet `det_gramMat2_eq_wedge2`).
+   - `ExteriorBridge/KleinBridge.lean`: explicit coordinate equivalences bridging `Siegel.KleinQuadric` to `ExteriorBridge/MaskBridge.lean` (`⋀[ℚ]^2 (Fin 4 → ℚ)`) and `CyclesOnTori/Subtori.lean` (`pluckerZ`).
+   - `HodgeStructures/SymplecticOrthogonal.lean`, `WeightTwoPlucker.lean`, and `SingularSeries/PluckerSingularSeries.lean`: maps Lagrangians of `ℤ⁴` onto the Plücker cone `bc = x²` (`Sp(4) ≅ Spin(3, 2)`) to prove Garrett's pullback and the Kaufhold–Maass–Cohen singular series.
+   - `GrossZagier/KleinOrbitalBocherer.lean` & `GrossZagier/OrbitalBocherer37.lean`: proves the general `Λ²`-isometry orbital cancellation theorem `orbitalRepSum_eq_of_kleinIso` and applies it to `kleinIso37` for universal all-`D` weighted cancellation at level `37`.
+2. **The All-Genera Siegel `Φ`-Tower & Genus-of-Birth Ladder (bridged in `Siegel/SiegelPhiBridge.lean`).**
+   - `Siegel/SiegelPhi.lean` (genus `2 → 1`) and `Siegel/SiegelPhiNForm.lean` / `Siegel/SiegelPhiTower.lean` (`ker Φ = cusp forms` in every degree) are now formally equated at genus `2` in `Siegel/SiegelPhiBridge.lean` (`siegelPhi_eq_phi`, `towerEquivFin`), connecting `Schottky/` (genus `4`) and `GrossZagier/YoshidaGenusTwo.lean` / `TunnellBochererBSD` (birth at genus `2` for `yoshida32`).
 3. **The Explicit-Formula & Contour Spine (`ζ → L(s, χ) → ζ_K`).**
    - One shared `ExplicitFormula/` foundation (`ExplicitFormula.lean`, `BarnerRealSpace.lean`, `WeilEquivalence.lean`, `SechPositivity.lean`) powers three independent Palomar packages: `LiCriterionGRH`, `WeilPositivityGRH`, and `OdlyzkoPoitou`.
 4. **The `ℚ(ζ₁₂)` / CM Torus Spine (`E_i : y² = x³ − x` and `E_ρ : y² + y = x³`).**
    - Connects `HexagonalMinimum`, `EllipticStationarity`, `NeutralSublattices`, `QuadraticTwistRank`, `HeckeZeta12`, `TunnellBochererBSD`, and `HodgeOnPowers` / `Zeta12/AllGenera.lean`.
-5. **The Definite-Quaternion Brandt & Cholesky Lattice Spine (`N = 11, 32, 37`).**
-   - Shared Gram/theta machinery across `GrossZagier/Brandt11.lean`, `TunnellQuaternions.lean`, `LevelThirtySeven/Theta.lean`, `GrossTraceLocal.lean`, `GrossTraceAllD.lean`, and `BochererBridge.lean`.
+5. **The Definite-Quaternion Brandt & Cholesky Lattice Spine (`Siegel/EvenQuatGram.lean` & `Siegel/LatticeCholesky.lean`, `N = 11, 32, 37`).**
+   - Unified `EvenQuatGram N` and ternary/quaternary `LatticeCholesky` foundations shared across `GrossZagier/GramPrime.lean`, `Brandt11.lean`, `TunnellQuaternions.lean`, `LevelThirtySeven/{Theta,Shells}.lean`, `YoshidaGenusTwo.lean`, `GrossTraceLocal.lean`, `GrossTraceAllD.lean`, and `BochererBridge.lean`.
 
 ---
 
-## 3. Redundancies & Refactoring Shortcuts Noted in the Audit
+## 3. Redundancies & Refactoring Consolidations (Status)
 
-1. **Duplicate rank-4 Cholesky/Gram embeddings (`thetaForm`, `coordEquiv`, `lattice`, `point`)**: `GrossZagier/GramPrime.lean`, `GrossZagier/TunnellQuaternions.lean`, `LevelThirtySeven/Theta.lean`, and `LevelThirtySeven/Shells.lean` each build ad-hoc rank-4 Euclidean embeddings. `GrossZagier/YoshidaGenusTwo.lean` (`evenQuaternaryLattice G` + `quatCoordEquiv G`) now provides a single generic constructor for any `[PosDefEvenQuaternary G]`.
-2. **Kernel-replay weight trap (`LegendreThreeSquares.lean` vs `ThreeSquaresMod8.lean`)**: `HurwitzQuaternions/LegendreThreeSquares.lean` has zero downstream imports (keep it out of Comparator targets!), because importing it pulls `1.17 GB` of Hasse–Minkowski / CFT (`>33 GiB` RAM in `leanchecker`). `ThreeSquaresMod8.lean` (elementary Dirichlet + quadratic reciprocity + Gauss–Seeber `3 × 3` unimodular reduction) replays in `2.71 GiB` peak RSS.
-3. **Three separate `Λ² ℤ⁴` Plücker implementations (`pluckerZ`, `plucker`, `pluckerInt`)**: `CyclesOnTori/Subtori.lean`, `HodgeStructures/SymplecticOrthogonal.lean`, and `GrossZagier/OrbitalBocherer37.lean` define compatible 6-tuples independently; a small shared `ExteriorTwoInt` helper would unify all three.
-4. **Parallel Rankin–Selberg convolutions (`rsCoeff`)**: `RankinSelberg/LFunction.lean`, `RankinSelberg/TwoForms.lean`, and `PsiRankinSelberg/RankinL.lean` define parallel `rsCoeff` helpers.
-5. **Intentional `Challenge.lean` restatements (not a redundancy bug)**: `GlobalGRH`, `DirichletGRH`, `DedekindERH`, `yoshidaCoeff32`, `quatRep2`, `plSum`, and `liCoeff` are intentionally restated inside `Challenge.lean` so each `Challenge.lean` imports only `Mathlib` for Comparator isolation.
+1. **Duplicate rank-4 Cholesky/Gram embeddings (`thetaForm`, `coordEquiv`, `lattice`) — RESOLVED**: `Siegel/EvenQuatGram.lean` and `Siegel/LatticeCholesky.lean` now unify `GramPrime`, `Gram32` (`TunnellQuaternions.lean`), `Gram37` (`LevelThirtySeven/{Theta,Shells}.lean`), and `YoshidaGenusTwo.lean` under one generic `EvenQuatGram N` + ternary/quaternary Cholesky bridge.
+2. **Kernel-replay weight traps (`LegendreThreeSquares.lean` & `GalerkinEnergy.lean`) — RESOLVED**: `HurwitzQuaternions/LegendreThreeSquares.lean` (`1.17 GB` Hasse–Minkowski / CFT, `>33 GiB` RAM in `leanchecker`) has been removed from `tau-track/TauTrack.lean`, and `HurwitzQuaternions/LatticeShells.lean` has been decoupled from `LatticeHeat` / `GalerkinEnergy` (blanket `public import Mathlib`). `ThreeSquaresMod8.lean` replays `TunnellBochererBSD` in `2.71 GiB` peak RSS.
+3. **Separate `Λ² ℤ⁴` Plücker implementations (`pluckerZ`, `plucker`, `pluckerInt`) — RESOLVED**: unified via `Siegel/KleinQuadric.lean`, `ExteriorBridge/KleinBridge.lean`, and `GrossZagier/KleinOrbitalBocherer.lean` (proving the general `Λ²`-isometry orbital cancellation theorem `orbitalRepSum_eq_of_kleinIso`).
+4. **Disjoint `SiegelPhi` stacks & micro-duplications (`thetaD`, `geomSeries_mul`) — RESOLVED**: `Siegel/SiegelPhiBridge.lean` equates `siegelPhi` and `phi` at genus `2`; `LatticeLadder/AtRhoRungThree.thetaD` delegates to `CauchyDirichlet/Basic.thetaD`; `Hub/ConductorTower.geom_series_mul` delegates to `Dedekind/LocalFactor.geomSeries_mul`.
+5. **Parallel Rankin–Selberg convolutions (`rsCoeff`)**: `RankinSelberg/LFunction.lean`, `RankinSelberg/TwoForms.lean`, and `PsiRankinSelberg/RankinL.lean` retain distinct module-local `rsCoeff` helpers.
+6. **Intentional `Challenge.lean` restatements (not a redundancy bug)**: `GlobalGRH`, `DirichletGRH`, `DedekindERH`, `yoshidaCoeff32`, `quatRep2`, `plSum`, and `liCoeff` are intentionally restated inside `Challenge.lean` so each `Challenge.lean` imports only `Mathlib` for Comparator isolation.

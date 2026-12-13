@@ -1,8 +1,11 @@
 module
 
-public import TauTrack.HurwitzQuaternions.LatticeHeat
 public import TauCeti.NumberTheory.HurwitzClassNumber
-public import Mathlib.Tactic
+public import Mathlib.Topology.Algebra.InfiniteSum.Group
+public import Mathlib.Topology.Instances.Complex
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Int.Interval
+import Mathlib.Tactic
 
 /-!
 # Shells of `ℤ³`: `θ³ = ∑ r₃(n) qⁿ` and the Hurwitz class numbers (S73 §10, L2)
@@ -13,8 +16,7 @@ of the linear flow that depends on `|k|` alone is a sum over shells weighted by 
 * `normSq k = ∑ |kᵢ|²` in `ℕ`; `shell n`, `r3 n = #shell n` (inside the box `[−⌊√n⌋, ⌊√n⌋]³`,
   decidable).
 * `hasSum_shells`: a sum over `ℤ³` of `φ(|k|²)` is `∑ r₃(n) φ(n)` (the fibres of `normSq`).
-* `hasSum_r3`: **`∑_{n ≥ 0} r₃(n) e^{−πtn} = θ(it)³`**, by grouping the sum of `LatticeHeat`.
-  So `θ³ = ∑ r₃(n) qⁿ` (`q = e^{−πt}`).
+  (The identification `∑_{n ≥ 0} r₃(n) e^{−πtn} = θ(it)³` lives in `LatticeHeat.hasSum_r3`.)
 * `normSq_ne_eight_mul_add_seven`, `r3_eight_mul_add_seven`: **`r₃(8m + 7) = 0`**: a square is
   `0, 1` or `4` mod `8` (Legendre's easy half).
 * `r3_four_mul`: **`r₃(4n) = r₃(n)`**: if `|k|² ≡ 0 mod 4` then every `kᵢ` is even, and
@@ -38,7 +40,11 @@ open scoped Real
 
 namespace TauTrack.HurwitzQuaternions.LatticeShells
 
-open GalerkinEnergy LatticeHeat
+/-- Wavevectors of `T³` (`ℤ³`). -/
+abbrev Wave := Fin 3 → ℤ
+
+/-- `|k|²` as a real number. -/
+def ksq (k : Wave) : ℝ := ∑ i, ((k i : ℤ) : ℝ) ^ 2
 
 /-- `|k|² = ∑ |kᵢ|²` as a natural number. -/
 def normSq (k : Wave) : ℕ := ∑ i, (k i).natAbs ^ 2
@@ -86,13 +92,6 @@ theorem hasSum_fiber (φ : ℕ → ℂ) (n : ℕ) :
 theorem hasSum_shells {φ : ℕ → ℂ} {a : ℂ} (h : HasSum (fun k : Wave => φ (normSq k)) a) :
     HasSum (fun n : ℕ => (r3 n : ℂ) * φ n) a :=
   ((Equiv.sigmaFiberEquiv normSq).hasSum_iff.mpr h).sigma fun n => hasSum_fiber φ n
-
-/-- **`∑_{n ≥ 0} r₃(n) e^{−πtn} = θ(it)³`.** -/
-theorem hasSum_r3 {t : ℝ} (ht : 0 < t) :
-    HasSum (fun n : ℕ => (r3 n : ℂ) * ((Real.exp (-π * t * n) : ℝ) : ℂ)) (theta3 t) := by
-  refine hasSum_shells (φ := fun n => ((Real.exp (-π * t * n) : ℝ) : ℂ)) ?_
-  convert hasSum_theta3 ht using 3 with k
-  rw [ksq_eq_normSq]
 
 /-! ### Two elementary laws -/
 
