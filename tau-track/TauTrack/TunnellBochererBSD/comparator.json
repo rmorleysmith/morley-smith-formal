@@ -1,0 +1,16 @@
+{
+  "challenge_module": "TauTrack.TunnellBochererBSD.Challenge",
+  "solution_module": "TauTrack.TunnellBochererBSD.Solution",
+  "theorem_names": [
+    "TunnellBochererBSD.torsion_and_congruentNumber_iff_finrank",
+    "TunnellBochererBSD.fermat_and_bsd_rank_clause_congruentCurve_one",
+    "TunnellBochererBSD.exists_entire_continuation_congruentCurve",
+    "TunnellBochererBSD.tunnell_waldspurger_central_L_ratio",
+    "TunnellBochererBSD.L_congruentCurve_one_eq_zero_iff_ternary",
+    "TunnellBochererBSD.tunnell_congruent_number_iff",
+    "TunnellBochererBSD.congruent_number_219_central_zero",
+    "TunnellBochererBSD.yoshida_genus_two_birth_and_bocherer_32",
+    "TunnellBochererBSD.orbital_bocherer_dichotomy_37a"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

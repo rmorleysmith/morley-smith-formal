@@ -73,8 +73,9 @@ needs. Every file in `tau-track/` uses the Lean module system. Their comments re
 | [Li's 1997 derivative criterion and generalized Li's criterion for RH and GRH](tau-track/TauTrack/LiCriterionGRH) | For `ξ(s) = s(s − 1)Λ₀(s) + 1` and `ξ_χ(s) = N^{s/2}Λ(s, χ)` of every primitive Dirichlet character `χ ≠ 1` (real or complex): the nontrivial zeros are unbounded, the multiplicity-weighted Li series `λ_n(f) = Σ_ρ m_ρ Re(1 − (1 − 1/ρ)^n)` converges for every `n ≥ 0`, and equals Xian-Jin Li's 1997 derivative formula `(1/(n − 1)!) (d^n/dx^n)|_{x=1} [x^{n−1} log Re(ξ(x))]` for `ζ` and `Re((1/(n − 1)!) (d^n/ds^n)|_{s=1} [s^{n−1} log(ξ_χ(s)/ξ_χ(1))])` for primitive `χ ≠ 1`. `RiemannHypothesis` holds iff `λ_n(ξ) > 0` for all `n ≥ 1`, iff the distinct-zero sums are positive, iff the real derivative formula is positive; `DirichletGRH χ` holds iff `λ_n(ξ_χ) > 0` iff the complex derivative formula is positive; and global GRH holds iff the derivative positivity holds for `ζ` and every primitive `χ ≠ 1`. | [`Challenge.lean`](tau-track/TauTrack/LiCriterionGRH/Challenge.lean) |
 | [Barner–Weil positivity for RH, Dirichlet GRH, and Dedekind ERH](tau-track/TauTrack/WeilPositivityGRH) | Unconditional equivalence between the Riemann Hypothesis (for `ζ`), the Generalized Riemann Hypothesis (for every primitive Dirichlet character `χ ≠ 1` mod `N`, and globally across all moduli and characters), and the Extended Riemann Hypothesis (for the Dedekind zeta function `ζ_K` of every number field `K`), and positivity of Weil's explicit-formula quadratic functional written in Barner's real-space form. Also establishes unconditional analytic continuation of Mathlib's `NumberField.dedekindZeta K` to `ℂ \ {1}`, and includes pure `ℝ`-valued pole-annihilated criteria for `ζ` and `ζ_K`. The proofs (in [`ExplicitFormula/`](tau-track/TauTrack/ExplicitFormula)) derive Weil's explicit formulas from TauCeti's first Riesz formulas by integration by parts with `D² − 1/4`, match the archimedean terms to Barner's real-space integrals via Gauss's digamma series, and prove the converse by annihilating off-line zeros of maximal distance from `Re s = 1/2`. | [`Challenge.lean`](tau-track/TauTrack/WeilPositivityGRH/Challenge.lean) |
 | [Odlyzko–Poitou discriminant lower bounds and unramified towers](tau-track/TauTrack/OdlyzkoPoitou) | For every `ε > 0`, there is a universal constant `C` such that every number field `K` of signature `(r₁, r₂)` satisfies unconditionally `r₁(log(4π) + γ + 1 − ε) + 2r₂(log(4π) + γ − ε) − C ≤ log \|d_K\|`, giving asymptotic root-discriminant lower bounds `4π e^{1+γ} ≈ 60.84` (totally real) and `4π e^γ ≈ 22.38` (general), with uniform degree bounds below those thresholds (including concrete thresholds `20` and `56`). Under `DedekindERH K`, the constants sharpen to `8π e^{γ+π/2} ≈ 215.33` and `8π e^γ ≈ 44.76`. Root discriminant is invariant in extensions unramified at all finite primes, so any ascending chain of finite unramified extensions over a field with `\|d_K\|^{1/n} < 4π e^γ` (or totally real with `< 4π e^{1+γ}`) terminates in finitely many steps. The proofs apply Barner's real-space explicit formula for `ζ_K` to a smooth compactly supported autocorrelation family divided by `cosh(x/2)`, proved unconditionally nonnegative on the open critical strip via a one-pole contour shift for `sech`. | [`Challenge.lean`](tau-track/TauTrack/OdlyzkoPoitou/Challenge.lean) |
+| [Tunnell's congruent-number criterion (`n ≡ 3 mod 8`), Siegel–Yoshida genus-2 birth, and orbital Böcherer dichotomy](tau-track/TauTrack/TunnellBochererBSD) | For `E_n : y² = x³ − n² x` (`n ≥ 1`), every torsion point of `E_n(ℚ)` is 2-torsion and `n` is a congruent number iff `rank E_n(ℚ) ≠ 0`; Fermat's `u⁴ − v⁴ ≠ w²`, `¬ IsCongruentNumber 1`, and the BSD rank clause for `E₁ : y² = x³ − x` hold unconditionally (`L(E₁, 1) ≠ 0`). For every squarefree `n ≡ 3 (mod 8)`, `(congruentCurve n).LSeries` extends to an entire function `F_n` satisfying `(√n · F_n(1))/(√3 · F_3(1)) = (2 · #{x² + 2y² + 32z² = n} − #{x² + 2y² + 8z² = n})²/16`, so `F_n(1) = 0 ↔ #{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n}` unconditionally (`F_n(1) ≠ 0` at `n = 3, 11, 19`; `219 = 3 · 73` is a congruent number with `F_{219}(1) = 0`), and `IsCongruentNumber n` is equivalent to that ternary equality assuming only the BSD rank clause on `E_n`. In the all-genera Siegel `Φ`-tower, the level-32 Saito–Kurokawa–Yoshida lift `(Θ_{R₁} − 3Θ_{R₂} + 2Θ_{I₁₂})/6` vanishes in genera `0` and `1`, lies in `ker Φ` with exact genus of birth `2`, and its principal genus-2 Fourier coefficient equals `F_n(1)`'s square-root factor (Böcherer's identity at level `32`); at level `37` (`37a1`), the untwisted orbital Böcherer sum over Gauss-reduced even binary matrices vanishes for every `D < 0` (forcing principal vanishing across all class-number-one / Heegner discriminants), while the `Cl(−15)` genus-character and `Cl(−23)` cubic-character sums equal `2` and `3/2`. | [`Challenge.lean`](tau-track/TauTrack/TunnellBochererBSD/Challenge.lean) |
 
-All seventeen are known mathematics. The source each proof follows, and whether it was consulted or
+All eighteen are known mathematics. The source each proof follows, and whether it was consulted or
 cited from memory, is recorded in its `formalization.yaml`. For the three results added in December
 2026: the analytic continuation and functional equation of the `L`-functions of Hecke characters
 are Hecke's (1918, 1920), and the root number is given by Tate's thesis (1950); the proof here
@@ -106,7 +107,17 @@ derivative identity. Weil's explicit formula and positivity criterion are Weil's
 here in Barner's real-space form (1981) across `ζ`, primitive Dirichlet `L`-functions, and
 Dedekind `ζ_K`; the analytic discriminant lower bounds and their consequence for unramified towers
 are Odlyzko's (1975, 1976) and Poitou's (1977) (with Serre's ERH constants), derived from the same
-Barner real-space explicit formula for `ζ_K`.
+Barner real-space explicit formula for `ζ_K`. For the result added on 12 December 2026: Tunnell's
+ternary congruent-number criterion is Tunnell's (1983), built classically on Waldspurger's central
+`L`-value theorem (1981) and Shimura's half-integral weight correspondence, while the genus-2
+quaternion theta lifts and their central-value conjecture are Yoshida's (1980) and Böcherer's
+(1986); the proof here (`GrossZagier/`) establishes the unconditional `n ≡ 3 (mod 8)` central
+`L`-value formula by extending Gross's definite-quaternion height-pairing and Rankin–Selberg trace
+method (1987) to composite level `N = 32` across all negative fundamental discriminants `D = −n`,
+matches Tunnell's ternary difference to optimal embedding counts into Pizer's orders of Eichler
+level `16` and to principal genus-2 Yoshida Fourier coefficients in the all-genera Siegel
+`Φ`-tower, and proves universal all-`D` untwisted orbital Böcherer vanishing at level `37` via an
+explicit Klein-quadric (`Λ² ℤ⁴`) signed-permutation isometry between `R₂` and `I₂₃`.
 
 Check them with `cd tau-track && lake exe cache get && ./check.sh`.
 `check.sh` skips the comparator for a result that carries a `CI-SKIP` file, because its kernel
@@ -115,8 +126,8 @@ is such a result: check it locally with `lake comparator --config=TauTrack/Raman
 
 ## The library behind them
 
-`tau-track/TauTrack/` holds 780 modules in 67 folders named by subject
-(213,946 lines). The seventeen results above are the entries that carry a
+`tau-track/TauTrack/` holds 833 modules in 72 folders named by subject
+(264,024 lines). The eighteen results above are the entries that carry a
 `Challenge.lean`; the rest is stated and proved in the same package without that packaging. Each module's
 docstring says what it proves, its sources and the batch of work it came from.
 
