@@ -19,7 +19,7 @@ import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Tactic
 
 /-!
-# Solution: Tunnell's Congruent-Number Criterion, Siegel–Yoshida Lifts, and Orbital Böcherer Dichotomy
+# Solution: Tunnell's Congruent-Number Criterion (`n ≡ 3 mod 8`) and Explicit Quaternary Theta and Gram-Count Identities at Levels 32 and 37
 
 Proves all nine statements in `TauTrack.TunnellBochererBSD.Challenge` via
 `TauTrack.GrossZagier.TunnellCongruentNumber`, `TauTrack.GrossZagier.TunnellWaldspurger`,
@@ -57,23 +57,28 @@ def BSDRankClause (W : WeierstrassCurve ℚ) : Prop :=
     ∀ F : ℂ → ℂ, IsEntireContinuation W F →
       analyticOrderAt F 1 = Module.finrank ℤ W.toAffine.Point
 
-/-- `4 × 4` Gram matrix of `2 · nrd` on the first level-32 Pizer quaternion order `R₁ ⊂ B_{2,∞}`. -/
+/-- `4 × 4` Gram matrix of `2 · nrd` on the first Pizer order `R₁ ⊂ B_{2,∞}` of reduced
+discriminant `32` (index `16` in the Hurwitz maximal order `𝒪_H`). -/
 def gram32R1 : Matrix (Fin 4) (Fin 4) ℤ :=
   !![2, -1, 1, 1; -1, 2, -1, -1; 1, -1, 22, -10; 1, -1, -10, 22]
 
-/-- `4 × 4` Gram matrix of `2 · nrd` on the second level-32 Pizer quaternion order `R₂ ⊂ B_{2,∞}`. -/
+/-- `4 × 4` Gram matrix of `2 · nrd` on the second Pizer order `R₂ ⊂ B_{2,∞}` of reduced
+discriminant `32` (index `16` in the Hurwitz maximal order `𝒪_H`). -/
 def gram32R2 : Matrix (Fin 4) (Fin 4) ℤ :=
   !![2, -1, -1, 0; -1, 6, 1, 1; -1, 1, 18, 3; 0, 1, 3, 6]
 
-/-- `4 × 4` Gram matrix of `2 · nrd` on the level-32 connecting ideal lattice `I₁₂ ⊂ B_{2,∞}`. -/
+/-- `4 × 4` Gram matrix of `2 · nrd` on the connecting ideal lattice `I₁₂ ⊂ B_{2,∞}` between the
+Pizer orders `R₁` and `R₂` of reduced discriminant `32`. -/
 def gram32I12 : Matrix (Fin 4) (Fin 4) ℤ :=
   !![6, 3, 0, -2; 3, 6, -2, 0; 0, -2, 8, -4; -2, 0, -4, 8]
 
-/-- `4 × 4` Gram matrix of `2 · nrd` on the level-37 maximal quaternion order `R₂ ⊂ B_{37,∞}`. -/
+/-- Explicit `4 × 4` positive-definite even integer Gram matrix (in the background, `2 · nrd` on a
+maximal order `R₂ ⊂ B_{37,∞}`). -/
 def gram37C : Matrix (Fin 4) (Fin 4) ℤ :=
   !![2, 1, 0, 1; 1, 8, 1, 4; 0, 1, 10, -2; 1, 4, -2, 12]
 
-/-- `4 × 4` Gram matrix of `2 · nrd` on the level-37 connecting ideal lattice `I₂₃ ⊂ B_{37,∞}`. -/
+/-- Explicit `4 × 4` positive-definite even integer Gram matrix (in the background, `2 · nrd` on a
+connecting ideal lattice `I₂₃ ⊂ B_{37,∞}`). -/
 def gram37D : Matrix (Fin 4) (Fin 4) ℤ :=
   !![4, -1, -1, 0; -1, 4, 2, 1; -1, 2, 6, -2; 0, 1, -2, 20]
 
@@ -95,13 +100,13 @@ def principalMatRed (D : ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
   let b := D.natAbs % 2
   !![2, (b : ℤ); (b : ℤ), ((D.natAbs : ℤ) + (b : ℤ) ^ 2) / 2]
 
-/-- Genus-2 Yoshida lift Fourier coefficient at level `32`:
+/-- Explicit genus-2 Gram-count combination built from `gram32R1`, `gram32R2`, `gram32I12`:
 `(r_{R₁}^{(2)}(T) − 3 r_{R₂}^{(2)}(T) + 2 r_{I₁₂}^{(2)}(T)) / 6`. -/
 noncomputable def yoshidaCoeff32 (T : Matrix (Fin 2) (Fin 2) ℤ) : ℚ :=
   (((quatRep2 gram32R1 T : ℤ) - 3 * (quatRep2 gram32R2 T : ℤ) +
     2 * (quatRep2 gram32I12 T : ℤ) : ℤ) : ℚ) / 6
 
-/-- All-genera level-`32` Saito–Kurokawa–Yoshida lift
+/-- Explicit all-genera quaternary theta combination built from `gram32R1`, `gram32R2`, `gram32I12`:
 `(1/6) (Θ_{R₁} − 3 Θ_{R₂} + 2 Θ_{I₁₂})`. -/
 noncomputable def yoshida32 {n : Type*} [Fintype n] (Z : Matrix n n ℂ) : ℂ :=
   ((1 : ℂ) / 6) *
@@ -109,16 +114,18 @@ noncomputable def yoshida32 {n : Type*} [Fintype n] (Z : Matrix n n ℂ) : ℂ :
       3 * quatSiegelTheta gram32R2 Z +
       2 * quatSiegelTheta gram32I12 Z)
 
-/-- Genus-2 diagonal Yoshida lift Fourier coefficient for the rank-1 level-`37` newform `37a1`:
+/-- Explicit genus-2 Gram-count difference built from `gram37C` and `gram37D`:
 `(r_C^{(2)}(T) − r_D^{(2)}(T)) / 2`. -/
 noncomputable def yoshidaCoeff37a (T : Matrix (Fin 2) (Fin 2) ℤ) : ℚ :=
   (((quatRep2 gram37C T : ℤ) - (quatRep2 gram37D T : ℤ) : ℤ) : ℚ) / 2
 
-/-- Positive-definite even `2 × 2` integer matrix of discriminant `D = T_{01}² − T_{00} T_{11}`. -/
+/-- Positive-definite even `2 × 2` integer matrix of discriminant `D = T_{01}² − T_{00} T_{11}`
+(including both primitive and imprimitive forms). -/
 def IsPosDefEvenMat2 (D : ℤ) (T : Matrix (Fin 2) (Fin 2) ℤ) : Prop :=
   T 0 1 = T 1 0 ∧ Even (T 0 0) ∧ Even (T 1 1) ∧ 0 < T 0 0 ∧ (T 0 1) ^ 2 - T 0 0 * T 1 1 = D
 
-/-- Gauss-reduced positive-definite even `2 × 2` integer matrix of discriminant `D`. -/
+/-- Gauss-reduced positive-definite even `2 × 2` integer matrix of discriminant `D` (counting both
+primitive and imprimitive forms). -/
 def IsGaussReducedEvenMat2 (D : ℤ) (T : Matrix (Fin 2) (Fin 2) ℤ) : Prop :=
   IsPosDefEvenMat2 D T ∧ |2 * T 0 1| ≤ T 0 0 ∧ T 0 0 ≤ T 1 1 ∧
     ((2 * T 0 1 = -T 0 0 → False) ∧ (T 0 0 = T 1 1 → 0 ≤ T 0 1))
