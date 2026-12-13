@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
 /-!
-# Challenge: Tunnell's Congruent-Number Criterion, Siegel–Yoshida Lifts, and Orbital Böcherer Dichotomy
+# Challenge: Tunnell's Congruent-Number Criterion (`n ≡ 3 mod 8`) and Explicit Quaternary Theta and Gram-Count Identities at Levels 32 and 37
 
 For `n : ℕ`, `n` is a **congruent number** (`IsCongruentNumber n`) if `n = a b / 2` is the area of a
 right triangle with rational sides `a, b, c ∈ ℚ` satisfying `a² + b² = c²`. Associated to `n` is
@@ -29,21 +29,23 @@ Write `IsEntireContinuation W F` when `F : ℂ → ℂ` is entire and agrees wit
 (`W.LSeries` extends to an entire function `F`, and every entire continuation vanishes at `s = 1`
 to order `Module.finrank ℤ W.toAffine.Point`).
 
-On the quaternionic and Siegel-modular side:
+On the quaternary lattice and theta-series side (motivated by Yoshida's 1980 construction and
+Böcherer's 1986 conjecture as mathematical background; the declarations below state identities for
+the explicit theta combination and Gram counts directly, without asserting Siegel modular
+transformation laws or automorphic lift identifications):
 
-* At level `32` (`E₁ : y² = x³ − x`, newform `η(4z)²η(8z)²`), `gram32R1`, `gram32R2`, `gram32I12`
-  are the `4 × 4` integer Gram matrices (with respect to `2 · nrd`) of the two Pizer orders
-  `R₁, R₂` of Eichler level `16` in `B_{2,∞} = (−1, −1 / ℚ)` and their connecting ideal `I₁₂`.
-  Their linear combination
+* At level `32`, `gram32R1`, `gram32R2`, `gram32I12` are the `4 × 4` integer Gram matrices (with
+  respect to `2 · nrd`) of the two Pizer orders `R₁, R₂` of reduced discriminant `32` (index `16`
+  in the Hurwitz maximal order `𝒪_H`) in `B_{2,∞} = (−1, −1 / ℚ)` and their connecting ideal `I₁₂`.
+  Their explicit all-genera quaternary theta combination
 
     `yoshida32(Z) = (1/6) (Θ_{R₁}^{(g)}(Z) − 3 Θ_{R₂}^{(g)}(Z) + 2 Θ_{I₁₂}^{(g)}(Z))`
 
-  is the all-genera Saito–Kurokawa–Yoshida lift, with genus-2 Fourier coefficients
-  `yoshidaCoeff32(T)` at `2 × 2` integer matrices `T`.
-* At level `37` (the rank-1 newform `37a1`), `gram37C` and `gram37D` are the `4 × 4` integer Gram
-  matrices of the maximal order `R₂` and connecting ideal `I₂₃` in `B_{37,∞} = (−2, −37 / ℚ)`,
-  and `yoshidaCoeff37a(T) = (r_C^{(2)}(T) − r_D^{(2)}(T)) / 2` is the genus-2 diagonal Yoshida
-  Fourier coefficient.
+  has explicit genus-2 Gram-count coefficients `yoshidaCoeff32(T)` at `2 × 2` integer matrices `T`.
+* At level `37`, `gram37C` and `gram37D` are explicit `4 × 4` integer Gram matrices (arising in the
+  background from `2 · nrd` on the maximal order `R₂` and connecting ideal `I₂₃` in
+  `B_{37,∞} = (−2, −37 / ℚ)`), and `yoshidaCoeff37a(T) = (r_C^{(2)}(T) − r_D^{(2)}(T)) / 2` is
+  their explicit genus-2 Gram-count difference.
 
 The nine statements establish:
 
@@ -53,13 +55,15 @@ The nine statements establish:
 2. **Fermat's descent and the unconditional BSD rank clause for `E₁ : y² = x³ − x`
    (`fermat_and_bsd_rank_clause_congruentCurve_one`)**:
    no integers `u, v, w > 0` satisfy `u⁴ − v⁴ = w²`; `1` is not a congruent number;
-   `finrank ℤ E₁(ℚ) = 0`; and `BSDRankClause E₁` holds unconditionally (`L(E₁, 1) ≠ 0`).
-3. **Entire continuation and central non-vanishing witnesses
+   `finrank ℤ E₁(ℚ) = 0`; `BSDRankClause E₁` holds unconditionally; and `F(1) ≠ 0` for every entire
+   continuation `F`.
+3. **Entire analytic continuation and central non-vanishing at `n = 3, 11, 19`
    (`exists_entire_continuation_congruentCurve`)**:
    for every squarefree `n ≡ 3 (mod 8)`, `(congruentCurve n).LSeries` admits an entire analytic
-   continuation to `ℂ`, and for `n ∈ {3, 11, 19}` every entire continuation satisfies `F(1) ≠ 0`.
-4. **Unconditional Tunnell–Waldspurger central `L`-value ratio
-   (`tunnell_waldspurger_central_L_ratio`)**:
+   continuation to `ℂ`, and for `n ∈ {3, 11, 19}` every entire continuation satisfies `F(1) ≠ 0`
+   (modular-form identification is used internally as a proof ingredient, and exact algebraic ranks
+   of `E₃, E₁₁, E₁₉` are not stated here).
+4. **Unconditional central `L`-value ratio (`tunnell_waldspurger_central_L_ratio`)**:
    for every squarefree `n ≡ 3 (mod 8)` and entire continuations `F_n` of `E_n` and `F_3` of `E_3`,
 
      `(√n · F_n(1)) / (√3 · F_3(1)) = (2 · #{x² + 2y² + 32z² = n} − #{x² + 2y² + 8z² = n})² / 16`.
@@ -72,26 +76,31 @@ The nine statements establish:
    for every squarefree `n ≡ 3 (mod 8)` satisfying `BSDRankClause (congruentCurve n)` (no
    finiteness of `Ш` or leading-term formula required), `n` is a congruent number iff
    `#{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n}`.
-7. **Unconditional rank-2 congruent-number central zero at `n = 219 = 3 · 73`
+7. **Congruence, positive Mordell–Weil rank, and central vanishing for `E_{219}`
    (`congruent_number_219_central_zero`)**:
-   `219` is a congruent number (`E_{219}(ℚ)` has positive rank, root number `+1`) and every entire
-   continuation `F` of `E_{219}` satisfies `F(1) = 0` unconditionally.
-8. **Exact genus-2 birth in the Siegel `Φ`-tower and level-32 Böcherer central `L`-value bridge
+   `219` is a congruent number, `E_{219}(ℚ)` has positive Mordell–Weil rank, and every entire
+   continuation `F` of `E_{219}` satisfies `F(1) = 0` unconditionally (exact rank `2`, minimality
+   among congruent numbers `n ≡ 3 mod 8`, and root number `+1` are cited background not established
+   by this statement).
+8. **All-genera vanishing, boundary pinch limit, genus-2 non-vanishing, and level-32 central-value
+   ratio for the explicit theta combination `yoshida32` and Gram count `yoshidaCoeff32`
    (`yoshida_genus_two_birth_and_bocherer_32`)**:
-   `yoshida32` vanishes identically in genus `0` and genus `1`, commutes with Siegel's `Φ` operator
-   in every degree (hence lies in `ker Φ` in genus `2`), is non-zero on the genus-2 Siegel upper
-   half-space `ℍ₂` (exact genus of birth `= 2`), and its principal genus-2 Fourier coefficient
-   governs the central `L`-values of `E_n`:
+   `yoshida32` vanishes identically in genus `0` and genus `1`, satisfies the boundary pinch limit
+   `yoshida32(diag(Z, i t)) → yoshida32(Z)` as `t → +∞` in every degree (hence vanishes in the
+   genus-2 pinch limit), is non-zero on `ℍ₂`, and for every squarefree `n ≡ 3 (mod 8)` its
+   principal genus-2 Gram count satisfies
    `(√n · F_n(1)) / (√3 · F_3(1)) = yoshidaCoeff32(principalMatRed(−n))² / 4` and
    `F_n(1) = 0 ↔ yoshidaCoeff32(principalMatRed(−n)) = 0`.
-9. **Universal all-`D` orbital Böcherer vanishing and character-twist dichotomy at level `37`
-   (`orbital_bocherer_dichotomy_37a`)**:
-   for the rank-1 level-`37` newform `37a1`, the untwisted automorphism-weighted orbital Böcherer
-   sum over all Gauss-reduced positive-definite even `2 × 2` matrices of discriminant `D` vanishes
-   for **every** `D < 0`; consequently `yoshidaCoeff37a(principalMatRed D) = 0` whenever class
-   number `1` holds (including all nine Heegner discriminants `{-3, -4, -7, -8, -11, -19, -43,
-   -67, -163}`), whereas twisting by the `Cl(-15) ≅ ℤ/2ℤ` genus character or any primitive
-   `Cl(-23) ≅ ℤ/3ℤ` cubic character produces non-zero orbital sums `2` and `3/2`.
+9. **Universal all-`D` weighted cancellation, singleton reduced-set principal vanishing, nine
+   Heegner cases, and character-weighted evaluations for the explicit Gram-count difference
+   `yoshidaCoeff37a` (`orbital_bocherer_dichotomy_37a`)**:
+   for **every** `D < 0`, the automorphism-weighted sum of `yoshidaCoeff37a` over the set
+   `{T | IsGaussReducedEvenMat2 D T}` of all Gauss-reduced positive-definite even `2 × 2` matrices
+   of discriminant `D` (counting imprimitive as well as primitive forms) vanishes; consequently
+   `yoshidaCoeff37a(principalMatRed D) = 0` whenever `D < 0`, `4 ∣ D² − D`, and this full reduced
+   set is a **singleton** (`ncard = 1`); separately, `yoshidaCoeff37a(principalMatRed D) = 0` is
+   proved for each of the nine Heegner discriminants `{-3, -4, -7, -8, -11, -19, -43, -67, -163}`;
+   and at `D = -15` and `D = -23` the explicit character-weighted sums evaluate to `2` and `3/2`.
 
 Only Mathlib definitions are used. This file states the results only; the proofs are in
 `Solution.lean`.
@@ -124,23 +133,28 @@ def BSDRankClause (W : WeierstrassCurve ℚ) : Prop :=
     ∀ F : ℂ → ℂ, IsEntireContinuation W F →
       analyticOrderAt F 1 = Module.finrank ℤ W.toAffine.Point
 
-/-- `4 × 4` Gram matrix of `2 · nrd` on the first level-32 Pizer quaternion order `R₁ ⊂ B_{2,∞}`. -/
+/-- `4 × 4` Gram matrix of `2 · nrd` on the first Pizer order `R₁ ⊂ B_{2,∞}` of reduced
+discriminant `32` (index `16` in the Hurwitz maximal order `𝒪_H`). -/
 def gram32R1 : Matrix (Fin 4) (Fin 4) ℤ :=
   !![2, -1, 1, 1; -1, 2, -1, -1; 1, -1, 22, -10; 1, -1, -10, 22]
 
-/-- `4 × 4` Gram matrix of `2 · nrd` on the second level-32 Pizer quaternion order `R₂ ⊂ B_{2,∞}`. -/
+/-- `4 × 4` Gram matrix of `2 · nrd` on the second Pizer order `R₂ ⊂ B_{2,∞}` of reduced
+discriminant `32` (index `16` in the Hurwitz maximal order `𝒪_H`). -/
 def gram32R2 : Matrix (Fin 4) (Fin 4) ℤ :=
   !![2, -1, -1, 0; -1, 6, 1, 1; -1, 1, 18, 3; 0, 1, 3, 6]
 
-/-- `4 × 4` Gram matrix of `2 · nrd` on the level-32 connecting ideal lattice `I₁₂ ⊂ B_{2,∞}`. -/
+/-- `4 × 4` Gram matrix of `2 · nrd` on the connecting ideal lattice `I₁₂ ⊂ B_{2,∞}` between the
+Pizer orders `R₁` and `R₂` of reduced discriminant `32`. -/
 def gram32I12 : Matrix (Fin 4) (Fin 4) ℤ :=
   !![6, 3, 0, -2; 3, 6, -2, 0; 0, -2, 8, -4; -2, 0, -4, 8]
 
-/-- `4 × 4` Gram matrix of `2 · nrd` on the level-37 maximal quaternion order `R₂ ⊂ B_{37,∞}`. -/
+/-- Explicit `4 × 4` positive-definite even integer Gram matrix (in the background, `2 · nrd` on a
+maximal order `R₂ ⊂ B_{37,∞}`). -/
 def gram37C : Matrix (Fin 4) (Fin 4) ℤ :=
   !![2, 1, 0, 1; 1, 8, 1, 4; 0, 1, 10, -2; 1, 4, -2, 12]
 
-/-- `4 × 4` Gram matrix of `2 · nrd` on the level-37 connecting ideal lattice `I₂₃ ⊂ B_{37,∞}`. -/
+/-- Explicit `4 × 4` positive-definite even integer Gram matrix (in the background, `2 · nrd` on a
+connecting ideal lattice `I₂₃ ⊂ B_{37,∞}`). -/
 def gram37D : Matrix (Fin 4) (Fin 4) ℤ :=
   !![4, -1, -1, 0; -1, 4, 2, 1; -1, 2, 6, -2; 0, 1, -2, 20]
 
@@ -162,13 +176,13 @@ def principalMatRed (D : ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
   let b := D.natAbs % 2
   !![2, (b : ℤ); (b : ℤ), ((D.natAbs : ℤ) + (b : ℤ) ^ 2) / 2]
 
-/-- Genus-2 Yoshida lift Fourier coefficient at level `32`:
+/-- Explicit genus-2 Gram-count combination built from `gram32R1`, `gram32R2`, `gram32I12`:
 `(r_{R₁}^{(2)}(T) − 3 r_{R₂}^{(2)}(T) + 2 r_{I₁₂}^{(2)}(T)) / 6`. -/
 noncomputable def yoshidaCoeff32 (T : Matrix (Fin 2) (Fin 2) ℤ) : ℚ :=
   (((quatRep2 gram32R1 T : ℤ) - 3 * (quatRep2 gram32R2 T : ℤ) +
     2 * (quatRep2 gram32I12 T : ℤ) : ℤ) : ℚ) / 6
 
-/-- All-genera level-`32` Saito–Kurokawa–Yoshida lift
+/-- Explicit all-genera quaternary theta combination built from `gram32R1`, `gram32R2`, `gram32I12`:
 `(1/6) (Θ_{R₁} − 3 Θ_{R₂} + 2 Θ_{I₁₂})`. -/
 noncomputable def yoshida32 {n : Type*} [Fintype n] (Z : Matrix n n ℂ) : ℂ :=
   ((1 : ℂ) / 6) *
@@ -176,16 +190,18 @@ noncomputable def yoshida32 {n : Type*} [Fintype n] (Z : Matrix n n ℂ) : ℂ :
       3 * quatSiegelTheta gram32R2 Z +
       2 * quatSiegelTheta gram32I12 Z)
 
-/-- Genus-2 diagonal Yoshida lift Fourier coefficient for the rank-1 level-`37` newform `37a1`:
+/-- Explicit genus-2 Gram-count difference built from `gram37C` and `gram37D`:
 `(r_C^{(2)}(T) − r_D^{(2)}(T)) / 2`. -/
 noncomputable def yoshidaCoeff37a (T : Matrix (Fin 2) (Fin 2) ℤ) : ℚ :=
   (((quatRep2 gram37C T : ℤ) - (quatRep2 gram37D T : ℤ) : ℤ) : ℚ) / 2
 
-/-- Positive-definite even `2 × 2` integer matrix of discriminant `D = T_{01}² − T_{00} T_{11}`. -/
+/-- Positive-definite even `2 × 2` integer matrix of discriminant `D = T_{01}² − T_{00} T_{11}`
+(including both primitive and imprimitive forms). -/
 def IsPosDefEvenMat2 (D : ℤ) (T : Matrix (Fin 2) (Fin 2) ℤ) : Prop :=
   T 0 1 = T 1 0 ∧ Even (T 0 0) ∧ Even (T 1 1) ∧ 0 < T 0 0 ∧ (T 0 1) ^ 2 - T 0 0 * T 1 1 = D
 
-/-- Gauss-reduced positive-definite even `2 × 2` integer matrix of discriminant `D`. -/
+/-- Gauss-reduced positive-definite even `2 × 2` integer matrix of discriminant `D` (counting both
+primitive and imprimitive forms). -/
 def IsGaussReducedEvenMat2 (D : ℤ) (T : Matrix (Fin 2) (Fin 2) ℤ) : Prop :=
   IsPosDefEvenMat2 D T ∧ |2 * T 0 1| ≤ T 0 0 ∧ T 0 0 ≤ T 1 1 ∧
     ((2 * T 0 1 = -T 0 0 → False) ∧ (T 0 0 = T 1 1 → 0 ≤ T 0 1))
@@ -218,8 +234,8 @@ theorem fermat_and_bsd_rank_clause_congruentCurve_one :
       (∀ F : ℂ → ℂ, IsEntireContinuation (congruentCurve 1) F → F 1 ≠ 0) := by
   sorry
 
-/-- **3. Modularity / entire analytic continuation of `L(E_n, s)` for squarefree `n ≡ 3 (mod 8)`**,
-together with unconditional central non-vanishing `L(E_n, 1) ≠ 0` at `n = 3, 11, 19`. -/
+/-- **3. Entire analytic continuation of `(congruentCurve n).LSeries` for squarefree `n ≡ 3 (mod 8)`**,
+together with unconditional central non-vanishing `F(1) ≠ 0` at `n = 3, 11, 19`. -/
 theorem exists_entire_continuation_congruentCurve :
     (∀ {n : ℕ}, Squarefree n → n % 8 = 3 →
       ∃ F : ℂ → ℂ, IsEntireContinuation (congruentCurve n) F) ∧
@@ -260,8 +276,7 @@ theorem tunnell_congruent_number_iff {n : ℕ} (hn_sq : Squarefree n) (hn8 : n %
         2 * {v : ℤ × ℤ × ℤ | v.1 ^ 2 + 2 * v.2.1 ^ 2 + 32 * v.2.2 ^ 2 = n}.ncard := by
   sorry
 
-/-- **7. Unconditional rank-2 congruent-number central zero at `n = 219 = 3 · 73`** (the smallest
-congruent number `n ≡ 3 (mod 8)`, where root number is `+1` and `E_{219}(ℚ)` has rank `2`):
+/-- **7. Unconditional congruence, positive Mordell–Weil rank, and central vanishing for `E_{219}`**:
 `219` is a congruent number, `E_{219}(ℚ)` has positive Mordell–Weil rank, and every entire
 continuation `F` of `E_{219}` satisfies `F(1) = 0` unconditionally. -/
 theorem congruent_number_219_central_zero :
@@ -270,11 +285,11 @@ theorem congruent_number_219_central_zero :
       ∀ F : ℂ → ℂ, IsEntireContinuation (congruentCurve 219) F → F 1 = 0 := by
   sorry
 
-/-- **8. All-genera Siegel–Yoshida lift `yoshida32`, exact genus-2 birth in `ker Φ`, and
-unconditional level-`32` Böcherer central `L`-value bridge**:
+/-- **8. Explicit all-genera quaternary theta combination `yoshida32` and level-`32` central-value
+identity for `yoshidaCoeff32`**:
 * `yoshida32` vanishes identically in genus `0` and on the genus-1 upper half-plane;
 * for every finite index type `m` and `Z ∈ ℍ_m`, `yoshida32(diag(Z, i t)) → yoshida32(Z)` as
-  `t → +∞` (so `Φ(yoshida32) = 0` in genus `2`);
+  `t → +∞` (so the genus-2 boundary pinch limit is `0`);
 * `yoshida32` does not vanish identically on the genus-2 Siegel upper half-space `ℍ₂`;
 * for every squarefree `n ≡ 3 (mod 8)` and entire continuations `F_n, F_3`,
   `(√n · F_n(1)) / (√3 · F_3(1)) = yoshidaCoeff32(principalMatRed(−n))² / 4` and
@@ -298,16 +313,21 @@ theorem yoshida_genus_two_birth_and_bocherer_32 :
         (Fn 1 = 0 ↔ yoshidaCoeff32 (principalMatRed (-(n : ℤ))) = 0)) := by
   sorry
 
-/-- **9. Universal all-`D` orbital Böcherer vanishing and character-twist dichotomy for the rank-1
-level-`37` newform `37a1`**:
-* for **every** negative discriminant `D < 0`, the untwisted orbital Böcherer sum over all
-  Gauss-reduced positive-definite even `2 × 2` matrices of discriminant `D` vanishes identically;
-* whenever `D < 0`, `4 ∣ D² − D`, and `{T | IsGaussReducedEvenMat2 D T}.ncard = 1` (including all
-  nine Heegner discriminants `{-3, -4, -7, -8, -11, -19, -43, -67, -163}`),
-  `yoshidaCoeff37a(principalMatRed D) = 0`;
-* at `D = -15` (`Cl(-15) ≅ ℤ/2ℤ`), twisting by the genus character `(+1, -1)` gives `2 ≠ 0`;
-* at `D = -23` (`Cl(-23) ≅ ℤ/3ℤ`), twisting by any primitive cubic character (`1 + ω + ω² = 0`)
-  gives `3 / 2 ≠ 0`. -/
+/-- **9. Universal all-`D` weighted cancellation, singleton reduced-set principal vanishing, nine
+Heegner evaluations, and character-weighted evaluations for the explicit Gram-count difference
+`yoshidaCoeff37a`**:
+* for **every** negative integer `D < 0`, the automorphism-weighted sum of `yoshidaCoeff37a` over
+  the set `{T | IsGaussReducedEvenMat2 D T}` of all Gauss-reduced positive-definite even `2 × 2`
+  matrices of discriminant `D` (counting imprimitive as well as primitive forms) vanishes;
+* whenever `D < 0`, `4 ∣ D² − D`, and this full reduced set `{T | IsGaussReducedEvenMat2 D T}` is
+  a singleton (`ncard = 1`), `yoshidaCoeff37a(principalMatRed D) = 0`;
+* separately, `yoshidaCoeff37a(principalMatRed D) = 0` for each of the nine Heegner discriminants
+  `{-3, -4, -7, -8, -11, -19, -43, -67, -163}`;
+* at `D = -15`, `{T | IsGaussReducedEvenMat2 (-15) T} = {!![2, 1; 1, 8], !![4, 1; 1, 4]}` and the
+  `(+1, -1)`-weighted sum equals `2`;
+* at `D = -23`, `{T | IsGaussReducedEvenMat2 (-23) T} = {!![2, 1; 1, 12], !![4, 1; 1, 6],
+  !![4, -1; -1, 6]}` and the `(1, ω, ω²)`-weighted sum equals `3 / 2` for every `ω : ℂ` with
+  `1 + ω + ω² = 0`. -/
 theorem orbital_bocherer_dichotomy_37a :
     (∀ {D : ℤ}, D < 0 →
       (∑ᶠ T ∈ {T | IsGaussReducedEvenMat2 D T},

@@ -2,26 +2,32 @@
 version: "v0.4"
 
 project:
-  name: "Tunnell's congruent-number criterion (n ≡ 3 mod 8), Siegel–Yoshida genus-2 birth, and orbital Böcherer dichotomy"
+  name: "Tunnell's congruent-number criterion (n ≡ 3 mod 8) and explicit quaternary theta and Gram-count identities at levels 32 and 37"
   description: >-
-    Unconditional Tunnell–Waldspurger central L-value formula and ternary quadratic-form vanishing
-    criterion for the congruent-number elliptic curves E_n : y² = x³ − n² x (squarefree
-    n ≡ 3 mod 8), Tunnell's 1983 congruent-number equivalence from the rank clause of the Birch
-    and Swinnerton-Dyer conjecture alone, Fermat's fourth-power descent and the unconditional BSD
-    rank clause for E₁ : y² = x³ − x, exact genus-of-birth = 2 in the all-genera Siegel Φ-tower
-    together with the level-32 Böcherer central L-value bridge, and universal all-D orbital
-    Böcherer vanishing and class-character dichotomy for the rank-1 level-37 newform 37a1.
-    Method: Gross's 1987 definite-quaternion height-pairing and Rankin–Selberg trace factorization
-    at level N = 32 across all negative fundamental discriminants D = −n (identifying the
-    Brandt-projected Petersson inner product of tr_{32n → 32}(Θ_K · V_{32} Θ_K) with the square of
-    optimal embedding differences e₁(n) − e₂(n) into the two Pizer orders of Eichler level 16 in
-    B_{2,∞} and with Tunnell's ternary difference 2 · #{x² + 2y² + 32z² = n} − #{x² + 2y² + 8z² = n});
-    all-m Hasse–Weil L-function match between E_n and the quadratic twist η(4z)²η(8z)² ⊗ χ_{-n}
-    via CM Frobenius traces and Euler-factor prime-power recursion; rational-Cholesky rank-4
-    Euclidean lattice embeddings into the Siegel Φ-tower with Fourier uniqueness on ℍ₂ and
-    quaternion-order unit-embedding bijections for principal genus-2 Gram matrices; and an explicit
-    Klein-quadric (Λ² ℤ⁴) signed-permutation isometry preserving Pfaffian and Plücker-gcd fibers
-    between the level-37 lattices R₂ and I₂₃ for universal all-D orbital Böcherer vanishing.
+    Unconditional central L-value ratio and ternary quadratic-form vanishing criterion for the
+    congruent-number elliptic curves E_n : y² = x³ − n² x (squarefree n ≡ 3 mod 8), Tunnell's
+    1983 congruent-number equivalence from the rank clause of the Birch and Swinnerton-Dyer
+    conjecture alone, Fermat's fourth-power descent and the unconditional BSD rank clause for
+    E₁ : y² = x³ − x, entire analytic continuation of L(E_n, s) with central non-vanishing at
+    n = 3, 11, 19 and congruence, positive Mordell–Weil rank, and central vanishing at n = 219,
+    together with explicit all-genera quaternary theta-combination and genus-2 Gram-count
+    identities built from Pizer orders of reduced discriminant 32 (index 16 in the Hurwitz
+    maximal order) in B_{2,∞} and from two explicit rank-4 Gram matrices associated with the
+    level-37 quaternion genus in B_{37,∞}.
+    Proof method: Gross's 1987 definite-quaternion height-pairing and Rankin–Selberg trace
+    factorization at level N = 32 across all negative fundamental discriminants D = −n (matching
+    the Brandt-projected Petersson inner product of tr_{32n → 32}(Θ_K · V_{32} Θ_K) to optimal
+    embedding differences e₁(n) − e₂(n) into the two Pizer orders R₁, R₂ of reduced discriminant
+    32 and index 16 in the Hurwitz maximal order 𝒪_H ⊂ B_{2,∞}, and to Tunnell's ternary
+    difference 2 · #{x² + 2y² + 32z² = n} − #{x² + 2y² + 8z² = n}); internal modularity
+    identification of (congruentCurve n).LFunction with the quadratic twist η(4z)²η(8z)² ⊗ χ_{-n}
+    via CM Frobenius traces and prime-power recursion (used to construct the entire continuations);
+    rational-Cholesky rank-4 Euclidean lattice embeddings for the boundary pinch limit and
+    non-vanishing of the explicit theta combination yoshida32 on ℍ₂ together with unit-embedding
+    bijections for its principal genus-2 Gram counts; and an explicit Klein-quadric (Λ² ℤ⁴)
+    signed-permutation isometry preserving Pfaffian and Plücker-gcd fibers between gram37C and
+    gram37D proving universal cancellation of the automorphism-weighted Gram-count sum over all
+    Gauss-reduced positive-definite even 2 × 2 matrices.
   authors:
     - "Richard Morley-Smith"
   license: "Apache-2.0"
@@ -42,11 +48,12 @@ sources:
     note: >-
       Ternary quadratic-form criterion #{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n} for odd
       squarefree congruent numbers n (unconditional central L-value vanishing criterion, and
-      congruent-number equivalence under the Birch–Swinnerton-Dyer rank conjecture). Proved here
-      for the residue class n ≡ 3 (mod 8) (where E_n has root number +1) via Gross's definite
-      quaternion height formula rather than Shimura–Waldspurger lifts on half-integral weight cusp
-      spaces. Bibliographic data and DOI verified on 12 December 2026; the paper itself was not
-      consulted directly for this file.
+      congruent-number equivalence under the Birch–Swinnerton-Dyer rank clause). Proved here for
+      all squarefree n ≡ 3 (mod 8) via Gross's definite-quaternion height formula rather than
+      Shimura–Waldspurger lifts on half-integral weight cusp spaces (as cited classical background,
+      not proved by the selected declarations, E_n has root number +1 for squarefree n ≡ 3 mod 8).
+      Bibliographic data and DOI verified on 12 December 2026; the paper itself was not consulted
+      directly for this file.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Sur les coefficients de Fourier des formes modulaires de poids demi-entier"
@@ -56,10 +63,11 @@ sources:
     type: "paper"
     relationship: "independently-proves"
     note: >-
-      Proportionality of central twisted L-values L(f ⊗ χ_D, 1) to squares of half-integral weight
-      Fourier coefficients. Established unconditionally here for f = η(4z)²η(8z)² and every
-      squarefree n ≡ 3 (mod 8). Bibliographic data verified on 12 December 2026; the paper itself
-      was not consulted directly for this file.
+      Proportionality of central twisted L-values to squares of ternary representation-number
+      differences. Established unconditionally here as the exact ratio
+      (√n · F_n(1)) / (√3 · F_3(1)) = (2 · #{x² + 2y² + 32z² = n} − #{x² + 2y² + 8z² = n})² / 16
+      for every squarefree n ≡ 3 (mod 8). Bibliographic data verified on 12 December 2026; the
+      paper itself was not consulted directly for this file.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Heights and the special values of L-series"
@@ -71,10 +79,11 @@ sources:
     note: >-
       Definite-quaternion Gross–Zagier formula equating √|D| · L(f, 1) · L(f ⊗ χ_D, 1) to the
       Brandt-projected height of the Gross point via local SL(2, ZMod |D|) character-sum CRT
-      factorization of tr(Θ_K · V_N Θ_K) (Propositions 6.4 and 8.3). Extended here from prime
-      levels to composite level N = 32 across all negative fundamental discriminants D = −n
-      (n ≡ 3 mod 8). Bibliographic data verified on 12 December 2026; the paper itself was not
-      consulted directly for this file.
+      factorization of tr(Θ_K · V_N Θ_K) (Propositions 6.4 and 8.3). Extended here in the proof
+      from prime levels to composite level N = 32 (using Pizer orders of reduced discriminant 32
+      and index 16 in the Hurwitz maximal order) across all negative fundamental discriminants
+      D = −n (squarefree n ≡ 3 mod 8). Bibliographic data verified on 12 December 2026; the paper
+      itself was not consulted directly for this file.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Siegel's modular forms and the arithmetic of quadratic forms"
@@ -82,13 +91,17 @@ sources:
       - "Hiroyuki Yoshida"
     id: "Inventiones Mathematicae 60 (1980), no. 3, 193–248, doi:10.1007/BF01390016"
     type: "paper"
-    relationship: "independently-proves"
+    relationship: "background"
     note: >-
-      Construction of genus-2 Siegel modular forms from pairs of eigenforms on definite quaternion
-      genera via quaternary theta series. Realized here across all genera in the Siegel Φ-tower,
-      with exact genus-of-birth = 2 in ker Φ at level 32 and diagonal genus-2 Fourier coefficients
-      for 37a1 at level 37. Bibliographic data and DOI verified on 12 December 2026; the paper
-      itself was not consulted directly for this file.
+      Background context motivating the explicit quaternary theta combination
+      yoshida32 = (1/6)(Θ_{R₁} − 3Θ_{R₂} + 2Θ_{I₁₂}) and the explicit genus-2 Gram-count
+      combinations yoshidaCoeff32 and yoshidaCoeff37a. The selected Challenge declarations prove
+      vanishing of yoshida32 in genera 0 and 1, its boundary pinch limit, non-vanishing on ℍ₂,
+      the level-32 central-value ratio for yoshidaCoeff32, and the level-37 weighted-sum
+      identities for yoshidaCoeff37a, without stating a genus-2 Siegel modular transformation law
+      or identifying those counts as Fourier coefficients of named Yoshida lifts. Bibliographic
+      data and DOI verified on 12 December 2026; the paper itself was not consulted directly for
+      this file.
     license: "unknown"
     author_endorsement: "n/a"
   - title: "Bemerkungen über die Dirichletreihen von Koecher und Maaß"
@@ -96,14 +109,14 @@ sources:
       - "Siegfried Böcherer"
     id: "Mathematica Gottingensis, Schriftenreihe des Sonderforschungsbereichs Geometrie und Analysis, Heft 68 (1986), 36 pp."
     type: "paper"
-    relationship: "independently-proves"
+    relationship: "background"
     note: >-
-      Böcherer's conjecture relating genus-2 Siegel cusp-form Fourier coefficients (and their
-      class-group character sums over reduced binary forms of discriminant D < 0) to central
-      twisted L-values. Proved here unconditionally for the level-32 Saito–Kurokawa–Yoshida lift
-      across all squarefree n ≡ 3 (mod 8), and for the universal all-D untwisted orbital vanishing
-      (reflecting L(37a1, 1) = 0) and non-vanishing Cl(-15) / Cl(-23) twisted sums of the level-37
-      diagonal Yoshida lift. Bibliographic data verified on 12 December 2026; the paper itself was
+      Background context motivating the principal-matrix central-value identity for yoshidaCoeff32
+      and the automorphism-weighted cancellation and character-weighted evaluations for
+      yoshidaCoeff37a over Gauss-reduced positive-definite even 2 × 2 matrices. The selected
+      declarations establish these concrete identities for the explicit Gram counts without
+      asserting the general automorphic period, L-function, and normalization correspondence of
+      Böcherer's conjecture. Bibliographic data verified on 12 December 2026; the paper itself was
       not consulted directly for this file.
     license: "unknown"
     author_endorsement: "n/a"
@@ -118,21 +131,51 @@ related_formalizations:
       Kronecker characters, Gauss reduction of binary quadratic forms, short-Weierstrass
       Nagell–Lutz integrality of torsion points, and finite generation of E(ℚ) (Mordell–Weil).
       A grep of this TauCeti commit found no formalization of Tunnell's theorem, Waldspurger's
-      central L-value formula, Yoshida lifts, or Böcherer's central-value identity.
+      central L-value formula, or the level-32 and level-37 quaternary theta and Gram-count
+      identities proved here.
 
 status:
   scope: >-
-    Fully proved in Lean using only Mathlib definitions in Challenge.lean: torsion E_n(ℚ)_tors =
-    E_n[2] and rank equivalence IsCongruentNumber n ↔ finrank ℤ E_n(ℚ) ≠ 0 for all n ≥ 1; Fermat's
-    u⁴ − v⁴ ≠ w², ¬ IsCongruentNumber 1, and unconditional BSDRankClause (congruentCurve 1);
-    modularity / entire continuation of (congruentCurve n).LSeries, unconditional
-    Tunnell–Waldspurger central L-value ratio, unconditional central vanishing equivalence, and
-    Tunnell's congruent-number equivalence (assuming BSDRankClause (congruentCurve n)) for all
-    squarefree n ≡ 3 (mod 8), plus concrete rank-0 (n = 3, 11, 19) and rank-2 (n = 219) witnesses;
-    all-genera Siegel Φ-tower genus-2 birth and Böcherer bridge for yoshida32; and universal all-D
-    orbital Böcherer vanishing (∀ D < 0), Heegner vanishing, and Cl(-15)/Cl(-23) character-twist
-    non-vanishing for 37a1. Not included: Tunnell's remaining residue classes n ≡ 1 (mod 8) and
-    even squarefree n ≡ 2, 6 (mod 8) (and n ≡ 5, 7 mod 8 where root number −1 forces L(E_n, 1) = 0).
+    Fully proved in Lean using only Mathlib definitions in Challenge.lean:
+    (1) torsion E_n(ℚ)_tors = E_n[2] and rank equivalence IsCongruentNumber n ↔
+    finrank ℤ E_n(ℚ) ≠ 0 for all n ≥ 1;
+    (2) Fermat's u⁴ − v⁴ ≠ w², ¬ IsCongruentNumber 1, finrank ℤ E₁(ℚ) = 0, unconditional
+    BSDRankClause (congruentCurve 1), and central non-vanishing F(1) ≠ 0 for E₁;
+    (3) existence of an entire analytic continuation of (congruentCurve n).LSeries for every
+    squarefree n ≡ 3 (mod 8), together with central non-vanishing F(1) ≠ 0 at n = 3, 11, and 19
+    (modularity with η(4z)²η(8z)² ⊗ χ_{-n} is used internally in the proof rather than stated in
+    Challenge.lean, and exact algebraic ranks of E₃, E₁₁, E₁₉ are not part of the selected
+    statement);
+    (4) unconditional central L-value ratio
+    (√n · F_n(1)) / (√3 · F_3(1)) = (2 · #{x² + 2y² + 32z² = n} − #{x² + 2y² + 8z² = n})² / 16
+    and unconditional central vanishing criterion F(1) = 0 ↔ #{x² + 2y² + 8z² = n} =
+    2 · #{x² + 2y² + 32z² = n} for all squarefree n ≡ 3 (mod 8);
+    (5) Tunnell's congruent-number equivalence IsCongruentNumber n ↔ #{x² + 2y² + 8z² = n} =
+    2 · #{x² + 2y² + 32z² = n} for all squarefree n ≡ 3 (mod 8) assuming BSDRankClause
+    (congruentCurve n);
+    (6) for n = 219, congruence (IsCongruentNumber 219), positive Mordell–Weil rank
+    (finrank ℤ E_{219}(ℚ) ≠ 0), and central vanishing F(1) = 0 for every entire continuation F
+    (without establishing exact algebraic rank 2, minimality among congruent numbers n ≡ 3 mod 8,
+    or the sign of a functional equation);
+    (7) for the explicit all-genera quaternary theta combination yoshida32 and genus-2 Gram-count
+    combination yoshidaCoeff32 built from the Gram matrices gram32R1, gram32R2, gram32I12 of the
+    Pizer orders R₁, R₂ of reduced discriminant 32 (index 16 in the Hurwitz maximal order) and
+    their connecting ideal I₁₂: vanishing in genera 0 and 1, the boundary pinch limit t → +∞,
+    non-vanishing on ℍ₂, and the identities
+    (√n · F_n(1)) / (√3 · F_3(1)) = yoshidaCoeff32(principalMatRed(−n))² / 4 and
+    F_n(1) = 0 ↔ yoshidaCoeff32(principalMatRed(−n)) = 0 for all squarefree n ≡ 3 (mod 8);
+    (8) for the explicit genus-2 Gram-count difference yoshidaCoeff37a built from gram37C and
+    gram37D: vanishing of the automorphism-weighted sum over all Gauss-reduced positive-definite
+    even 2 × 2 matrices of discriminant D (counting imprimitive forms as well as primitive ones)
+    for every D < 0; vanishing of yoshidaCoeff37a(principalMatRed D) whenever D < 0,
+    4 ∣ D² − D, and the full reduced set {T | IsGaussReducedEvenMat2 D T} is a singleton;
+    separate proofs of yoshidaCoeff37a(principalMatRed D) = 0 for each of the nine Heegner
+    discriminants D ∈ {-3, -4, -7, -8, -11, -19, -43, -67, -163}; and explicit character-weighted
+    evaluations equal to 2 at D = -15 and 3/2 at D = -23.
+    Not included: Tunnell's remaining residue classes n ≡ 1 (mod 8) and even squarefree
+    n ≡ 2, 6 (mod 8), Siegel modular transformation laws for yoshida32, automorphic lift
+    identifications for yoshida32 or yoshidaCoeff37a, or a general Böcherer formula relating
+    automorphic periods to twisted L-values.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -145,11 +188,12 @@ automation:
       tool_setup: >-
         The author conceived the arithmetic Cauchy–Dirichlet, quaternion-Brandt, and all-genera
         Siegel-tower architecture and directed the progression from CM modularity and Gross–Zagier
-        heights to Tunnell's theorem and the genus-2 Yoshida–Böcherer bridges; Claude built the
-        foundational Siegel-tower, CM-curve, and Hurwitz/Pizer quaternion infrastructure, and
-        Gemini built the all-D Gross trace/Rankin–Selberg formula, Tunnell–Waldspurger–BSD
-        congruent-number proofs, all-genera Yoshida lifts, Klein-quadric all-D orbital Böcherer
-        dichotomy, and Comparator packaging; the Lean kernel and Comparator verified the result.
+        heights to Tunnell's theorem and the level-32 and level-37 quaternary theta and Gram-count
+        identities; Claude built the foundational Siegel-tower, CM-curve, and Hurwitz/Pizer
+        quaternion infrastructure, and Gemini built the all-D Gross trace/Rankin–Selberg formula,
+        Tunnell–Waldspurger–BSD congruent-number proofs, quaternary theta-combination identities,
+        Klein-quadric all-D weighted Gram-count cancellation, and Comparator packaging; the Lean
+        kernel and Comparator verified the result.
       cost:
         wall_time: "multi-session development across the Gross–Zagier, Siegel, and Tunnell–Böcherer lanes"
         spend_usd: "not tracked"
@@ -159,19 +203,29 @@ automation:
 
 fidelity:
   divergences: >-
-    Tunnell's congruent-number criterion is proved for all squarefree n ≡ 3 (mod 8) — one of the
-    two odd root-number +1 residue classes — and is stated under BSDRankClause (congruentCurve n)
-    alone (requiring neither finiteness of Ш nor the BSD leading-term formula). Entire analytic
-    continuation is phrased directly against Mathlib's WeierstrassCurve.LSeries on Re s > 2; its
-    existence is proved unconditionally and uniqueness follows by the identity theorem on ℂ. At
-    level 37, the universal all-D untwisted orbital Böcherer vanishing and Cl(-15)/Cl(-23)
-    character-twist dichotomy are stated directly on the genus-2 Yoshida Fourier coefficients
-    yoshidaCoeff37a over Gauss-reduced even binary matrices.
+    (1) Tunnell's congruent-number criterion is proved for all squarefree n ≡ 3 (mod 8) and is
+    stated under BSDRankClause (congruentCurve n) alone (requiring neither finiteness of Ш nor the
+    BSD leading-term formula). (2) Entire analytic continuation is phrased directly against
+    Mathlib's WeierstrassCurve.LSeries on Re s > 2; modular-form identification with
+    η(4z)²η(8z)² ⊗ χ_{-n} is proved internally in Solution.lean as an ingredient but is not
+    exposed in Challenge.lean. (3) For n = 3, 11, 19 only central non-vanishing F(1) ≠ 0 is
+    stated (not algebraic rank 0); for n = 219 only congruence, positive Mordell–Weil rank, and
+    central vanishing F(1) = 0 are stated (not exact rank 2, minimality in the residue class, or
+    root number +1, which are cited background). (4) The level-32 and level-37 theorems are stated
+    directly for the explicit theta combination yoshida32 and explicit Gram counts yoshidaCoeff32
+    and yoshidaCoeff37a without asserting Siegel modular transformation laws, named Yoshida lift
+    identifications, or the automorphic period/normalization correspondence of Böcherer's
+    conjecture (Yoshida 1980 and Böcherer 1986 are cited as background). (5) The set
+    {T | IsGaussReducedEvenMat2 D T} includes imprimitive as well as primitive reduced even
+    binary matrices (for example, at D = -12 it contains both !![2, 0; 0, 6] and !![4, 2; 2, 4]
+    despite primitive class number 1), so the general principal-coefficient implication requires
+    this full reduced set to be a singleton (ncard = 1), while the nine fundamental Heegner
+    discriminants {-3, -4, -7, -8, -11, -19, -43, -67, -163} are proved separately.
 
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "Not independently reviewed."
+  notes: "Revised following Palomar pre-registration editorial review to align all descriptions and metadata strictly with the compared Challenge.lean declarations."
 
 alignment:
   namespace: "TunnellBochererBSD"
@@ -180,11 +234,11 @@ alignment:
       lean: "TunnellBochererBSD.torsion_and_congruentNumber_iff_finrank"
       module: "TauTrack.TunnellBochererBSD.Challenge"
       status: "proved"
-    - source: "Fermat's fourth-power descent (u⁴ − v⁴ ≠ w²), non-congruence of 1, and unconditional BSD rank clause for y² = x³ − x"
+    - source: "Fermat's fourth-power descent (u⁴ − v⁴ ≠ w²), non-congruence of 1, finrank 0, central non-vanishing, and unconditional BSD rank clause for y² = x³ − x"
       lean: "TunnellBochererBSD.fermat_and_bsd_rank_clause_congruentCurve_one"
       module: "TauTrack.TunnellBochererBSD.Challenge"
       status: "proved"
-    - source: "Modularity / entire continuation of L(E_n, s) for squarefree n ≡ 3 (mod 8) and central non-vanishing at n = 3, 11, 19"
+    - source: "Entire analytic continuation of L(E_n, s) for squarefree n ≡ 3 (mod 8) and central non-vanishing F(1) ≠ 0 at n = 3, 11, and 19"
       lean: "TunnellBochererBSD.exists_entire_continuation_congruentCurve"
       module: "TauTrack.TunnellBochererBSD.Challenge"
       status: "proved"
@@ -200,15 +254,15 @@ alignment:
       lean: "TunnellBochererBSD.tunnell_congruent_number_iff"
       module: "TauTrack.TunnellBochererBSD.Challenge"
       status: "proved"
-    - source: "Unconditional rank-2 congruent-number central zero witness at n = 219 = 3 · 73 (root number +1)"
+    - source: "Unconditional congruence, positive Mordell–Weil rank, and central vanishing F(1) = 0 for E_{219}"
       lean: "TunnellBochererBSD.congruent_number_219_central_zero"
       module: "TauTrack.TunnellBochererBSD.Challenge"
       status: "proved"
-    - source: "Yoshida (1980) & Böcherer (1986): exact genus-2 birth of the level-32 Siegel–Yoshida lift in ker Φ and central L-value bridge"
+    - source: "Explicit level-32 quaternary theta combination yoshida32 (vanishing in genera 0 and 1, boundary pinch limit, non-vanishing on ℍ₂) and central L-value ratio via principal Gram count yoshidaCoeff32 (Yoshida 1980 and Böcherer 1986 as background)"
       lean: "TunnellBochererBSD.yoshida_genus_two_birth_and_bocherer_32"
       module: "TauTrack.TunnellBochererBSD.Challenge"
       status: "proved"
-    - source: "Yoshida (1980) & Böcherer (1986): universal all-D orbital Böcherer vanishing (∀ D < 0), Heegner vanishing, and Cl(-15)/Cl(-23) character-twist dichotomy for 37a1"
+    - source: "Explicit level-37 Gram-count difference yoshidaCoeff37a: universal all-D automorphism-weighted cancellation over Gauss-reduced even matrices (including imprimitive forms), singleton reduced-set principal vanishing, nine separately proved Heegner cases, and character-weighted evaluations 2 (D = -15) and 3/2 (D = -23) (Yoshida 1980 and Böcherer 1986 as background)"
       lean: "TunnellBochererBSD.orbital_bocherer_dichotomy_37a"
       module: "TauTrack.TunnellBochererBSD.Challenge"
       status: "proved"
