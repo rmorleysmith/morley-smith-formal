@@ -231,6 +231,9 @@ public import TauTrack.GrossZagier.GramPrime
 public import TauTrack.GrossZagier.Gross37Twists
 public import TauTrack.GrossZagier.GrossGenus
 public import TauTrack.GrossZagier.GrossHeightTunnell
+public import TauTrack.GrossZagier.GrossHeightTunnellClK
+public import TauTrack.GrossZagier.GrossHeightTunnellFiber
+public import TauTrack.GrossZagier.GrossHeightTunnellOrders
 public import TauTrack.GrossZagier.GrossPoints11
 public import TauTrack.GrossZagier.GrossPoints37
 public import TauTrack.GrossZagier.GrossProjections
