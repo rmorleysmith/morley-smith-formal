@@ -1,10 +1,22 @@
 {
-  "title": "morley-smith-formal: Lean-verified results on modular forms, L-functions and lattices",
-  "description": "Lean-verified results, each stated in a short Challenge.lean, proved in Solution.lean and checked by Lean's Comparator, with a formalization.yaml recording its sources, scope and use of AI. Among them: Ramanujan's congruences for the six weights 12 to 26, the hypercharges of a Standard Model generation, the least displacement in SL(2, Z), and Eisenstein congruences carried to Selmer classes. The tau-track holds the library behind them, on Mathlib and Tau Ceti. Only Lean's three standard axioms are used.",
+  "title": "morley-smith-formal: Lean-verified results on modular forms, L-functions, explicit formulas, and lattices",
+  "description": "33 Lean-verified results (14 Mathlib-only in MorleySmithFormal/ and 19 in tau-track/), each stated in a Mathlib-only Challenge.lean, proved in Solution.lean, and checked by Lean's Comparator, with a formalization.yaml recording its sources, scope, and AI provenance. Highlights include Tunnell's congruent-number criterion (n ≡ 3 mod 8) and explicit quaternary theta/Gram-count identities at levels 32 and 37, Barner–Weil real-space positivity equivalences for RH, Dirichlet GRH, and Dedekind ERH, Xian-Jin Li's 1997 derivative criterion, Odlyzko–Poitou discriminant lower bounds and unramified towers, Montgomery's hexagonal minimum, Lerch's formula, all-genera Siegel theta modularity, Kaufhold–Maass–Cohen genus-2 singular series, Ramanujan's congruences for weights 12–26, and Eisenstein congruences carried to Selmer classes. Backed by an 836-module tau-track library (34,469 constants verified with zero non-standard axioms).",
   "upload_type": "software",
   "creators": [
     {"name": "Morley-Smith, Richard"}
   ],
   "license": "Apache-2.0",
-  "keywords": ["Lean 4", "Mathlib", "formal verification", "modular forms", "L-functions", "Galois representations", "lattices"]
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "modular forms",
+    "Siegel modular forms",
+    "L-functions",
+    "explicit formulas",
+    "Tunnell's theorem",
+    "Birch and Swinnerton-Dyer",
+    "Galois representations",
+    "lattices"
+  ]
 }
