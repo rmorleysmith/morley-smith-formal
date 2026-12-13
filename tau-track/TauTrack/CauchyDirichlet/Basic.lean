@@ -197,4 +197,62 @@ theorem coeff_lambert (k n : ℕ) :
   rw [← coeff_dirichletAct_eq_sum_V, dirichletAct_pow_qSeries_zeta, coeff_qSeries]
   rfl
 
+/-! ## The Euler derivation `θ = q · d/dq` -/
+
+/-- Euler derivation `θ f = q · f'` on `R⟦X⟧`: multiplies the `n`-th coefficient by `n`. -/
+noncomputable def thetaD (f : R⟦X⟧) : R⟦X⟧ :=
+  PowerSeries.mk fun n => (n : R) * coeff n f
+
+@[simp] theorem coeff_thetaD (n : ℕ) (f : R⟦X⟧) :
+    coeff n (thetaD f) = (n : R) * coeff n f := coeff_mk _ _
+
+@[simp] theorem thetaD_zero : thetaD (0 : R⟦X⟧) = 0 := by
+  ext n; simp
+
+@[simp] theorem thetaD_one : thetaD (1 : R⟦X⟧) = 0 := by
+  ext n
+  cases n <;> simp
+
+@[simp] theorem thetaD_X : thetaD (X : R⟦X⟧) = X := by
+  ext n
+  rcases eq_or_ne n 1 with rfl | hn
+  · simp
+  · simp [coeff_X, hn]
+
+theorem thetaD_add (f g : R⟦X⟧) : thetaD (f + g) = thetaD f + thetaD g := by
+  ext n; simp [mul_add]
+
+theorem thetaD_sub (f g : R⟦X⟧) : thetaD (f - g) = thetaD f - thetaD g := by
+  ext n; simp [mul_sub]
+
+theorem thetaD_smul (c : R) (f : R⟦X⟧) : thetaD (c • f) = c • thetaD f := by
+  ext n; simp; ring
+
+theorem thetaD_mul (f g : R⟦X⟧) : thetaD (f * g) = thetaD f * g + f * thetaD g := by
+  ext n
+  rw [coeff_thetaD, map_add, coeff_mul, coeff_mul, coeff_mul, mul_sum, ← sum_add_distrib]
+  refine sum_congr rfl fun p hp => ?_
+  have hp' := mem_antidiagonal.mp hp
+  rw [coeff_thetaD, coeff_thetaD, ← hp']
+  push_cast
+  ring
+
+theorem V_smul (d : ℕ) (c : R) (f : R⟦X⟧) : V d (c • f) = c • V d f := by
+  ext n
+  simp only [coeff_V, coeff_smul, smul_eq_mul]
+  split_ifs <;> simp
+
+/-- `θ (V_d f) = d · V_d (θ f)`. -/
+theorem thetaD_V {d : ℕ} (hd : d ≠ 0) (f : R⟦X⟧) :
+    thetaD (V d f) = (d : R) • V d (thetaD f) := by
+  ext n
+  rw [coeff_thetaD, coeff_V, coeff_smul, coeff_V, smul_eq_mul]
+  by_cases h : d ∣ n
+  · obtain ⟨m, rfl⟩ := h
+    simp only [dvd_mul_right, ↓reduceIte, Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hd),
+      coeff_thetaD]
+    push_cast
+    ring
+  · simp [h]
+
 end TauTrack.CauchyDirichlet

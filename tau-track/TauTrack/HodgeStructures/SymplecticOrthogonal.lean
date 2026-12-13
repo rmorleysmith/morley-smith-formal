@@ -1,8 +1,7 @@
 module
 
 public import TauTrack.Siegel.Basic
-public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-public import TauCeti.LinearAlgebra.Matrix.Determinant.FinFour
+public import TauTrack.Siegel.KleinQuadric
 import Mathlib.Tactic
 
 /-!
@@ -42,77 +41,9 @@ namespace TauTrack.HodgeStructures.Wedge
 
 variable {R : Type*} [CommRing R]
 
-/-- The alternating `4 × 4` matrix with Plücker coordinates `(a₁₂, a₁₃, a₁₄, a₂₃, a₂₄, a₃₄)`. -/
-def antisym (a : Fin 6 → R) : Matrix (Fin 4) (Fin 4) R :=
-  !![0, a 0, a 1, a 2; -a 0, 0, a 3, a 4; -a 1, -a 3, 0, a 5; -a 2, -a 4, -a 5, 0]
-
-/-- The Plücker coordinates of a `4 × 4` matrix: its entries above the diagonal. -/
-def coords (M : Matrix (Fin 4) (Fin 4) R) : Fin 6 → R :=
-  ![M 0 1, M 0 2, M 0 3, M 1 2, M 1 3, M 2 3]
-
-/-- **The Pfaffian**, the quadratic form of the wedge pairing on `Λ²R⁴`. -/
-def pf (a : Fin 6 → R) : R := a 0 * a 5 - a 1 * a 4 + a 2 * a 3
-
-/-- Its polar form `Pf(a + b) − Pf(a) − Pf(b)`. -/
-def pfPair (a b : Fin 6 → R) : R :=
-  a 0 * b 5 + a 5 * b 0 - a 1 * b 4 - a 4 * b 1 + a 2 * b 3 + a 3 * b 2
-
-theorem pf_add (a b : Fin 6 → R) : pf (a + b) = pf a + pf b + pfPair a b := by
-  simp only [pf, pfPair, Pi.add_apply]
-  ring
-
-theorem pfPair_comm (a b : Fin 6 → R) : pfPair a b = pfPair b a := by
-  simp only [pfPair]
-  ring
-
-/-- `g ∈ GL₄` on `Λ²`: `A ↦ g A gᵀ` in Plücker coordinates. -/
-def act (g : Matrix (Fin 4) (Fin 4) R) (a : Fin 6 → R) : Fin 6 → R := coords (g * antisym a * gᵀ)
-
-/-- The pairs `i < j` of `Fin 4`, in the order of the Plücker coordinates. -/
-def pI : Fin 6 → Fin 4 := ![0, 0, 0, 1, 1, 2]
-
-/-- The second index of each Plücker coordinate. -/
-def pJ : Fin 6 → Fin 4 := ![1, 2, 3, 2, 3, 3]
-
-/-- `Λ²g`: its `(p, q)` entry is the `2 × 2` minor of `g` on the rows of `p` and columns of `q`. -/
-def wedge2 (g : Matrix (Fin 4) (Fin 4) R) : Matrix (Fin 6) (Fin 6) R :=
-  Matrix.of fun p q ↦ g (pI p) (pI q) * g (pJ p) (pJ q) - g (pI p) (pJ q) * g (pJ p) (pI q)
-
-set_option maxHeartbeats 4000000 in
-/-- In Plücker coordinates `A ↦ g A gᵀ` is `Λ²g`. -/
-theorem act_eq (g : Matrix (Fin 4) (Fin 4) R) (a : Fin 6 → R) : act g a = wedge2 g *ᵥ a := by
-  ext p
-  fin_cases p <;>
-    simp [act, coords, antisym, wedge2, pI, pJ, Matrix.mul_apply, Matrix.mulVec, dotProduct,
-      Fin.sum_univ_four, Fin.sum_univ_six] <;> ring
-
-set_option maxHeartbeats 4000000 in
-theorem antisym_coords_conj (g : Matrix (Fin 4) (Fin 4) R) (a : Fin 6 → R) :
-    antisym (coords (g * antisym a * gᵀ)) = g * antisym a * gᵀ := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [antisym, coords, Matrix.mul_apply, Fin.sum_univ_four] <;> ring
-
-theorem act_mul (g h : Matrix (Fin 4) (Fin 4) R) (a : Fin 6 → R) :
-    act (g * h) a = act g (act h a) := by
-  rw [act, act, act, antisym_coords_conj, Matrix.transpose_mul]
-  simp only [Matrix.mul_assoc]
-
-theorem act_one (a : Fin 6 → R) : act 1 a = a := by
-  ext i
-  fin_cases i <;> simp [act, coords, antisym]
-
-theorem act_add (g : Matrix (Fin 4) (Fin 4) R) (a b : Fin 6 → R) :
-    act g (a + b) = act g a + act g b := by
-  rw [act_eq, act_eq, act_eq, Matrix.mulVec_add]
-
-set_option maxHeartbeats 4000000 in
-/-- **`Pf(g A gᵀ) = det g · Pf(A)`.** -/
-theorem pf_act (g : Matrix (Fin 4) (Fin 4) R) (a : Fin 6 → R) : pf (act g a) = g.det * pf a := by
-  rw [act_eq, Matrix.det_fin_four]
-  simp only [pf, wedge2, pI, pJ, Matrix.mulVec, dotProduct, Fin.sum_univ_six, Matrix.of_apply]
-  simp
-  ring
+export TauTrack.Siegel.KleinQuadric
+  (antisym coords pf pfPair pf_add pfPair_comm act pI pJ wedge2
+   act_eq antisym_coords_conj act_mul act_one act_add pf_act)
 
 /-! ## The symplectic form -/
 

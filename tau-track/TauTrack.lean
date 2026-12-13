@@ -181,6 +181,7 @@ public import TauTrack.ExplicitFormula.WeilLaplacian
 public import TauTrack.ExteriorBridge.Bianchi
 public import TauTrack.ExteriorBridge.FockDerivation
 public import TauTrack.ExteriorBridge.HodgeExteriorPower
+public import TauTrack.ExteriorBridge.KleinBridge
 public import TauTrack.ExteriorBridge.MaskBridge
 public import TauTrack.ExteriorBridge.MaskWedge
 public import TauTrack.ExteriorBridge.SmallPowers
@@ -239,6 +240,7 @@ public import TauTrack.GrossZagier.GrossPoints37
 public import TauTrack.GrossZagier.GrossProjections
 public import TauTrack.GrossZagier.GrossTraceAllD
 public import TauTrack.GrossZagier.GrossTraceLocal
+public import TauTrack.GrossZagier.KleinOrbitalBocherer
 public import TauTrack.GrossZagier.OrbitalBocherer37
 public import TauTrack.GrossZagier.Orders11
 public import TauTrack.GrossZagier.Orders37
@@ -360,7 +362,6 @@ public import TauTrack.HurwitzQuaternions.HurwitzOrbits
 public import TauTrack.HurwitzQuaternions.HurwitzOrbitsQuadratic
 public import TauTrack.HurwitzQuaternions.LatticeHeat
 public import TauTrack.HurwitzQuaternions.LatticeShells
-public import TauTrack.HurwitzQuaternions.LegendreThreeSquares
 public import TauTrack.HurwitzQuaternions.OptimalEmbeddingsCount
 public import TauTrack.HurwitzQuaternions.OptimalEmbeddingsPic
 public import TauTrack.HurwitzQuaternions.PallCount
@@ -588,6 +589,7 @@ public import TauTrack.Siegel.DegreeOne
 public import TauTrack.Siegel.Dickson
 public import TauTrack.Siegel.DualPair
 public import TauTrack.Siegel.Equivariance
+public import TauTrack.Siegel.EvenQuatGram
 public import TauTrack.Siegel.Examples
 public import TauTrack.Siegel.Form
 public import TauTrack.Siegel.Fourier
@@ -631,11 +633,13 @@ public import TauTrack.Siegel.JacobiV
 public import TauTrack.Siegel.JacobiVForm
 public import TauTrack.Siegel.Kaehler
 public import TauTrack.Siegel.KaehlerCalculus
+public import TauTrack.Siegel.KleinQuadric
 public import TauTrack.Siegel.KohnenPlusDimension
 public import TauTrack.Siegel.KohnenTen
 public import TauTrack.Siegel.KohnenTwelve
 public import TauTrack.Siegel.Lagrangian
 public import TauTrack.Siegel.LagrangianCount
+public import TauTrack.Siegel.LatticeCholesky
 public import TauTrack.Siegel.LevelOneSeries
 public import TauTrack.Siegel.Maass
 public import TauTrack.Siegel.MaassHecke
@@ -662,6 +666,7 @@ public import TauTrack.Siegel.PlusSpaceLevelRank
 public import TauTrack.Siegel.PlusSpaceLevelSqfree
 public import TauTrack.Siegel.Reduction
 public import TauTrack.Siegel.SiegelPhi
+public import TauTrack.Siegel.SiegelPhiBridge
 public import TauTrack.Siegel.SiegelPhiCusp
 public import TauTrack.Siegel.SiegelPhiHom
 public import TauTrack.Siegel.SiegelPhiN

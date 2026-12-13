@@ -33,7 +33,7 @@ open Quaternion
 
 namespace TauTrack.HurwitzQuaternions.HurwitzEmbeddings
 
-open TauTrack.GrossZagier LatticeShells GalerkinEnergy
+open TauTrack.GrossZagier LatticeShells
 
 /-- The basis `1, i, j, ζ = (1 + i + j + k)/2` of the Hurwitz order in `ℍ[ℚ, −1, 0, −1]`. -/
 def hurB : Fin 4 → ℍ[ℚ, -1, 0, -1] :=

@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.Hub.RelativePencil
+public import TauTrack.Dedekind.LocalFactor
 public import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
 public import TauCeti.NumberTheory.NumberField.Quadratic.Units
 import TauCeti.NumberTheory.NumberField.Units.Torsion
@@ -101,14 +102,8 @@ theorem sigP_series_mul_one_sub (N : ℂ) :
       Siegel.sigP, Finset.sum_range_succ (n := n + 1)]
     ring
 
-theorem geom_series_mul (N : ℂ) : mk (fun a ↦ N ^ a) * (1 - C N * X) = 1 := by
-  ext n
-  rcases n with _ | n
-  · simp
-  · rw [mul_sub, mul_one, map_sub, ← mul_assoc, coeff_succ_mul_X, mul_comm, coeff_C_mul, coeff_mk,
-      coeff_mk, coeff_one]
-    simp [pow_succ]
-    ring
+theorem geom_series_mul (N : ℂ) : mk (fun a ↦ N ^ a) * (1 - C N * X) = 1 :=
+  TauTrack.geomSeries_mul N
 
 /-- **The Bell series of the conductor tower**:
 `(Σ_a (σ₁(N^a) − χσ₁(N^{a−1}))X^a)·(1 − X)(1 − NX) = 1 − χX`, the local factor of

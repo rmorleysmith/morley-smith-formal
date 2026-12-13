@@ -1,8 +1,8 @@
 module
 
-public import Mathlib
 public import TauTrack.HurwitzQuaternions.RayEuler
-public import Mathlib.Tactic
+public import Mathlib.Algebra.Quaternion
+import Mathlib.Tactic
 
 /-!
 # Quaternion neighbours of a shell: `T(p²)` as `p + 1` rotation-dilations (S73 §11, H2–H3)
@@ -53,7 +53,7 @@ open scoped Quaternion
 
 namespace TauTrack.HurwitzQuaternions.QuaternionNeighbours
 
-open GalerkinEnergy LatticeShells
+open LatticeShells
 
 /-- A quaternion `a + bi + cj + dk` with integer coordinates, as `(a, b, c, d)`. -/
 abbrev Quat := ℤ × ℤ × ℤ × ℤ

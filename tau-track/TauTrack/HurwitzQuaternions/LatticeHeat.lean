@@ -1,9 +1,9 @@
 module
 
-public import TauTrack.HurwitzQuaternions.GalerkinEnergy
+public import TauTrack.HurwitzQuaternions.LatticeShells
 public import TauTrack.Siegel.HalfIntegralLaw
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable
-public import Mathlib.Tactic
+import Mathlib.Tactic
 
 /-!
 # The heat trace of `T³` is `θ³` (S73 §10, L1)
@@ -39,7 +39,7 @@ open scoped Real
 
 namespace TauTrack.HurwitzQuaternions.LatticeHeat
 
-open GalerkinEnergy
+open LatticeShells
 
 /-- **The theta series of `ℤ³` on the imaginary axis**: `Θ(t) = θ(it)³`. -/
 noncomputable def theta3 (t : ℝ) : ℂ := jacobiTheta (I * t) ^ 3
@@ -111,6 +111,13 @@ theorem hasSum_heatTrace {ν τ : ℝ} (hν : 0 < ν) (hτ : 0 < τ) :
     HasSum (fun k : Wave => ((Real.exp (-ν * τ * ksq k) : ℝ) : ℂ)) (theta3 (ν * τ / π)) := by
   convert hasSum_theta3 (div_pos (mul_pos hν hτ) Real.pi_pos) using 3 with k
   field_simp
+
+/-- **`∑_{n ≥ 0} r₃(n) e^{−πtn} = θ(it)³`.** -/
+theorem hasSum_r3 {t : ℝ} (ht : 0 < t) :
+    HasSum (fun n : ℕ => (r3 n : ℂ) * ((Real.exp (-π * t * n) : ℝ) : ℂ)) (theta3 t) := by
+  refine hasSum_shells (φ := fun n => ((Real.exp (-π * t * n) : ℝ) : ℂ)) ?_
+  convert hasSum_theta3 ht using 3 with k
+  rw [ksq_eq_normSq]
 
 /-! ### Inversion: weight `3/2` -/
 
