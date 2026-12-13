@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use these results, cite them as below."
-title: "morley-smith-formal: Lean-verified results on modular forms, L-functions and lattices"
+title: "morley-smith-formal: Lean-verified results on modular forms, L-functions, explicit formulas, and lattices"
 authors:
   - family-names: Morley-Smith
     given-names: Richard
-version: 1.0.0
-date-released: 2026-12-08
+version: 1.1.0
+date-released: 2026-12-13
 doi: 10.5281/zenodo.24966373
 repository-code: https://github.com/rmorleysmith/morley-smith-formal
 license: Apache-2.0
@@ -14,6 +14,10 @@ keywords:
   - Mathlib
   - formal verification
   - modular forms
+  - Siegel modular forms
   - L-functions
+  - explicit formulas
+  - Tunnell's theorem
+  - Birch and Swinnerton-Dyer
   - Galois representations
   - lattices

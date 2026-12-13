@@ -101,7 +101,10 @@
     "ParityDescent",
     "ShaThreeDescent",
     "Zeta12",
-    "QuadraticTwistRank"
+    "QuadraticTwistRank",
+    "BSDLadder",
+    "Heegner",
+    "Szpiro"
    ]
   },
   {
@@ -119,7 +122,9 @@
     "RamanujanLValues",
     "PsiRankinSelberg",
     "GaussianSurface",
-    "HeckeZeta12"
+    "HeckeZeta12",
+    "HexagonalMinimum",
+    "LerchFormula"
    ]
   },
   {
@@ -131,6 +136,29 @@
     "EisensteinCongruences",
     "LatticeWalks",
     "GaloisSelmer"
+   ]
+  },
+  {
+   "id": "explicit-formulas",
+   "title": "Explicit formulas, RH/GRH/ERH equivalences, and discriminant bounds",
+   "short": "Explicit formulas",
+   "blurb": "Unconditional Barner–Weil real-space positivity equivalences across `ζ`, primitive Dirichlet `L`-functions, global GRH, and Dedekind `ζ_K`; Xian-Jin Li's 1997 derivative criterion for RH and GRH; and Odlyzko–Poitou discriminant lower bounds with finite termination of unramified towers.",
+   "folders": [
+    "ExplicitFormula",
+    "LiCriterionGRH",
+    "WeilPositivityGRH",
+    "OdlyzkoPoitou"
+   ]
+  },
+  {
+   "id": "quaternion-tunnell",
+   "title": "Definite-quaternion heights, Tunnell's criterion, and quaternary genus-2 identities",
+   "short": "Quaternion & Tunnell",
+   "blurb": "Composite-level `N = 32` Gross height-pairing and Rankin–Selberg trace factorization on the Pizer orders `R₁, R₂` of reduced discriminant `32` (index `16` in the Hurwitz maximal order), unconditional Tunnell–Waldspurger central `L`-value ratio (`n ≡ 3 mod 8`), Fermat's rank-0 BSD for `E₁`, explicit all-genera quaternary theta combination `yoshida32`, and universal all-`D` weighted cancellation for `yoshidaCoeff37a` via a 6D Klein-quadric (`Λ² ℤ⁴`) signed-permutation isometry.",
+   "folders": [
+    "HurwitzQuaternions",
+    "GrossZagier",
+    "TunnellBochererBSD"
    ]
   }
  ],
@@ -212,6 +240,21 @@
    "from": "bsd",
    "to": "galois",
    "label": "Selmer groups again: there they bound ranks and Ш, here the Ribet class bounds a class group"
+  },
+  {
+   "from": "l-functions",
+   "to": "explicit-formulas",
+   "label": "functional equations and Hadamard products feed Barner–Weil positivity, Li's criterion, and Odlyzko–Poitou bounds"
+  },
+  {
+   "from": "siegel",
+   "to": "quaternion-tunnell",
+   "label": "quaternary theta series in the Siegel `Φ`-tower and genus-2 Gram-count combinations"
+  },
+  {
+   "from": "quaternion-tunnell",
+   "to": "bsd",
+   "label": "central `L`-values of congruent-number curves `E_n` (`n ≡ 3 mod 8`) and Tunnell's criterion under the BSD rank clause"
   }
  ],
  "batches": [
@@ -310,6 +353,26 @@
   {
    "id": "S74",
    "title": "The Galois strand: from Eisenstein congruences to Selmer classes"
+  },
+  {
+   "id": "S75",
+   "title": "Twist functional equations, Montgomery's hexagonal minimum, and Lerch's formula"
+  },
+  {
+   "id": "S80",
+   "title": "Li's 1997 derivative criterion and Barner–Weil positivity for RH, GRH, and ERH"
+  },
+  {
+   "id": "S81",
+   "title": "Odlyzko–Poitou discriminant lower bounds and unramified towers"
+  },
+  {
+   "id": "S85",
+   "title": "Composite-level Gross heights and unconditional Tunnell–Waldspurger (n ≡ 3 mod 8)"
+  },
+  {
+   "id": "S89",
+   "title": "Quaternary genus-2 theta/Gram identities, Klein-quadric all-D cancellation, and TunnellBochererBSD"
   }
  ],
  "forward": [

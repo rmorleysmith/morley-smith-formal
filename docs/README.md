@@ -13,6 +13,7 @@ what was proved, what was only computed, what was assumed, and how each part was
 | If you want | Read |
 |---|---|
 | a picture of the whole: themes, links, dependencies, timeline, open directions | [`overview/index.html`](overview/index.html) (one page, opens offline), or [`OVERVIEW.md`](OVERVIEW.md) |
+| the twelve master identities, five structural bridges, and redundancy notes | [`KEY-IDENTITIES.md`](KEY-IDENTITIES.md) |
 | every result in words, with its Lean name, file and grade | [`RESULTS.md`](RESULTS.md) |
 | what a conditional theorem assumes | [`INPUTS.md`](INPUTS.md) |
 | which axioms the theorems depend on | [`AXIOMS.md`](AXIOMS.md) |

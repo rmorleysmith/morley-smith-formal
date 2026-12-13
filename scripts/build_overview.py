@@ -27,9 +27,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GRADES = ["Lean", "Lean, given inputs", "script", "hand"]
 GRADE_CLASS = {"Lean": "g-lean", "Lean, given inputs": "g-cond", "script": "g-script", "hand": "g-hand"}
 # positions of the themes on the map (centre x, centre y) in a 960 x 610 drawing
-POS = {"ladder": (480, 60), "eta": (150, 215), "cm-tori": (480, 215), "l-functions": (810, 215),
-       "boundary": (150, 400), "siegel": (480, 400), "hodge": (810, 400), "bsd": (480, 560),
-       "galois": (150, 560)}
+POS = {"ladder": (480, 60), "explicit-formulas": (810, 60),
+       "eta": (150, 215), "cm-tori": (480, 215), "l-functions": (810, 215),
+       "boundary": (150, 400), "siegel": (480, 400), "hodge": (810, 400),
+       "galois": (150, 560), "bsd": (480, 560), "quaternion-tunnell": (810, 560)}
 BOX_W, BOX_H = 196, 62
 
 
@@ -373,7 +374,7 @@ when each part was written, and the directions recorded as open. All numbers are
 <section id="map">
 <h2>The themes and how they connect</h2>
 <figure>{map_svg}
-<figcaption>Eight themes. An arrow from A to B means that B uses or rereads something established in A; the
+<figcaption>{len(T["themes"])} themes. An arrow from A to B means that B uses or rereads something established in A; the
 numbers refer to the list below. Each box links to its theme.</figcaption></figure>
 <ol class="links">{link_list}</ol>
 </section>
@@ -496,6 +497,7 @@ CSS = """
 :root{
   --bg:#f6f7f9; --panel:#ffffff; --ink:#14202b; --muted:#566575; --rule:#d5dbe2; --accent:#0b5f73;
   --c0:#2a6fb0; --c1:#b3541e; --c2:#2e7d4f; --c3:#8a5a00; --c4:#7a4fa3; --c5:#b23a55; --c6:#0e7c86; --c7:#5d6b1e;
+  --c8:#4e5d94; --c9:#9e4770; --c10:#1f6f5b;
   --lean:#1f7a4d; --cond:#8a5a00; --script:#2a6fb0; --hand:#7a4fa3;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -504,10 +506,12 @@ CSS = """
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#10161c; --panel:#18212a; --ink:#e6ebf0; --muted:#9aa8b6; --rule:#2c3946; --accent:#6cc5d8;
   --c0:#7fb4ea; --c1:#f0a070; --c2:#7fcf9f; --c3:#e0b45a; --c4:#c3a3e6; --c5:#f08fa5; --c6:#6fd0d8; --c7:#b9c86a;
+  --c8:#9aa9e6; --c9:#e699be; --c10:#72d4ba;
   --lean:#7fcf9f; --cond:#e0b45a; --script:#7fb4ea; --hand:#c3a3e6; color-scheme:dark } }
 :root[data-theme="dark"]{
   --bg:#10161c; --panel:#18212a; --ink:#e6ebf0; --muted:#9aa8b6; --rule:#2c3946; --accent:#6cc5d8;
   --c0:#7fb4ea; --c1:#f0a070; --c2:#7fcf9f; --c3:#e0b45a; --c4:#c3a3e6; --c5:#f08fa5; --c6:#6fd0d8; --c7:#b9c86a;
+  --c8:#9aa9e6; --c9:#e699be; --c10:#72d4ba;
   --lean:#7fcf9f; --cond:#e0b45a; --script:#7fb4ea; --hand:#c3a3e6; color-scheme:dark }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
@@ -546,8 +550,10 @@ svg text{font-family:var(--sans);fill:var(--ink)}
 .map a{text-decoration:none}
 .th0 rect,.th0 .swatch{stroke:var(--c0)} .th1 rect{stroke:var(--c1)} .th2 rect{stroke:var(--c2)} .th3 rect{stroke:var(--c3)}
 .th4 rect{stroke:var(--c4)} .th5 rect{stroke:var(--c5)} .th6 rect{stroke:var(--c6)} .th7 rect{stroke:var(--c7)}
+.th8 rect{stroke:var(--c8)} .th9 rect{stroke:var(--c9)} .th10 rect{stroke:var(--c10)}
 .th0 .swatch{background:var(--c0)} .th1 .swatch{background:var(--c1)} .th2 .swatch{background:var(--c2)} .th3 .swatch{background:var(--c3)}
 .th4 .swatch{background:var(--c4)} .th5 .swatch{background:var(--c5)} .th6 .swatch{background:var(--c6)} .th7 .swatch{background:var(--c7)}
+.th8 .swatch{background:var(--c8)} .th9 .swatch{background:var(--c9)} .th10 .swatch{background:var(--c10)}
 .swatch{display:inline-block;width:.7em;height:.7em;border-radius:2px;margin-right:.5em}
 ol.links{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 28px;font-size:.93rem}
 ol.links li{padding-left:30px;position:relative}
