@@ -23986,7 +23986,7 @@
   {
    "theme": "quaternion-tunnell",
    "folder": "BirchStephensCongruent",
-   "result": "Unconditional central vanishing equivalence and BSD-rank-clause Tunnell congruent-number criterion across all squarefree `n ≡ 3, 5, 6, 7 (mod 8)`.",
+   "result": "Central vanishing against Tunnell's ternary counts: the equivalence for squarefree `n ≡ 3 (mod 8)`; for squarefree `n ≡ 5, 6, 7 (mod 8)` both ternary counts are `0` and `F(1) = 0` (the degenerate cases of Tunnell's identity). BSD-rank-clause Tunnell congruent-number criterion for squarefree `n ≡ 3, 5, 6, 7 (mod 8)`.",
    "lean": [
     "BirchStephensCongruent.tunnell_central_vanishing_mod8_3_5_6_7",
     "BirchStephensCongruent.tunnell_congruent_number_mod8_3_5_6_7_of_bsd"

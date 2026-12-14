@@ -9,8 +9,11 @@ project:
     reflection symmetry, unconditional analytic rank parity, central L-value vanishing for
     n ≡ 5, 6, 7 (mod 8), unconditional rank-0 BSD rank clause and non-congruence for E₁, E₂, and
     E₃ together with small congruent witnesses n = 5, 6, 7, BSD-rank-clause parity and congruence
-    consequences, and Tunnell's (1983) ternary quadratic-form criterion across all squarefree
-    n ≡ 3, 5, 6, 7 (mod 8) for the congruent-number elliptic curves E_n : y² = x³ − n² x.
+    consequences, and Tunnell's (1983) ternary quadratic-form criterion for squarefree
+    n ≡ 3, 5, 6, 7 (mod 8) for the congruent-number elliptic curves E_n : y² = x³ − n² x. The
+    criterion has arithmetic content for n ≡ 3 (mod 8); for n ≡ 5, 6, 7 (mod 8) both ternary
+    counts vanish by a congruence and the central value vanishes by the root number, and the
+    statement records exactly that.
     Proof method: explicit Dedekind eta weight-2 cusp forms f₃₂(z) = η(4z)²η(8z)² on Γ₀(32) and
     f₆₄(z) = η(8z)⁸ / (η(4z)²η(16z)²) = e^{-πi/4} f₃₂(z + 1/8) on Γ₀(64), whose Mathlib
     ModularForm.L functions continue (congruentCurve 1).LSeries and (congruentCurve 2).LSeries
@@ -138,9 +141,13 @@ status:
     (5) under BSDRankClause (congruentCurve n), every squarefree n ≡ 5, 6, 7 (mod 8) has odd
     Mordell–Weil rank and IsCongruentNumber n, while every squarefree n ≡ 1, 2, 3 (mod 8) has even
     Mordell–Weil rank;
-    (6) unconditional central vanishing equivalence and BSD-rank-clause Tunnell congruent-number
-    criterion across all squarefree n ≡ 3, 5, 7 (mod 8) (oddTernaryCount) and all squarefree
-    2 m ≡ 6 (mod 8) (evenTernaryCount).
+    (6) for squarefree n ≡ 3 (mod 8), the central value vanishes if and only if
+    oddTernaryCount 8 n = 2 * oddTernaryCount 32 n; for squarefree n ≡ 5, 7 (mod 8) both
+    oddTernaryCount values are 0 and the central value vanishes; for squarefree 2 m ≡ 6 (mod 8)
+    both evenTernaryCount values are 0 and the central value vanishes;
+    (7) the BSD-rank-clause Tunnell congruent-number criterion for squarefree n ≡ 3, 5, 7 (mod 8)
+    and squarefree 2 m ≡ 6 (mod 8), which by (5) and (6) has content beyond (5) only for
+    n ≡ 3 (mod 8).
     Not included: Hecke eigenform / newform predicates for f₃₂ and f₆₄ in Challenge.lean,
     comparison of the defined factor congruentConductor n against an independent arithmetic
     conductor definition, Tunnell's ternary quadratic-form criterion in the remaining positive-sign
@@ -182,7 +189,9 @@ fidelity:
     (3) BSD implications are stated under BSDRankClause (congruentCurve n) alone, without requiring
     finiteness of Ш or the leading-term formula.
     (4) Tunnell's ternary quadratic-form criterion is proved for all squarefree n ≡ 3, 5, 6, 7
-    (mod 8); the remaining positive-sign classes n ≡ 1, 2 (mod 8) are explicitly left out of scope.
+    (mod 8). In the classes 5, 6, 7 it is degenerate (both counts are 0 and the central value is
+    0), and statement 6 says so explicitly. The positive-sign classes n ≡ 1, 2 (mod 8), where the
+    criterion has content, are left out of scope.
 
 review:
   status: "self-assessed"
@@ -212,7 +221,7 @@ alignment:
       lean: "BirchStephensCongruent.birch_stephens_congruent_and_parity_of_bsd"
       module: "TauTrack.BirchStephensCongruent.Challenge"
       status: "proved"
-    - source: "Tunnell (1983): unconditional central L-value vanishing equivalence against ternary quadratic-form counts for all squarefree n ≡ 3, 5, 6, 7 (mod 8)"
+    - source: "Tunnell (1983): central L-value vanishing against ternary quadratic-form counts: the equivalence for squarefree n ≡ 3 (mod 8), and vanishing of both counts and of the central value for squarefree n ≡ 5, 6, 7 (mod 8)"
       lean: "BirchStephensCongruent.tunnell_central_vanishing_mod8_3_5_6_7"
       module: "TauTrack.BirchStephensCongruent.Challenge"
       status: "proved"

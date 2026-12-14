@@ -65,16 +65,19 @@ The seven statements establish:
    for every squarefree `n` satisfying `BSDRankClause (congruentCurve n)`, if `n ≡ 5, 6, 7 (mod 8)`
    then `E_n(ℚ)` has odd Mordell–Weil rank and `IsCongruentNumber n`, while if `n ≡ 1, 2, 3 (mod 8)`
    then `E_n(ℚ)` has even Mordell–Weil rank.
-6. **Unconditional central vanishing against Tunnell's ternary quadratic forms for `n ≡ 3, 5, 6, 7 (mod 8)` (`tunnell_central_vanishing_mod8_3_5_6_7`)**:
-   `F(1) = 0 ↔ #{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n}` for squarefree `n ≡ 3, 5, 7 (mod 8)`,
-   and `F(1) = 0 ↔ #{x² + 4y² + 8z² = m} = 2 · #{x² + 4y² + 32z² = m}` for squarefree
-   `2 m ≡ 6 (mod 8)`.
+6. **Central vanishing against Tunnell's ternary quadratic forms for `n ≡ 3, 5, 6, 7 (mod 8)` (`tunnell_central_vanishing_mod8_3_5_6_7`)**:
+   `F(1) = 0 ↔ #{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n}` for squarefree `n ≡ 3 (mod 8)`;
+   for squarefree `n ≡ 5, 7 (mod 8)` both counts are `0` and `F(1) = 0`; for squarefree
+   `2 m ≡ 6 (mod 8)` both counts `#{x² + 4y² + 8z² = m}` and `#{x² + 4y² + 32z² = m}` are `0` and
+   `F(1) = 0`. The classes `5, 6, 7` are thus the degenerate cases of Tunnell's identity.
 7. **Tunnell's (1983) congruent-number criterion for `n ≡ 3, 5, 6, 7 (mod 8)` from the BSD rank clause (`tunnell_congruent_number_mod8_3_5_6_7_of_bsd`)**:
    for squarefree `n ≡ 3, 5, 7 (mod 8)` and squarefree `2 m ≡ 6 (mod 8)`, `BSDRankClause` alone
    implies the corresponding Tunnell ternary quadratic-form equivalence for `IsCongruentNumber`.
+   The classes `n ≡ 1, 2 (mod 8)` are not treated.
 
-Only Mathlib definitions are used. This file states the results only; the proofs are in
-`Solution.lean`.
+The statements use Mathlib definitions only. This file states the results only; the proofs are in
+`Solution.lean` and use the Tau Ceti library (in particular the Mordell–Weil theorem, through which
+`Module.finrank ℤ W.toAffine.Point` is the Mordell–Weil rank).
 -/
 
 @[expose] public section
@@ -106,7 +109,9 @@ def BSDRankClause (W : WeierstrassCurve ℚ) : Prop :=
       analyticOrderAt F 1 = Module.finrank ℤ W.toAffine.Point
 
 /-- Conductor factor appearing in the functional equation of `E_n : y² = x³ − n² x` for squarefree
-`n ≥ 1`: `32 n²` for odd `n`, `16 n²` for even `n` (matching the arithmetic conductor of `E_n`). -/
+`n ≥ 1`: `32 n²` for odd `n`, `16 n²` for even `n`. This is the classical conductor of `E_n`; the
+results here use it only as the level in the functional equation and do not compare it with a
+conductor defined from the reduction of `E_n`. -/
 def congruentConductor (n : ℕ) : ℕ :=
   if n % 2 = 1 then 32 * n ^ 2 else 16 * n ^ 2
 
@@ -222,22 +227,33 @@ theorem birch_stephens_congruent_and_parity_of_bsd {n : ℕ} (hsq : Squarefree n
       Even (Module.finrank ℤ (congruentCurve n).toAffine.Point)) := by
   sorry
 
-/-- **6. Unconditional central vanishing against Tunnell's ternary counts (`n ≡ 3, 5, 6, 7 mod 8`)**:
-* for every squarefree `n ≡ 3, 5, 7 (mod 8)` and entire continuation `F` of `E_n`,
-  `F(1) = 0 ↔ #{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n}`;
-* for every squarefree `2 m ≡ 6 (mod 8)` and entire continuation `F` of `E_{2m}`,
-  `F(1) = 0 ↔ #{x² + 4y² + 8z² = m} = 2 · #{x² + 4y² + 32z² = m}`. -/
+/-- **6. Central vanishing against Tunnell's ternary counts (`n ≡ 3, 5, 6, 7 mod 8`)**:
+* for every squarefree `n ≡ 3 (mod 8)` and entire continuation `F` of `E_n`,
+  `F(1) = 0 ↔ #{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n}`; this is the class in which the
+  criterion has arithmetic content, since both counts are in general non-zero;
+* for every squarefree `n ≡ 5, 7 (mod 8)`, neither `x² + 2y² + 8z²` nor `x² + 2y² + 32z²`
+  represents `n` (a congruence modulo `8`), and every entire continuation `F` of `E_n` has
+  `F(1) = 0` (root number `−1`); Tunnell's identity then reads `0 = 2 · 0`;
+* for every squarefree `2 m ≡ 6 (mod 8)`, neither `x² + 4y² + 8z²` nor `x² + 4y² + 32z²`
+  represents `m` (a congruence modulo `4`), and every entire continuation `F` of `E_{2m}` has
+  `F(1) = 0`.
+
+In particular `F(1) = 0 ↔ (first count) = 2 · (second count)` holds in all four classes. -/
 theorem tunnell_central_vanishing_mod8_3_5_6_7 :
-    (∀ {n : ℕ}, Squarefree n → (n % 8 = 3 ∨ n % 8 = 5 ∨ n % 8 = 7) →
+    (∀ {n : ℕ}, Squarefree n → n % 8 = 3 →
       ∀ F : ℂ → ℂ, IsEntireContinuation (congruentCurve n) F →
         (F 1 = 0 ↔ oddTernaryCount 8 n = 2 * oddTernaryCount 32 n)) ∧
+    (∀ {n : ℕ}, Squarefree n → (n % 8 = 5 ∨ n % 8 = 7) →
+      oddTernaryCount 8 n = 0 ∧ oddTernaryCount 32 n = 0 ∧
+        ∀ F : ℂ → ℂ, IsEntireContinuation (congruentCurve n) F → F 1 = 0) ∧
     (∀ {m : ℕ}, Squarefree (2 * m) → (2 * m) % 8 = 6 →
-      ∀ F : ℂ → ℂ, IsEntireContinuation (congruentCurve (2 * m)) F →
-        (F 1 = 0 ↔ evenTernaryCount 8 m = 2 * evenTernaryCount 32 m)) := by
+      evenTernaryCount 8 m = 0 ∧ evenTernaryCount 32 m = 0 ∧
+        ∀ F : ℂ → ℂ, IsEntireContinuation (congruentCurve (2 * m)) F → F 1 = 0) := by
   sorry
 
 /-- **7. Tunnell's (1983) congruent-number criterion for `n ≡ 3, 5, 6, 7 (mod 8)` from the BSD rank
-clause alone**:
+clause alone** (by statement 6, in the classes `5, 6, 7` both counts vanish, so there the criterion
+says that `n` is congruent, which is statement 5):
 * for every squarefree `n ≡ 3, 5, 7 (mod 8)`,
   `BSDRankClause (congruentCurve n) → (IsCongruentNumber n ↔ #{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n})`;
 * for every squarefree `2 m ≡ 6 (mod 8)`,

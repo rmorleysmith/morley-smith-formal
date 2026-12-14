@@ -61,7 +61,9 @@ def BSDRankClause (W : WeierstrassCurve ℚ) : Prop :=
       analyticOrderAt F 1 = Module.finrank ℤ W.toAffine.Point
 
 /-- Conductor factor appearing in the functional equation of `E_n : y² = x³ − n² x` for squarefree
-`n ≥ 1`: `32 n²` for odd `n`, `16 n²` for even `n` (matching the arithmetic conductor of `E_n`). -/
+`n ≥ 1`: `32 n²` for odd `n`, `16 n²` for even `n`. This is the classical conductor of `E_n`; the
+results here use it only as the level in the functional equation and do not compare it with a
+conductor defined from the reduction of `E_n`. -/
 def congruentConductor (n : ℕ) : ℕ :=
   if n % 2 = 1 then 32 * n ^ 2 else 16 * n ^ 2
 
@@ -301,16 +303,28 @@ theorem birch_stephens_congruent_and_parity_of_bsd {n : ℕ} (hsq : Squarefree n
       Even (Module.finrank ℤ (congruentCurve n).toAffine.Point)) :=
   birchStephens_congruent_of_bsd_rank_clause hsq fun F hFd hFe ↦ hBSD.2 F ⟨hFd, hFe⟩
 
-/-- **6. Unconditional central vanishing against Tunnell's ternary counts (`n ≡ 3, 5, 6, 7 mod 8`)**. -/
+/-- **6. Central vanishing against Tunnell's ternary counts (`n ≡ 3, 5, 6, 7 mod 8`)**: the
+equivalence for `n ≡ 3`, and vanishing of both counts together with `F(1) = 0` for
+`n ≡ 5, 6, 7`. -/
 theorem tunnell_central_vanishing_mod8_3_5_6_7 :
-    (∀ {n : ℕ}, Squarefree n → (n % 8 = 3 ∨ n % 8 = 5 ∨ n % 8 = 7) →
+    (∀ {n : ℕ}, Squarefree n → n % 8 = 3 →
       ∀ F : ℂ → ℂ, IsEntireContinuation (congruentCurve n) F →
         (F 1 = 0 ↔ oddTernaryCount 8 n = 2 * oddTernaryCount 32 n)) ∧
+    (∀ {n : ℕ}, Squarefree n → (n % 8 = 5 ∨ n % 8 = 7) →
+      oddTernaryCount 8 n = 0 ∧ oddTernaryCount 32 n = 0 ∧
+        ∀ F : ℂ → ℂ, IsEntireContinuation (congruentCurve n) F → F 1 = 0) ∧
     (∀ {m : ℕ}, Squarefree (2 * m) → (2 * m) % 8 = 6 →
-      ∀ F : ℂ → ℂ, IsEntireContinuation (congruentCurve (2 * m)) F →
-        (F 1 = 0 ↔ evenTernaryCount 8 m = 2 * evenTernaryCount 32 m)) :=
-  ⟨fun hsq hn8 _ hF ↦ tunnell_central_vanishing_mod8_3_5_7 hsq hn8 hF.1 hF.2,
-   fun hsq hm8 _ hF ↦ tunnell_central_vanishing_mod8_6 hsq hm8 hF.1 hF.2⟩
+      evenTernaryCount 8 m = 0 ∧ evenTernaryCount 32 m = 0 ∧
+        ∀ F : ℂ → ℂ, IsEntireContinuation (congruentCurve (2 * m)) F → F 1 = 0) :=
+  ⟨fun hsq h3 _ hF ↦ tunnell_central_vanishing_mod8_3_5_7 hsq (Or.inl h3) hF.1 hF.2,
+   fun hsq h57 ↦
+    ⟨oddTernaryCount_eq_zero_of_mod_eight (by norm_num) h57,
+      oddTernaryCount_eq_zero_of_mod_eight (by norm_num) h57,
+      fun _ hF ↦ (birchStephens_central_vanishing hsq (by omega) hF.1 hF.2).2⟩,
+   fun hsq hm8 ↦
+    ⟨evenTernaryCount_eq_zero_of_mod_four (by norm_num) (by omega),
+      evenTernaryCount_eq_zero_of_mod_four (by norm_num) (by omega),
+      fun _ hF ↦ (birchStephens_central_vanishing hsq (Or.inr (Or.inl hm8)) hF.1 hF.2).2⟩⟩
 
 /-- **7. Tunnell's (1983) congruent-number criterion for `n ≡ 3, 5, 6, 7 (mod 8)` from the BSD rank
 clause alone**. -/

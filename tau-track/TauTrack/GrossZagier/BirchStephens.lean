@@ -71,8 +71,10 @@ open TauTrack.CMCurves (curve32)
 
 /-! ## Section 1: Conductor, Birch–Stephens Sign, and Fundamental Discriminants -/
 
-/-- Exact conductor of the congruent-number elliptic curve `E_n : y² = x³ − n² x` for squarefree
-`n ≥ 1`: `32 n²` when `n` is odd, and `16 n²` when `n` is even. -/
+/-- The level in the functional equation of `L(E_n, s)` for the congruent-number elliptic curve
+`E_n : y² = x³ − n² x`, squarefree `n ≥ 1`: `32 n²` when `n` is odd, and `16 n²` when `n` is even.
+This is the classical conductor of `E_n`; no comparison with a conductor defined from the
+reduction of `E_n` is made in this file. -/
 def congruentConductor (n : ℕ) : ℕ :=
   if n % 2 = 1 then 32 * n ^ 2 else 16 * n ^ 2
 
@@ -768,7 +770,7 @@ private theorem birchStephens_continuation_of_cuspForm {n M : ℕ} [NeZero M]
 
 /-- **Birch–Stephens (1966) Functional Equation for ALL Squarefree `n`**:
 for every squarefree `n ≥ 1`, `(congruentCurve n).LSeries` extends to an entire function `F`
-(not identically zero at `s = 1`) whose completion `Λ(s) = N^{s/2} (2π)^{-s} Γ(s) F(s)` at
+(not identically zero near `s = 1`, that is `analyticOrderAt F 1 ≠ ⊤`) whose completion `Λ(s) = N^{s/2} (2π)^{-s} Γ(s) F(s)` at
 conductor `N = congruentConductor n` (`32 n²` for odd `n`, `16 n²` for even `n`) is entire,
 satisfies `Λ(2 − s) = birchStephensSign n · Λ(s)` and `Λ(s̄) = conj (Λ s)` for all `s ∈ ℂ`. -/
 theorem exists_birchStephens_continuation {n : ℕ} (hsq : Squarefree n) :
@@ -1027,7 +1029,10 @@ noncomputable def oddTernaryCount (c n : ℕ) : ℕ :=
 noncomputable def evenTernaryCount (c m : ℕ) : ℕ :=
   {v : ℤ × ℤ × ℤ | v.1 ^ 2 + 4 * v.2.1 ^ 2 + (c : ℤ) * v.2.2 ^ 2 = (m : ℤ)}.ncard
 
-private theorem oddTernaryCount_eq_zero_of_mod_eight {c n : ℕ} (hc : 8 ∣ c)
+/-- Neither `x² + 2y² + 8z²` nor `x² + 2y² + 32z²` (more generally `x² + 2y² + c z²` with `8 ∣ c`)
+represents an integer `n ≡ 5, 7 (mod 8)`: modulo `8` the form is `x² + 2y²`, which misses `5`
+and `7`. -/
+theorem oddTernaryCount_eq_zero_of_mod_eight {c n : ℕ} (hc : 8 ∣ c)
     (hn8 : n % 8 = 5 ∨ n % 8 = 7) : oddTernaryCount c n = 0 := by
   unfold oddTernaryCount
   have hmod8 : ∀ a b : ZMod 8, a ^ 2 + 2 * b ^ 2 ≠ 5 ∧ a ^ 2 + 2 * b ^ 2 ≠ 7 := by decide
@@ -1048,7 +1053,9 @@ private theorem oddTernaryCount_eq_zero_of_mod_eight {c n : ℕ} (hc : 8 ∣ c)
     · rw [h7] at hz; exact (hmod8 x y).2 hz
   rw [hempty, Set.ncard_empty]
 
-private theorem evenTernaryCount_eq_zero_of_mod_four {c m : ℕ} (hc : 4 ∣ c) (hm4 : m % 4 = 3) :
+/-- Neither `x² + 4y² + 8z²` nor `x² + 4y² + 32z²` (more generally `x² + 4y² + c z²` with `4 ∣ c`)
+represents an integer `m ≡ 3 (mod 4)`: modulo `4` the form is `x²`. -/
+theorem evenTernaryCount_eq_zero_of_mod_four {c m : ℕ} (hc : 4 ∣ c) (hm4 : m % 4 = 3) :
     evenTernaryCount c m = 0 := by
   unfold evenTernaryCount
   have hmod4 : ∀ a : ZMod 4, a ^ 2 ≠ 3 := by decide
@@ -1069,7 +1076,9 @@ private theorem evenTernaryCount_eq_zero_of_mod_four {c m : ℕ} (hc : 4 ∣ c) 
 
 /-- **Unconditional Central Vanishing ↔ Tunnell Ternary Count (`n ≡ 3, 5, 7 mod 8`)**:
 for every squarefree `n ≡ 3, 5, 7 (mod 8)` and every entire continuation `F` of `L(E_n, s)`,
-`F 1 = 0 ↔ #{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n}`. -/
+`F 1 = 0 ↔ #{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n}`. For `n ≡ 5, 7` both sides hold
+outright: `F 1 = 0` by the root number and both counts vanish by
+`oddTernaryCount_eq_zero_of_mod_eight`. The arithmetic content is the class `n ≡ 3`. -/
 theorem tunnell_central_vanishing_mod8_3_5_7 {n : ℕ} (hsq : Squarefree n)
     (hn8 : n % 8 = 3 ∨ n % 8 = 5 ∨ n % 8 = 7) {F : ℂ → ℂ}
     (hFd : Differentiable ℂ F) (hFe : ∀ s : ℂ, 2 < s.re → F s = (congruentCurve n).LSeries s) :
