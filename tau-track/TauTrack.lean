@@ -4,6 +4,7 @@ public import TauTrack.BSDLadder.Newform11
 public import TauTrack.BSDLadder.Newform37
 public import TauTrack.BSDLadder.Newform37Shells
 public import TauTrack.BSDLadder.X0ThirtySevenShells
+public import TauTrack.BirchStephensCongruent.Solution
 public import TauTrack.BirchSwinnertonDyer.AnalyticRank37
 public import TauTrack.BirchSwinnertonDyer.AnalyticRank389
 public import TauTrack.BirchSwinnertonDyer.Curve11
@@ -224,9 +225,12 @@ public import TauTrack.GaussianSurface.HeckeBridge
 public import TauTrack.GaussianSurface.IdealSum
 public import TauTrack.GaussianSurface.TatePole
 public import TauTrack.GaussianSurface.WeilFrobenius
+public import TauTrack.GrossZagier.AtkinLiTwist
+public import TauTrack.GrossZagier.BirchStephens
 public import TauTrack.GrossZagier.BochererBridge
 public import TauTrack.GrossZagier.Brandt11
 public import TauTrack.GrossZagier.Brandt37
+public import TauTrack.GrossZagier.CongruentSixtyFour
 public import TauTrack.GrossZagier.Embeddings
 public import TauTrack.GrossZagier.GramPrime
 public import TauTrack.GrossZagier.Gross37Twists

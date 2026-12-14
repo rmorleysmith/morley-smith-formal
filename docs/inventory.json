@@ -1,9 +1,9 @@
 {
  "documents": [
   {
-   "bytes": 487404,
+   "bytes": 490526,
    "kind": "generated",
-   "lines": 5721,
+   "lines": 5758,
    "path": "docs/AXIOMS.md",
    "private": false,
    "title": "Axioms"
@@ -135,19 +135,19 @@
    "title": "Named inputs"
   },
   {
-   "bytes": 288222,
+   "bytes": 291268,
    "first_date": "2026-11-20",
    "kind": "generated",
    "last_date": "2026-12-05",
-   "lines": 1687,
+   "lines": 1706,
    "path": "docs/INVENTORY.md",
    "private": false,
    "title": "Inventory"
   },
   {
-   "bytes": 11009,
+   "bytes": 12256,
    "kind": "notes",
-   "lines": 55,
+   "lines": 56,
    "path": "docs/KEY-IDENTITIES.md",
    "private": false,
    "title": "Key Identities, Structural Bridges, and Redundancy Notes"
@@ -181,7 +181,7 @@
    "title": "Numerical checks"
   },
   {
-   "bytes": 44100,
+   "bytes": 43953,
    "first_date": "2026-11-26",
    "kind": "overview",
    "last_date": "2026-11-28",
@@ -209,9 +209,9 @@
    "title": "The tau-track library: documentation"
   },
   {
-   "bytes": 828631,
+   "bytes": 830582,
    "kind": "results",
-   "lines": 2403,
+   "lines": 2408,
    "path": "docs/RESULTS.md",
    "private": false,
    "title": "Results"
@@ -323,7 +323,7 @@
    "title": "The class number formula and BSD: one statement for two groups (3 Dec 2026)"
   },
   {
-   "bytes": 4646294,
+   "bytes": 4643914,
    "kind": "data",
    "path": "docs/axioms.tsv",
    "private": false
@@ -347,13 +347,13 @@
    "private": false
   },
   {
-   "bytes": 1008742,
+   "bytes": 1011448,
    "kind": "data",
    "path": "docs/results.json",
    "private": false
   },
   {
-   "bytes": 45552,
+   "bytes": 45923,
    "kind": "data",
    "path": "docs/themes.json",
    "private": false
@@ -724,14 +724,14 @@
    "private": false
   },
   {
-   "bytes": 1263344,
+   "bytes": 1265890,
    "kind": "figure",
    "lines": 2646,
    "path": "docs/overview/index.html",
    "private": false
   },
   {
-   "bytes": 1072760,
+   "bytes": 1074802,
    "kind": "figure",
    "lines": 2638,
    "path": "docs/overview/page.html",
@@ -744,6 +744,14 @@
    "path": "docs/results/BSDLadder.md",
    "private": false,
    "title": "`BSDLadder`: level-11 and level-37 newforms and quaternion shells"
+  },
+  {
+   "bytes": 3034,
+   "kind": "notes",
+   "lines": 13,
+   "path": "docs/results/BirchStephensCongruent.md",
+   "private": false,
+   "title": "`BirchStephensCongruent`: Birch–Stephens functional equation, analytic rank parity, and congruent numbers across all squarefree twists"
   },
   {
    "bytes": 19985,
@@ -898,12 +906,12 @@
    "title": "`GaussianSurface`: the `L`-function of `H²(E_i × E_i)`, its local factors, ideal sums over `ℤ[i]`, the Tate pole and Weil's positivity over `𝔽_q`"
   },
   {
-   "bytes": 1920,
+   "bytes": 3982,
    "kind": "notes",
-   "lines": 10,
+   "lines": 13,
    "path": "docs/results/GrossZagier.md",
    "private": false,
-   "title": "`GrossZagier`: definite-quaternion heights, composite-level Tunnell–Waldspurger, and quaternary genus-2 identities"
+   "title": "`GrossZagier`: definite-quaternion heights, Birch–Stephens twists, Tunnell's criterion, and quaternary genus-2 identities"
   },
   {
    "bytes": 13027,
@@ -962,7 +970,7 @@
    "title": "`HodgeOnPowers`: Hodge classes of `E × E′` and of `Eⁿ` in codimension 2"
   },
   {
-   "bytes": 9336,
+   "bytes": 9317,
    "kind": "notes",
    "lines": 30,
    "path": "docs/results/HodgeStructures.md",
@@ -1042,7 +1050,7 @@
    "title": "`LevelEleven`: the newform `η(z)²η(11z)²` of weight 2 and level 11"
   },
   {
-   "bytes": 6098,
+   "bytes": 6086,
    "kind": "notes",
    "lines": 22,
    "path": "docs/results/LevelThirtySeven.md",
@@ -1178,7 +1186,7 @@
    "title": "`ShaThreeDescent`: `Ш(27a3)[3] = 0` by the 3-isogeny `27a3 → 27a1`"
   },
   {
-   "bytes": 75122,
+   "bytes": 75058,
    "kind": "notes",
    "lines": 210,
    "path": "docs/results/Siegel.md",
@@ -1334,6 +1342,11 @@
    "count": 1,
    "from": "BSDLadder",
    "to": "RankinSelberg"
+  },
+  {
+   "count": 1,
+   "from": "BirchStephensCongruent",
+   "to": "GrossZagier"
   },
   {
    "count": 2,
@@ -1651,6 +1664,11 @@
    "to": "CauchyDirichlet"
   },
   {
+   "count": 1,
+   "from": "GrossZagier",
+   "to": "ElevenFunctionalEquation"
+  },
+  {
    "count": 2,
    "from": "GrossZagier",
    "to": "Heegner"
@@ -1681,7 +1699,7 @@
    "to": "Siegel"
   },
   {
-   "count": 1,
+   "count": 2,
    "from": "GrossZagier",
    "to": "Zeta12"
   },
@@ -2391,6 +2409,62 @@
    "sha256": "e9f7fcd58952bd5d9f6282f0b647122ee940823edbfc83ad47e72af5f7eb3b82",
    "theorems": 39,
    "title": "The shells of the four lattices of level 37 up to `Q = 100`, and product tables to `q⁵⁰`"
+  },
+  {
+   "batches": [],
+   "declarations": 15,
+   "external_imports": [
+    "Mathlib"
+   ],
+   "folder": "BirchStephensCongruent",
+   "forbidden": [
+    "sorry"
+   ],
+   "has_doc": true,
+   "headline": [
+    "IsCongruentNumber",
+    "BSDRankClause",
+    "eta32_eta64_cuspforms_fricke_and_central_values",
+    "birch_stephens_functional_equation",
+    "birch_stephens_analytic_rank_parity_and_central_vanishing",
+    "small_congruent_numbers_and_unconditional_bsd_rank_zero",
+    "birch_stephens_congruent_and_parity_of_bsd",
+    "tunnell_central_vanishing_mod8_3_5_6_7",
+    "tunnell_congruent_number_mod8_3_5_6_7_of_bsd"
+   ],
+   "imports": [],
+   "inputs": [],
+   "is_challenge": true,
+   "lines": 255,
+   "module": "TauTrack.BirchStephensCongruent.Challenge",
+   "package": "tau-track",
+   "path": "tau-track/TauTrack/BirchStephensCongruent/Challenge.lean",
+   "sha256": "3feeb187df88e8ed1a0acc6ea0fda6e2d609e204eac9b2b6d9614e8cbf50a1ad",
+   "theorems": 7,
+   "title": "Challenge: Birch–Stephens Functional Equation, Analytic Rank Parity, and Congruent Numbers"
+  },
+  {
+   "batches": [],
+   "declarations": 23,
+   "external_imports": [
+    "Mathlib"
+   ],
+   "folder": "BirchStephensCongruent",
+   "forbidden": [],
+   "has_doc": true,
+   "headline": [],
+   "imports": [
+    "TauTrack.GrossZagier.BirchStephens"
+   ],
+   "inputs": [],
+   "is_challenge": false,
+   "lines": 328,
+   "module": "TauTrack.BirchStephensCongruent.Solution",
+   "package": "tau-track",
+   "path": "tau-track/TauTrack/BirchStephensCongruent/Solution.lean",
+   "sha256": "fac4697504ce5e386b7083d7aed8f3ace986726ac236ae0c2f93cf9e552a6a10",
+   "theorems": 15,
+   "title": "Solution: Birch–Stephens Functional Equation, Analytic Rank Parity, and Congruent Numbers"
   },
   {
    "added": "2026-12-06",
@@ -8486,6 +8560,7 @@
    "title": "The Hodge classes of `E⁴` and `E_i⁴` as subspaces of Mathlib's exterior powers"
   },
   {
+   "added": "2026-12-13",
    "batches": [],
    "declarations": 16,
    "external_imports": [
@@ -10052,6 +10127,80 @@
    "title": "Weil's positivity on the four curves, over `𝔽_q`"
   },
   {
+   "batches": [],
+   "declarations": 29,
+   "external_imports": [
+    "Mathlib",
+    "TauCeti"
+   ],
+   "folder": "GrossZagier",
+   "forbidden": [],
+   "has_doc": true,
+   "headline": [
+    "normalizedFricke_of_fricke",
+    "frickeCompletedL_two_sub_of_fricke",
+    "Λ_two_sub_of_fricke",
+    "cpow_mul_Λ_two_sub_of_fricke",
+    "translate_fricke",
+    "birch_fricke",
+    "normalizedFricke_twistCuspForm",
+    "twistCuspForm_Λ_eq",
+    "twistCuspForm_cpow_mul_Λ_eq",
+    "twistCuspForm_L_one_eq_zero_of_sign_neg_one"
+   ],
+   "imports": [
+    "TauTrack.GrossZagier.QuadraticTwistChar"
+   ],
+   "inputs": [],
+   "is_challenge": false,
+   "lines": 456,
+   "module": "TauTrack.GrossZagier.AtkinLiTwist",
+   "package": "tau-track",
+   "path": "tau-track/TauTrack/GrossZagier/AtkinLiTwist.lean",
+   "sha256": "61c22f5d7e11cb8b73396a75325e6ca8ab15721f5472666080a97d78ce642c67",
+   "theorems": 23,
+   "title": "General Level-`N`, Weight-`2` Atkin–Li Twist Fricke Functional Equation"
+  },
+  {
+   "batches": [],
+   "declarations": 53,
+   "external_imports": [
+    "Mathlib"
+   ],
+   "folder": "GrossZagier",
+   "forbidden": [],
+   "has_doc": true,
+   "headline": [
+    "chiD_oddFundDiscr_neg_32",
+    "chiD_oddFundDiscr_neg_64",
+    "finrank_point_congruentCurve_three",
+    "not_isCongruentNumber_three",
+    "analyticOrderAt_eq_finrank_congruentCurve_three",
+    "exists_birchStephens_continuation",
+    "analyticOrderAt_congruentCurve_parity",
+    "birchStephens_central_vanishing",
+    "birchStephens_congruent_of_bsd_rank_clause",
+    "tunnell_central_vanishing_mod8_3_5_7",
+    "tunnell_central_vanishing_mod8_6",
+    "tunnell_equivalence_mod8_3_5_7",
+    "tunnell_equivalence_mod8_6"
+   ],
+   "imports": [
+    "TauTrack.GrossZagier.AtkinLiTwist",
+    "TauTrack.GrossZagier.CongruentSixtyFour",
+    "TauTrack.Zeta12.Rank288"
+   ],
+   "inputs": [],
+   "is_challenge": false,
+   "lines": 1191,
+   "module": "TauTrack.GrossZagier.BirchStephens",
+   "package": "tau-track",
+   "path": "tau-track/TauTrack/GrossZagier/BirchStephens.lean",
+   "sha256": "1223f80f3a016ea126f543bf041d2b08219270df60925953b47243c2f5707f3c",
+   "theorems": 47,
+   "title": "Birch–Stephens (1966) Functional Equation, Analytic Rank Parity, and Congruent Numbers"
+  },
+  {
    "added": "2026-12-13",
    "batches": [
     "S87"
@@ -10182,6 +10331,51 @@
    "sha256": "3de20550f06d29f8fab1c4e618a38bb31849b25b092643c2ba31f8006302ef72",
    "theorems": 32,
    "title": "The supersingular module at 37: Brandt matrices from four theta series"
+  },
+  {
+   "batches": [],
+   "declarations": 37,
+   "external_imports": [
+    "Mathlib",
+    "TauCeti"
+   ],
+   "folder": "GrossZagier",
+   "forbidden": [],
+   "has_doc": true,
+   "headline": [
+    "eta32FormGamma0_fricke",
+    "L_eta32_one_eq_real",
+    "L_eta32_one_re_pos",
+    "L_eta32_one_im_eq_zero",
+    "eta_add_half",
+    "eta64FormGamma0",
+    "eta64FormGamma0_apply",
+    "eta64FormGamma0_eq_shift_eta32",
+    "eta64FormGamma0_fricke",
+    "L_eta64_one_eq_real",
+    "qExpansion_eta64FormGamma0_coeff",
+    "LFunction_congruentCurve_even_two_pow",
+    "congruentCurve_two_LFunction_eq",
+    "modularity_congruentCurve_two",
+    "exists_isContinuationOn_univ_congruentCurve_two",
+    "not_isCongruentNumber_two",
+    "finrank_point_congruentCurve_two",
+    "analyticOrderAt_eq_finrank_congruentCurve_two"
+   ],
+   "imports": [
+    "TauTrack.GrossZagier.AtkinLiTwist",
+    "TauTrack.GrossZagier.TunnellCongruentNumber",
+    "TauTrack.ElevenFunctionalEquation.CentralValue"
+   ],
+   "inputs": [],
+   "is_challenge": false,
+   "lines": 983,
+   "module": "TauTrack.GrossZagier.CongruentSixtyFour",
+   "package": "tau-track",
+   "path": "tau-track/TauTrack/GrossZagier/CongruentSixtyFour.lean",
+   "sha256": "f77d1aa77e8f023207d411c511c6cb4463d04bebadcc80f85eacdc2b350f0c40",
+   "theorems": 33,
+   "title": "Level-32 Fricke Law, Level-64 Newform `η(8z)⁸ / (η(4z)² η(16z)²)`, Modularity of `E₂`, and Fermat Descent for `n = 2`"
   },
   {
    "added": "2026-12-13",
@@ -10589,6 +10783,7 @@
    "title": "Local `SL(2, ZMod q)` character sums and CRT factorization for Gross Prop. 8.3"
   },
   {
+   "added": "2026-12-13",
    "batches": [],
    "declarations": 59,
    "external_imports": [
@@ -22641,6 +22836,7 @@
    "title": "The symplectic group permutes the complex structures `J_Z`"
   },
   {
+   "added": "2026-12-13",
    "batches": [],
    "declarations": 31,
    "external_imports": [
@@ -24043,6 +24239,7 @@
    "title": "The Kähler structure of the Siegel upper half-space: the derivatives"
   },
   {
+   "added": "2026-12-13",
    "batches": [],
    "declarations": 42,
    "external_imports": [
@@ -24209,6 +24406,7 @@
    "title": "Duality on `(ℤ/m)^{2n}` and the size of a Lagrangian"
   },
   {
+   "added": "2026-12-13",
    "batches": [],
    "declarations": 50,
    "external_imports": [
@@ -25065,6 +25263,7 @@
    "title": "Siegel's `Φ` operator in degree two"
   },
   {
+   "added": "2026-12-13",
    "batches": [],
    "declarations": 42,
    "external_imports": [
@@ -34639,14 +34838,20 @@
   }
  ],
  "totals": {
-  "Lean lines": 265695,
-  "Lean modules": 842,
+  "Lean lines": 268908,
+  "Lean modules": 847,
   "asserting scripts": 202,
-  "declarations": 17957,
-  "document lines": 61634,
-  "documents": 149,
-  "folders in tau-track": 72,
+  "declarations": 18114,
+  "document lines": 61712,
+  "documents": 150,
+  "folders in tau-track": 73,
   "forbidden": [
+   [
+    "tau-track/TauTrack/BirchStephensCongruent/Challenge.lean",
+    [
+     "sorry"
+    ]
+   ],
    [
     "tau-track/TauTrack/ElevenFive/Challenge.lean",
     [
@@ -34762,10 +34967,10 @@
     ]
    ]
   ],
-  "modules with a module docstring": 842,
+  "modules with a module docstring": 847,
   "scripts": 224,
   "scripts passing at the last run": 221,
-  "theorems and lemmas": 14221,
+  "theorems and lemmas": 14346,
   "tools and other files in scripts/": 15
  }
 }

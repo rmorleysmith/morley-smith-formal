@@ -23859,6 +23859,48 @@
   },
   {
    "theme": "quaternion-tunnell",
+   "folder": "GrossZagier",
+   "result": "General level-`N` weight-`2` Atkin–Li (1978) Fricke involution and completed `L`-function functional equation for quadratic twists `f ⊗ χ` by primitive quadratic Dirichlet characters of conductor `r` coprime to `N`, with sign `ε · χ(−N)` at level `N r²`.",
+   "lean": [
+    "TauTrack.GrossZagier.AtkinLiTwist.twistCuspForm_cpow_mul_Λ_eq",
+    "TauTrack.GrossZagier.AtkinLiTwist.twistCuspForm_L_one_eq_zero_of_sign_neg_one"
+   ],
+   "file": "GrossZagier/AtkinLiTwist.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
+  },
+  {
+   "theme": "quaternion-tunnell",
+   "folder": "GrossZagier",
+   "result": "Explicit level-`64` Dedekind eta cusp form `f₆₄(z) = η(8z)⁸/(η(4z)²η(16z)²) = e^{-πi/4} f₃₂(z + 1/8)` on `Γ₀(64)`, Fricke sign `+1`, `2`-adic additive-reduction modularity of `E₂`, strictly positive `L(f₃₂, 1), L(f₆₄, 1) > 0`, Fermat descent `¬ IsCongruentNumber 2`, and unconditional rank-0 BSD rank clause for `E₂`.",
+   "lean": [
+    "TauTrack.GrossZagier.CongruentSixtyFour.modularity_congruentCurve_two",
+    "TauTrack.GrossZagier.CongruentSixtyFour.not_isCongruentNumber_two",
+    "TauTrack.GrossZagier.CongruentSixtyFour.analyticOrderAt_eq_finrank_congruentCurve_two"
+   ],
+   "file": "GrossZagier/CongruentSixtyFour.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
+  },
+  {
+   "theme": "quaternion-tunnell",
+   "folder": "GrossZagier",
+   "result": "All-squarefree Birch–Stephens (1966) completed functional equation, unconditional analytic rank parity `(-1)^{ord_{s=1} F} = birchStephensSign n`, central vanishing for `n ≡ 5, 6, 7 (mod 8)`, unconditional `¬ IsCongruentNumber 3` and rank-0 BSD rank clause for `E₃`, BSD parity/congruence, and Tunnell's criterion across `n ≡ 3, 5, 6, 7 (mod 8)`.",
+   "lean": [
+    "TauTrack.GrossZagier.BirchStephens.exists_birchStephens_continuation",
+    "TauTrack.GrossZagier.BirchStephens.analyticOrderAt_congruentCurve_parity",
+    "TauTrack.GrossZagier.BirchStephens.tunnell_equivalence_mod8_3_5_7",
+    "TauTrack.GrossZagier.BirchStephens.tunnell_equivalence_mod8_6"
+   ],
+   "file": "GrossZagier/BirchStephens.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
+  },
+  {
+   "theme": "quaternion-tunnell",
    "folder": "TunnellBochererBSD",
    "result": "Unconditional central `L`-value ratio `(√n · F_n(1)) / (√3 · F_3(1)) = (2B(n) − A(n))² / 16` for all squarefree `n ≡ 3 (mod 8)`.",
    "lean": [
@@ -23880,6 +23922,79 @@
    "grade": "Lean",
    "grade_text": "Lean",
    "batch": "S89"
+  },
+  {
+   "theme": "quaternion-tunnell",
+   "folder": "BirchStephensCongruent",
+   "result": "Explicit weight-2 Dedekind eta cusp forms `f₃₂(z) = η(4z)²η(8z)²` on `Γ₀(32)` and `f₆₄(z) = η(8z)⁸/(η(4z)²η(16z)²) = e^{-πi/4} f₃₂(z + 1/8)` on `Γ₀(64)`, their Fricke functional equations, `ModularForm.L` continuations of `E₁` and `E₂`, strictly positive real central `L`-values, and critical-line reality.",
+   "lean": [
+    "BirchStephensCongruent.eta32_eta64_cuspforms_fricke_and_central_values"
+   ],
+   "file": "BirchStephensCongruent/Solution.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
+  },
+  {
+   "theme": "quaternion-tunnell",
+   "folder": "BirchStephensCongruent",
+   "result": "All-squarefree Birch–Stephens (1966) completed functional equation `Λ(2 − s) = birchStephensSign n · Λ(s)` with conductor factor `32 n²` (odd) / `16 n²` (even), conjugation symmetry, and critical-line reality/pure-imaginarity across all six squarefree residue classes mod `8`.",
+   "lean": [
+    "BirchStephensCongruent.birch_stephens_functional_equation"
+   ],
+   "file": "BirchStephensCongruent/Solution.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
+  },
+  {
+   "theme": "quaternion-tunnell",
+   "folder": "BirchStephensCongruent",
+   "result": "Unconditional analytic rank parity `(-1)^{ord_{s=1} F} = birchStephensSign n` for every squarefree `n ≥ 1`, forcing odd analytic rank and `F(1) = 0` for `n ≡ 5, 6, 7 (mod 8)` and even analytic rank for `n ≡ 1, 2, 3 (mod 8)`.",
+   "lean": [
+    "BirchStephensCongruent.birch_stephens_analytic_rank_parity_and_central_vanishing"
+   ],
+   "file": "BirchStephensCongruent/Solution.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
+  },
+  {
+   "theme": "quaternion-tunnell",
+   "folder": "BirchStephensCongruent",
+   "result": "Unconditional classification of `n ∈ {1, 2, 3, 5, 6, 7}`: non-congruence, rank `0`, and unconditional `BSDRankClause` for `E₁, E₂, E₃`, plus congruence, positive Mordell–Weil rank, odd analytic rank, and `F(1) = 0` for `n = 5, 6, 7`.",
+   "lean": [
+    "BirchStephensCongruent.small_congruent_numbers_and_unconditional_bsd_rank_zero"
+   ],
+   "file": "BirchStephensCongruent/Solution.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
+  },
+  {
+   "theme": "quaternion-tunnell",
+   "folder": "BirchStephensCongruent",
+   "result": "Birch–Stephens (1966) parity and congruence from `BSDRankClause (congruentCurve n)` alone: odd Mordell–Weil rank and `IsCongruentNumber n` for all squarefree `n ≡ 5, 6, 7 (mod 8)`, and even rank for `n ≡ 1, 2, 3 (mod 8)`.",
+   "lean": [
+    "BirchStephensCongruent.birch_stephens_congruent_and_parity_of_bsd"
+   ],
+   "file": "BirchStephensCongruent/Solution.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
+  },
+  {
+   "theme": "quaternion-tunnell",
+   "folder": "BirchStephensCongruent",
+   "result": "Unconditional central vanishing equivalence and BSD-rank-clause Tunnell congruent-number criterion across all squarefree `n ≡ 3, 5, 6, 7 (mod 8)`.",
+   "lean": [
+    "BirchStephensCongruent.tunnell_central_vanishing_mod8_3_5_6_7",
+    "BirchStephensCongruent.tunnell_congruent_number_mod8_3_5_6_7_of_bsd"
+   ],
+   "file": "BirchStephensCongruent/Solution.lean",
+   "grade": "Lean",
+   "grade_text": "Lean",
+   "batch": "S90"
   }
  ],
  "counts": {
@@ -23931,7 +24046,7 @@
    "Lean": 5
   },
   "quaternion-tunnell": {
-   "Lean": 7
+   "Lean": 16
   }
  }
 }
