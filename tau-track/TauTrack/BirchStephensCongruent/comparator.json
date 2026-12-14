@@ -1,0 +1,14 @@
+{
+  "challenge_module": "TauTrack.BirchStephensCongruent.Challenge",
+  "solution_module": "TauTrack.BirchStephensCongruent.Solution",
+  "theorem_names": [
+    "BirchStephensCongruent.eta32_eta64_cuspforms_fricke_and_central_values",
+    "BirchStephensCongruent.birch_stephens_functional_equation",
+    "BirchStephensCongruent.birch_stephens_analytic_rank_parity_and_central_vanishing",
+    "BirchStephensCongruent.small_congruent_numbers_and_unconditional_bsd_rank_zero",
+    "BirchStephensCongruent.birch_stephens_congruent_and_parity_of_bsd",
+    "BirchStephensCongruent.tunnell_central_vanishing_mod8_3_5_6_7",
+    "BirchStephensCongruent.tunnell_congruent_number_mod8_3_5_6_7_of_bsd"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

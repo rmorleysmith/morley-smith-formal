@@ -1,13 +1,13 @@
 # Key Identities, Structural Bridges, and Redundancy Notes
 
-A concise index of the twelve master identities across all 33 Comparator-verified packages
-(`14` in `MorleySmithFormal/`, `19` in `tau-track/`), the five structural bridges connecting them
+A concise index of the thirteen master identities across all 34 Comparator-verified packages
+(`14` in `MorleySmithFormal/`, `20` in `tau-track/`), the five structural bridges connecting them
 across the `tau-track/` library, and the status of the engineering/refactoring consolidations
 spotted during the December 2026 audit.
 
 ---
 
-## 1. Twelve Key Master Identities
+## 1. Thirteen Key Master Identities
 
 | # | Identity / Equivalence | Lean Name & File | Provenance |
 |---|---|---|---|
@@ -23,6 +23,7 @@ spotted during the December 2026 audit.
 | **I10** | **Odlyzko–Poitou discriminant lower bounds & finite unramified towers**: unconditional `4π e^γ ≈ 22.38` (general) / `4π e^{1+γ} ≈ 60.84` (totally real), sharpened under ERH to `44.76` / `215.33` | `odlyzko_poitou_rootDiscr`, `unramified_tower_finite` ([`OdlyzkoPoitou`](../tau-track/TauTrack/OdlyzkoPoitou/Challenge.lean)) | Classical (Odlyzko 1975–76, Poitou 1977) via contour-shifted `sech` kernel |
 | **I11** | **Unconditional Tunnell–Waldspurger central `L`-value ratio (`n ≡ 3 mod 8`) & explicit level-32 quaternary theta / principal Gram-count identity**: `(√n · F_n(1)) / (√3 · F_3(1)) = (2B(n) − A(n))² / 16 = yoshidaCoeff32(principalMatRed(−n))² / 4`, plus Fermat rank-0 BSD on `E₁`, `n = 219` congruence/positive-rank/central-zero, and `yoshida32` on Pizer orders `R₁, R₂` of reduced discriminant `32` (index `16` in `𝒪_H`) | `tunnell_waldspurger_central_L_ratio`, `tunnell_congruent_number_iff`, `yoshida_genus_two_birth_and_bocherer_32` ([`TunnellBochererBSD`](../tau-track/TauTrack/TunnellBochererBSD/Challenge.lean)) | Palomar registered; Tunnell/Waldspurger/Gross classical (composite-level `N = 32` Gross proof + Gauss–Seeber 3-squares); **explicit level-32 Gram-matrix identity: prior status unknown** |
 | **I12** | **Explicit level-37 Gram-count difference & Klein-quadric (`Λ² ℤ⁴`) all-`D` weighted cancellation**: `∑_{T ∈ Red_even(D)} yoshidaCoeff37a(T) / w(T) = 0` (`∀ D < 0`, counting imprimitive forms), singleton reduced-set vanishing + 9 separately proved Heegner cases, and character-weighted evaluations `2` (`D = −15`) and `3/2` (`D = −23`) | `orbital_bocherer_dichotomy_37a` ([`TunnellBochererBSD`](../tau-track/TauTrack/TunnellBochererBSD/Challenge.lean), [`OrbitalBocherer37.lean`](../tau-track/TauTrack/GrossZagier/OrbitalBocherer37.lean)) | Palomar registered; Yoshida/Böcherer as background; **explicit Klein-quadric signed-permutation cancellation proof & exact closed-form evaluations: prior status unknown** |
+| **I13** | **All-squarefree Birch–Stephens (1966) functional equation, unconditional analytic rank parity, rank-0 BSD for `E₁, E₂, E₃`, and Tunnell's criterion (`n ≡ 3, 5, 6, 7 mod 8`)**: `f₆₄(z) = η(8z)⁸/(η(4z)²η(16z)²) = e^{-πi/4} f₃₂(z + 1/8)`, `Λ(2 − s) = birchStephensSign n · Λ(s)` at conductor factor `32 n²` (odd) / `16 n²` (even), `(-1)^{ord_{s=1} F} = birchStephensSign n` (`∀` squarefree `n ≥ 1`), central vanishing & BSD congruence for `n ≡ 5, 6, 7 (mod 8)`, unconditional rank-0 BSD for `E₁, E₂, E₃`, and Tunnell's criterion across `n ≡ 3, 5, 6, 7 (mod 8)` | `birch_stephens_functional_equation`, `birch_stephens_analytic_rank_parity_and_central_vanishing`, `small_congruent_numbers_and_unconditional_bsd_rank_zero`, `tunnell_congruent_number_mod8_3_5_6_7_of_bsd` ([`BirchStephensCongruent`](../tau-track/TauTrack/BirchStephensCongruent/Challenge.lean), [`BirchStephens.lean`](../tau-track/TauTrack/GrossZagier/BirchStephens.lean)) | Classical (Birch–Stephens 1966, Atkin–Li 1978, Tunnell 1983, Gross 1987); proved via `f₃₂`, `f₆₄`, general level-`N` Atkin–Li twists, Fermat descents, 2-descent on `E₃`, and composite-level Gross heights |
 
 ---
 
@@ -38,7 +39,7 @@ spotted during the December 2026 audit.
 3. **The Explicit-Formula & Contour Spine (`ζ → L(s, χ) → ζ_K`).**
    - One shared `ExplicitFormula/` foundation (`ExplicitFormula.lean`, `BarnerRealSpace.lean`, `WeilEquivalence.lean`, `SechPositivity.lean`) powers three independent Palomar packages: `LiCriterionGRH`, `WeilPositivityGRH`, and `OdlyzkoPoitou`.
 4. **The `ℚ(ζ₁₂)` / CM Torus Spine (`E_i : y² = x³ − x` and `E_ρ : y² + y = x³`).**
-   - Connects `HexagonalMinimum`, `EllipticStationarity`, `NeutralSublattices`, `QuadraticTwistRank`, `HeckeZeta12`, `TunnellBochererBSD`, and `HodgeOnPowers` / `Zeta12/AllGenera.lean`.
+   - Connects `HexagonalMinimum`, `EllipticStationarity`, `NeutralSublattices`, `QuadraticTwistRank`, `HeckeZeta12`, `TunnellBochererBSD`, `BirchStephensCongruent`, and `HodgeOnPowers` / `Zeta12/AllGenera.lean`.
 5. **The Definite-Quaternion Brandt & Cholesky Lattice Spine (`Siegel/EvenQuatGram.lean` & `Siegel/LatticeCholesky.lean`, `N = 11, 32, 37`).**
    - Unified `EvenQuatGram N` and ternary/quaternary `LatticeCholesky` foundations shared across `GrossZagier/GramPrime.lean`, `Brandt11.lean`, `TunnellQuaternions.lean`, `LevelThirtySeven/{Theta,Shells}.lean`, `YoshidaGenusTwo.lean`, `GrossTraceLocal.lean`, `GrossTraceAllD.lean`, and `BochererBridge.lean`.
 

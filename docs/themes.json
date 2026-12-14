@@ -152,13 +152,14 @@
   },
   {
    "id": "quaternion-tunnell",
-   "title": "Definite-quaternion heights, Tunnell's criterion, and quaternary genus-2 identities",
+   "title": "Definite-quaternion heights, Birch–Stephens twists, Tunnell's criterion, and genus-2 identities",
    "short": "Quaternion & Tunnell",
-   "blurb": "Composite-level `N = 32` Gross height-pairing and Rankin–Selberg trace factorization on the Pizer orders `R₁, R₂` of reduced discriminant `32` (index `16` in the Hurwitz maximal order), unconditional Tunnell–Waldspurger central `L`-value ratio (`n ≡ 3 mod 8`), Fermat's rank-0 BSD for `E₁`, explicit all-genera quaternary theta combination `yoshida32`, and universal all-`D` weighted cancellation for `yoshidaCoeff37a` via a 6D Klein-quadric (`Λ² ℤ⁴`) signed-permutation isometry.",
+   "blurb": "Composite-level `N = 32` Gross height-pairing and Rankin–Selberg trace factorization on the Pizer orders `R₁, R₂` of reduced discriminant `32` (index `16` in the Hurwitz maximal order), general Atkin–Li quadratic twists of `f₃₂` and `f₆₄` yielding the all-squarefree Birch–Stephens (1966) functional equation and unconditional analytic rank parity for `E_n`, unconditional rank-0 BSD for `E₁, E₂, E₃`, Tunnell's criterion across `n ≡ 3, 5, 6, 7 (mod 8)`, explicit all-genera quaternary theta combination `yoshida32`, and universal all-`D` weighted cancellation for `yoshidaCoeff37a` via a 6D Klein-quadric (`Λ² ℤ⁴`) isometry.",
    "folders": [
     "HurwitzQuaternions",
     "GrossZagier",
-    "TunnellBochererBSD"
+    "TunnellBochererBSD",
+    "BirchStephensCongruent"
    ]
   }
  ],
@@ -254,7 +255,7 @@
   {
    "from": "quaternion-tunnell",
    "to": "bsd",
-   "label": "central `L`-values of congruent-number curves `E_n` (`n ≡ 3 mod 8`) and Tunnell's criterion under the BSD rank clause"
+   "label": "all-squarefree Birch–Stephens functional equation, rank parity, rank-0 BSD for `E₁, E₂, E₃`, and Tunnell's criterion (`n ≡ 3, 5, 6, 7 mod 8`)"
   }
  ],
  "batches": [
@@ -373,6 +374,10 @@
   {
    "id": "S89",
    "title": "Quaternary genus-2 theta/Gram identities, Klein-quadric all-D cancellation, and TunnellBochererBSD"
+  },
+  {
+   "id": "S90",
+   "title": "Foundation consolidation, general Klein-quadric orbital cancellation, and BirchStephensCongruent"
   }
  ],
  "forward": [

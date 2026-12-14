@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Birch–Stephens functional equation, analytic rank parity, and congruent numbers across all squarefree twists"
+  description: >-
+    Complete all-squarefree analytic continuation, completed functional equation with conductor
+    factor 32 n² (odd n) or 16 n² (even n) and Birch–Stephens (1966) sign factor, critical-line
+    reflection symmetry, unconditional analytic rank parity, central L-value vanishing for
+    n ≡ 5, 6, 7 (mod 8), unconditional rank-0 BSD rank clause and non-congruence for E₁, E₂, and
+    E₃ together with small congruent witnesses n = 5, 6, 7, BSD-rank-clause parity and congruence
+    consequences, and Tunnell's (1983) ternary quadratic-form criterion across all squarefree
+    n ≡ 3, 5, 6, 7 (mod 8) for the congruent-number elliptic curves E_n : y² = x³ − n² x.
+    Proof method: explicit Dedekind eta weight-2 cusp forms f₃₂(z) = η(4z)²η(8z)² on Γ₀(32) and
+    f₆₄(z) = η(8z)⁸ / (η(4z)²η(16z)²) = e^{-πi/4} f₃₂(z + 1/8) on Γ₀(64), whose Mathlib
+    ModularForm.L functions continue (congruentCurve 1).LSeries and (congruentCurve 2).LSeries
+    with Fricke sign +1, strictly positive real central L-values via Mellin integration along the
+    positive imaginary axis, and real critical-line completions; general level-N weight-2 Atkin–Li
+    (1978) Fricke twist theorem for primitive quadratic Dirichlet characters coprime to N, applied
+    to f₃₂ ⊗ χ_{D(n)} (odd squarefree n, level 32 n²) and f₆₄ ⊗ χ_{D(m)} (even squarefree n = 2 m,
+    level 64 m² = 16 n²), with 2-adic additive reduction for E_{2m} via potential good reduction
+    and explicit 2-adic Weierstrass parity obstruction; local Taylor-order factorization around
+    s = 1 yielding unconditional analytic rank parity (-1)^{ord_{s=1} F} = birchStephensSign n;
+    Fermat fourth-power descents for n = 1, 2 (via Mathlib's not_fermat_42) and complete 2-descent
+    over ℚ³ for n = 3; and Gross's definite-quaternion central-value formula at n ≡ 3 (mod 8)
+    combined with mod-8 and mod-4 quadratic obstructions for n ≡ 5, 6, 7 (mod 8).
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11G40", "11F11", "11F67", "11D25", "11G05"]
+
+sources:
+  - title: "The parity of the rank of the Mordell–Weil group"
+    authors:
+      - "Bryan J. Birch"
+      - "Nelson M. Stephens"
+    id: "Topology 5 (1966), no. 4, 295–299, doi:10.1016/0040-9383(66)90021-8"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Birch and Stephens treated the general family y² = x³ − D x via Hecke grossencharacter Gauss
+      sums; here the congruent-number subfamily E_n : y² = x³ − n² x (D = n²) is proved across all
+      squarefree n ≥ 1 via the explicit Dedekind eta cusp forms f₃₂ and f₆₄ and the Atkin–Li twist
+      functional equation, yielding functional-equation sign −1 for n ≡ 5, 6, 7 (mod 8) and +1 for
+      n ≡ 1, 2, 3 (mod 8), unconditional analytic rank parity and central vanishing for
+      n ≡ 5, 6, 7 (mod 8), and odd/even Mordell–Weil rank (hence congruence for n ≡ 5, 6, 7 mod 8)
+      under the BSD rank clause.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Twists of newforms and pseudo-eigenvalues of W-operators"
+    authors:
+      - "A. O. L. Atkin"
+      - "Wen-Ch'ing Winnie Li"
+    id: "Inventiones Mathematicae 48 (1978), no. 3, 221–243, doi:10.1007/BF01390245"
+    type: "paper"
+    relationship: "adapts"
+    note: >-
+      Fricke involution eigenvalue of a quadratic twist f ⊗ ψ of a weight-2 Γ₀(N) cusp form by a
+      primitive quadratic character ψ of conductor r coprime to N (sign ε · ψ(−N) at level N r²),
+      used internally via TauTrack.GrossZagier.AtkinLiTwist to prove the Birch–Stephens functional
+      equation across all squarefree n.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "A classical Diophantine problem and modular forms of weight 3/2"
+    authors:
+      - "Jerrold B. Tunnell"
+    id: "Inventiones Mathematicae 72 (1983), no. 2, 323–334, doi:10.1007/BF01389327"
+    type: "paper"
+    relationship: "independently-proves"
+    note: >-
+      Tunnell established the ternary quadratic-form criterion across all squarefree n; here it is
+      proved unconditionally for central L-value vanishing and conditionally from the BSD rank
+      clause for congruence across the four residue classes n ≡ 3, 5, 6, 7 (mod 8) (combining
+      Gross's definite-quaternion central-value formula at n ≡ 3 mod 8 with Birch–Stephens central
+      vanishing and elementary mod-8 / mod-4 ternary obstructions at n ≡ 5, 6, 7 mod 8; the classes
+      n ≡ 1, 2 mod 8 are out of scope).
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Sur les coefficients de Fourier des formes modulaires de poids demi-entier"
+    authors:
+      - "Jean-Loup Waldspurger"
+    id: "Journal de Mathématiques Pures et Appliquées (9) 60 (1981), no. 4, 375–484"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Background for the central-value vanishing criterion at squarefree n ≡ 3 (mod 8), realized
+      internally via TauTrack.GrossZagier.TunnellWaldspurger.
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Heights and the special values of L-series"
+    authors:
+      - "Benedict H. Gross"
+    id: "Number Theory (Montreal, Que., 1985), CMS Conference Proceedings 7, American Mathematical Society, Providence, RI (1987), 115–187"
+    type: "paper"
+    relationship: "adapts"
+    note: >-
+      Definite-quaternion height-pairing formula at level 32 used internally for the central-value
+      criterion at squarefree n ≡ 3 (mod 8) and central non-vanishing L(E₃, 1) ≠ 0.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/0ebf08ec8a2f791cb80fa2005a6d3d923eb5a571"
+    relationship: "builds-on"
+    note: >-
+      Imported as a dependency (tag main-2026-12-01). Used: Dedekind eta quotient cusp forms and
+      transformation laws, cusp-form twisting and Fricke completed L-functions, fundamental-discriminant
+      Kronecker characters, local minimal models and potential good reduction for elliptic curves,
+      short-Weierstrass Nagell–Lutz integrality, 2-descent Selmer/Mordell–Weil machinery, and
+      finitely generated Mordell–Weil groups over ℚ.
+
+status:
+  scope: >-
+    Fully proved in Lean using only Mathlib definitions in Challenge.lean:
+    (1) explicit weight-2 Dedekind eta cusp forms f₃₂(z) = η(4z)²η(8z)² on Γ₀(32) and
+    f₆₄(z) = η(8z)⁸ / (η(4z)²η(16z)²) = e^{-πi/4} f₃₂(z + 1/8) on Γ₀(64), with their Fricke
+    functional equations, Mathlib ModularForm.L functions continuing (congruentCurve 1).LSeries and
+    (congruentCurve 2).LSeries, strictly positive real central values L(f₃₂, 1) > 0 and
+    L(f₆₄, 1) > 0, and real completed values on Re s = 1;
+    (2) entire analytic continuation F (with analyticOrderAt F 1 ≠ ⊤) and entire completed
+    L-function Λ(s) = (congruentConductor n)^{s/2} (2π)^{-s} Γ(s) F(s) (away from non-positive
+    integers, with defined conductor factor congruentConductor n = 32 n² for odd n and 16 n² for
+    even n) for EVERY squarefree n ≥ 1 across all six squarefree residue classes mod 8,
+    satisfying Λ(2 − s) = birchStephensSign n · Λ(s), reflection Λ(s̄) = conj (Λ s), and
+    critical-line reality (n ≡ 1, 2, 3 mod 8) or pure imaginarity (n ≡ 5, 6, 7 mod 8);
+    (3) unconditional analytic rank parity (-1)^{ord_{s=1} F} = birchStephensSign n for all
+    squarefree n, giving Odd (analyticOrderNatAt F 1) and F(1) = 0 for all squarefree
+    n ≡ 5, 6, 7 (mod 8) and Even (analyticOrderNatAt F 1) for all squarefree n ≡ 1, 2, 3 (mod 8);
+    (4) complete unconditional classification of n ∈ {1, 2, 3, 5, 6, 7}: non-congruence, rank 0,
+    and unconditional BSDRankClause for E₁, E₂, E₃ (with F(1) ∈ ℝ_{>0} for E₁, E₂ and F(1) ≠ 0
+    for E₃), plus congruence, positive Mordell–Weil rank, odd analytic rank, and F(1) = 0 for
+    n = 5, 6, 7;
+    (5) under BSDRankClause (congruentCurve n), every squarefree n ≡ 5, 6, 7 (mod 8) has odd
+    Mordell–Weil rank and IsCongruentNumber n, while every squarefree n ≡ 1, 2, 3 (mod 8) has even
+    Mordell–Weil rank;
+    (6) unconditional central vanishing equivalence and BSD-rank-clause Tunnell congruent-number
+    criterion across all squarefree n ≡ 3, 5, 7 (mod 8) (oddTernaryCount) and all squarefree
+    2 m ≡ 6 (mod 8) (evenTernaryCount).
+    Not included: Hecke eigenform / newform predicates for f₃₂ and f₆₄ in Challenge.lean,
+    comparison of the defined factor congruentConductor n against an independent arithmetic
+    conductor definition, Tunnell's ternary quadratic-form criterion in the remaining positive-sign
+    classes n ≡ 1 (mod 8) and n ≡ 2 (mod 8) (which require central-value Waldspurger/Gross formulas
+    at positive fundamental discriminants D = n > 0 and level 64), or the BSD leading-term formula.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "Gemini (Google DeepMind)"]
+      framework: "Claude Code; Antigravity"
+      tool_setup: >-
+        Built on the morley-smith-formal congruent-number, CM-curve, and 2-descent infrastructure;
+        Gemini formalized the general level-N weight-2 Atkin–Li twist theorem, the level-64
+        Dedekind eta cusp form f₆₄ and 2-adic additive-reduction modularity of E₂ and E_{2m}, the
+        Fermat descent for n = 2, the all-squarefree Birch–Stephens functional equation and
+        analytic rank parity theorems, the extended Tunnell mod-8 criterion, and the
+        BirchStephensCongruent Comparator package; verified by the Lean kernel and Comparator.
+      cost:
+        wall_time: "single focused session on top of existing Gross–Zagier and Rank288 infrastructure"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "Challenge.lean imports only Mathlib; Solution.lean builds on TauCeti (AI-written, Apache-2.0)."
+
+fidelity:
+  divergences: >-
+    (1) Analytic continuation is stated directly against Mathlib's WeierstrassCurve.LSeries on
+    Re s > 2, with the completed L-function Λ(s) related to F(s) by
+    (congruentConductor n)^{s/2} (2π)^{-s} Γ(s) F(s) away from non-positive integers (matching
+    Mathlib's ModularForm.Λ convention), where congruentConductor n is defined explicitly as 32 n²
+    (odd n) or 16 n² (even n) without comparing to a separate arithmetic conductor definition.
+    (2) Theorem 1 constructs weight-2 cusp forms f₃₂ on Γ₀(32) and f₆₄ on Γ₀(64) whose
+    ModularForm.L functions continue E₁ and E₂, without asserting a Hecke eigenform / newform
+    predicate in Challenge.lean.
+    (3) BSD implications are stated under BSDRankClause (congruentCurve n) alone, without requiring
+    finiteness of Ш or the leading-term formula.
+    (4) Tunnell's ternary quadratic-form criterion is proved for all squarefree n ≡ 3, 5, 6, 7
+    (mod 8); the remaining positive-sign classes n ≡ 1, 2 (mod 8) are explicitly left out of scope.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Verified against Comparator with standard axioms only and zero warnings."
+
+alignment:
+  namespace: "BirchStephensCongruent"
+  statements:
+    - source: "Explicit weight-2 Dedekind eta cusp forms f₃₂ on Γ₀(32) and f₆₄ on Γ₀(64), shift identity, Fricke functional equations, ModularForm.L continuations of E₁ and E₂, positive real central L-values, and critical-line reality"
+      lean: "BirchStephensCongruent.eta32_eta64_cuspforms_fricke_and_central_values"
+      module: "TauTrack.BirchStephensCongruent.Challenge"
+      status: "proved"
+    - source: "Birch–Stephens (1966) completed functional equation with conductor factor 32 n² (odd) / 16 n² (even), sign factor birchStephensSign n, reflection symmetry, and critical-line parity for E_n across all squarefree n ≥ 1"
+      lean: "BirchStephensCongruent.birch_stephens_functional_equation"
+      module: "TauTrack.BirchStephensCongruent.Challenge"
+      status: "proved"
+    - source: "Unconditional analytic rank parity (-1)^{ord_{s=1} F} = birchStephensSign n and central vanishing for all squarefree n ≡ 5, 6, 7 (mod 8)"
+      lean: "BirchStephensCongruent.birch_stephens_analytic_rank_parity_and_central_vanishing"
+      module: "TauTrack.BirchStephensCongruent.Challenge"
+      status: "proved"
+    - source: "Unconditional classification for n ∈ {1, 2, 3, 5, 6, 7}, including non-congruence, rank 0, and unconditional BSD rank clause for E₁, E₂, and E₃"
+      lean: "BirchStephensCongruent.small_congruent_numbers_and_unconditional_bsd_rank_zero"
+      module: "TauTrack.BirchStephensCongruent.Challenge"
+      status: "proved"
+    - source: "Birch–Stephens (1966): odd Mordell–Weil rank and congruence for all squarefree n ≡ 5, 6, 7 (mod 8), and even Mordell–Weil rank for n ≡ 1, 2, 3 (mod 8), under the BSD rank clause"
+      lean: "BirchStephensCongruent.birch_stephens_congruent_and_parity_of_bsd"
+      module: "TauTrack.BirchStephensCongruent.Challenge"
+      status: "proved"
+    - source: "Tunnell (1983): unconditional central L-value vanishing equivalence against ternary quadratic-form counts for all squarefree n ≡ 3, 5, 6, 7 (mod 8)"
+      lean: "BirchStephensCongruent.tunnell_central_vanishing_mod8_3_5_6_7"
+      module: "TauTrack.BirchStephensCongruent.Challenge"
+      status: "proved"
+    - source: "Tunnell (1983): congruent-number criterion for all squarefree n ≡ 3, 5, 6, 7 (mod 8) from the BSD rank clause alone"
+      lean: "BirchStephensCongruent.tunnell_congruent_number_mod8_3_5_6_7_of_bsd"
+      module: "TauTrack.BirchStephensCongruent.Challenge"
+      status: "proved"

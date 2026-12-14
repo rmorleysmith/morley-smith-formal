@@ -9,7 +9,7 @@ same way the [Palomar registry](https://palomar-registry.org/) checks submission
 `formalization.yaml`, recording its sources, its scope and how AI was used.
 
 Lean `v4.35.0`, Mathlib `v4.35.0` in `MorleySmithFormal/` (14 results), and Lean `v4.37.0-rc1`
-with TauCeti + Mathlib in `tau-track/` (19 packaged results across an 836-module library; 33
+with TauCeti + Mathlib in `tau-track/` (20 packaged results across an 847-module library; 34
 Comparator-verified entries in total). Every file uses the Lean module system; no `sorry` outside
 the `Challenge.lean` statements, which are stated with `sorry` by design and proved in
 `Solution.lean`; only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -94,14 +94,15 @@ needs. Every file in `tau-track/` uses the Lean module system. Their comments re
 | [Odlyzko–Poitou discriminant lower bounds and unramified towers](tau-track/TauTrack/OdlyzkoPoitou) | For every `ε > 0`, there is a universal constant `C` such that every number field `K` of signature `(r₁, r₂)` satisfies unconditionally `r₁(log(4π) + γ + 1 − ε) + 2r₂(log(4π) + γ − ε) − C ≤ log \|d_K\|`, giving asymptotic root-discriminant lower bounds `4π e^{1+γ} ≈ 60.84` (totally real) and `4π e^γ ≈ 22.38` (general), with uniform degree bounds below those thresholds (including concrete thresholds `20` and `56`). Under `DedekindERH K`, the constants sharpen to `8π e^{γ+π/2} ≈ 215.33` and `8π e^γ ≈ 44.76`. Root discriminant is invariant in extensions unramified at all finite primes, so any ascending chain of finite unramified extensions over a field with `\|d_K\|^{1/n} < 4π e^γ` (or totally real with `< 4π e^{1+γ}`) terminates in finitely many steps. The proofs apply Barner's real-space explicit formula for `ζ_K` to a smooth compactly supported autocorrelation family divided by `cosh(x/2)`, proved unconditionally nonnegative on the open critical strip via a one-pole contour shift for `sech`. | [`Challenge.lean`](tau-track/TauTrack/OdlyzkoPoitou/Challenge.lean) |
 | [The Serre derivative of `Δ`, and `D` as a Lie derivative on `ℂ[E₂, E₄, E₆]`](tau-track/TauTrack/SerreDerivative) | With `D = (2πi)⁻¹ d/dz` and `∂_k = D − (k/12)E₂`: `∂₁₂ Δ = 0`, `D Δ = E₂ · Δ`, and on any polynomial `P(E₂, E₄, E₆)` the operator `D` coincides with the derivation `X₀ ↦ (X₀² − X₁)/12`, `X₁ ↦ (X₀X₁ − X₂)/3`, `X₂ ↦ (X₀X₂ − X₁²)/2` (Ramanujan's vector field on `ℂ³`). | [`Challenge.lean`](tau-track/TauTrack/SerreDerivative/Challenge.lean) |
 | [Tunnell's congruent-number criterion (`n ≡ 3 mod 8`) and explicit quaternary theta and Gram-count identities at levels 32 and 37](tau-track/TauTrack/TunnellBochererBSD) | For `E_n : y² = x³ − n² x` (`n ≥ 1`), every torsion point of `E_n(ℚ)` is 2-torsion and `n` is a congruent number iff `rank E_n(ℚ) ≠ 0`; Fermat's `u⁴ − v⁴ ≠ w²`, `¬ IsCongruentNumber 1`, `rank E₁(ℚ) = 0`, `L(E₁, 1) ≠ 0`, and the BSD rank clause for `E₁ : y² = x³ − x` hold unconditionally. For every squarefree `n ≡ 3 (mod 8)`, `(congruentCurve n).LSeries` extends to an entire function `F_n` satisfying `(√n · F_n(1))/(√3 · F_3(1)) = (2 · #{x² + 2y² + 32z² = n} − #{x² + 2y² + 8z² = n})²/16`, so `F_n(1) = 0 ↔ #{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n}` unconditionally (`F_n(1) ≠ 0` at `n = 3, 11, 19`; `219` is a congruent number with positive Mordell–Weil rank and `F_{219}(1) = 0`), and `IsCongruentNumber n` is equivalent to that ternary equality assuming only the BSD rank clause on `E_n`. For the explicit all-genera quaternary theta combination `yoshida32 = (Θ_{R₁} − 3Θ_{R₂} + 2Θ_{I₁₂})/6` built from the Pizer orders `R₁, R₂` of reduced discriminant `32` (index `16` in the Hurwitz maximal order) and their connecting ideal `I₁₂`: `yoshida32` vanishes in genera `0` and `1`, satisfies the boundary pinch limit in every degree (giving `0` in genus `2`), is non-zero on `ℍ₂`, and its principal genus-2 Gram count satisfies `(√n · F_n(1))/(√3 · F_3(1)) = yoshidaCoeff32(principalMatRed(−n))²/4`; for the explicit level-`37` Gram-count difference `yoshidaCoeff37a`, the automorphism-weighted sum over all Gauss-reduced positive-definite even `2 × 2` matrices (counting imprimitive as well as primitive forms) vanishes for every `D < 0` (forcing principal vanishing whenever that full reduced set is a singleton, plus nine separately proved Heegner discriminants), while explicit character-weighted sums evaluate to `2` at `D = −15` and `3/2` at `D = −23`. | [`Challenge.lean`](tau-track/TauTrack/TunnellBochererBSD/Challenge.lean) |
+| [Birch–Stephens functional equation, analytic rank parity, and congruent numbers across all squarefree twists](tau-track/TauTrack/BirchStephensCongruent) | Constructs explicit weight-2 Dedekind eta cusp forms `f₃₂(z) = η(4z)²η(8z)²` on `Γ₀(32)` and `f₆₄(z) = η(8z)⁸/(η(4z)²η(16z)²) = e^{-πi/4} f₃₂(z + 1/8)` on `Γ₀(64)` whose Mathlib `ModularForm.L` functions continue `E₁` and `E₂`, satisfy `Λ(f_N, 2 − s) = N^{s−1} Λ(f_N, s)`, have strictly positive real central values `L(f₃₂, 1), L(f₆₄, 1) > 0`, and are real on `Re s = 1`. Proves for **every** squarefree `n ≥ 1` across all six squarefree residue classes mod `8` that `E_n : y² = x³ − n² x` admits an entire continuation `F` and entire completion `Λ(s) = N_n^{s/2} (2π)^{-s} Γ(s) F(s)` (`N_n = 32 n²` odd, `16 n²` even) satisfying `Λ(2 − s) = birchStephensSign n · Λ(s)` (`−1` for `n ≡ 5, 6, 7 mod 8`, `+1` for `n ≡ 1, 2, 3 mod 8`) and `Λ(s̄) = conj(Λ s)`, giving unconditional analytic rank parity `(-1)^{ord_{s=1} F} = birchStephensSign n` (forcing odd analytic rank and `F(1) = 0` for `n ≡ 5, 6, 7 mod 8`, and even analytic rank for `n ≡ 1, 2, 3 mod 8`). Classifies `n ∈ {1, 2, 3, 5, 6, 7}` unconditionally — including `¬ IsCongruentNumber n`, Mordell–Weil rank `0`, and unconditional `BSDRankClause` for `E₁, E₂, E₃` — deduces odd Mordell–Weil rank and congruence for all squarefree `n ≡ 5, 6, 7 (mod 8)` (and even rank for `n ≡ 1, 2, 3 mod 8`) from `BSDRankClause` alone, and establishes Tunnell's ternary quadratic-form criterion unconditionally for central vanishing and under `BSDRankClause` for congruence across all squarefree `n ≡ 3, 5, 6, 7 (mod 8)`. | [`Challenge.lean`](tau-track/TauTrack/BirchStephensCongruent/Challenge.lean) |
 
 ### Classical provenance, proof routes, and explicit identities
 
 Each result's `formalization.yaml` records its sources and whether each source was consulted
-directly or cited from memory. Across the nineteen `tau-track/` entries:
+directly or cited from memory. Across the twenty `tau-track/` entries:
 
-- **Classical and established literature results (the first eighteen entries, and the classical core
-  of `TunnellBochererBSD`).**
+- **Classical and established literature results (the first eighteen entries, `BirchStephensCongruent`,
+  and the classical core of `TunnellBochererBSD`).**
   - The level-11 newform, Ramanujan's `τ` and Serre derivative / Ramanujan vector field (Ramanujan
     1916), Siegel theta series and symplectic generation (Siegel 1939), Ramanujan's critical
     `L`-value ratios, and the twelve characters of `SL(2, ℤ)` are classical modular-form theory.
@@ -139,6 +140,15 @@ directly or cited from memory. Across the nineteen `tau-track/` entries:
     Pizer orders `R₁, R₂` of reduced discriminant `32` and index `16` in the Hurwitz maximal order,
     together with a self-contained Dirichlet–Gauss–Seeber `3 × 3` unimodular reduction for
     `r₃(n) ≠ 0` at `n ≡ 3 mod 8`).
+  - Within **`BirchStephensCongruent`** (13–14 December 2026), all results are classical: the
+    Birch–Stephens (1966) functional-equation sign and BSD parity consequences on `E_n`, the
+    Atkin–Li (1978) Fricke twist sign, Fermat's descents for `n = 1, 2` and 2-descent for `n = 3`,
+    and Tunnell's (1983) criterion across `n ≡ 3, 5, 6, 7 (mod 8)`. Rather than Hecke
+    Grössencharacter Gauss sums, the proof constructs the explicit weight-2 eta cusp forms `f₃₂`
+    and `f₆₄ = e^{-πi/4} f₃₂(z + 1/8)` and twists them by a general level-`N` weight-`2` Atkin–Li
+    Fricke theorem (`GrossZagier/AtkinLiTwist.lean`), combined with 2-adic additive-reduction
+    modularity for `E_{2m}` and the composite-level `N = 32` Gross central-value input at
+    `n ≡ 3 (mod 8)`.
 - **Explicit quaternary identities in `TunnellBochererBSD` (Yoshida 1980 and Böcherer 1986 as
   background; prior published status unknown).**
   - **Level-32 explicit theta combination and principal Gram-count identity (`yoshida32`,
@@ -168,8 +178,8 @@ is such a result: check it locally with `lake comparator --config=TauTrack/Raman
 
 ## The library behind them
 
-`tau-track/TauTrack/` holds 836 modules in 72 folders named by subject
-(264,139 lines). The nineteen results above are the entries that carry a
+`tau-track/TauTrack/` holds 847 modules in 73 folders named by subject
+(268,908 lines). The twenty results above are the entries that carry a
 `Challenge.lean`; the rest is stated and proved in the same package without that packaging. Each module's
 docstring says what it proves, its sources and the batch of work it came from.
 
