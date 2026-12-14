@@ -246,6 +246,7 @@ public import TauTrack.GrossZagier.GrossTraceAllD
 public import TauTrack.GrossZagier.GrossTraceLocal
 public import TauTrack.GrossZagier.KleinOrbitalBocherer
 public import TauTrack.GrossZagier.OrbitalBocherer37
+public import TauTrack.GrossZagier.KleinDuality
 public import TauTrack.GrossZagier.Orders11
 public import TauTrack.GrossZagier.Orders37
 public import TauTrack.GrossZagier.QuadraticTwistChar
